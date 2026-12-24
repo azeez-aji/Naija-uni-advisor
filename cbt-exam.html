@@ -408,7 +408,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
   <div class="progress-label" id="progress-label">0 / 180 answered</div>
 </div>
 
-<div class="subject-tabs" id="subject-tabs" style="display:none" id="subject-tabs-bar">
+<div class="subject-tabs" id="subject-tabs" style="display:none">
   <!-- Dynamically populated by buildSubjectTabs() -->
 </div>
 
@@ -439,7 +439,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
     </ul>
   </div>
 
-  <div class="disclaimer-bar">⚠️ <strong>Disclaimer:</strong> This mock exam is prepared independently by Princeko Edubiz Enterprise for practice purposes only. It is <strong>NOT affiliated with, endorsed by, or connected to JAMB Nigeria</strong> in any way. The Use of English novel section is based on <em>Wounds to Wings</em> by Samuel Adekoya — the 2027 UTME reading text.</div>
+  <div class="disclaimer-bar">⚠️ <strong>Disclaimer:</strong> This mock exam is prepared independently by Princeko Edubiz Enterprise for practice purposes only. It is <strong>NOT affiliated with, endorsed by, or connected to JAMB Nigeria</strong> in any way. The Use of English novel section is based on <em>Wounds to Wings</em> by Samuel Adekoya — the confirmed reading text for the 2027 UTME, replacing <em>The Lekki Headmaster</em> (used 2025–2026). JAMB typically sets about 15 questions on the novel, and a free copy is issued at accredited CBT centres after registration. Confirm current requirements at <strong>jamb.gov.ng</strong>.</div>
 
   <label class="learn-toggle"><input type="checkbox" id="learning-mode"><span><strong>Learning mode</strong> — show the correct answer and explanation right after each question (answers are then locked). Leave this off for a true exam simulation.</span></label>
 
@@ -521,6 +521,12 @@ function showAlert({ icon='ℹ️', title, msg, onClose }) {
 // Questions and passages live in questions.js (shared with practice.html)
 const questionBank = QUESTION_BANK;
 
+// JAMB's prescribed Use of English reading text for the 2027 UTME.
+// Change these two constants when JAMB announces the next cycle's text —
+// everything else (novel filter, disclaimer, practice note) follows.
+const NOVEL_TOPIC = "Wounds to Wings";
+const NOVEL_COUNT = 15; // JAMB typically sets about 15 questions on the novel
+
 // ====================================================
 //  SUBJECT INFORMATION REGISTRY
 // ====================================================
@@ -567,13 +573,14 @@ function shuffle(arr) {
 
 function sample(arr, n) { return shuffle(arr).slice(0, n); }
 
-// Builds one attempt: English = 60 (all passage groups + 10 reading-text questions + fill),
-// each elective = 40 sampled from its pool. Bigger pools => a different paper each time.
+// Builds one attempt: English = 60 (all passage groups + NOVEL_COUNT questions on the
+// JAMB-prescribed novel + fill from the rest of the bank), each elective = 40 sampled
+// from its pool. Bigger pools => a different paper each time.
 function buildShuffledQuestions() {
   const engAll = questionBank.filter(q => q.subject === 'english');
   const passageQs = engAll.filter(q => q.passage);
-  const novelPicked = sample(engAll.filter(q => !q.passage && q.topic === 'Wounds to Wings'), 10);
-  const otherPool = engAll.filter(q => !q.passage && q.topic !== 'Wounds to Wings');
+  const novelPicked = sample(engAll.filter(q => !q.passage && q.topic === NOVEL_TOPIC && q.status !== 'retired'), NOVEL_COUNT);
+  const otherPool = engAll.filter(q => !q.passage && q.topic !== NOVEL_TOPIC && q.status !== 'retired');
   const need = Math.max(0, 60 - passageQs.length - novelPicked.length);
   const engNonPassage = shuffle([...novelPicked, ...sample(otherPool, need)]);
   const passageIds = [...new Set(passageQs.map(q => q.passage))];
@@ -585,7 +592,7 @@ function buildShuffledQuestions() {
   });
   const electiveQs = selectedSubjects
     .filter(s => s !== 'english')
-    .flatMap(s => sample(questionBank.filter(q => q.subject === s), 40));
+    .flatMap(s => sample(questionBank.filter(q => q.subject === s && q.status !== 'retired'), 40));
   return [...engWithPassages, ...electiveQs];
 }
 
