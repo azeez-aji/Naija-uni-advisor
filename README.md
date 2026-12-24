@@ -44,7 +44,7 @@ Questions live in `questions.js` as records: `{ id, subject, topic, difficulty, 
 ## What is verified vs. pending (as of 20 Oct 2026)
 
 - **Confirmed from reporting:** UTME format (English 60 + three subjects × 40 = 180 questions, 2 hours); 2026/27 national minimums (universities 150, polytechnics/colleges of education 100; nursing 150 per the JAMB bulletin as reported).
-- **Not confirmed by JAMB yet:** 2027 registration dates, syllabus changes and the 2027 English reading text. The mock's reading-text questions use *The Lekki Headmaster* (confirmed through 2026) and say so on screen. Check jamb.gov.ng / IBASS when 2027 details are released.
+- **Check before release:** Confirm 2027 registration dates and syllabus changes at jamb.gov.ng / IBASS. The mock exam and practice centre currently use *Wounds to Wings* by Samuel Adekoya for the 2027 English reading text.
 - **Scoring:** JAMB publishes no official conversion. The mock reports an *estimated* UTME-style score (each subject scaled to 100 marks, English 60 questions, others 40) and labels it as an estimate.
 
 ## Deploy it (GitHub → Netlify, the flow you already use)

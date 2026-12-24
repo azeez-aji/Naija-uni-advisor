@@ -8,7 +8,7 @@ const { QUESTION_BANK, PASSAGES } = require(path.join(__dirname, "..", "question
 
 const SUBJECTS = ["english", "mathematics", "physics", "chemistry", "biology", "economics", "government", "accounting"];
 const DIFFS = [null, "easy", "moderate", "hard"];
-const STATUS = ["ai-reviewed", "verified", "needs-review", "retired"];
+const STATUS = ["ai-reviewed", "verified", "expert-verified", "needs-review", "retired"];
 const errors = [], warnings = [];
 const ids = new Set(), stems = new Map();
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");

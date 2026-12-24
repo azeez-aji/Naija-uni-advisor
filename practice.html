@@ -166,7 +166,7 @@
     var counts = [10, 20, 40, "all"].map(function (n) {
       return '<button class="chip' + (String(c.count) === String(n) ? " on" : "") + '" data-act="count" data-n="' + n + '">' + (n === "all" ? "All (" + avail + ")" : n) + '</button>';
     }).join("");
-    var novel = (c.topic === "Lekki Headmaster") ? '<div class="note">These questions are based on <em>The Lekki Headmaster</em>, JAMB’s reading text through the 2026 UTME. JAMB has not yet confirmed the 2027 text — check jamb.gov.ng when registration opens.</div>' : "";
+    var novel = (c.topic === "Wounds to Wings") ? '<div class="note">These questions are based on <em>Wounds to Wings</em> by Samuel Adekoya, the 2027 UTME reading text.</div>' : "";
     app.innerHTML =
       '<div class="screen"><button class="tiny-btn" data-act="home">← All subjects</button>' +
       '<div><p class="eyebrow">' + info.icon + ' ' + info.label.toUpperCase() + '</p><h1>Set up your practice</h1><p class="lead">' + info.blurb + '.</p></div>' +

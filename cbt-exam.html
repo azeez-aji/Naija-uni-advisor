@@ -439,7 +439,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
     </ul>
   </div>
 
-  <div class="disclaimer-bar">⚠️ <strong>Disclaimer:</strong> This mock exam is prepared independently by Princeko Edubiz Enterprise for practice purposes only. It is <strong>NOT affiliated with, endorsed by, or connected to JAMB Nigeria</strong> in any way. The Use of English novel section is based on <em>The Lekki Headmaster</em> by Kabir Alabi Garba — JAMB's confirmed reading text through the 2026 UTME. JAMB typically announces each cycle's reading text shortly before registration opens, so confirm the current text at <strong>jamb.gov.ng</strong> once 2027 registration details are released.</div>
+  <div class="disclaimer-bar">⚠️ <strong>Disclaimer:</strong> This mock exam is prepared independently by Princeko Edubiz Enterprise for practice purposes only. It is <strong>NOT affiliated with, endorsed by, or connected to JAMB Nigeria</strong> in any way. The Use of English novel section is based on <em>Wounds to Wings</em> by Samuel Adekoya — the 2027 UTME reading text.</div>
 
   <label class="learn-toggle"><input type="checkbox" id="learning-mode"><span><strong>Learning mode</strong> — show the correct answer and explanation right after each question (answers are then locked). Leave this off for a true exam simulation.</span></label>
 
@@ -525,7 +525,7 @@ const questionBank = QUESTION_BANK;
 //  SUBJECT INFORMATION REGISTRY
 // ====================================================
 const SUBJECT_INFO = {
-  english:     { label:'Use of English', color:'var(--eng)',  cls:'eng',  icon:'📖', count:60, desc:'Grammar, Comprehension, Oral English & The Lekki Headmaster' },
+  english:     { label:'Use of English', color:'var(--eng)',  cls:'eng',  icon:'📖', count:60, desc:'Grammar, Comprehension, Oral English & Wounds to Wings' },
   chemistry:   { label:'Chemistry',      color:'var(--chem)', cls:'chem', icon:'🧪', count:40, desc:'Atomic Structure, Bonding, Stoichiometry & Organic Chemistry' },
   biology:     { label:'Biology',        color:'var(--bio)',  cls:'bio',  icon:'🌿', count:40, desc:'Cell Biology, Genetics, Ecology & Physiology' },
   physics:     { label:'Physics',        color:'var(--phy)',  cls:'phy',  icon:'⚡', count:40, desc:'Mechanics, Waves, Electricity & Modern Physics' },
@@ -572,8 +572,8 @@ function sample(arr, n) { return shuffle(arr).slice(0, n); }
 function buildShuffledQuestions() {
   const engAll = questionBank.filter(q => q.subject === 'english');
   const passageQs = engAll.filter(q => q.passage);
-  const novelPicked = sample(engAll.filter(q => !q.passage && q.topic === 'Lekki Headmaster'), 10);
-  const otherPool = engAll.filter(q => !q.passage && q.topic !== 'Lekki Headmaster');
+  const novelPicked = sample(engAll.filter(q => !q.passage && q.topic === 'Wounds to Wings'), 10);
+  const otherPool = engAll.filter(q => !q.passage && q.topic !== 'Wounds to Wings');
   const need = Math.max(0, 60 - passageQs.length - novelPicked.length);
   const engNonPassage = shuffle([...novelPicked, ...sample(otherPool, need)]);
   const passageIds = [...new Set(passageQs.map(q => q.passage))];

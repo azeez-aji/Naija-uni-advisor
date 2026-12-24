@@ -5,7 +5,7 @@
 // to returning visitors, especially on Android where service workers
 // persist more aggressively than on desktop.)
 
-const CACHE_NAME = "naijauni-advisor-v3";
+const CACHE_NAME = "naijauni-advisor-v4";
 const PRECACHE_URLS = [
   "/",
   "/index.html",
