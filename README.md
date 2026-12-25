@@ -9,14 +9,26 @@ with an optional AI deep-dive for current, researched context.
 ```
 index.html, app.js, data.js    # NaijaUni Advisor (admission-chances checker, 400+ institutions)
 styles.css                     # shared design system
-practice.html                  # NEW: subject-by-subject practice centre (topics, explanations, progress)
+practice.html                  # subject-by-subject practice centre (topics, explanations, progress)
 cbt-exam.html                  # full 180-question mock exam (exam mode + optional learning mode)
-questions.js                   # NEW: ONE shared question bank used by both practice.html and cbt-exam.html
-tools/validate-questions.js    # NEW: run before every deploy to catch broken questions
+questions.js                   # ONE shared question bank used by both practice.html and cbt-exam.html
+tools/validate-questions.js    # run before every deploy to catch broken questions
 manifest.json + sw.js          # installable PWA, network-first so updates always reach students
 netlify.toml                   # Netlify config + no-cache headers
 netlify/functions/deep-analysis.js   # optional AI deep-dive (needs GEMINI_API_KEY)
 ```
+
+`cbt-exam.html` carries two constants at the top of its script that control the
+Use of English reading-text section:
+
+```js
+const NOVEL_TOPIC = "Wounds to Wings"; // JAMB's prescribed novel for the current cycle
+const NOVEL_COUNT = 15;                // how many novel questions to sample per paper
+```
+
+Change those two lines when JAMB announces a new reading text — the mock exam
+filter, the disclaimer on screen, the practice-centre note and the
+validator's novel check all follow from them.
 
 ## The three parts, and how they connect
 
@@ -34,24 +46,53 @@ The app is served from `naija-uni-advisor.hasbal.com.ng` (Netlify, deployed from
 
 See `CONTRIBUTING.md` for the step-by-step guide for teachers and helpers (a GitHub check runs the validator on every pull request).
 
+### Add a question manually
 
 Questions live in `questions.js` as records: `{ id, subject, topic, difficulty, q, opts[4], ans(0-3), explanation, status, origin }`.
 
 1. Append new records to `QUESTION_BANK` using the next free id (e.g. `phy-0064`).
-2. Run `node tools/validate-questions.js` — it checks ids, four distinct options, answer index, duplicates, mock-exam capacity and prints coverage per topic.
+2. Run `node tools/validate-questions.js` — it checks ids, four distinct options, answer index, duplicates, mock-exam capacity, the novel-topic count and prints coverage per topic.
 3. Commit. Students get the update on their next visit (the service worker is network-first).
 
-## What is verified vs. pending (as of 20 Oct 2026)
+### Retire a question (do not delete it)
 
-- **Confirmed from reporting:** UTME format (English 60 + three subjects × 40 = 180 questions, 2 hours); 2026/27 national minimums (universities 150, polytechnics/colleges of education 100; nursing 150 per the JAMB bulletin as reported).
-- **Check before release:** Confirm 2027 registration dates and syllabus changes at jamb.gov.ng / IBASS. The mock exam and practice centre currently use *Wounds to Wings* by Samuel Adekoya for the 2027 English reading text.
+When a question falls out of the syllabus or its reading text is replaced, change
+its `status` field to `"retired"` and leave it in the file:
+
+```json
+{ "id": "eng-0051", "status": "retired", ... }
+```
+
+`practice.html` and `cbt-exam.html` both skip any question with `status === "retired"`,
+and the validator does not count retired questions toward the mock-exam capacity
+minimums. This is what we did to the ten *Lekki Headmaster* questions
+(`eng-0051`–`eng-0060`) when JAMB moved the 2027 reading text to *Wounds to Wings* —
+the old records stay for provenance, but candidates never see them again.
+
+### Novel-topic rule
+
+Every new question about the JAMB-prescribed reading text must use the exact
+`topic` string that matches `NOVEL_TOPIC` in `cbt-exam.html`. For the 2027 cycle:
+
+```json
+{ "topic": "Wounds to Wings", ... }
+```
+
+The validator counts how many usable (non-retired, non-passage) questions exist
+for that topic and **fails the build** if there are fewer than `NOVEL_COUNT` (15).
+
+## What is verified vs. pending (as of December 2026)
+
+- **Confirmed from reporting:** UTME format (English 60 + three subjects × 40 = 180 questions, 2 hours); 2026/27 national minimums (universities 150, polytechnics/colleges of education 100; nursing 150 per the JAMB bulletin as reported); the **2027 Use of English reading text is *Wounds to Wings* by Samuel Adekoya** (published by Centurion Communication), which replaces *The Lekki Headmaster* by Kabir Alabi Garba (used for 2025 and 2026). JAMB typically sets about 15 questions on the novel, and a free copy is issued at accredited CBT centres after registration.
+- **Not confirmed by JAMB yet:** 2027 registration dates and any syllabus changes beyond the novel. Check jamb.gov.ng / IBASS when 2027 details are released.
 - **Scoring:** JAMB publishes no official conversion. The mock reports an *estimated* UTME-style score (each subject scaled to 100 marks, English 60 questions, others 40) and labels it as an estimate.
 
 ## Deploy it (GitHub → Netlify, the flow you already use)
 
 1. **Create a new GitHub repo** — e.g. `AbuKhayrAZ/naijauni-advisor`. Upload every
    file in this folder, keeping the folder structure intact (especially
-   `netlify/functions/deep-analysis.js` — it must stay in that exact path).
+   `netlify/functions/deep-analysis.js` — it must stay in that exact path, and
+   `tools/validate-questions.js` — the CI workflow expects it there).
 2. **Connect it in Netlify** — "Add new site" → "Import an existing project" →
    pick the new repo. Build settings are already defined in `netlify.toml`, so
    you can leave the build command blank and publish directory as `.`.
@@ -116,7 +157,6 @@ used as the most commonly cited figure). "Other [type] (not listed)"
 entries exist for anything not individually covered, using the JAMB
 national minimum for that institution type.
 
-
 ## The AI deep-dive
 
 `netlify/functions/deep-analysis.js` calls Google Gemini. **Free by default:** Google's free tier
@@ -138,6 +178,12 @@ repeats and gives up cleanly after 20 seconds.
   instead of at the repo root). Either flatten the repo so `index.html` sits
   directly at the root, or in Netlify set **Base directory**, **Publish
   directory**, and **Functions directory** to point at the actual subfolder.
+- **GitHub Actions fails with `Cannot find module '.../tools/validate-questions.js'`:**
+  the workflow runs `node tools/validate-questions.js`, so the validator must
+  exist at `tools/validate-questions.js` in the repo. If it is sitting at the
+  repo root, either move it into `tools/` (recommended) or change the
+  workflow's `run:` line to `node validate-questions.js`. The validator itself
+  finds `questions.js` from either location.
 - **AI deep-dive fails even with the key set:** (1) the variable must be named
   exactly `GEMINI_API_KEY` and be available to Functions; (2) you must redeploy
   after adding it; (3) a model may have been retired or its free quota used — the function already tries the next model,
@@ -158,4 +204,3 @@ repeats and gives up cleanly after 20 seconds.
   after you've redeployed, one visit while online will self-heal it — or as
   a manual fix: Chrome on Android → Settings → Site settings → find the
   site → **Clear & reset**.
-
