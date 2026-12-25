@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chemistry Lessons — NaijaUni Advisor</title>
+<meta name="description" content="Topic-by-topic chemistry lessons for JAMB UTME: pre-test, notes, post-test, and progress tracking.">
+<meta name="theme-color" content="#0B2B29">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .nav-links { display: flex; gap: 14px; font-size: .88rem; }
+  .nav-links a { color: var(--ink-muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--ink-900); }
+  .nav-links a.current { color: var(--ink-900); font-weight: 600; }
+
+  .lead { color: var(--ink-muted); max-width: 56ch; }
+
+  .progress-summary {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    background: var(--paper-50);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .progress-summary .ps-num {
+    font-family: "Newsreader", serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--ink-900);
+    line-height: 1;
+  }
+  .progress-summary .ps-label {
+    font-size: .82rem;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .progress-summary .ps-detail {
+    font-size: .9rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .progress-summary .ps-bar {
+    flex: 1;
+    min-width: 200px;
+    height: 8px;
+    background: var(--paper-100);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .progress-summary .ps-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal-500), var(--gold-500));
+    border-radius: 999px;
+    transition: width .6s ease;
+  }
+
+  .week-group { margin-bottom: 32px; }
+  .week-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .week-heading h2 {
+    margin: 0;
+    font-family: "Newsreader", serif;
+    font-size: 1.5rem;
+    color: var(--ink-900);
+  }
+  .week-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .72rem;
+    color: var(--teal-600);
+    background: var(--paper-100);
+    border: 1px solid var(--line);
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 600;
+  }
+
+  .lesson-card {
+    display: block;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .lesson-card:hover {
+    border-color: var(--teal-600);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+  }
+  .lesson-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .lesson-card-title {
+    font-family: "Newsreader", serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink-900);
+    margin: 0;
+    flex: 1;
+    min-width: 200px;
+    line-height: 1.35;
+  }
+  .lesson-day-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .68rem;
+    color: var(--ink-muted);
+    background: var(--paper-100);
+    padding: 2px 8px;
+    border-radius: 5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .lesson-meta {
+    font-size: .82rem;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+  }
+  .lesson-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .lesson-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .lesson-status.not-started {
+    color: var(--ink-muted);
+    background: var(--paper-50);
+    border-color: var(--line);
+  }
+  .lesson-status.in-progress {
+    color: var(--moderate);
+    background: #FBF2E2;
+    border-color: #F0D9A8;
+  }
+  .lesson-status.completed {
+    color: var(--strong);
+    background: #EAF6EF;
+    border-color: #BFE4CE;
+  }
+  .lesson-cta {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--teal-600);
+    white-space: nowrap;
+  }
+  .lesson-card:hover .lesson-cta { text-decoration: underline; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--ink-muted);
+    font-size: .95rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 600px) {
+    .progress-summary { flex-direction: column; align-items: stretch; }
+    .progress-summary .ps-num { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 11L6 8L9 10L14 4" stroke="#E3A23C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M2 13.5H14" stroke="#F6F8F7" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </span>
+    NaijaUni Advisor
+  </a>
+  <nav class="nav-links">
+    <a href="practice.html">Practice</a>
+    <a href="cbt-exam.html">Mock exam</a>
+    <a href="chemistry-lessons.html" class="current">Chemistry</a>
+  </nav>
+</div>
+
+<main id="lessons-app"></main>
+
+<footer>
+  Independent JAMB UTME preparation tool · Not affiliated with JAMB<br>
+  Chemistry lessons are maintained by Princeko Edubiz Enterprise.
+</footer>
+
+<script src="chemistry-lessons-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("lessons-app");
+  var LESSONS = (window.CHEM_LESSONS || []).slice();
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Each lesson file saves its state under its own localStorage key
+  // (e.g. jamb-chem-w1d1) with shape {pre:{ans,done}, post:{ans,done}}.
+  // We only need to know whether post is done and whether any answer has been
+  // entered — we can't reconstruct scores without the correct answers, so
+  // we display status only. Clicking through shows the learner's own score.
+  function getLessonProgress(lesson) {
+    try {
+      var raw = localStorage.getItem(lesson.storageKey);
+      if (!raw) return "not-started";
+      var state = JSON.parse(raw);
+      if (!state) return "not-started";
+      var post = state.post || {};
+      var pre  = state.pre  || {};
+      if (post.done === true) return "completed";
+      if (pre.done === true)  return "in-progress";
+      var anyPre = Array.isArray(pre.ans) && pre.ans.some(function (a) { return a != null; });
+      if (anyPre) return "in-progress";
+      return "not-started";
+    } catch (e) {
+      return "not-started";
+    }
+  }
+
+  function render() {
+    if (!LESSONS.length) {
+      app.innerHTML = '<div class="screen"><div class="empty-state">No chemistry lessons found. Check that chemistry-lessons-data.js loaded correctly.</div></div>';
+      return;
+    }
+
+    // Group by week
+    var weeks = {};
+    LESSONS.forEach(function (l) {
+      if (!weeks[l.week]) weeks[l.week] = [];
+      weeks[l.week].push(l);
+    });
+    var weekNums = Object.keys(weeks).map(Number).sort(function (a, b) { return a - b; });
+    weekNums.forEach(function (w) {
+      weeks[w].sort(function (a, b) { return a.day - b.day; });
+    });
+
+    // Overall progress
+    var total = LESSONS.length;
+    var completed = 0, inProgress = 0;
+    LESSONS.forEach(function (l) {
+      var st = getLessonProgress(l);
+      if (st === "completed") completed++;
+      else if (st === "in-progress") inProgress++;
+    });
+    var overallPct = total ? Math.round((completed / total) * 100) : 0;
+
+    var html = '<div class="screen">';
+    html += '<div>' +
+      '<p class="eyebrow">CHEMISTRY · TOPIC-BY-TOPIC</p>' +
+      '<h1>Chemistry <em>lessons</em>.</h1>' +
+      '<p class="lead">Short lessons built against the JAMB chemistry syllabus. Each lesson has a quick pre-test, the notes, and a post-test — so you can see exactly what you learned.</p>' +
+      '</div>';
+
+    html += '<div class="progress-summary">' +
+      '<div><div class="ps-num">' + completed + ' / ' + total + '</div>' +
+      '<div class="ps-label">Lessons completed</div></div>' +
+      '<div class="ps-bar"><div class="ps-fill" style="width:' + overallPct + '%"></div></div>' +
+      '<div class="ps-detail">' + overallPct + '%' +
+      (inProgress ? ' · ' + inProgress + ' in progress' : '') +
+      '</div>' +
+      '</div>';
+
+    weekNums.forEach(function (w) {
+      var list = weeks[w];
+      html += '<div class="week-group">';
+      html += '<div class="week-heading"><h2>Week ' + w + '</h2>' +
+        '<span class="week-tag">' + list.length + ' lesson' + (list.length !== 1 ? 's' : '') + '</span></div>';
+
+      list.forEach(function (l) {
+        var st = getLessonProgress(l);
+        var statusLabel = st === "completed" ? "Completed" :
+                          st === "in-progress" ? "In progress" : "Not started";
+        var ctaText = st === "completed" ? "Review →" :
+                      st === "in-progress" ? "Continue →" : "Start →";
+        html += '<a class="lesson-card" href="' + esc(l.file) + '">' +
+          '<div class="lesson-card-header">' +
+            '<h3 class="lesson-card-title">' + esc(l.title) + '</h3>' +
+            '<span class="lesson-day-tag">Day ' + l.day + '</span>' +
+          '</div>' +
+          '<div class="lesson-meta">' + l.minutes + ' min · Pre-test + notes + post-test</div>' +
+          '<div class="lesson-card-footer">' +
+            '<span class="lesson-status ' + st + '">' + statusLabel + '</span>' +
+            '<span class="lesson-cta">' + ctaText + '</span>' +
+          '</div>' +
+          '</a>';
+      });
+
+      html += '</div>';
+    });
+
+    html += '<p class="landing-disclaimer">Chemistry lessons are prepared by Princeko Edubiz Enterprise for JAMB UTME preparation. Not affiliated with JAMB. Progress is stored on this device only.</p>';
+    html += '</div>';
+
+    app.innerHTML = html;
+  }
+
+  render();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
