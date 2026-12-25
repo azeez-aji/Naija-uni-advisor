@@ -22,176 +22,106 @@
   .lead { color: var(--ink-muted); max-width: 56ch; }
 
   .progress-summary {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 16px 20px;
-    background: var(--paper-50);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    margin-bottom: 28px;
-    flex-wrap: wrap;
+    display: flex; align-items: center; gap: 18px; padding: 16px 20px;
+    background: var(--paper-50); border: 1px solid var(--line);
+    border-radius: var(--radius-sm); margin-bottom: 28px; flex-wrap: wrap;
   }
   .progress-summary .ps-num {
-    font-family: "Newsreader", serif;
-    font-size: 2.2rem;
-    font-weight: 600;
-    color: var(--ink-900);
-    line-height: 1;
+    font-family: "Newsreader", serif; font-size: 2.2rem; font-weight: 600;
+    color: var(--ink-900); line-height: 1;
   }
   .progress-summary .ps-label {
-    font-size: .82rem;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: .04em;
+    font-size: .82rem; color: var(--ink-muted);
+    text-transform: uppercase; letter-spacing: .04em;
   }
-  .progress-summary .ps-detail {
-    font-size: .9rem;
-    color: var(--ink-muted);
-    white-space: nowrap;
-  }
+  .progress-summary .ps-detail { font-size: .9rem; color: var(--ink-muted); white-space: nowrap; }
   .progress-summary .ps-bar {
-    flex: 1;
-    min-width: 200px;
-    height: 8px;
-    background: var(--paper-100);
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid var(--line);
+    flex: 1; min-width: 200px; height: 8px; background: var(--paper-100);
+    border-radius: 999px; overflow: hidden; border: 1px solid var(--line);
   }
   .progress-summary .ps-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--teal-500), var(--gold-500));
-    border-radius: 999px;
-    transition: width .6s ease;
+    height: 100%; background: linear-gradient(90deg, var(--teal-500), var(--gold-500));
+    border-radius: 999px; transition: width .6s ease;
   }
 
   .week-group { margin-bottom: 32px; }
   .week-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--line);
-    flex-wrap: wrap;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--line); flex-wrap: wrap;
   }
   .week-heading h2 {
-    margin: 0;
-    font-family: "Newsreader", serif;
-    font-size: 1.5rem;
-    color: var(--ink-900);
+    margin: 0; font-family: "Newsreader", serif;
+    font-size: 1.5rem; color: var(--ink-900);
   }
   .week-tag {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: .72rem;
-    color: var(--teal-600);
-    background: var(--paper-100);
-    border: 1px solid var(--line);
-    padding: 3px 10px;
-    border-radius: 999px;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    font-weight: 600;
+    font-family: "IBM Plex Mono", monospace; font-size: .72rem; color: var(--teal-600);
+    background: var(--paper-100); border: 1px solid var(--line); padding: 3px 10px;
+    border-radius: 999px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600;
   }
 
   .lesson-card {
-    display: block;
-    background: #fff;
-    border: 1.5px solid var(--line);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    margin-bottom: 10px;
-    text-decoration: none;
-    color: inherit;
+    display: block; background: #fff; border: 1.5px solid var(--line);
+    border-radius: var(--radius); padding: 18px 20px; margin-bottom: 10px;
+    text-decoration: none; color: inherit;
     transition: border-color .15s, transform .15s, box-shadow .15s;
+    position: relative;
   }
   .lesson-card:hover {
-    border-color: var(--teal-600);
-    transform: translateY(-1px);
+    border-color: var(--teal-600); transform: translateY(-1px);
     box-shadow: var(--shadow-card);
   }
+  .lesson-card.is-paid { border-style: dashed; }
   .lesson-card-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 6px;
-    flex-wrap: wrap;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 14px; margin-bottom: 6px; flex-wrap: wrap;
   }
   .lesson-card-title {
-    font-family: "Newsreader", serif;
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--ink-900);
-    margin: 0;
-    flex: 1;
-    min-width: 200px;
-    line-height: 1.35;
+    font-family: "Newsreader", serif; font-size: 1.15rem; font-weight: 600;
+    color: var(--ink-900); margin: 0; flex: 1; min-width: 200px; line-height: 1.35;
   }
+  .lesson-tags { display: flex; gap: 6px; flex-wrap: wrap; }
   .lesson-day-tag {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: .68rem;
-    color: var(--ink-muted);
-    background: var(--paper-100);
-    padding: 2px 8px;
-    border-radius: 5px;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    white-space: nowrap;
+    font-family: "IBM Plex Mono", monospace; font-size: .68rem; color: var(--ink-muted);
+    background: var(--paper-100); padding: 2px 8px; border-radius: 5px;
+    letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
   }
-  .lesson-meta {
-    font-size: .82rem;
-    color: var(--ink-muted);
-    margin-bottom: 12px;
-  }
-  .lesson-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .lesson-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: .78rem;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 999px;
+  .lesson-cat-tag {
+    font-family: "IBM Plex Mono", monospace; font-size: .68rem;
+    padding: 2px 8px; border-radius: 5px;
+    letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; font-weight: 600;
     border: 1px solid;
   }
-  .lesson-status.not-started {
-    color: var(--ink-muted);
-    background: var(--paper-50);
-    border-color: var(--line);
+  .lesson-cat-tag.cat-lesson { color: var(--teal-600); background: var(--paper-50); border-color: var(--line); }
+  .lesson-cat-tag.cat-test   { color: var(--moderate); background: #FBF2E2; border-color: #F0D9A8; }
+  .lesson-cat-tag.cat-mock   { color: #8C6A1A; background: #FFF4D6; border-color: var(--gold-300); }
+
+  .lesson-meta {
+    font-size: .82rem; color: var(--ink-muted); margin-bottom: 12px;
   }
-  .lesson-status.in-progress {
-    color: var(--moderate);
-    background: #FBF2E2;
-    border-color: #F0D9A8;
+  .lesson-paid-note {
+    font-size: .78rem; color: var(--moderate); margin-top: 4px;
+    display: inline-flex; align-items: center; gap: 5px;
   }
-  .lesson-status.completed {
-    color: var(--strong);
-    background: #EAF6EF;
-    border-color: #BFE4CE;
+  .lesson-card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap;
   }
+  .lesson-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .78rem; font-weight: 600;
+    padding: 4px 12px; border-radius: 999px; border: 1px solid;
+  }
+  .lesson-status.not-started { color: var(--ink-muted); background: var(--paper-50); border-color: var(--line); }
+  .lesson-status.in-progress { color: var(--moderate); background: #FBF2E2; border-color: #F0D9A8; }
+  .lesson-status.completed   { color: var(--strong); background: #EAF6EF; border-color: #BFE4CE; }
   .lesson-cta {
-    font-size: .82rem;
-    font-weight: 600;
-    color: var(--teal-600);
-    white-space: nowrap;
+    font-size: .82rem; font-weight: 600; color: var(--teal-600); white-space: nowrap;
   }
   .lesson-card:hover .lesson-cta { text-decoration: underline; }
 
   .empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: var(--ink-muted);
-    font-size: .95rem;
-    border: 1px dashed var(--line);
-    border-radius: var(--radius);
+    text-align: center; padding: 40px 20px; color: var(--ink-muted);
+    font-size: .95rem; border: 1px dashed var(--line); border-radius: var(--radius);
   }
 
   @media (max-width: 600px) {
@@ -239,11 +169,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Each lesson file saves its state under its own localStorage key
-  // (e.g. jamb-chem-w1d1) with shape {pre:{ans,done}, post:{ans,done}}.
-  // We only need to know whether post is done and whether any answer has been
-  // entered — we can't reconstruct scores without the correct answers, so
-  // we display status only. Clicking through shows the learner's own score.
   function getLessonProgress(lesson) {
     try {
       var raw = localStorage.getItem(lesson.storageKey);
@@ -264,11 +189,10 @@
 
   function render() {
     if (!LESSONS.length) {
-      app.innerHTML = '<div class="screen"><div class="empty-state">No chemistry lessons found. Check that chemistry-lessons-data.js loaded correctly.</div></div>';
+      app.innerHTML = '<div class="screen"><div class="empty-state">No chemistry lessons found. Run <code>node tools/generate-chemistry-manifest.js</code> from the repo root, then refresh.</div></div>';
       return;
     }
 
-    // Group by week
     var weeks = {};
     LESSONS.forEach(function (l) {
       if (!weeks[l.week]) weeks[l.week] = [];
@@ -279,15 +203,14 @@
       weeks[w].sort(function (a, b) { return a.day - b.day; });
     });
 
-    // Overall progress
-    var total = LESSONS.length;
+    var totalLessons = LESSONS.filter(function (l) { return !l.paid; }).length;
     var completed = 0, inProgress = 0;
     LESSONS.forEach(function (l) {
       var st = getLessonProgress(l);
       if (st === "completed") completed++;
       else if (st === "in-progress") inProgress++;
     });
-    var overallPct = total ? Math.round((completed / total) * 100) : 0;
+    var overallPct = totalLessons ? Math.round((completed / totalLessons) * 100) : 0;
 
     var html = '<div class="screen">';
     html += '<div>' +
@@ -297,7 +220,7 @@
       '</div>';
 
     html += '<div class="progress-summary">' +
-      '<div><div class="ps-num">' + completed + ' / ' + total + '</div>' +
+      '<div><div class="ps-num">' + completed + ' / ' + totalLessons + '</div>' +
       '<div class="ps-label">Lessons completed</div></div>' +
       '<div class="ps-bar"><div class="ps-fill" style="width:' + overallPct + '%"></div></div>' +
       '<div class="ps-detail">' + overallPct + '%' +
@@ -309,7 +232,7 @@
       var list = weeks[w];
       html += '<div class="week-group">';
       html += '<div class="week-heading"><h2>Week ' + w + '</h2>' +
-        '<span class="week-tag">' + list.length + ' lesson' + (list.length !== 1 ? 's' : '') + '</span></div>';
+        '<span class="week-tag">' + list.length + ' item' + (list.length !== 1 ? 's' : '') + '</span></div>';
 
       list.forEach(function (l) {
         var st = getLessonProgress(l);
@@ -317,12 +240,21 @@
                           st === "in-progress" ? "In progress" : "Not started";
         var ctaText = st === "completed" ? "Review →" :
                       st === "in-progress" ? "Continue →" : "Start →";
-        html += '<a class="lesson-card" href="' + esc(l.file) + '">' +
+        var category = l.category || "lesson";
+        var catLabel = category === "mock" ? "🔒 Mock" :
+                       category === "test" ? "Test" : "Lesson";
+        var catClass = "cat-" + category;
+
+        html += '<a class="lesson-card' + (l.paid ? ' is-paid' : '') + '" href="' + esc(l.file) + '">' +
           '<div class="lesson-card-header">' +
             '<h3 class="lesson-card-title">' + esc(l.title) + '</h3>' +
-            '<span class="lesson-day-tag">Day ' + l.day + '</span>' +
+            '<div class="lesson-tags">' +
+              '<span class="lesson-day-tag">Day ' + l.day + '</span>' +
+              '<span class="lesson-cat-tag ' + catClass + '">' + catLabel + '</span>' +
+            '</div>' +
           '</div>' +
           '<div class="lesson-meta">' + l.minutes + ' min · Pre-test + notes + post-test</div>' +
+          (l.paid ? '<div class="lesson-paid-note">🔒 Requires payment to unlock — see inside for details</div>' : '') +
           '<div class="lesson-card-footer">' +
             '<span class="lesson-status ' + st + '">' + statusLabel + '</span>' +
             '<span class="lesson-cta">' + ctaText + '</span>' +
