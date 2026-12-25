@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 4, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.cv{stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linejoin:round}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.pt{fill:var(--warm)}
+.cell{stroke:var(--ink);stroke-width:1}
+.ion{fill:#e3e9fb;stroke:var(--accent);stroke-width:2}
+.arw{stroke:var(--warm);stroke-width:2.4;fill:none}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:8.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.big{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 4, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>The Periodic Table and Periodic Trends</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Building the periodic table</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Johann Döbereiner (German)</td><td>1829</td><td>Law of triads: groups of three similar elements, where the middle one has an atomic mass close to the average of the other two (e.g. Li, Na, K)</td></tr>
+      <tr><td>John Newlands (English)</td><td>1864</td><td>Law of octaves: every eighth element repeats the properties of the first (worked only up to calcium)</td></tr>
+      <tr><td>Dmitri Mendeleev (Russian)</td><td>1869</td><td>Arranged elements by increasing atomic mass in groups of similar properties; left gaps for undiscovered elements and predicted gallium, germanium and scandium</td></tr>
+      <tr><td>Lothar Meyer (German)</td><td>1869–1870</td><td>Independently produced a similar table, using atomic volume curves</td></tr>
+      <tr><td>Henry Moseley (English)</td><td>1913</td><td>Used X-rays to show that the atomic number, not atomic mass, is the basis of the table. This gave the <b>modern periodic law</b></td></tr>
+      <tr><td>Glenn Seaborg (American)</td><td>1940s</td><td>Placed the actinides in a separate row below the main table</td></tr>
+    </table></div>
+    <div class="tip"><b>Modern periodic law:</b> the properties of the elements are a periodic function of their atomic numbers.</div>
+
+    <h3>2. Structure of the periodic table</h3>
+    <ul>
+      <li><b>Periods</b> are the 7 horizontal rows. Elements in a period have the <b>same number of shells</b>.</li>
+      <li><b>Groups</b> are the 18 vertical columns. Elements in a group have the <b>same number of valence (outer) electrons</b> and similar chemical properties.</li>
+      <li><b>Blocks</b> are named after the subshell that receives the last electron: s, p, d and f.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 235" role="img" aria-label="Layout of the periodic table showing the s block, d block, p block and f block, with groups 1 to 18 and periods 1 to 7">
+        <text class="sm" x="22" y="12">Groups</text>
+        <g class="sm" text-anchor="middle">
+          <text x="30" y="24">1</text><text x="46" y="24">2</text><text x="62" y="24">3</text><text x="78" y="24">4</text><text x="94" y="24">5</text><text x="110" y="24">6</text><text x="126" y="24">7</text><text x="142" y="24">8</text><text x="158" y="24">9</text><text x="174" y="24">10</text><text x="190" y="24">11</text><text x="206" y="24">12</text><text x="222" y="24">13</text><text x="238" y="24">14</text><text x="254" y="24">15</text><text x="270" y="24">16</text><text x="286" y="24">17</text><text x="302" y="24">18</text>
+        </g>
+        <g class="sm" text-anchor="middle">
+          <text x="12" y="43">1</text><text x="12" y="61">2</text><text x="12" y="79">3</text><text x="12" y="97">4</text><text x="12" y="115">5</text><text x="12" y="133">6</text><text x="12" y="151">7</text>
+        </g>
+        <text class="sm" x="3" y="12">Period</text>
+        <rect class="cell" x="22" y="30" width="16" height="18" fill="#cfe3ff"/>
+        <rect class="cell" x="294" y="30" width="16" height="18" fill="#cfe3ff"/>
+        <rect class="cell" x="22" y="48" width="32" height="108" fill="#cfe3ff"/>
+        <rect class="cell" x="54" y="84" width="160" height="72" fill="#ffe3c2"/>
+        <rect class="cell" x="214" y="48" width="96" height="108" fill="#d6f1dc"/>
+        <rect class="cell" x="86" y="166" width="224" height="36" fill="#f0d6f5"/>
+        <text class="big" x="38" y="106" text-anchor="middle">s</text>
+        <text class="big" x="134" y="122" text-anchor="middle">d-block</text>
+        <text class="sm" x="134" y="136" text-anchor="middle">(transition metals)</text>
+        <text class="big" x="262" y="106" text-anchor="middle">p-block</text>
+        <text class="big" x="198" y="188" text-anchor="middle">f-block</text>
+        <text class="sm" x="198" y="198" text-anchor="middle">(lanthanides and actinides)</text>
+        <text class="sm" x="302" y="42" text-anchor="middle">He</text><text class="sm" x="30" y="42" text-anchor="middle">H</text>
+        <rect x="22" y="212" width="10" height="10" fill="#cfe3ff" stroke="#14292b"/><text class="sm" x="36" y="220">s</text>
+        <rect x="62" y="212" width="10" height="10" fill="#ffe3c2" stroke="#14292b"/><text class="sm" x="76" y="220">d</text>
+        <rect x="102" y="212" width="10" height="10" fill="#d6f1dc" stroke="#14292b"/><text class="sm" x="116" y="220">p</text>
+        <rect x="142" y="212" width="10" height="10" fill="#f0d6f5" stroke="#14292b"/><text class="sm" x="156" y="220">f</text>
+      </svg>
+      <figcaption>Blocks, groups (1–18) and periods (1–7). Helium is in Group 18 although its configuration is 1s²</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Old group number</th><th>New number</th><th>Name</th></tr>
+      <tr><td>I</td><td>1</td><td>Alkali metals</td></tr>
+      <tr><td>II</td><td>2</td><td>Alkaline earth metals</td></tr>
+      <tr><td>III, IV, V, VI</td><td>13, 14, 15, 16</td><td>Boron, carbon, nitrogen and oxygen families</td></tr>
+      <tr><td>VII</td><td>17</td><td>Halogens</td></tr>
+      <tr><td>0 (zero)</td><td>18</td><td>Noble gases</td></tr>
+    </table></div>
+    <p><b>Metals, non-metals and metalloids:</b> metals are on the left and centre, non-metals on the upper right. The metalloids (B, Si, Ge, As, Sb, Te) lie along the staircase between them and have properties of both.</p>
+
+    <h3 class="part">Part B: A simple guide for placing an element</h3>
+    <div class="guide">
+      <h3>Four steps</h3>
+      <ol>
+        <li><b>Write the electron arrangement</b> (e.g. 2,8,7) or the configuration (e.g. 1s² 2s² 2p⁶ 3s² 3p⁵).</li>
+        <li><b>Period</b> = the number of occupied shells (the highest n).</li>
+        <li><b>Group</b> (from the outer electrons):
+          <ul>
+            <li><b>Outer electrons 1 or 2:</b> Group 1 or 2.</li>
+            <li><b>Outer electrons 3 to 8:</b> Group = 10 + outer electrons (13 to 18). In the old system this is Group III to VII, and 0 for 8 electrons.</li>
+            <li><b>d-block:</b> Group = number of (n−1)d electrons + number of ns electrons (for example 3d⁶ 4s² gives Group 8).</li>
+          </ul>
+        </li>
+        <li><b>Block</b> = the type of subshell that received the last electron.</li>
+      </ol>
+      <p><b>Valency shortcut:</b> Groups 1, 2, 13 have valency 1, 2, 3. Groups 14, 15, 16, 17 have valency 4, 3, 2, 1 (that is 8 minus the group digit). Group 18 has valency 0.</p>
+    </div>
+
+    <div class="scroll"><table>
+      <tr><th>Element (Z)</th><th>Arrangement</th><th>Period</th><th>Group</th></tr>
+      <tr><td>H (1)</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>He (2)</td><td>2</td><td>1</td><td>18 (0)</td></tr>
+      <tr><td>Li (3)</td><td>2,1</td><td>2</td><td>1</td></tr>
+      <tr><td>Be (4)</td><td>2,2</td><td>2</td><td>2</td></tr>
+      <tr><td>B (5)</td><td>2,3</td><td>2</td><td>13 (III)</td></tr>
+      <tr><td>C (6)</td><td>2,4</td><td>2</td><td>14 (IV)</td></tr>
+      <tr><td>N (7)</td><td>2,5</td><td>2</td><td>15 (V)</td></tr>
+      <tr><td>O (8)</td><td>2,6</td><td>2</td><td>16 (VI)</td></tr>
+      <tr><td>F (9)</td><td>2,7</td><td>2</td><td>17 (VII)</td></tr>
+      <tr><td>Ne (10)</td><td>2,8</td><td>2</td><td>18 (0)</td></tr>
+      <tr><td>Na (11)</td><td>2,8,1</td><td>3</td><td>1</td></tr>
+      <tr><td>Mg (12)</td><td>2,8,2</td><td>3</td><td>2</td></tr>
+      <tr><td>Al (13)</td><td>2,8,3</td><td>3</td><td>13 (III)</td></tr>
+      <tr><td>Si (14)</td><td>2,8,4</td><td>3</td><td>14 (IV)</td></tr>
+      <tr><td>P (15)</td><td>2,8,5</td><td>3</td><td>15 (V)</td></tr>
+      <tr><td>S (16)</td><td>2,8,6</td><td>3</td><td>16 (VI)</td></tr>
+      <tr><td>Cl (17)</td><td>2,8,7</td><td>3</td><td>17 (VII)</td></tr>
+      <tr><td>Ar (18)</td><td>2,8,8</td><td>3</td><td>18 (0)</td></tr>
+      <tr><td>K (19)</td><td>2,8,8,1</td><td>4</td><td>1</td></tr>
+      <tr><td>Ca (20)</td><td>2,8,8,2</td><td>4</td><td>2</td></tr>
+    </table></div>
+
+    <div class="work">
+      <p><b>Worked example 1.</b> Place the element with atomic number 15.</p>
+      <p>Arrangement 2,8,5. Shells = 3, so <b>Period 3</b>. Outer electrons = 5, so Group = 10 + 5 = <b>15 (Group V)</b>, p-block. The element is phosphorus.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2.</b> An element has the arrangement 2,8,18,7. Find its period and group.</p>
+      <p>Four shells, so <b>Period 4</b>. Seven outer electrons, so <b>Group 17 (VII)</b>. Total electrons = 35, so it is bromine, a halogen.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3.</b> Place iron (Z = 26), configuration [Ar] 3d⁶ 4s².</p>
+      <p>Highest shell is 4, so <b>Period 4</b>. Group = 6 + 2 = <b>8</b>. The last electron goes into 3d, so it is a <b>d-block</b> (transition) metal.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4.</b> Which element is in Period 3, Group 2?</p>
+      <p>Three shells and 2 outer electrons give the arrangement 2,8,2, so Z = 12. The element is <b>magnesium</b>.</p>
+    </div>
+
+    <h3 class="part">Part C: Periodic trends</h3>
+
+    <h3>3. Why trends occur</h3>
+    <ul>
+      <li><b>Across a period:</b> the nuclear charge increases while the number of shells stays the same. The outer electrons are pulled in more strongly.</li>
+      <li><b>Down a group:</b> new shells are added. The outer electrons are farther from the nucleus and are <b>shielded</b> by the inner electrons, so the pull is weaker.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 330 205" role="img" aria-label="Trends across a period and down a group: across a period atomic radius decreases while ionisation energy, electronegativity and non-metallic character increase; down a group atomic radius and metallic character increase while ionisation energy and electronegativity decrease">
+        <text class="lbl" x="185" y="16" text-anchor="middle">Across a period (left to right)</text>
+        <line class="arw" x1="60" y1="28" x2="306" y2="28"/><path class="arw" d="M298 22 L308 28 L298 34"/>
+        <line class="arw" x1="40" y1="46" x2="40" y2="186"/><path class="arw" d="M34 178 L40 188 L46 178"/>
+        <text class="lbl" transform="translate(18 120) rotate(-90)" text-anchor="middle">Down a group</text>
+        <rect x="60" y="46" width="246" height="140" fill="#f5f8f7" stroke="#14292b"/>
+        <text class="big" x="72" y="68">Across a period</text>
+        <text class="lbl" x="72" y="86">Atomic radius decreases</text>
+        <text class="lbl" x="72" y="102">Ionisation energy increases</text>
+        <text class="lbl" x="72" y="118">Electronegativity increases</text>
+        <text class="lbl" x="72" y="134">Metallic character decreases</text>
+        <text class="big" x="72" y="158">Down a group</text>
+        <text class="lbl" x="72" y="174">Atomic radius and metallic character increase</text>
+        <text class="lbl" x="72" y="188" textLength="228" lengthAdjust="spacingAndGlyphs">Ionisation energy, electronegativity decrease</text>
+      </svg>
+      <figcaption>Summary of periodic trends</figcaption>
+    </figure>
+
+    <h3>4. Atomic radius and ionic radius</h3>
+    <ul>
+      <li><b>Atomic radius:</b> half the distance between the nuclei of two bonded atoms. It <b>decreases across a period</b> and <b>increases down a group</b>.</li>
+      <li>A <b>cation is smaller</b> than its parent atom (it loses electrons, often a whole shell, and the nucleus pulls the rest in).</li>
+      <li>An <b>anion is larger</b> than its parent atom (an extra electron increases repulsion while the nuclear charge is unchanged).</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 330 115" role="img" aria-label="Circles showing that Na is larger than Na plus, and Cl minus is larger than Cl">
+        <circle class="ion" cx="48" cy="52" r="37"/><circle class="ion" cx="122" cy="52" r="19"/>
+        <circle class="ion" cx="205" cy="52" r="20"/><circle class="ion" cx="282" cy="52" r="36"/>
+        <text class="lbl" x="48" y="56" text-anchor="middle">Na</text><text class="lbl" x="122" y="56" text-anchor="middle">Na⁺</text>
+        <text class="lbl" x="205" y="56" text-anchor="middle">Cl</text><text class="lbl" x="282" y="56" text-anchor="middle">Cl⁻</text>
+        <text class="sm" x="48" y="106" text-anchor="middle">0.186 nm</text><text class="sm" x="122" y="106" text-anchor="middle">0.095 nm</text>
+        <text class="sm" x="205" y="106" text-anchor="middle">0.099 nm</text><text class="sm" x="282" y="106" text-anchor="middle">0.181 nm</text>
+      </svg>
+      <figcaption>Cation smaller than atom; anion larger than atom (not to exact scale)</figcaption>
+    </figure>
+
+    <h3>5. Ionisation energy</h3>
+    <p>The <b>first ionisation energy</b> is the minimum energy needed to remove the most loosely held electron from one mole of gaseous atoms.</p>
+    <div class="eq">X(g) → X⁺(g) + e⁻ &nbsp;&nbsp; ΔH = first ionisation energy (kJ/mol)</div>
+    <p>It increases across a period and decreases down a group. The graph for Z = 1 to 20 shows the pattern: peaks at the noble gases and sharp drops at the alkali metals.</p>
+    <figure>
+      <svg viewBox="0 0 310 235" role="img" aria-label="Graph of first ionisation energy against atomic number for elements 1 to 20, peaking at helium, neon and argon and falling sharply at lithium, sodium and potassium">
+        <line class="ax" x1="25" y1="190" x2="298" y2="190"/><line class="ax" x1="25" y1="190" x2="25" y2="18"/>
+        <line class="gd" x1="25" y1="30" x2="298" y2="30"/><line class="gd" x1="25" y1="110" x2="298" y2="110"/>
+        <text class="sm" x="22" y="33" text-anchor="end">2500</text><text class="sm" x="22" y="113" text-anchor="end">1250</text><text class="sm" x="22" y="193" text-anchor="end">0</text>
+        <polyline class="cv" points="30,106 43,38.2 56,156.7 69,132.4 82,138.7 95,120.5 108,100.3 121,105.9 134,82.4 147,56.8 160,158.3 173,142.8 186,153 199,139.6 212,125.2 225,126 238,109.9 251,92.7 264,163.2 277,152.2"/>
+        <g class="pt"><circle cx="43" cy="38.2" r="3.5"/><circle cx="147" cy="56.8" r="3.5"/><circle cx="251" cy="92.7" r="3.5"/><circle cx="56" cy="156.7" r="3.5"/><circle cx="160" cy="158.3" r="3.5"/><circle cx="264" cy="163.2" r="3.5"/></g>
+        <text class="lbl" x="43" y="30" text-anchor="middle">He</text><text class="lbl" x="147" y="49" text-anchor="middle">Ne</text><text class="lbl" x="251" y="85" text-anchor="middle">Ar</text>
+        <text class="lbl" x="56" y="175" text-anchor="middle">Li</text><text class="lbl" x="160" y="177" text-anchor="middle">Na</text><text class="lbl" x="264" y="181" text-anchor="middle">K</text>
+        <text class="sm" x="82" y="154" text-anchor="middle">B</text><text class="sm" x="121" y="122" text-anchor="middle">O</text><text class="sm" x="69" y="124" text-anchor="middle">Be</text><text class="sm" x="108" y="94" text-anchor="middle">N</text>
+        <text class="lbl" x="298" y="213" text-anchor="end">Atomic number (1 to 20)</text><text class="lbl" x="30" y="12">First ionisation energy (kJ/mol)</text>
+      </svg>
+      <figcaption>First ionisation energy of the first 20 elements</figcaption>
+    </figure>
+    <p><b>Anomalies within a period:</b></p>
+    <ul>
+      <li>Be (900) is higher than B (801), and Mg is higher than Al: the p electron is higher in energy and easier to remove than a full s electron.</li>
+      <li>N (1402) is higher than O (1314), and P is higher than S: the half-filled p subshell of N and P is stable, while the paired electron in O and S is repelled.</li>
+    </ul>
+    <p><b>Successive ionisation energies</b> rise with each electron removed. A <b>big jump</b> shows that the next electron comes from an inner shell, which tells us the group.</p>
+
+    <div class="work">
+      <p><b>Worked example 5.</b> An element has successive ionisation energies (kJ/mol): 738, 1451, 7733, 10540. Find its group.</p>
+      <p>The big jump comes after the <b>second</b> electron (1451 to 7733). So the atom has 2 outer electrons: <b>Group 2</b> (this is magnesium).</p>
+    </div>
+
+    <h3>6. Electron affinity and electronegativity</h3>
+    <ul>
+      <li><b>Electron affinity:</b> the energy change when one mole of gaseous atoms each gains an electron to form gaseous anions. It is generally most exothermic for the halogens (chlorine has the highest value).</li>
+      <li><b>Electronegativity:</b> the tendency of an atom to attract the shared electrons in a covalent bond (Pauling scale). It increases across a period and decreases down a group. <b>Fluorine (4.0)</b> is the most electronegative element, followed by oxygen (3.5), nitrogen and chlorine (3.0).</li>
+    </ul>
+
+    <h3>7. Metallic character</h3>
+    <p>Metallic character is the tendency to lose electrons. It <b>decreases across a period</b> and <b>increases down a group</b>. Francium and caesium are the most metallic elements.</p>
+
+    <h3 class="part">Part D: Chemical families and period 3</h3>
+
+    <h3>8. Group properties</h3>
+    <div class="scroll"><table>
+      <tr><th>Group</th><th>Key properties</th></tr>
+      <tr><td>1: Alkali metals (Li, Na, K, Rb, Cs)</td><td>Soft, low density, low melting points, shiny when cut. One outer electron, forming M⁺. React vigorously with water to give hydroxide and hydrogen. Stored under oil. Reactivity <b>increases</b> down the group. Flame colours: Li red, Na yellow, K lilac.</td></tr>
+      <tr><td>2: Alkaline earth metals (Be, Mg, Ca, Sr, Ba)</td><td>Harder and denser than Group 1, higher melting points. Form M²⁺. Reactivity increases down the group. Flame colours: Ca brick-red, Sr crimson, Ba apple-green.</td></tr>
+      <tr><td>17: Halogens (F, Cl, Br, I)</td><td>Diatomic non-metals, form X⁻. F₂ pale-yellow gas, Cl₂ green-yellow gas, Br₂ red-brown liquid, I₂ grey-black solid. Reactivity <b>decreases</b> down the group, so a more reactive halogen displaces a less reactive one from its salt.</td></tr>
+      <tr><td>18: Noble gases (He, Ne, Ar, Kr, Xe)</td><td>Monatomic, stable (full outer shell), unreactive. Uses: helium in balloons, neon in advertising signs, argon in light bulbs.</td></tr>
+    </table></div>
+    <p><b>Hydrogen</b> is placed above Group 1 because it has one outer electron, but it is a non-metal and can also form H⁻, like a halogen.</p>
+
+    <h3>9. Transition metals (d-block)</h3>
+    <ul>
+      <li>Hard, dense, strong metals with high melting points; good conductors.</li>
+      <li><b>Variable oxidation states</b> (e.g. Fe²⁺ and Fe³⁺).</li>
+      <li><b>Coloured compounds</b>: Cu²⁺ blue, Fe²⁺ green, Fe³⁺ yellow-brown, MnO₄⁻ purple.</li>
+      <li>Form <b>complex ions</b> and are often <b>catalysts</b> (Fe in the Haber process, V₂O₅ in the Contact process, Ni in hydrogenation).</li>
+    </ul>
+
+    <h3>10. Trends across Period 3</h3>
+    <div class="scroll"><table>
+      <tr><th>Element</th><th>Na</th><th>Mg</th><th>Al</th><th>Si</th><th>P</th><th>S</th><th>Cl</th><th>Ar</th></tr>
+      <tr><td>Type</td><td>Metal</td><td>Metal</td><td>Metal</td><td>Metalloid</td><td>Non-metal</td><td>Non-metal</td><td>Non-metal</td><td>Noble gas</td></tr>
+      <tr><td>Oxide</td><td>Na₂O</td><td>MgO</td><td>Al₂O₃</td><td>SiO₂</td><td>P₄O₁₀</td><td>SO₂, SO₃</td><td>Cl₂O₇</td><td>None</td></tr>
+      <tr><td>Nature of oxide</td><td>Basic</td><td>Basic</td><td>Amphoteric</td><td>Weakly acidic</td><td>Acidic</td><td>Acidic</td><td>Acidic</td><td>–</td></tr>
+      <tr><td>Structure</td><td colspan="3">Giant metallic</td><td>Giant covalent</td><td colspan="3">Simple molecules</td><td>Atoms</td></tr>
+    </table></div>
+    <p>The nature of the oxides changes from <b>basic through amphoteric to acidic</b> across the period. An <b>amphoteric</b> oxide (Al₂O₃, ZnO) reacts with both acids and bases.</p>
+
+    <div class="work">
+      <p><b>Worked example 6.</b> Arrange Li, Na and K in order of increasing first ionisation energy, and give a reason.</p>
+      <p>Same group, so size increases down the group and the outer electron is easier to remove: <b>K &lt; Na &lt; Li</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7.</b> Which has the larger radius, Mg or Mg²⁺? What about S or S²⁻?</p>
+      <p>Mg²⁺ has lost its outer shell, so <b>Mg is larger</b>. S²⁻ has gained 2 electrons with the same nuclear charge, so <b>S²⁻ is larger</b>.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Period = number of shells; group = outer electrons (add 10 for p-block in the new system). Anions are bigger and cations smaller than their atoms. Use the big jump in successive ionisation energies to find the group.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Give each learner five atomic numbers (e.g. 9, 12, 16, 19, 33). They write the arrangement, period, group and block, then swap and mark.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Place the elements with Z = 7, 13, 20, 24 and 35 in their periods, groups and blocks.</li>
+      <li>State the contribution of Döbereiner, Newlands, Mendeleev and Moseley.</li>
+      <li>Explain why the first ionisation energy of oxygen is lower than that of nitrogen.</li>
+      <li>Explain why Cl⁻ is larger than Cl, and Al³⁺ is smaller than Al.</li>
+      <li>Describe how the nature of the oxides changes across Period 3.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: forgetting to add 10 for p-block groups, confusing period with group, saying anions are smaller than atoms, and missing the N/O and Be/B anomalies.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"Elements in the same period of the periodic table have the same:", o:["Number of valence electrons","Number of shells","Atomic mass","Chemical properties"], a:1, e:"The period number equals the number of occupied shells."},
+      {q:"Elements in the same group of the periodic table have the same:", o:["Number of shells","Number of valence electrons","Atomic number","Mass number"], a:1, e:"Group members share the number of outer electrons, so they react alike."},
+      {q:"The modern periodic law states that the properties of elements are a periodic function of their:", o:["Atomic masses","Atomic numbers","Mass numbers","Number of neutrons"], a:1, e:"Moseley showed in 1913 that atomic number is the basis."},
+      {q:"Which of the following is a noble gas?", o:["Cl","Na","Ar","Mg"], a:2, e:"Argon is in Group 18."},
+      {q:"Mendeleev arranged the elements in order of increasing:", o:["Atomic number","Atomic mass","Number of electrons","Density"], a:1, e:"Mendeleev used atomic mass; Moseley later introduced atomic number."}
+    ],
+    post: [
+      {q:"An element with atomic number 17 is placed in:", o:["Period 2, Group VII","Period 3, Group VII","Period 3, Group V","Period 4, Group VII"], a:1, e:"Arrangement 2,8,7: three shells and seven outer electrons."},
+      {q:"An element has the electron arrangement 2,8,18,7. It is found in:", o:["Period 3, Group VII","Period 4, Group VII","Period 4, Group III","Period 7, Group VII"], a:1, e:"Four shells give Period 4; seven outer electrons give Group VII (bromine)."},
+      {q:"An element with the configuration [Ar] 3d⁶ 4s² belongs to the:", o:["s-block","p-block","d-block","f-block"], a:2, e:"The last electron enters the 3d subshell."},
+      {q:"Which of the following has the largest atomic radius?", o:["Li","Na","K","Be"], a:2, e:"Radius increases down Group 1, and K has the most shells of the four. Be is smaller than Li."},
+      {q:"Going from left to right across a period, the first ionisation energy generally:", o:["Decreases","Increases","Remains constant","Decreases then increases"], a:1, e:"Nuclear charge rises with the same shells, so electrons are held more tightly."},
+      {q:"The modern periodic law was based on the work of:", o:["Mendeleev","Moseley","Newlands","Döbereiner"], a:1, e:"Henry Moseley (1913) established atomic number as the basis."},
+      {q:"The first four successive ionisation energies of an element in kJ/mol are 738, 1451, 7733 and 10540. The element is in Group:", o:["1","2","3","4"], a:1, e:"The big jump after the second ionisation energy shows 2 outer electrons."},
+      {q:"Which of the following Period 3 oxides is amphoteric?", o:["Na₂O","MgO","Al₂O₃","SO₂"], a:2, e:"Al₂O₃ reacts with both acids and bases."},
+      {q:"The most electronegative element is:", o:["Chlorine","Oxygen","Fluorine","Nitrogen"], a:2, e:"Fluorine has the highest electronegativity (4.0)."},
+      {q:"The chloride ion is larger than the chlorine atom because the ion:", o:["Has more protons","Has an extra electron, increasing electron repulsion","Has fewer shells","Has a greater nuclear charge"], a:1, e:"The nuclear charge is unchanged but the extra electron increases repulsion."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w4d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

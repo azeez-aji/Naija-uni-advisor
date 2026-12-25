@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 11, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.c3{stroke:#1f7a4d;stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+.pt{fill:var(--warm)}
+.at1{fill:#ffd9d4;stroke:#14292b;stroke-width:1.4}
+.at2{fill:#e3e9fb;stroke:#14292b;stroke-width:1.4}
+.at3{fill:#d6f1dc;stroke:#14292b;stroke-width:1.4}
+.bnd{stroke:#14292b;stroke-width:3}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 11, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Rates of Chemical Reactions</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: What is the rate of a reaction?</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Johann Döbereiner (German)</td><td>1823</td><td>Found that platinum makes hydrogen ignite in air without being used up</td></tr>
+      <tr><td>Jöns Berzelius (Swedish)</td><td>1835</td><td>Introduced the word "catalysis"</td></tr>
+      <tr><td>Ludwig Wilhelmy (German)</td><td>1850</td><td>First quantitative study of a reaction rate (the inversion of sucrose)</td></tr>
+      <tr><td>Cato Guldberg and Peter Waage (Norwegian)</td><td>1864</td><td>Law of mass action: rate depends on the concentrations of the reactants</td></tr>
+      <tr><td>Jacobus van 't Hoff (Dutch)</td><td>1884</td><td>Founded chemical kinetics; showed the rate roughly doubles for each 10°C rise</td></tr>
+      <tr><td>Svante Arrhenius (Swedish)</td><td>1889</td><td>Introduced activation energy and linked rate to temperature (Arrhenius equation)</td></tr>
+      <tr><td>Wilhelm Ostwald (German)</td><td>1890s</td><td>Defined a catalyst as a substance that changes the rate without being consumed (Nobel Prize 1909)</td></tr>
+      <tr><td>Max Trautz (German) and William Lewis (British)</td><td>1916–1918</td><td>Collision theory of reaction rates</td></tr>
+      <tr><td>Henry Eyring (American)</td><td>1935</td><td>Transition state theory</td></tr>
+      <tr><td>James Clerk Maxwell and Ludwig Boltzmann</td><td>1860s–1870s</td><td>Distribution of the energies of gas molecules (Maxwell–Boltzmann distribution)</td></tr>
+    </table></div>
+
+    <h3>2. Definition and units</h3>
+    <p>The <b>rate of a reaction</b> is the change in the concentration of a reactant or product per unit time.</p>
+    <div class="eq">Rate = (decrease in concentration of a reactant) ÷ time = (increase in concentration of a product) ÷ time</div>
+    <ul>
+      <li>Unit: <b>mol dm⁻³ s⁻¹</b> (or mol dm⁻³ min⁻¹). For gases you may also use cm³/s, and for a solid, g/s.</li>
+      <li>Reactions range from very fast (precipitation, neutralisation, explosions) to very slow (rusting, the weathering of rocks).</li>
+      <li>The rate is <b>fastest at the start</b> and falls as the reactants are used up. The <b>average rate</b> is the change over a time interval; the <b>rate at an instant</b> is the slope of the tangent to the curve at that time.</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 330 232" role="img" aria-label="Graph of concentration against time: the reactant concentration falls steeply at first and then more slowly; the product rises; a dashed tangent at 20 seconds has a slope of minus 0.018 mol per cubic decimetre per second">
+        <line class="gd" x1="40" y1="40" x2="300" y2="40"/><line class="gd" x1="40" y1="115" x2="300" y2="115"/>
+        <line class="ax" x1="40" y1="190" x2="300" y2="190"/><line class="ax" x1="40" y1="190" x2="40" y2="14"/>
+        <g class="xs" text-anchor="end"><text x="36" y="193">0</text><text x="36" y="118">0.5</text><text x="36" y="43">1.0</text></g>
+        <g class="xs" text-anchor="middle"><text x="40" y="203">0</text><text x="124" y="203">20</text><text x="208" y="203">40</text><text x="292" y="203">60</text></g>
+        <polyline class="c1" points="40,40 82,89.5 124,122.7 166,144.9 208,159.7 250,169.8 292,176.4"/>
+        <polyline class="c2" points="40,190 82,140.5 124,107.4 166,85.1 208,70.3 250,60.3 292,53.6"/>
+        <line class="tg" x1="84" y1="97" x2="164" y2="148.4"/><circle class="pt" cx="124" cy="122.7" r="4"/>
+        <text class="xb" x="160" y="104">Slope at 20 s</text><text class="xs" x="160" y="115">= −0.018 mol dm⁻³ s⁻¹</text>
+        <text class="xb" x="236" y="150" fill="#2447b8" style="fill:#2447b8">Reactant</text><text class="xb" x="236" y="88" style="fill:#b4532a">Product</text>
+        <text class="sm" x="300" y="222" text-anchor="end">Time (s)</text><text class="sm" x="44" y="10">Concentration (mol dm⁻³)</text>
+      </svg>
+      <figcaption>Reactant used up and product formed; the tangent gives the rate at 20 s</figcaption>
+    </figure>
+
+    <h3>3. Measuring rates</h3>
+    <div class="scroll"><table>
+      <tr><th>Method</th><th>What is measured</th><th>Example</th></tr>
+      <tr><td>Volume of gas produced</td><td>Gas collected in a syringe or over water, against time</td><td>CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</td></tr>
+      <tr><td>Loss of mass</td><td>Mass of the flask on a balance as gas escapes (CO₂ is heavy enough)</td><td>Marble and acid</td></tr>
+      <tr><td>Time for a precipitate to hide a mark ("disappearing cross")</td><td>Time t; rate ∝ 1/t</td><td>Na₂S₂O₃ + 2HCl → 2NaCl + SO₂ + S + H₂O (sulphur turns the solution cloudy)</td></tr>
+      <tr><td>Colour change (colorimeter)</td><td>Colour intensity against time</td><td>Fading of iodine or MnO₄⁻</td></tr>
+      <tr><td>Titration of samples</td><td>Remove samples at times and quench</td><td>Ester hydrolysis</td></tr>
+      <tr><td>Conductivity or pH</td><td>Change in ions present</td><td>Neutralisation, ionic reactions</td></tr>
+    </table></div>
+
+    <div class="work">
+      <p><b>Worked example 1 (average rate from concentrations).</b> The concentration of a reactant falls from 1.00 mol/dm³ at 0 s to 0.67 mol/dm³ at 10 s and to 0.45 mol/dm³ at 20 s. Find the average rate for 0–10 s and for 10–20 s.</p>
+      <p>0–10 s: (1.00 − 0.67) ÷ 10 = <b>0.033 mol dm⁻³ s⁻¹</b>. 10–20 s: (0.67 − 0.45) ÷ 10 = <b>0.022 mol dm⁻³ s⁻¹</b>. The rate falls as the reactant is used up.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2 (volume of gas).</b> 48 cm³ of carbon(IV) oxide is collected in 60 s when marble reacts with acid. Find the average rate.</p>
+      <p>Rate = 48 ÷ 60 = <b>0.80 cm³/s</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3 (loss of mass).</b> A flask loses 0.44 g of CO₂ in 40 s. Find the average rate in g/s and in mol/s. (C = 12, O = 16)</p>
+      <p>Rate = 0.44 ÷ 40 = <b>0.011 g/s</b>. n(CO₂) = 0.44 ÷ 44 = 0.010 mol, so rate = 0.010 ÷ 40 = <b>2.5 × 10⁻⁴ mol/s</b>.</p>
+    </div>
+
+    <h3 class="part">Part B: Collision theory and factors affecting rate</h3>
+
+    <h3>4. Collision theory</h3>
+    <p>A reaction occurs only when particles <b>collide</b> with (i) <b>enough energy</b> (at least the <b>activation energy, Ea</b>) and (ii) the <b>correct orientation</b>. Such collisions are called <b>effective collisions</b>. Most collisions are not effective.</p>
+    <figure>
+      <svg viewBox="0 0 340 130" role="img" aria-label="Three collisions: too little energy so the molecules bounce apart; wrong orientation so no reaction; enough energy and correct orientation so a reaction occurs">
+        <defs><marker id="ah111" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker></defs>
+        <rect x="4" y="6" width="104" height="96" rx="6" fill="#f5f8f7" stroke="#cfdad6"/><rect x="118" y="6" width="104" height="96" rx="6" fill="#f5f8f7" stroke="#cfdad6"/><rect x="232" y="6" width="104" height="96" rx="6" fill="#f5f8f7" stroke="#cfdad6"/>
+        <line class="bnd" x1="20" y1="46" x2="34" y2="46"/><circle class="at1" cx="18" cy="46" r="7"/><circle class="at2" cx="36" cy="46" r="7"/>
+        <line class="bnd" x1="76" y1="46" x2="90" y2="46"/><circle class="at3" cx="74" cy="46" r="7"/><circle class="at2" cx="92" cy="46" r="7"/>
+        <path d="M44 46 L54 46" stroke="#b4532a" stroke-width="2" fill="none" marker-end="url(#ah111)"/><path d="M68 46 L58 46" stroke="#b4532a" stroke-width="2" fill="none" marker-end="url(#ah111)"/>
+        <text class="xb" x="56" y="22" text-anchor="middle">1. Too little</text><text class="xb" x="56" y="32" text-anchor="middle">energy</text>
+        <text class="xs" x="56" y="74" text-anchor="middle">Particles bounce apart</text><text class="xs" x="56" y="86" text-anchor="middle">(no reaction)</text>
+        <circle class="at1" cx="138" cy="40" r="7"/><circle class="at2" cx="138" cy="56" r="7"/><line class="bnd" x1="138" y1="44" x2="138" y2="52"/>
+        <circle class="at3" cx="200" cy="46" r="7"/><circle class="at2" cx="184" cy="46" r="7"/><line class="bnd" x1="188" y1="46" x2="196" y2="46"/>
+        <path d="M150 46 L164 46" stroke="#b4532a" stroke-width="2" fill="none" marker-end="url(#ah111)"/>
+        <text class="xb" x="170" y="22" text-anchor="middle">2. Wrong</text><text class="xb" x="170" y="32" text-anchor="middle">orientation</text>
+        <text class="xs" x="170" y="74" text-anchor="middle">Enough energy, but</text><text class="xs" x="170" y="86" text-anchor="middle">no reaction</text>
+        <line class="bnd" x1="248" y1="46" x2="262" y2="46"/><circle class="at1" cx="246" cy="46" r="7"/><circle class="at2" cx="264" cy="46" r="7"/>
+        <line class="bnd" x1="308" y1="46" x2="322" y2="46"/><circle class="at2" cx="306" cy="46" r="7"/><circle class="at3" cx="324" cy="46" r="7"/>
+        <path d="M274 46 L284 46" stroke="#b4532a" stroke-width="3" fill="none" marker-end="url(#ah111)"/><path d="M300 46 L290 46" stroke="#b4532a" stroke-width="3" fill="none" marker-end="url(#ah111)"/>
+        <text class="xb" x="284" y="22" text-anchor="middle">3. Effective</text><text class="xb" x="284" y="32" text-anchor="middle">collision</text>
+        <text class="xs" x="284" y="74" text-anchor="middle">Enough energy and the</text><text class="xs" x="284" y="86" text-anchor="middle">right orientation: reaction</text>
+        <text class="xs" x="170" y="120" text-anchor="middle">Only effective collisions lead to products</text>
+      </svg>
+      <figcaption>Collision theory</figcaption>
+    </figure>
+
+    <h3>5. Factors that change the rate</h3>
+    <div class="scroll"><table>
+      <tr><th>Factor</th><th>Effect on rate</th><th>Explanation (collision theory)</th></tr>
+      <tr><td><b>Concentration</b> (solutions)</td><td>Higher concentration gives a faster rate</td><td>More particles per unit volume, so more collisions per second</td></tr>
+      <tr><td><b>Pressure</b> (gases)</td><td>Higher pressure gives a faster rate</td><td>Gas particles are closer together (higher concentration)</td></tr>
+      <tr><td><b>Surface area</b> (solids)</td><td>Powder reacts faster than lumps</td><td>More particles are exposed to collisions. Fine dusts can explode (flour, coal dust)</td></tr>
+      <tr><td><b>Temperature</b></td><td>A 10°C rise roughly doubles the rate</td><td>Particles move faster, so collisions are more frequent, but mainly <b>a much larger fraction of collisions have energy ≥ Ea</b></td></tr>
+      <tr><td><b>Catalyst</b></td><td>Faster rate</td><td>Provides a new pathway with a <b>lower activation energy</b></td></tr>
+      <tr><td><b>Light</b> (photochemical reactions)</td><td>Faster rate</td><td>Photons supply the energy to break bonds: H₂ + Cl₂ → 2HCl in sunlight; photography (AgBr); photosynthesis</td></tr>
+      <tr><td><b>Nature of reactants</b></td><td>Ionic reactions in solution are fast; reactions needing many covalent bonds to break are slow</td><td>Different activation energies</td></tr>
+    </table></div>
+
+    <figure>
+      <svg viewBox="0 0 330 222" role="img" aria-label="Maxwell-Boltzmann distribution of molecular energies at two temperatures: at the higher temperature a larger area lies to the right of the activation energy">
+        <line class="ax" x1="30" y1="182" x2="312" y2="182"/><line class="ax" x1="30" y1="182" x2="30" y2="16"/>
+        <path d="M200 125 C225 150 250 168 280 176 L310 180 L200 180 Z" fill="#b4532a" opacity=".45"/>
+        <path d="M200 168 C230 176 270 180 310 180 L200 180 Z" fill="#2447b8" opacity=".5"/>
+        <path class="c1" d="M30 180 C45 100 70 40 100 40 C130 40 160 130 190 160 C220 178 270 180 310 180"/>
+        <path class="c2" d="M30 180 C50 130 90 70 135 68 C180 66 210 130 250 160 C275 176 300 180 310 180"/>
+        <line class="tg" x1="200" y1="182" x2="200" y2="24"/>
+        <text class="xb" x="204" y="30">Ea</text>
+        <text class="xb" x="64" y="42" style="fill:#2447b8">T₁ (lower)</text><text class="xb" x="150" y="62" style="fill:#b4532a">T₂ (higher)</text>
+        <text class="xs" x="262" y="150" text-anchor="middle">Area with E ≥ Ea:</text><text class="xs" x="262" y="161" text-anchor="middle">larger at T₂</text>
+        <text class="sm" x="312" y="200" text-anchor="end">Kinetic energy of molecules</text>
+        <text class="sm" x="34" y="12">Number of molecules</text>
+        <text class="xs" x="170" y="214" text-anchor="middle">A small rise in temperature greatly increases the fraction of molecules that can react</text>
+      </svg>
+      <figcaption>Maxwell–Boltzmann distribution at two temperatures (T₂ &gt; T₁)</figcaption>
+    </figure>
+
+    <p><b>Reading rate graphs.</b> On a graph of gas volume against time, a <b>steeper slope</b> means a <b>faster rate</b>; a <b>flat line</b> means the reaction has stopped. The final height depends on the <b>amount of the limiting reactant</b>, not on the rate.</p>
+    <figure>
+      <svg viewBox="0 0 320 214" role="img" aria-label="Volume of carbon dioxide against time: powdered marble reacts faster than lumps and reaches the same final volume; half as much acid gives half the final volume">
+        <line class="ax" x1="40" y1="190" x2="300" y2="190"/><line class="ax" x1="40" y1="190" x2="40" y2="16"/>
+        <path class="c3" d="M40 190 C80 160 140 100 220 70 C260 60 290 57 300 56"/>
+        <path class="c1" d="M40 190 C55 120 85 70 130 60 C190 56 250 56 300 56"/>
+        <path class="c2" d="M40 190 C55 140 85 110 130 108 C200 106 250 106 300 106"/>
+        <text class="xb" x="228" y="96" style="fill:#1f7a4d">Lumps (slower)</text>
+        <text class="xb" x="130" y="48" style="fill:#2447b8">Powder (faster)</text>
+        <text class="xb" x="190" y="124" style="fill:#b4532a">Powder, half the acid</text><text class="xs" x="190" y="135" style="fill:#b4532a">(faster, but half the gas)</text>
+        <text class="sm" x="300" y="206" text-anchor="end">Time</text><text class="sm" x="44" y="12">Volume of CO₂ formed</text>
+      </svg>
+      <figcaption>Rate (slope) and yield (final volume) are different things</figcaption>
+    </figure>
+
+    <h3>6. Catalysts</h3>
+    <p>A <b>catalyst</b> is a substance that changes the rate of a reaction without being used up. It provides an alternative route with a <b>lower activation energy</b> (see the energy profile in Week 10).</p>
+    <ul>
+      <li>It is <b>unchanged in mass and chemically</b> at the end, and only a small amount is needed.</li>
+      <li>It does <b>not</b> change ΔH or the final amount of product. For reversible reactions it only makes equilibrium arrive sooner.</li>
+      <li>It is usually <b>specific</b> to a reaction. A <b>promoter</b> improves a catalyst; a <b>poison</b> destroys it (sulphur on iron; lead and carbon monoxide on platinum). An <b>inhibitor</b> slows a reaction down (negative catalyst).</li>
+      <li><b>Homogeneous catalyst:</b> same phase as the reactants (conc. H₂SO₄ in esterification). <b>Heterogeneous catalyst:</b> different phase, usually a solid with a gas or liquid, where reactants stick to the surface (adsorption). <b>Autocatalysis:</b> a product acts as the catalyst (Mn²⁺ in the KMnO₄ and ethanedioic acid reaction). <b>Enzymes</b> are biological catalysts: very specific, work at about 37°C and a suitable pH, and are destroyed (denatured) by high temperature.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Process</th><th>Catalyst</th></tr>
+      <tr><td>Decomposition of H₂O₂; heating KClO₃ to give O₂</td><td>Manganese(IV) oxide, MnO₂</td></tr>
+      <tr><td>Haber process (making ammonia)</td><td>Finely divided iron (with promoters)</td></tr>
+      <tr><td>Contact process (making H₂SO₄)</td><td>Vanadium(V) oxide, V₂O₅</td></tr>
+      <tr><td>Oxidation of ammonia (Ostwald process, nitric acid)</td><td>Platinum–rhodium gauze</td></tr>
+      <tr><td>Hydrogenation of oils to margarine</td><td>Nickel</td></tr>
+      <tr><td>Cracking of petroleum</td><td>Aluminosilicate (zeolite) or alumina</td></tr>
+      <tr><td>Car exhaust catalytic converter (CO, NOₓ, hydrocarbons to CO₂, N₂, H₂O)</td><td>Platinum, palladium, rhodium</td></tr>
+      <tr><td>Fermentation of sugar; digestion</td><td>Enzymes (zymase; amylase, pepsin)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part C: Rate laws and calculations</h3>
+    <div class="eq">For aA + bB → products: Rate = k [A]ᵐ [B]ⁿ</div>
+    <ul>
+      <li><b>k</b> is the <b>rate constant</b>. It is constant for a given reaction at a given temperature (it increases with temperature) and is unaffected by concentration.</li>
+      <li><b>m</b> and <b>n</b> are the <b>orders</b> with respect to A and B. They must be found by experiment (not from the balanced equation). The <b>overall order</b> is m + n.</li>
+      <li><b>Zero order:</b> rate does not depend on the concentration. <b>First order:</b> doubling [A] doubles the rate. <b>Second order:</b> doubling [A] quadruples the rate.</li>
+      <li><b>Units of k:</b> zero order mol dm⁻³ s⁻¹; first order s⁻¹; second order dm³ mol⁻¹ s⁻¹.</li>
+      <li>For a first-order reaction the <b>half-life</b> (time for the concentration to halve) is constant: t½ = 0.693 ÷ k.</li>
+    </ul>
+    <div class="guide">
+      <h3>Finding orders from initial rates</h3>
+      <ol>
+        <li>Choose two experiments in which only one concentration changes.</li>
+        <li>Compare how the rate changes: ×1 → order 0; ×2 → order 1; ×4 → order 2 (when the concentration doubles).</li>
+        <li>Write the rate law, then use any experiment to find k = rate ÷ ([A]ᵐ[B]ⁿ).</li>
+      </ol>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4 (disappearing cross).</b> The cross disappears in 40 s with 0.10 mol/dm³ Na₂S₂O₃ and in 20 s with 0.20 mol/dm³ (same acid, same temperature). What is the order with respect to thiosulphate?</p>
+      <p>Rate ∝ 1/t: relative rates are 1/40 = 0.025 s⁻¹ and 1/20 = 0.050 s⁻¹. Doubling the concentration <b>doubles</b> the rate, so the reaction is <b>first order</b> in thiosulphate.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (orders and k).</b> For A + B → products, the initial rates are: Experiment 1: [A] = 0.10, [B] = 0.10, rate = 2.0 × 10⁻⁴; Experiment 2: [A] = 0.20, [B] = 0.10, rate = 4.0 × 10⁻⁴; Experiment 3: [A] = 0.10, [B] = 0.20, rate = 8.0 × 10⁻⁴ (concentrations in mol/dm³, rates in mol dm⁻³ s⁻¹). Find the rate law and k.</p>
+      <p>Exp 1 → 2: [A] doubles, rate ×2, so <b>first order in A</b>. Exp 1 → 3: [B] doubles, rate ×4, so <b>second order in B</b>.</p>
+      <p>Rate = k[A][B]² (overall third order). k = 2.0 × 10⁻⁴ ÷ (0.10 × 0.10²) = 2.0 × 10⁻⁴ ÷ 1.0 × 10⁻³ = <b>0.20 dm⁶ mol⁻² s⁻¹</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6 (changing concentrations).</b> (a) If rate = k[A]², by what factor does the rate change when [A] is doubled? (b) If rate = k[A][B] and the pressure of the gaseous mixture is doubled (halving the volume), by what factor does the rate change?</p>
+      <p>(a) 2² = <b>4 times</b>. (b) Both concentrations double, so the rate becomes 2 × 2 = <b>4 times</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7 (temperature).</b> The rate of a reaction doubles for every 10°C rise. By what factor does the rate increase from 20°C to 50°C?</p>
+      <p>Rise of 30°C = 3 steps of 10°C, so the factor is 2³ = <b>8 times</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8 (units and half-life).</b> (a) Find the unit of k when rate = k[A]². (b) A first-order reaction has k = 0.040 s⁻¹. Find its half-life.</p>
+      <p>(a) mol dm⁻³ s⁻¹ = k × (mol dm⁻³)², so k has the unit <b>dm³ mol⁻¹ s⁻¹</b>. (b) t½ = 0.693 ÷ 0.040 = <b>17.3 s</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9 (explaining a rate graph).</b> Why is the rate of reaction fastest at the start and zero at the end?</p>
+      <p>At the start the reactant concentration is highest, so collisions are most frequent. As the reactant is used up the concentration falls and the rate decreases, until it reaches zero when the limiting reactant is completely used.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Rate is about <i>speed</i> (slope), not about how much product forms (final volume). A catalyst does not change ΔH, the position of equilibrium or the yield. Temperature raises rate mainly by increasing the fraction of collisions with E ≥ Ea. Orders come from experiments, not from the equation. Doubling the concentration of a second-order reactant multiplies the rate by 4.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Use the "disappearing cross" method: mix 25 cm³ of 0.1 mol/dm³ sodium thiosulphate, diluted to different concentrations, with 5 cm³ of dilute HCl and record the time for the cross to vanish. Learners plot concentration against 1/time and state the order.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>List five factors that affect the rate of a reaction and explain each using collision theory.</li>
+      <li>The concentration of a reactant falls from 0.80 mol/dm³ to 0.50 mol/dm³ in 30 s. Find the average rate.</li>
+      <li>Explain, with a sketch, how a catalyst speeds up a reaction without changing ΔH.</li>
+      <li>For rate = k[A]²[B], state the overall order and the effect on the rate of doubling [A] and halving [B].</li>
+      <li>Name the catalyst used in the Haber process, the Contact process and the hydrogenation of vegetable oil.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: confusing rate with yield, saying a catalyst changes ΔH or the amount of product, taking the order from the balanced equation, and forgetting that rate ∝ 1/time in the "disappearing cross" method.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The rate of a chemical reaction is the change in which quantity per unit time?", o:["Temperature","Pressure only","Concentration of a reactant or product","Volume of the container"], a:2, e:"Rate = change in concentration ÷ time."},
+      {q:"Which of the following increases the rate of reaction between marble chips and dilute hydrochloric acid?", o:["Using larger lumps of marble","Lowering the temperature","Diluting the acid","Crushing the marble into powder"], a:3, e:"Powder has a larger surface area, so more collisions occur per second."},
+      {q:"A catalyst increases the rate of a reaction by ______ the activation energy.", o:["Increasing","Lowering","Not changing","Doubling"], a:1, e:"A catalyst provides an alternative pathway with a lower activation energy."},
+      {q:"The minimum energy that colliding particles must have before they can react is called the:", o:["Activation energy","Bond energy","Lattice energy","Ionisation energy"], a:0, e:"Only collisions with energy ≥ Ea are effective."},
+      {q:"When sodium thiosulphate reacts with dilute hydrochloric acid, the cloudiness is due to:", o:["Sulphur(IV) oxide","Sodium chloride","Hydrogen sulphide","Sulphur"], a:3, e:"Solid sulphur forms as a fine precipitate."}
+    ],
+    post: [
+      {q:"Which of the following will NOT increase the rate of reaction between zinc and dilute tetraoxosulphate(VI) acid?", o:["Increasing the temperature","Using zinc powder instead of granules","Using a more concentrated acid","Using a larger piece of zinc"], a:3, e:"A larger piece has less surface area, so the rate is lower."},
+      {q:"According to collision theory, raising the temperature increases the rate of reaction mainly because:", o:["A greater fraction of collisions has energy equal to or greater than Ea","The activation energy decreases","The number of molecules decreases","The pressure decreases"], a:0, e:"More molecules have energy ≥ Ea (Maxwell–Boltzmann distribution)."},
+      {q:"A catalyst speeds up a reaction by:", o:["Increasing the temperature","Providing an alternative pathway of lower activation energy","Increasing the concentration of the reactants","Increasing the equilibrium yield"], a:1, e:"It lowers Ea; it does not change ΔH or the yield."},
+      {q:"The concentration of a reactant falls from 0.50 mol/dm³ to 0.30 mol/dm³ in 40 s. The average rate of reaction is:", o:["0.0050 mol dm⁻³ s⁻¹","0.0080 mol dm⁻³ s⁻¹","0.0125 mol dm⁻³ s⁻¹","0.0200 mol dm⁻³ s⁻¹"], a:0, e:"(0.50 − 0.30) ÷ 40 = 0.0050 mol dm⁻³ s⁻¹."},
+      {q:"A reaction has the rate law: rate = k[A]²[B]. The overall order of the reaction is:", o:["1","2","3","4"], a:2, e:"2 + 1 = 3."},
+      {q:"For a reaction with rate = k[A][B], the rate becomes how many times larger when [A] is doubled and [B] is tripled?", o:["2","3","5","6"], a:3, e:"2 × 3 = 6."},
+      {q:"36 cm³ of gas is collected in 90 s. The average rate of reaction is:", o:["2.5 cm³/s","0.40 cm³/s","3.6 cm³/s","126 cm³/s"], a:1, e:"36 ÷ 90 = 0.40 cm³/s."},
+      {q:"The rate of a reaction doubles for every 10°C rise in temperature. By what factor does the rate increase when the temperature is raised from 25°C to 55°C?", o:["3","6","8","16"], a:2, e:"30°C is three steps of 10°C, so 2³ = 8."},
+      {q:"The catalyst used in the Contact process for making tetraoxosulphate(VI) acid is:", o:["Iron","Nickel","Vanadium(V) oxide","Platinum"], a:2, e:"V₂O₅ catalyses SO₂ + ½O₂ → SO₃."},
+      {q:"A catalyst that is in the same phase as the reactants is called a ______ catalyst.", o:["Heterogeneous","Autocatalyst","Inhibitor","Homogeneous"], a:3, e:"A homogeneous catalyst is in the same phase as the reactants."},
+      {q:"The concept of activation energy was introduced by:", o:["Max Trautz","Svante Arrhenius","Henry Eyring","Wilhelm Ostwald"], a:1, e:"Svante Arrhenius proposed it in 1889."},
+      {q:"The unit of the rate constant for a first-order reaction is:", o:["s⁻¹","mol dm⁻³ s⁻¹","dm³ mol⁻¹ s⁻¹","mol dm⁻³"], a:0, e:"Rate (mol dm⁻³ s⁻¹) = k × [A] (mol dm⁻³), so k has the unit s⁻¹."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w11d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

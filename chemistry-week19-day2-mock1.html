@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Mock 1</title>
+<style>
+:root{--bg:#eef2f0;--panel:#fff;--ink:#14292b;--muted:#53686a;--line:#cfdad6;--accent:#2447b8;--soft:#e3e9fb;--good:#1f7a4d;--good-bg:#def3e8;--bad:#b3261e;--bad-bg:#fbe3e1;--warm:#b4532a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.bar,.tag,table,.lock,.note2,input,.sum{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:20px 16px 16px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 4px;font-family:"Trebuchet MS",Arial,sans-serif}
+header h1{margin:0;font-size:25px;line-height:1.2}
+.wrap{max-width:760px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 14px;display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.bar b{color:var(--accent)}
+main{padding:16px 14px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:21px}
+h3{margin:16px 0 6px;font-size:17px}
+p{margin:0 0 12px}
+ul{padding-left:22px;margin:0 0 12px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p.t{font-weight:700;margin-bottom:8px}
+.q .wk{font-size:12px;color:var(--muted);font-family:"Trebuchet MS",Arial,sans-serif;margin:-4px 0 6px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.why{font-size:15px;color:var(--muted);margin:6px 0 0}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lock{background:#fff8ec;border:2px solid #f0c27a;border-radius:10px;padding:16px;margin:16px 0}
+.lock h3{margin-top:0}
+.lock .pay{background:#fff;border:1px solid #f0c27a;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:16px}
+.lock input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:17px;letter-spacing:.06em;text-transform:uppercase;margin:6px 0}
+.err{color:var(--bad);font-weight:700;margin:6px 0;min-height:1.4em;font-size:15px}
+.ok{color:var(--good);font-weight:700}
+.sum{font-size:21px;font-weight:700;margin:4px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px}
+.stat span{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:340px;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--ink);color:#fff}
+td.weak{color:var(--bad);font-weight:700}
+.note2{color:var(--muted);font-size:14px}
+input.name{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:17px;margin:6px 0 12px;text-transform:none;letter-spacing:0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p class="meta">JAMB/UTME Chemistry · Week 19, Day 2 · Princeko Edubiz Enterprise</p><h1>Mock Examination 1</h1></div></header>
+<div class="bar" id="bar" hidden><span>Time left: <b id="clock">40:00</b></span><span id="prog">Answered 0 of 10</span></div>
+<main class="wrap">
+
+<div class="card" id="intro">
+  <span class="tag">40 questions · 40 minutes</span>
+  <h2>Instructions</h2>
+  <ul>
+    <li>The mock has <b>40 UTME-standard questions</b> on Weeks 1 to 19. Questions <b>1 to 10 are free</b>. Questions <b>11 to 40 are locked</b> until you pay.</li>
+    <li>You have <b>40 minutes</b> from the moment you press Start. The mock is submitted automatically when time is up.</li>
+    <li>Each question carries 1 mark. Your total is also shown on the UTME scale (out of 100, 2.5 marks each).</li>
+    <li>There is no penalty for a wrong answer, so answer every question.</li>
+    <li>Corrections and explanations appear after you submit.</li>
+  </ul>
+  <div class="lock" style="margin-top:8px">
+    <h3>To unlock questions 11 to 40</h3>
+    <div class="pay"><b>Pay ₦1,000</b> into the <b>Paga</b> account <b>3214171777</b>, account name <b>AZEEZ Kabiru O.</b></div>
+    <p>Then send your receipt on <b>WhatsApp to 07085102249</b>. You will receive one access code. Enter it on the locked section after question 10.</p>
+    <p class="note2">This page cannot see payments. The code is sent to you by the teacher after your receipt is confirmed.</p>
+    <a class="btn" style="display:inline-block;text-decoration:none" id="wa-pay" href="#" target="_blank" rel="noopener">Send receipt on WhatsApp</a>
+  </div>
+  <label for="cname" class="note2">Your name (optional, for your score message)</label>
+  <input class="name" id="cname" type="text" maxlength="60" autocomplete="name" placeholder="Candidate name">
+  <div class="row"><button class="btn" id="start">Start the mock</button></div>
+</div>
+
+<div id="exam" class="hide">
+  <div class="card"><div id="qs"></div>
+    <div class="row"><button class="btn" id="submit">Submit mock</button></div>
+    <p class="note2" id="subnote"></p>
+  </div>
+  <div class="card hide" id="results"></div>
+</div>
+
+</main>
+
+<script>
+(function(){
+  var FREE = [{"t":1,"q":"Which of the following processes is used to separate crude oil into its components?","o":["Sublimation","Crystallisation","Filtration","Fractional distillation"],"a":3,"e":"The components have different boiling points."},{"t":3,"q":"Isotopes of an element have the same:","o":["Mass number","Number of neutrons","Relative density","Atomic number"],"a":3,"e":"They differ only in the number of neutrons."},{"t":5,"q":"The high boiling point of water compared with hydrogen sulphide is due to:","o":["Larger molecular mass","Ionic bonding","Hydrogen bonding","Metallic bonding"],"a":2,"e":"Water molecules are linked by hydrogen bonds."},{"t":7,"q":"Which of the following is a colloid?","o":["Copper(II) sulphate solution","Milk","Salt solution","Sugar solution"],"a":1,"e":"Milk is an emulsion with particles of 1 to 1000 nm."},{"t":9,"q":"Which of the following is an oxidising agent?","o":["Sodium metal","Hydrogen gas","Acidified potassium manganate(VII)","Carbon(II) oxide"],"a":2,"e":"MnO₄⁻ gains electrons and is reduced to Mn²⁺."},{"t":11,"q":"A catalyst increases the rate of a reaction by:","o":["Raising the temperature","Providing an alternative pathway with a lower activation energy","Increasing the concentration of the reactants","Changing the enthalpy change"],"a":1,"e":"It does not change ΔH or the equilibrium position."},{"t":13,"q":"The element added to toothpaste to prevent tooth decay is:","o":["Fluorine (as fluoride)","Chlorine","Bromine","Iodine"],"a":0,"e":"Fluoride strengthens tooth enamel."},{"t":15,"q":"Which gas turns lime water milky?","o":["Carbon(II) oxide","Nitrogen","Hydrogen","Carbon(IV) oxide"],"a":3,"e":"CO₂ forms insoluble calcium carbonate."},{"t":16,"q":"Ethene differs from ethane in that ethene:","o":["Cannot burn","Decolourises bromine water","Is a solid at room temperature","Is saturated"],"a":1,"e":"The C=C bond undergoes addition with bromine."},{"t":18,"q":"The monomer of polystyrene is:","o":["Phenylethene","Benzene","Chloroethene","Ethene"],"a":0,"e":"Phenylethene (styrene) polymerises by addition."}];
+  var SALT = "AsiRLdJdesE0XOL5NFCZQw==", IV = "uPohblXKno31pZbl", DATA = "/jAdQej4IU96Jv3bnqb5EoHKUP/9abCKu1ld91Yrvszx6eo+IblBS9pUgRBDLN7BE/VMjQCAfrqMFx8+ayIZma07wb7xbGwQq7JWaROVY7+vtSYIfFokZoqGKFzEljfC1llQtjXqVHIS7qNU7nOW4UJR+ydQEWe7eH2HO7YcuDR/CyI6aHaeexZwrzIVF+25BR5W4IAkKAKz3dU/F6M0eB62zrhF66nIMC3jVyL2mkPapKQqVuPQHkuMH3Oc5FNpy7PFwVWCZQomJ/Ioj7c1fAch5N9iWV0ZQIGGt29EYA2qKa4GXwQFESfqqB3UCkhHH+WoGfZW2a19O3wWashSzu3dTu5e3n8b3hl07W9mtl0JoPcO2pzDnQumA2prnnIPISea/87KEZCk2yyZuUspLoqo3qSmKQytRZsONmclT2TULQIDBnlZDk5SuWqt5cgtyuULBYoaEBWPMeS4DX/40o3e6PwAc/KS8bA7Rya0oxmW8J6y8Qa4fbP/UbYrqXT1v19IsN5KXjpjVcU/qPSPqPykTMjAF/AaVSsIpUpoeM5xgOJpsLPX3MouxZ60Kq20rQoiGewF/t3M+YaA9YsC2lVfI10B/pKyfdZeBKleN2imhmG0PI19JhTjIcLAewRjB3VJHnqm4KnDI6vtV4gtdwlANqB8WNdy7qSRqL30Yv8gvfm6mdgL2BGgycWwD02ESp96VIKpDKWwq2GnzGvQ6D0XehIqYu+NmiQMWIXdsramxbxkbvbn9fbTvIkqtSTU4XLJzeh9DbiD1RIc5Ebf+Lucm+ROay62QGiSvpDZXd5L37eTh0VzlWySeqUydfckI5Y+uBRUi6xXP2TuWO4zuBteHDtRRwi2LaHEdYRY4fKBIHg3d+bRmU/vmTCbEiObwUJ780OOhmGsd/U3UeD9bjeIRFOvEg1UJBux8QFPuk5AbwN1+5Vd9ybHQQsXGDf1ZchXqiTJf+t74jfP3HbDqaVerZBWBbDgxs6JvBKVzvl9HO4f1zq5KTgIERXmGjRSeYgLbNofnuLBTGFSB8aVADyS70hFd896RiCgJxa+PE0cAi1UFoIWQ3IGLBBo2EQCVWnnqB7FzKq7ln9osw4fOVmPnSDSXhkqoi0cRcEXZ7pty9Js7zoVe0eLaIGazGqSKRjV48tM2LsshhIe3y4nnphBApyUxIjELbm6GP1WOiRQ0zpu1hq5U9VlcQcgp+ujehSNxv4tuMDaFrQIW9AkaoWG9xeenXxCIrpCsKpinKrXteyz/aU5+h1203A6RhG3bFWFLU1Susuf+/uUi3xG0H9tIVoGoezCvlsEtd0MDSDL5d/VmCMSoUe/VxtmLf3XOwS2/Oee1lN22t4tRAQJJxQx+YHuQ+o2JpfW+VyAESVjL3UY+So0KKIQmwpvP0M+AhJ3Ej/SjjSiIs/XS1KGLK5wJiebdTt9JTYy3YDtWtSshj+p+ebuu8csJdFP4nwoJMMMvkZ1TDj6LM8VotOqDLSXJ9JeU5TjMvx3tzSqerkqcsw+CFbMws4bxzk+4ArpKfZAIaoBtmZX4IUWGGvU8OZZGaqhNTG4pnwOuOLrSSykrik/CI9BoDaTIdF87DFUcrNGIAJryLdVUv/dhfjvpGMMbI37+FrgmN4+pIuf/WmgOAMJ/D/YUqcmRGOoAHG7IatBi73vhq3ktpQjzrxIilcz5Os79mZ0hkwTJAM3zdZE5/M1Sjgioy2mGJ0s9iGW3HVIib2+hIVdHMMDIq9798XnTq5OlCj3QWZJpr0JjVxa0jCLvhvBAPwVguSPSMbw+MD6cYUMJVLa8YLiy8DSrSDqos1Iw5RBHo5FRlwyiBOc5hgYysNp0OJ+/6LznjZa78FUjyh3XdWZfU441fIwzavEf9wfo8AXqlKkUEbtxawo0q72ST+FcnM20Pp7UYX/Yxdpw8TQhPYPbv7VaWoO1Z6cEyplvb1cATq/X3D1vkn1MqZ5e7WUyIoZxuwnfEHHlO0+0tg7W/RaF+8gw8Umt09/7mO/rdbjRVGdHLA7O/G2uqwXsW4py83AUWqhcsMuoltJMantv10f6wTPIqi8dJc3SVKkzCwD5IL4FYyZlIoWy4UzDxH8VHyOkE8RTAdyiwpk3xIPb8XCTl/dldIeKJIwBRuX8aiO4dIMbU+8R53YcX47Kkt5Odrh1ndKpuaERZ61JAf9Cml2tnkKm+X0HcpafKjNlxhB49uyECmwuHzTeMxvhUVxm6zDU5AnXoSC8I91jF5BnOgR62or+50rfIh0o7hAlvbmg4zhBSlW+xYUk1UyvDYd8m4ueY2KnV3G+8mn7kHcLf7qbyPPgMgHcMKAxO91x/d7h3b1Eq8KUmA541jSej/P2KlYRhHXwAupq4HerYrJFyMM6oilB1k4Ow6ln6Dct4+EYpMy7akN2Q14pWGnpzC/YLAFVG6TbKZqdUbVnkC9K25dOn2hO2KOc7D7bJXZSNMtY+CTDjlB/bg7fW+xIJuqE/uj1MXit6OqKgCflijIigcLwV5UmXR19Pgf+Ru9ig4N2XSih5u249kOUl3ToYDNxjAvakWKfWcJ26f4zKfrBahF3Wt3NLL5bfgG100llIgw/3bSz9+HNA8z8mRScYcuBcV8IpKE5Xf78WaynzDHPw/7kqvSz3+YNwFTRdmfGAciOMZrNJgY6tOVwB01JwJ0rjUof1nx7GPG6K5BIhl5ZUm0LQ48sRPHJUM9TQvwryIVDr4HUcXBO3lERPv3sbRh/q07QqFh+EihMj8XnNjo8wlxsJcD3FM6RXZUpLKViX8RA0Asc7XAoHwg7+MHNT8Ja64yCDrUL+oyVKSGG1CIvJiFM5xgP0htwKlhgSucQHDc1dfSL21XmS0NZsf7zhKnihvpFNRL/+vOzsej+vvTuvlsWHjpPw6WE+QJWrvb8MFiCHK58iQCWYwpIk+N8AprHciiImwzGj0R0TYPlaVteVzpzdwfBerM8uM5YJ0TukKFYlvGXwiFbFs/pzf0gTafPgwcLDgwKTjVkBn1NjKt63k2mt6NM7clXA+PffazmfqxcIX3Xrm5UpM3AGU0XkHg4x8WjRJ9e9RYgzFNluSeRVjSYd4GTEdXTT7mzNSpbnW+DVMV66UuRqauEtYXj2YHG7GLm6mgNyOvVLHGWTQEW12nDUK82OQcaP3YeyFIXstoxKTPexM3o6mATrQBFD0vzKLAlnKA9mmW9A7mtC48GHNmJJ6oXCTwIpOXw3F6VTI3ooYupdGrcTqlVCCuSGpSZMFky8mB0pq94SKlPf1T47Pm3Ns2y6zUV79BfK+/4Zml3vUnVEp9GWIP7ztnFdRSEVkqq6Qc3PPH6WM8Ve2UO++DOdSCU5sCBgQ3eD4Xl9Gg9RjgoCmdMH6FEUKAN99yTiEYedAntwsWmRaWBS50wmJk0ebmAc0GwOtEuCgLp3ZMji6CyQ1NEFoag5DLtMz1szXMtccqk5/kPHHjTOjLE8vQiZ2hEkGniMY3ULBw9g7SGBxxpE0StOoVCVIwYJtPzoBGEF8O4Cn98eOkoEqezMMbwU8Vj6z2SGBZE9v+E69o5n86z/H6ovgXrloAViB18gv2Pt6b0hhQ0M6taX/xP8KBQW5NZX0uiPt6IhbGYp32+5eZe63cZwSVlzGu3NMJ80Zqd0f0l4gU0hknrRsCXkHMJvMfn+gKgsc+Tz0o9ixznN5JiswTO5/zJsNZdv7+3gkzzDqzI4u/NqzMrpRK3C3GjGDlVo4AfHrq5lJ81sa4eYjNgE3+CC3n+3LAzMg64IhpJNpk248vHwwInDbb//WkfwSYMJeRr9v9Kn/ww1n6TKj8PJgrx5cpnpoUO0S+Pdm7MB/RizQK0oedmfIY8GD1GNLZxUDLFR+y+dlAJ9xiHG3X5PdRFWnL/Lb5qHxVBuqLRp1YxH2409tRenWBl2I5tbylQBr7YjiN7nWhlSKc6+0JTeEzPytA/h4rDz54BjPTtx/0neA5SO/U6rSh6caPAuwK22C28qHaomzNaJ8ShMYm426Wsve9uWvDLEaB44EWhtOH+oCwm7gAfwi4Kvtlcl5RVjS2vD5MN3fHD6aYa/FDn19Eh0aWLreiDglM4dSh5aC0/DN+UQZwjeuzFnDv9SVaGlyMkJXjbGiWKP+I0P87XVK0qcjM6+F64luFwuFtXNmYGxinSbgLVB7LnnBMK8mGbhsEC9NctWkTY4iZB9N5tVuLpiHkwhMt0X3fGBrO2WsBoQpuxc4+f7iz0FTt1AGr0IEt1LnpBbfIDRG/uHYjx5s/QnQyzleZZaL0irLgPQOo3PkZG+RFlaBV9aLcyhlWbpZOkAXBAhxRAuncPyrGXKwdMV5XQ/6vmFqKC4fXZ7tBVGmaXChKWHVZ7oMQLcqTxJvcFyh+0sHhenRvdXUZ1inBUNcH7FN+cjZq/uhQIvS/5/lMsfmqx7M7YUsAlcnpO+r6i+F7EL3xVJtV8bJyQZK0crCAOKcQfIl6j/p0cKlIe/l9bnhSVPrT8zRQqpLfbBxrdn3bZaj6MP4tOkj6e4d8C/fwPdN6oDJbwZtV8OCZg/FltMIe104bnpb734dRgXyoqXadC2bUMq3zuVGD6tlHjq6vigAbd5g/Gc51XtXBpuJ1pxGbRqIedvWZ36FYY7lfN3PBnSgNN9zMvir2J1GcLmOrpL7aAD0C75riXFKJ94pefqm25N1xrqMT8LR0EGCZSQVUjcAtTTFJf0sH9j4V8UuhS5pT6uw4NPB/nG12daaB4WMyjKk0PJ+OdMVnh2P2L3qu48RJs/w4gn1jrX3OkYooSqaNyiD2/Drrd7g1O9LqYeaVfKAJuNcGEPNBu1w7lMoZ5FhNZmsTlCY0M3PHmjK/UN4khLeYAfvaqJhZSvgRc6ggFee3kmXSEuio5wRJKfWfzAzENL459GTZK4ZhGQ/93v/iuqPIg6vlwaFI4dr8Tsp3ooPny3LgvU0lm+peG/rJoDJp0RVQaotpDbsI/tgZbP2I3D1J/mXtsk2ihm46qaSfzpdVS4rUBkWOfgZp4XCp/nKjaEA7b/3VkWlUQLEEQ5My7pJuXH0dYWBKqheu7E3RXTu5kFLA16yr0LT3l3BW+ZKlNaYncqNeo0l7Dy1U0QXG3Zy6Cp8liZv6V6FgUh23dApOWLCd8F8wA23cYsOU6Kf9pLWA+uUQv2GR74wbYCHIFcxz4U2K9tjer4IH4b/6WFDlJnCsdlNCc6W9RhJcCy87uaKPUd11lvDAQqp1+AK8VcjgpspRH14ILxyhwIyenIeJ1AeXAmGoJfDenMx0P6HA131LVMH6QF9mI8BwjLCyob+xKkcRIyyaaGcrkxHLm71bhgope+q67bAb8lSHW3t6wdhERl8zws7x8D287L45RDIR/AeUTSb92WGFXew31SirUlFl9UgKs0x8hesiyBttXdNZoz1d2g20+QSNXO/7BK7WU1aCEBvtk0mq/zMVhq9T0st104bVr9JjQeCe+MMJVC/irIoedUIWC8QN1dA2XKqEh+pnvxeBxZC9YAWf4Q5tIRB9umA9kpoAR4CAIzfDtOgJYQRsN2yr5PcyRmWyT8fMizH3Tlbo5W574DHg0ecAHw87LxcNJyN9qNAE96Rm7zfACplkZUwzkpG3/M66sD4cdDRpL0Ykq5XZSzRdywopMtCUncHrDV+33YUswgMAsAjwvgnXzy+kZVyntfFkDuRHvpqbqV9TX7GaLCfRD5wk4e1j6JTpNZYkiWDMuANoupiHV3qzTzU1gWZzvN+gQa+iz/+3SoYM/uHBhSsKRg0XFn4ysyItcLcNqyLUSgly7bE/w6qtHidXEQ/fXeVxavs5ubBnp0eDavEb+FMes26W2Q+nWvJMiAMltRoATSfLxIEr69iEr5Iu4rSjLe1N3nBMo2ZVWxaYvSW0XPsqj/OEPGbYyZuWtP925KFBo3CRtGszzXsDeKGosTxG0J2XmGPcXXRM5v4yPu0zZcKetEgVCbPcY/5de4hblOk5AWmDvULHpHak2Hg5uD2wDbquqk22/NCiuf9/tt0PNT/iJOGcQ2bKAqtnQQb6N3r3ckpjn66q6UFei4iLejgg2G14IsjcrI9nPHsh/vIrpNVZe7X8QL0Jo1bhk+6rj8Z2kXRy0NWW0FEteBtsLBP/Q879oH6zB6xGkLGWM6MigtUT4W7Ld2YzaxVCBayE15Q+i9BESgrqILUWBpcL5OuVuzRjUdqKeDyi32vh4qoYamE7yRFENsNK0B4uUAIr6GctrFbZ+WMBcYXruGGald9yvIl6rfXUCjtkPu+3HggIAsIwRVN8CIQj8inskFN+/gDYUzsoFt3Qcepcaee5z/oDOgDtOJXci+025iTCA95v+5SNi99NoBrBpBoYRcvhG9F9vkyhVmuoU44wZojPDZIzuHIhHo/+vz4SWfMrSNH7WlCulRocn8JZWuFPuBJmCDj2g9Fk9/WmQugarTImQtDO7UDjCxV/12kx5N1jYpE9k+UeoTiJar+MbEDpmRTY0q+fy9plAaQ3Z0jQwbCXP3ym24YvQ3wRWMTQluzuhq3eayU8XPFLDdEGMBNeyjQ4Fln/dKDSv9OZxS5v3UznEEfmQn8fVoPYktgzertWrPgCR9NdIbBDRkdn03w9Y2msVlXrp9UOkVVCdMgIVaLPo5F0hy+npajwxvxv/1YtJQwkXAXxz+3pEtFVhk6JCYKXGMNRYzRNnTCs9Wjb7cuykZ0yPL3VvlVK09vjvEKUH7NSlN3N7Obvkba6GIQTPz9Y0HiO7sHWZ0pbpRn9jdYZBhU2DJ4CZT37RpODY0a+GVe/1awmxVq4Ky91Ra/RCCsfiQWhettzPrNvSlCYnTl0caOivnSzd5xBVH5ClJg8oISnFiCoviUaDcUDlYa6lGNJfYd9joptMxEwDL1tgovy8C+m+jiXXP1WJLRR8T9eCso319yFPBGZbwsRxFOHzTRJW7CTBP2iVCdBj0xsGS4BZvEmeCWnsfgqkHoDwYTFtqp6qk6NU6T0rbtjXYptdy3nBTHWtizgx41wBg9x7QUI4KW4yqFJpQLTVVqaLR4Cl0eo2CCgsXwap4vznsfqFal+vSrarVGIp3i9ks1LekMIdOqmYHE4LluycHU2FyRMhcBNZKhvYYQtFyGaCAdN7Savp6O+P5zVRLQecXaJ4u1ik/GWmOUATGu3XB6DAhynBmZmifglE92r05HA/Ki8PQR44Gr7t2prv3BmefwcEAWLexdBN9zt0dHqQCXmgbAcIEo3nOgzQ8SpGnamTwTVZXi2LRsb+Zgu0LqagvluI3F/dWL80uBLwkNGMf49Z4TTgmbshzNPS1rp76btKHb4JEZjfADeRHXawBVYrEkrCgATQhZTkdpfhjeqoTZ7cdQBDCH7xuBrdicLtYAJwxIMfV2V0JL/mC3V7vkPAA8nCiwpn0TjMqjJBoh881KLL+8HLpuCyTgPCk9h7d2kwuBMMvrMmL3vhULDLa/papYlJ3cI9jdV9Mg05AtICKP7rBQzJyPUMLg9t+fICQz139I88YP4a97F0DKeD/VLW3MPos9pNewabQLLKFi2xXW2dYagVyfz8regVAM2pUXjF+eHP6JYVJIQvj50s4YPeJGqFLMlB0ew1DK6PRUC1bQFfHxEZ4bEE8DX1ZYp+zea6K3s0UcO3SZ0uhfoyDrVdSZ85fG5BwLAxQ==";
+  var TOTAL = 40, FREE_N = 10, MINUTES = 40, WA = "2347085102249";
+  var KEY = "jamb-chem-mock1", L = ["A","B","C","D"];
+  var state = {name:"", started:false, startTs:0, answers:{}, submitted:false, code:""};
+  var LOCKED = null, timer = null;
+  function $(id){ return document.getElementById(id); }
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); if(p && p.answers){ state = p; } } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function b64(s){ var bin = atob(s), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++){ a[i] = bin.charCodeAt(i); } return a; }
+  function allQ(){ return LOCKED ? FREE.concat(LOCKED) : FREE; }
+  function waLink(msg){ return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg); }
+
+  async function decryptData(code){
+    var enc = new TextEncoder();
+    var base = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(SALT), iterations:200000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(IV)}, key, b64(DATA));
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+
+  /* ---------- questions ---------- */
+  function weekLabel(t){ return t===19 ? "Mixed calculations (Week 19)" : "Week "+t; }
+  function answeredCount(){ var n=0, N=allQ().length; for(var i=0;i<N;i++){ if(typeof state.answers[i]==="number") n++; } return n; }
+  function updateProg(){ $("prog").textContent = "Answered "+answeredCount()+" of "+allQ().length; }
+
+  function paintOptions(i, box){
+    var q = allQ()[i], btns = box.querySelectorAll(".opt");
+    for(var k=0;k<btns.length;k++){
+      var b = btns[k]; b.className = "opt";
+      if(state.submitted){
+        b.disabled = true;
+        if(k===q.a){ b.className = "opt right"; }
+        else if(state.answers[i]===k){ b.className = "opt wrong"; }
+      } else if(state.answers[i]===k){ b.className = "opt sel"; }
+    }
+  }
+  function makeLock(){
+    var d = document.createElement("div"); d.className = "lock"; d.id = "lockbox";
+    d.innerHTML = '<h3>Questions 11 to 40 are locked</h3>'+
+      '<div class="pay"><b>Pay ₦1,000</b> into the <b>Paga</b> account <b>3214171777</b>, account name <b>AZEEZ Kabiru O.</b></div>'+
+      '<p>Send your receipt on <b>WhatsApp to 07085102249</b> and you will be given your access code.</p>'+
+      '<a class="btn" style="display:inline-block;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="'+waLink("Hello, I have paid N1,000 for JAMB Chemistry Mock 1. My receipt is attached.")+'">Send receipt on WhatsApp</a>'+
+      '<label for="codein" class="note2" style="display:block">Enter your access code</label>'+
+      '<input id="codein" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MOCK1-XXXX-XXXX">'+
+      '<div class="err" id="codeerr" role="alert"></div>'+
+      '<div class="row"><button class="btn" id="unlock">Unlock questions 11 to 40</button></div>';
+    return d;
+  }
+  function renderQuestions(){
+    var box = $("qs"); box.innerHTML = "";
+    var Q = allQ();
+    Q.forEach(function(item, i){
+      var d = document.createElement("div"); d.className = "q";
+      var w = document.createElement("p"); w.className = "wk"; w.textContent = weekLabel(item.t); 
+      var p = document.createElement("p"); p.className = "t"; p.textContent = (i+1)+". "+item.q;
+      d.appendChild(p);
+      item.o.forEach(function(text, k){
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = L[k]+". "+text;
+        b.addEventListener("click", function(){
+          if(state.submitted) return;
+          state.answers[i] = k; save(); paintOptions(i, d); updateProg();
+        });
+        d.appendChild(b);
+      });
+      if(state.submitted && item.e){ var e = document.createElement("p"); e.className = "why"; e.textContent = "Answer: "+L[item.a]+". "+item.e+" ("+weekLabel(item.t)+")"; d.appendChild(e); }
+      paintOptions(i, d);
+      box.appendChild(d);
+    });
+    if(!LOCKED){
+      var lk = makeLock(); box.appendChild(lk);
+      $("unlock").addEventListener("click", doUnlock);
+      $("codein").addEventListener("keydown", function(ev){ if(ev.key==="Enter"){ doUnlock(); } });
+    }
+    updateProg();
+    $("subnote").textContent = LOCKED ? "" : "You can submit now to see your result for the 10 free questions, or unlock the other 30 first.";
+  }
+
+  async function doUnlock(){
+    var inp = $("codein"), err = $("codeerr"), code = (inp.value || "").trim().toUpperCase();
+    err.textContent = "";
+    if(!code){ err.textContent = "Enter the access code you were sent."; return; }
+    if(!window.crypto || !window.crypto.subtle){ err.textContent = "This browser cannot unlock the questions. Please open this file in Google Chrome."; return; }
+    $("unlock").disabled = true; err.textContent = "Checking code...";
+    try{
+      var arr = await decryptData(code);
+      if(!arr || arr.length !== TOTAL-FREE_N){ throw new Error("bad"); }
+      LOCKED = arr; state.code = code; save();
+      renderQuestions();
+      if(state.submitted){ showResults(); }
+      var q11 = $("qs").querySelectorAll(".q")[FREE_N]; if(q11){ q11.scrollIntoView({behavior:"smooth", block:"start"}); }
+    }catch(e){
+      err.textContent = "That code did not work. Check the code exactly as it was sent to you.";
+      $("unlock").disabled = false;
+    }
+  }
+
+  /* ---------- timer ---------- */
+  function twoStep(btn, armedText, fn){
+    var orig = btn.textContent, armed = false, t = null;
+    btn.addEventListener("click", function(){
+      if(armed){ clearTimeout(t); armed = false; btn.textContent = orig; fn(); return; }
+      armed = true; btn.textContent = armedText;
+      t = setTimeout(function(){ armed = false; btn.textContent = orig; }, 6000);
+    });
+  }
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+  function remaining(){ return MINUTES*60 - Math.floor((Date.now()-state.startTs)/1000); }
+  function tick(){
+    var r = remaining();
+    if(r <= 0){ $("clock").textContent = "00:00"; stopTimer(); if(!state.submitted){ doSubmit(true); } return; }
+    $("clock").textContent = fmt(r);
+  }
+  function startTimer(){ stopTimer(); tick(); timer = setInterval(tick, 1000); }
+  function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+
+  /* ---------- results ---------- */
+  function showResults(){
+    var Q = allQ(), N = Q.length, score = 0, weeks = {}, wk = [];
+    Q.forEach(function(q, i){
+      var ok = state.answers[i] === q.a; if(ok) score++;
+      if(!weeks[q.t]){ weeks[q.t] = {c:0, n:0}; wk.push(q.t); }
+      weeks[q.t].n++; if(ok) weeks[q.t].c++;
+    });
+    wk.sort(function(a,b){ return a-b; });
+    var pc = Math.round(score/N*100), html = '<h2>Your result</h2>';
+    if(LOCKED){
+      html += '<div class="stats"><div class="stat"><b>'+score+'/40</b><span>Score</span></div><div class="stat"><b>'+pc+'%</b><span>Percentage</span></div><div class="stat"><b>'+Math.round(score*2.5)+'/100</b><span>UTME scale</span></div></div>';
+      var msg = pc>=80 ? "Excellent work. Keep practising under time." : pc>=60 ? "A fair result. Revise the weeks marked red below." : "Below 60%. Revise the weeks marked red and retake a section of past questions.";
+      html += '<p>'+msg+'</p>';
+    } else {
+      html += '<div class="stats"><div class="stat"><b>'+score+'/10</b><span>Free questions</span></div><div class="stat"><b>'+pc+'%</b><span>Percentage</span></div><div class="stat"><b>30</b><span>Questions locked</span></div></div>';
+      html += '<p>This is your result for the 10 free questions only. Unlock questions 11 to 40 (scroll up to the locked box) to complete the full mock. Your answers so far are saved.</p>';
+    }
+    html += '<h3>Performance by topic week</h3><div class="scroll"><table><tr><th>Week</th><th>Correct</th><th>Out of</th><th>%</th></tr>';
+    wk.forEach(function(t){ var w = weeks[t], p = Math.round(w.c/w.n*100); html += '<tr><td>'+weekLabel(t)+'</td><td>'+w.c+'</td><td>'+w.n+'</td><td'+(p<60?' class="weak"':'')+'>'+p+'%</td></tr>'; });
+    html += '</table></div><p class="note2">Weeks in red are below 60%: revise those lessons first.</p>';
+    var nm = state.name ? ("Candidate: "+state.name+". ") : "";
+    var wmsg = nm+"JAMB Chemistry Mock 1 result: "+score+" out of "+N+" ("+pc+"%)"+(LOCKED?", UTME scale "+Math.round(score*2.5)+"/100":", free section only")+".";
+    html += '<div class="row"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="'+waLink(wmsg)+'">Send my score on WhatsApp</a><button class="btn ghost" id="reset">Start over</button></div>';
+    var r = $("results"); r.innerHTML = html; r.classList.remove("hide");
+    twoStep($("reset"), "Tap again to clear and restart", resetAll);
+  }
+  function doSubmit(auto){
+    state.submitted = true; save(); stopTimer();
+    $("submit").disabled = true; $("bar").hidden = true;
+    renderQuestions(); showResults();
+    $("results").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function resetAll(){
+    var code = state.code, nm = state.name;
+    state = {name:nm, started:false, startTs:0, answers:{}, submitted:false, code:code}; save();
+    $("results").classList.add("hide"); $("exam").classList.add("hide"); $("intro").classList.remove("hide"); $("bar").hidden = true; $("submit").disabled = false;
+    window.scrollTo(0,0);
+  }
+  function begin(){
+    $("intro").classList.add("hide"); $("exam").classList.remove("hide"); $("bar").hidden = false;
+    renderQuestions(); startTimer();
+    window.scrollTo(0,0);
+  }
+
+  async function init(){
+    load();
+    $("wa-pay").href = waLink("Hello, I have paid N1,000 for JAMB Chemistry Mock 1. My receipt is attached.");
+    $("cname").value = state.name || "";
+    if(state.code && window.crypto && window.crypto.subtle){
+      try{ var arr = await decryptData(state.code); if(arr && arr.length === TOTAL-FREE_N){ LOCKED = arr; } }catch(e){ state.code = ""; save(); }
+    }
+    $("start").addEventListener("click", function(){
+      state.name = ($("cname").value || "").trim(); state.started = true; state.startTs = Date.now(); state.submitted = false; state.answers = {}; save(); begin();
+    });
+    (function(){
+      var btn = $("submit"), orig = btn.textContent, armed = false, t = null;
+      btn.addEventListener("click", function(){
+        if(armed){ clearTimeout(t); armed = false; btn.textContent = orig; doSubmit(true); return; }
+        var left = allQ().length - answeredCount(); armed = true;
+        btn.textContent = left>0 ? "Tap again to submit ("+left+" unanswered)" : "Tap again to confirm submit";
+        t = setTimeout(function(){ armed = false; btn.textContent = orig; }, 6000);
+      });
+    })();
+    if(state.started){
+      $("intro").classList.add("hide"); $("exam").classList.remove("hide");
+      renderQuestions();
+      if(state.submitted){ $("bar").hidden = true; $("submit").disabled = true; showResults(); }
+      else if(remaining() <= 0){ doSubmit(true); }
+      else { $("bar").hidden = false; startTimer(); }
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>

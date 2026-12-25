@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 6, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.8}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.8}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ctr{fill:#ffe3c2;stroke:var(--warm);stroke-width:2.4}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 6, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Stoichiometry I: Laws of Chemical Combination, the Mole and Chemical Formulae</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Laws of chemical combination</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Antoine Lavoisier (French)</td><td>1789</td><td>Law of conservation of mass; the "father of modern chemistry"</td></tr>
+      <tr><td>Joseph Proust (French)</td><td>1799</td><td>Law of definite (constant) proportions</td></tr>
+      <tr><td>Jeremias Richter (German)</td><td>1792</td><td>Law of reciprocal proportions</td></tr>
+      <tr><td>John Dalton (English)</td><td>1803</td><td>Law of multiple proportions, which supported his atomic theory</td></tr>
+      <tr><td>Joseph Louis Gay-Lussac (French)</td><td>1808</td><td>Law of combining volumes of gases</td></tr>
+      <tr><td>Amedeo Avogadro (Italian)</td><td>1811</td><td>Equal volumes of gases contain equal numbers of molecules; explained Gay-Lussac's law</td></tr>
+      <tr><td>Jöns Jacob Berzelius (Swedish)</td><td>1813</td><td>Introduced the modern letter symbols for elements and accurate atomic masses</td></tr>
+      <tr><td>Stanislao Cannizzaro (Italian)</td><td>1860</td><td>Revived Avogadro's ideas and set up a consistent table of atomic masses</td></tr>
+      <tr><td>Jean Perrin (French)</td><td>1909</td><td>Measured the number of particles in a mole and named it Avogadro's number</td></tr>
+    </table></div>
+
+    <h3>2. The laws</h3>
+    <div class="scroll"><table>
+      <tr><th>Law</th><th>Statement</th></tr>
+      <tr><td><b>Conservation of mass</b> (Lavoisier)</td><td>Matter can neither be created nor destroyed in a chemical reaction. The total mass of reactants equals the total mass of products.</td></tr>
+      <tr><td><b>Definite proportions</b> (Proust)</td><td>A pure compound always contains the same elements combined in the same proportion by mass, whatever its source or method of preparation.</td></tr>
+      <tr><td><b>Multiple proportions</b> (Dalton)</td><td>When two elements form more than one compound, the masses of one element that combine with a fixed mass of the other are in a simple whole-number ratio.</td></tr>
+      <tr><td><b>Reciprocal proportions</b> (Richter)</td><td>The masses of two elements that combine separately with a fixed mass of a third element are in the same ratio (or a simple multiple) as the masses at which they combine with each other.</td></tr>
+      <tr><td><b>Combining volumes</b> (Gay-Lussac)</td><td>When gases react, they combine in simple whole-number ratios by volume, and with their gaseous products, at the same temperature and pressure.</td></tr>
+    </table></div>
+
+    <div class="work">
+      <p><b>Worked example 1 (conservation of mass).</b> 10 g of calcium carbonate decomposes on heating into 5.6 g of calcium oxide and carbon(IV) oxide. Find the mass of carbon(IV) oxide.</p>
+      <p>Mass of CO₂ = 10 − 5.6 = <b>4.4 g</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2 (definite proportions).</b> Sample A: 4.0 g of copper(II) oxide gives 3.2 g of copper. Sample B: 8.0 g gives 6.4 g of copper. Do the samples obey the law?</p>
+      <p>Cu in A = 3.2 ÷ 4.0 = 0.8. Cu in B = 6.4 ÷ 8.0 = 0.8. The proportions are equal, so <b>yes</b>, they obey the law of definite proportions.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3 (multiple proportions).</b> In carbon(II) oxide, 12 g of carbon combines with 16 g of oxygen. In carbon(IV) oxide, 12 g of carbon combines with 32 g of oxygen. Show that the law of multiple proportions is obeyed.</p>
+      <p>Ratio of oxygen masses = 16 : 32 = <b>1 : 2</b>, a simple whole-number ratio.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4 (reciprocal proportions).</b> In CO₂, 3 g of carbon combines with 8 g of oxygen. In H₂O, 1 g of hydrogen combines with 8 g of oxygen. Predict the ratio C : H in methane (CH₄).</p>
+      <p>With the same 8 g of oxygen, C : H = 3 : 1. In methane, 3 g of carbon combines with <b>1 g of hydrogen</b>, which is the observed ratio.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 330 130" role="img" aria-label="Combining volumes: 2 volumes of hydrogen react with 1 volume of oxygen to give 2 volumes of steam">
+        <text class="bd" x="165" y="22" text-anchor="middle">Volume ratio 2 : 1 : 2</text>
+        <rect x="20" y="40" width="40" height="60" fill="#cfe3ff" stroke="#14292b" stroke-width="1.5"/>
+        <text class="lbl" x="40" y="116" text-anchor="middle">2 vol H₂</text>
+        <text class="bd" x="78" y="76" text-anchor="middle">+</text>
+        <rect x="96" y="70" width="40" height="30" fill="#ffd9d4" stroke="#14292b" stroke-width="1.5"/>
+        <text class="lbl" x="116" y="116" text-anchor="middle">1 vol O₂</text>
+        <path class="ln" d="M152 76 L186 76"/><path class="ln" d="M178 70 L187 76 L178 82"/>
+        <rect x="200" y="40" width="40" height="60" fill="#d6f1dc" stroke="#14292b" stroke-width="1.5"/>
+        <text class="lbl" x="220" y="116" text-anchor="middle">2 vol steam</text>
+        <text class="sm" x="290" y="64" text-anchor="middle">2H₂ + O₂</text><text class="sm" x="290" y="78" text-anchor="middle">→ 2H₂O</text>
+      </svg>
+      <figcaption>Gay-Lussac's law of combining volumes (same temperature and pressure)</figcaption>
+    </figure>
+    <div class="work">
+      <p><b>Worked example 5 (combining volumes).</b> 20 cm³ of hydrogen reacts completely with oxygen to form steam. What volumes of oxygen react and of steam form?</p>
+      <p>2H₂ + O₂ → 2H₂O, a 2 : 1 : 2 volume ratio. Oxygen = 20 ÷ 2 = <b>10 cm³</b>; steam = <b>20 cm³</b>.</p>
+    </div>
+
+    <h3 class="part">Part B: Relative masses and the mole</h3>
+
+    <h3>3. Relative atomic mass, molecular mass and formula mass</h3>
+    <ul>
+      <li><b>Relative atomic mass (Ar):</b> average mass of an atom of the element compared with 1/12 of the mass of a carbon-12 atom.</li>
+      <li><b>Relative molecular mass (Mr):</b> sum of the relative atomic masses of all atoms in a molecule. For ionic compounds the same sum is called the <b>relative formula mass</b>.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Element</th><th>Ar</th><th>Element</th><th>Ar</th><th>Element</th><th>Ar</th></tr>
+      <tr><td>H</td><td>1</td><td>Mg</td><td>24</td><td>Fe</td><td>56</td></tr>
+      <tr><td>C</td><td>12</td><td>Al</td><td>27</td><td>Cu</td><td>64</td></tr>
+      <tr><td>N</td><td>14</td><td>S</td><td>32</td><td>Zn</td><td>65</td></tr>
+      <tr><td>O</td><td>16</td><td>Cl</td><td>35.5</td><td>Ag</td><td>108</td></tr>
+      <tr><td>Na</td><td>23</td><td>K</td><td>39</td><td>Pb</td><td>207</td></tr>
+      <tr><td>Ca</td><td>40</td><td>Br</td><td>80</td><td>Ba</td><td>137</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 6.</b> Calculate the relative formula mass of calcium hydroxide, Ca(OH)₂, and aluminium sulphate, Al₂(SO₄)₃.</p>
+      <p>Ca(OH)₂ = 40 + 2(16 + 1) = <b>74</b></p>
+      <p>Al₂(SO₄)₃ = 2(27) + 3(32 + 4 × 16) = 54 + 3(96) = 54 + 288 = <b>342</b></p>
+    </div>
+
+    <h3>4. The mole</h3>
+    <p>The <b>mole</b> is the amount of substance that contains as many elementary particles (atoms, molecules or ions) as there are atoms in <b>12 g of carbon-12</b>. That number is the <b>Avogadro constant, L = 6.02 × 10²³ mol⁻¹</b>.</p>
+    <ul>
+      <li><b>Molar mass (M):</b> the mass of one mole of a substance, in g/mol. It is numerically equal to the relative atomic, molecular or formula mass.</li>
+      <li><b>Molar volume:</b> one mole of any gas occupies <b>22.4 dm³ at s.t.p.</b></li>
+    </ul>
+    <div class="eq">n = m ÷ M &nbsp;&nbsp;|&nbsp;&nbsp; n = N ÷ L &nbsp;&nbsp;|&nbsp;&nbsp; n = V ÷ 22.4 (gas at s.t.p.)</div>
+    <figure>
+      <svg viewBox="0 0 340 230" role="img" aria-label="Mole map: moles connected to mass by dividing by molar mass, to particles by dividing by Avogadro's number, to gas volume by dividing by 22.4 at s.t.p., and to solution by concentration times volume">
+        <defs><marker id="ah6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <circle class="ctr" cx="170" cy="115" r="32"/>
+        <text class="bd" x="170" y="113" text-anchor="middle">Moles</text><text class="lbl" x="170" y="128" text-anchor="middle">(n)</text>
+        <rect class="bx" x="125" y="8" width="90" height="30" rx="6"/><text class="bd" x="170" y="28" text-anchor="middle">Mass (g)</text>
+        <path class="ln" d="M170 40 L170 81" marker-start="url(#ah6)" marker-end="url(#ah6)"/>
+        <text class="sm" x="178" y="66">n = m ÷ M</text>
+        <rect class="bx" x="6" y="100" width="82" height="30" rx="6"/><text class="bd" x="47" y="120" text-anchor="middle">Particles</text>
+        <path class="ln" d="M90 115 L136 115" marker-start="url(#ah6)" marker-end="url(#ah6)"/>
+        <text class="sm" x="47" y="148" text-anchor="middle">n = N ÷ L</text><text class="sm" x="47" y="160" text-anchor="middle">L = 6.02 × 10²³</text>
+        <rect class="bx" x="252" y="100" width="82" height="30" rx="6"/><text class="bd" x="293" y="120" text-anchor="middle">Gas volume</text>
+        <path class="ln" d="M250 115 L204 115" marker-start="url(#ah6)" marker-end="url(#ah6)"/>
+        <text class="sm" x="293" y="148" text-anchor="middle">n = V ÷ 22.4</text><text class="sm" x="293" y="160" text-anchor="middle">(dm³ at s.t.p.)</text>
+        <rect class="bx" x="115" y="190" width="110" height="30" rx="6"/><text class="bd" x="170" y="210" text-anchor="middle">Solution</text>
+        <path class="ln" d="M170 188 L170 149" marker-start="url(#ah6)" marker-end="url(#ah6)"/>
+        <text class="sm" x="178" y="172">n = C × V</text>
+      </svg>
+      <figcaption>The mole map: moles link mass, particles, gas volume and solution</figcaption>
+    </figure>
+
+    <div class="work">
+      <p><b>Worked example 7.</b> How many moles are in 4.9 g of H₂SO₄? (H = 1, S = 32, O = 16)</p>
+      <p>M = 2 + 32 + 64 = 98 g/mol. n = 4.9 ÷ 98 = <b>0.05 mol</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8.</b> Find the mass of 0.25 mol of NaOH. (Na = 23, O = 16, H = 1)</p>
+      <p>M = 40 g/mol. m = n × M = 0.25 × 40 = <b>10 g</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9.</b> How many molecules and how many atoms are in 3.6 g of water? (H = 1, O = 16; L = 6.02 × 10²³)</p>
+      <p>n = 3.6 ÷ 18 = 0.2 mol. Molecules = 0.2 × 6.02 × 10²³ = <b>1.2 × 10²³</b>. Each molecule has 3 atoms, so atoms = <b>3.6 × 10²³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10.</b> What volume do 0.1 mol of carbon(IV) oxide and 8.8 g of carbon(IV) oxide occupy at s.t.p.? (C = 12, O = 16)</p>
+      <p>0.1 mol: V = 0.1 × 22.4 = <b>2.24 dm³</b>. 8.8 g: n = 8.8 ÷ 44 = 0.2 mol, so V = 0.2 × 22.4 = <b>4.48 dm³</b>.</p>
+    </div>
+
+    <h3 class="part">Part C: Percentage composition and formulae</h3>
+
+    <h3>5. Percentage composition</h3>
+    <div class="eq">% of element = (mass of the element in one mole ÷ molar mass of compound) × 100</div>
+    <div class="work">
+      <p><b>Worked example 11.</b> Find the percentage of nitrogen in ammonium sulphate, (NH₄)₂SO₄. (N = 14, H = 1, S = 32, O = 16)</p>
+      <p>M = 2(14 + 4) + 32 + 64 = 132. Nitrogen = 2 × 14 = 28. % N = (28 ÷ 132) × 100 = <b>21.2%</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 12.</b> Find the percentage of water of crystallisation in CuSO₄·5H₂O. (Cu = 64, S = 32, O = 16, H = 1)</p>
+      <p>M = 64 + 32 + 64 + 5(18) = 250. Water = 90. % water = (90 ÷ 250) × 100 = <b>36%</b></p>
+    </div>
+
+    <h3>6. Empirical and molecular formulae</h3>
+    <ul>
+      <li><b>Empirical formula:</b> the simplest whole-number ratio of atoms of each element in a compound.</li>
+      <li><b>Molecular formula:</b> the actual number of atoms of each element in one molecule. It is a whole-number multiple of the empirical formula: <b>molecular formula = (empirical formula)ₙ</b>, where n = Mr ÷ empirical formula mass.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 120" role="img" aria-label="Four steps to find an empirical formula: write percentages or masses, divide by atomic mass, divide by the smallest value, then write the whole-number ratio">
+        <defs><marker id="ah6b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <text class="bd" x="42" y="22" text-anchor="middle">1</text><text class="bd" x="128" y="22" text-anchor="middle">2</text><text class="bd" x="214" y="22" text-anchor="middle">3</text><text class="bd" x="300" y="22" text-anchor="middle">4</text>
+        <rect class="bx" x="6" y="30" width="72" height="56" rx="6"/><rect class="bx" x="92" y="30" width="72" height="56" rx="6"/><rect class="bx" x="178" y="30" width="72" height="56" rx="6"/><rect class="bxw" x="264" y="30" width="72" height="56" rx="6"/>
+        <text class="sm" x="42" y="56" text-anchor="middle">Write the</text><text class="sm" x="42" y="70" text-anchor="middle">% or masses</text>
+        <text class="sm" x="128" y="56" text-anchor="middle">Divide by</text><text class="sm" x="128" y="70" text-anchor="middle">atomic mass</text>
+        <text class="sm" x="214" y="56" text-anchor="middle">Divide by the</text><text class="sm" x="214" y="70" text-anchor="middle">smallest value</text>
+        <text class="sm" x="300" y="56" text-anchor="middle">Whole-number</text><text class="sm" x="300" y="70" text-anchor="middle">ratio = formula</text>
+        <path class="ln" d="M80 58 L90 58" marker-end="url(#ah6b)"/><path class="ln" d="M166 58 L176 58" marker-end="url(#ah6b)"/><path class="ln" d="M252 58 L262 58" marker-end="url(#ah6b)"/>
+        <text class="sm" x="170" y="108" text-anchor="middle">If a ratio ends in .5, multiply every number by 2 (.33 or .67: by 3)</text>
+      </svg>
+      <figcaption>Steps for finding an empirical formula</figcaption>
+    </figure>
+
+    <div class="work">
+      <p><b>Worked example 13.</b> A compound contains 40% carbon, 6.7% hydrogen and 53.3% oxygen. Its relative molecular mass is 180. Find the empirical and molecular formulae. (C = 12, H = 1, O = 16)</p>
+      <p>Divide by atomic mass: C = 40 ÷ 12 = 3.33; H = 6.7 ÷ 1 = 6.7; O = 53.3 ÷ 16 = 3.33.</p>
+      <p>Divide by the smallest (3.33): C = 1; H = 2; O = 1. Empirical formula = <b>CH₂O</b> (mass 30).</p>
+      <p>n = 180 ÷ 30 = 6, so molecular formula = <b>C₆H₁₂O₆</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 14.</b> A hydrocarbon contains 85.7% carbon and 14.3% hydrogen. Its relative molecular mass is 42. Find its molecular formula.</p>
+      <p>C = 85.7 ÷ 12 = 7.14; H = 14.3 ÷ 1 = 14.3. Dividing by 7.14 gives C : H = 1 : 2, so the empirical formula is <b>CH₂</b> (mass 14).</p>
+      <p>n = 42 ÷ 14 = 3, so molecular formula = <b>C₃H₆</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 15.</b> 1.12 g of iron combines with 0.48 g of oxygen. Find the empirical formula of the oxide. (Fe = 56, O = 16)</p>
+      <p>Fe = 1.12 ÷ 56 = 0.02; O = 0.48 ÷ 16 = 0.03. Ratio Fe : O = 2 : 3, so the formula is <b>Fe₂O₃</b>.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Always write the molar mass first and keep units (g/mol). In empirical formula questions, do not round 1.5 to 2; multiply every value by 2 instead. Gas volumes can be compared directly (Gay-Lussac) but masses must go through moles.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Learners calculate the molar mass and the number of moles in 10 g of each of: NaCl, CaCO₃, H₂O and NH₃. They then state which sample contains the most molecules.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>State the laws of conservation of mass, definite proportions and multiple proportions, and the scientist for each.</li>
+      <li>Find the number of moles in 20 g of CaCO₃, and the number of oxygen atoms in 0.5 mol of CO₂.</li>
+      <li>Calculate the percentage of iron in Fe₂O₃ and of water in Na₂CO₃·10H₂O. (Na = 23, C = 12, O = 16, H = 1)</li>
+      <li>A compound contains 52.2% carbon, 13.0% hydrogen and 34.8% oxygen. Find its empirical formula.</li>
+      <li>A compound with empirical formula CH has relative molecular mass 78. Find its molecular formula.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: using the wrong molar mass (forgetting subscripts or brackets), dividing instead of multiplying between moles and mass, rounding ratios like 1.5 to 2, and mixing up empirical and molecular formulae.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The law of conservation of mass was stated by:", o:["Dalton","Lavoisier","Proust","Gay-Lussac"], a:1, e:"Antoine Lavoisier stated it in 1789."},
+      {q:"One mole of any substance contains:", o:["6.02 × 10²³ particles","22.4 dm³ of the substance","1 g of the substance","12 g of the substance"], a:0, e:"A mole contains the Avogadro number of particles."},
+      {q:"What is the molar mass of water, H₂O? (H = 1, O = 16)", o:["16 g/mol","17 g/mol","18 g/mol","20 g/mol"], a:2, e:"2(1) + 16 = 18 g/mol."},
+      {q:"The statement that a pure compound always contains the same elements in the same proportion by mass is the law of:", o:["Conservation of mass","Constant composition (definite proportions)","Multiple proportions","Reciprocal proportions"], a:1, e:"This is Proust's law of definite proportions."},
+      {q:"Gay-Lussac's law of combining volumes deals with:", o:["Masses of solids","Pressure of gases only","Number of atoms in a molecule","Volumes of reacting gases"], a:3, e:"Gases react in simple whole-number volume ratios."}
+    ],
+    post: [
+      {q:"10 g of calcium carbonate decomposes on heating to give 5.6 g of calcium oxide and carbon(IV) oxide. The mass of carbon(IV) oxide liberated is:", o:["4.4 g","5.6 g","10.0 g","15.6 g"], a:0, e:"Conservation of mass: 10 − 5.6 = 4.4 g."},
+      {q:"Carbon forms two oxides, CO and CO₂. The masses of oxygen that combine with a fixed mass of carbon are in the ratio 1 : 2. This illustrates the law of:", o:["Conservation of mass","Definite proportions","Multiple proportions","Reciprocal proportions"], a:2, e:"A simple whole-number ratio between masses of one element combining with a fixed mass of the other is the law of multiple proportions (Dalton)."},
+      {q:"How many moles are in 4.9 g of H₂SO₄? (H = 1, S = 32, O = 16)", o:["0.50 mol","0.10 mol","0.01 mol","0.05 mol"], a:3, e:"M = 98 g/mol; n = 4.9 ÷ 98 = 0.05 mol."},
+      {q:"What is the mass of 0.25 mol of NaOH? (Na = 23, O = 16, H = 1)", o:["5 g","10 g","20 g","40 g"], a:1, e:"M = 40 g/mol; m = 0.25 × 40 = 10 g."},
+      {q:"How many atoms are in 0.5 mol of magnesium? (L = 6.02 × 10²³)", o:["3.01 × 10²³","6.02 × 10²³","1.5 × 10²³","1.2 × 10²⁴"], a:0, e:"0.5 × 6.02 × 10²³ = 3.01 × 10²³ atoms."},
+      {q:"How many molecules are in 3.6 g of water? (H = 1, O = 16; L = 6.02 × 10²³)", o:["6.0 × 10²³","3.6 × 10²³","1.2 × 10²³","1.2 × 10²²"], a:2, e:"3.6 ÷ 18 = 0.2 mol; 0.2 × 6.02 × 10²³ = 1.2 × 10²³ molecules."},
+      {q:"What is the percentage by mass of nitrogen in ammonium sulphate, (NH₄)₂SO₄? (N = 14, H = 1, S = 32, O = 16)", o:["10.6%","21.2%","28.0%","42.4%"], a:1, e:"M = 132; N = 28; (28 ÷ 132) × 100 = 21.2%."},
+      {q:"A compound contains 40% carbon, 6.7% hydrogen and 53.3% oxygen. Its empirical formula is: (C = 12, H = 1, O = 16)", o:["CHO","CH₄O","C₂H₂O","CH₂O"], a:3, e:"Mole ratio C : H : O = 3.33 : 6.7 : 3.33 = 1 : 2 : 1."},
+      {q:"A compound has the empirical formula CH₂O and a relative molecular mass of 180. Its molecular formula is: (C = 12, H = 1, O = 16)", o:["C₆H₁₂O₆","C₂H₄O₂","C₃H₆O₃","C₁₂H₂₂O₁₁"], a:0, e:"n = 180 ÷ 30 = 6, so (CH₂O)₆ = C₆H₁₂O₆."},
+      {q:"What is the percentage of water of crystallisation in CuSO₄·5H₂O? (Cu = 64, S = 32, O = 16, H = 1)", o:["50.0%","64.0%","36.0%","14.4%"], a:2, e:"M = 250; water = 5 × 18 = 90; (90 ÷ 250) × 100 = 36%."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w6d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

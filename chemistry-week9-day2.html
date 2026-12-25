@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 9, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ln1{stroke:var(--ink);stroke-width:1.2;fill:none}
+.ew{stroke:#b4532a;stroke-width:2.2;fill:none}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.liq{fill:#cfe3ff;stroke:none}
+.liqo{fill:#ffd9a8;stroke:none}
+.cat{fill:#ffe3c2;stroke:#b4532a;stroke-width:1.4}
+.ani{fill:#e3e9fb;stroke:#2447b8;stroke-width:1.4}
+.gry{fill:#6b7b7c;stroke:#14292b;stroke-width:1.5}
+.slv{fill:#cfd8dc;stroke:#14292b;stroke-width:1.5}
+.bat{fill:#fffaf6;stroke:var(--ink);stroke-width:2}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.wh{fill:#fff;font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 9, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Electrolysis and Faraday's Laws</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Electrolytes and the electrolytic cell</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Luigi Galvani (Italian)</td><td>1780s</td><td>Observed "animal electricity" when a frog's leg touched two metals</td></tr>
+      <tr><td>Alessandro Volta (Italian)</td><td>1800</td><td>Invented the voltaic pile, the first source of steady electric current</td></tr>
+      <tr><td>William Nicholson and Anthony Carlisle (English)</td><td>1800</td><td>Used the voltaic pile to split water into hydrogen and oxygen</td></tr>
+      <tr><td>Humphry Davy (English)</td><td>1807–1808</td><td>Isolated potassium, sodium, calcium, magnesium, barium and strontium by electrolysis of their molten compounds</td></tr>
+      <tr><td>Michael Faraday (English)</td><td>1833–1834</td><td>Laws of electrolysis; with William Whewell he named electrode, anode, cathode, electrolyte and ion</td></tr>
+      <tr><td>George Elkington (English)</td><td>1840</td><td>First commercial patents for electroplating</td></tr>
+      <tr><td>Svante Arrhenius (Swedish)</td><td>1884</td><td>Ionic theory: electrolytes split into ions in solution</td></tr>
+      <tr><td>Charles Hall (American) and Paul Héroult (French)</td><td>1886</td><td>Independently invented the electrolytic extraction of aluminium from alumina in molten cryolite</td></tr>
+      <tr><td>Hamilton Castner (American) and Karl Kellner (Austrian)</td><td>1892</td><td>Mercury-cathode cell for making sodium hydroxide and chlorine from brine</td></tr>
+      <tr><td>James Downs (American)</td><td>1924</td><td>Downs cell for making sodium from molten sodium chloride</td></tr>
+    </table></div>
+
+    <h3>2. Conductors, electrolytes and non-electrolytes</h3>
+    <div class="scroll"><table>
+      <tr><th></th><th>Metallic conduction</th><th>Electrolytic conduction</th></tr>
+      <tr><td>Carried by</td><td>Free (delocalised) electrons</td><td>Ions (cations and anions)</td></tr>
+      <tr><td>Substances</td><td>Metals and graphite</td><td>Molten ionic compounds and solutions of acids, bases and salts</td></tr>
+      <tr><td>Chemical change?</td><td>No</td><td>Yes: products form at the electrodes</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Electrolyte:</b> a substance that conducts electricity when molten or in solution and is decomposed by it. <b>Strong electrolytes</b> are fully ionised (HCl, H₂SO₄, NaOH, NaCl, KNO₃). <b>Weak electrolytes</b> are only slightly ionised (CH₃COOH, NH₃ solution, H₂CO₃).</li>
+      <li><b>Non-electrolyte:</b> does not conduct and has no ions: sugar and glucose solutions, ethanol, urea, paraffin, tetrachloromethane, and pure water (which conducts extremely poorly).</li>
+      <li>Solid ionic compounds do not conduct because their ions cannot move. Melting or dissolving frees the ions.</li>
+    </ul>
+
+    <h3>3. Terms and the electrolytic cell</h3>
+    <ul>
+      <li><b>Electrolysis:</b> the decomposition of an electrolyte by the passage of an electric current.</li>
+      <li><b>Electrode:</b> a conductor through which current enters or leaves the electrolyte. <b>Inert electrodes</b> (platinum, graphite) do not react. <b>Active electrodes</b> (copper, silver, nickel) can take part in the reaction.</li>
+      <li><b>Anode:</b> the positive electrode (connected to the positive terminal). Anions go to it and are <b>oxidised</b> (lose electrons).</li>
+      <li><b>Cathode:</b> the negative electrode. Cations go to it and are <b>reduced</b> (gain electrons).</li>
+    </ul>
+    <div class="tip"><b>Memory aid:</b> <b>AN OX, RED CAT</b>: oxidation at the anode; reduction at the cathode. Also: cations are positive and go to the cathode; anions go to the anode.</div>
+    <figure>
+      <svg viewBox="0 0 340 232" role="img" aria-label="Electrolytic cell: a battery connected to a cathode and an anode in an electrolyte; cations move to the cathode and anions to the anode, electrons flow along the wires">
+        <defs><marker id="ah91" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker><marker id="ah92" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bat" x="135" y="8" width="70" height="28" rx="4"/><text class="lbl" x="152" y="27" text-anchor="middle" font-weight="700">−</text><text class="lbl" x="170" y="27" text-anchor="middle">Battery</text>
+        <text class="lbl" x="192" y="27" text-anchor="middle" font-weight="700">+</text>
+        <path class="ln" d="M135 22 L108 22 L108 62"/><path class="ln" d="M205 22 L232 22 L232 62"/>
+        <path class="ew" d="M126 22 L112 22" marker-end="url(#ah91)"/><text class="xs" x="118" y="14" text-anchor="middle">e⁻</text>
+        <path class="ew" d="M232 52 L232 38" marker-end="url(#ah91)"/><text class="xs" x="246" y="48">e⁻</text>
+        <path class="gl" d="M55 92 L55 205 Q55 214 64 214 L276 214 Q285 214 285 205 L285 92"/>
+        <rect class="liq" x="56" y="112" width="228" height="101"/>
+        <rect class="gry" x="101" y="62" width="14" height="124"/><rect class="gry" x="225" y="62" width="14" height="124"/>
+        <text class="xb" x="108" y="206" text-anchor="middle">Cathode (−)</text><text class="xb" x="232" y="206" text-anchor="middle">Anode (+)</text>
+        <circle class="cat" cx="142" cy="140" r="8"/><text class="xs" x="142" y="143" text-anchor="middle">+</text><circle class="cat" cx="150" cy="168" r="8"/><text class="xs" x="150" y="171" text-anchor="middle">+</text>
+        <path class="ln1" d="M134 140 L122 140" marker-end="url(#ah92)"/><path class="ln1" d="M142 168 L122 168" marker-end="url(#ah92)"/>
+        <circle class="ani" cx="198" cy="140" r="8"/><text class="xs" x="198" y="143" text-anchor="middle">−</text><circle class="ani" cx="190" cy="168" r="8"/><text class="xs" x="190" y="171" text-anchor="middle">−</text>
+        <path class="ln1" d="M206 140 L220 140" marker-end="url(#ah92)"/><path class="ln1" d="M198 168 L220 168" marker-end="url(#ah92)"/>
+        <text class="xs" x="170" y="132" text-anchor="middle">electrolyte</text>
+        <text class="xs" x="72" y="82" text-anchor="middle">reduction:</text><text class="xs" x="72" y="92" text-anchor="middle">cations gain e⁻</text>
+        <text class="xs" x="268" y="82" text-anchor="middle">oxidation:</text><text class="xs" x="268" y="92" text-anchor="middle">anions lose e⁻</text>
+      </svg>
+      <figcaption>An electrolytic cell: cations go to the cathode, anions to the anode</figcaption>
+    </figure>
+
+    <h3 class="part">Part B: Which ion is discharged?</h3>
+
+    <h3>4. Factors affecting preferential discharge</h3>
+    <p>In an aqueous solution there are ions from the solute and ions from water (H⁺ and OH⁻). Only one cation and one anion are normally discharged. Three factors decide which:</p>
+    <ol>
+      <li><b>Position of the ion in the electrochemical (discharge) series.</b> An ion lower in the series is discharged more easily.</li>
+      <li><b>Concentration of the ion.</b> A much higher concentration can make an ion higher in the series discharge instead (e.g. Cl⁻ from concentrated brine instead of OH⁻).</li>
+      <li><b>Nature of the electrode.</b> An active electrode (Cu, Ag) can dissolve in place of an anion being discharged.</li>
+    </ol>
+    <div class="scroll"><table>
+      <tr><th>Ions</th><th>Order of ease of discharge (hardest to easiest)</th></tr>
+      <tr><td><b>Cations</b></td><td>K⁺ &lt; Na⁺ &lt; Ca²⁺ &lt; Mg²⁺ &lt; Al³⁺ &lt; Zn²⁺ &lt; Fe²⁺ &lt; Sn²⁺ &lt; Pb²⁺ &lt; <b>H⁺</b> &lt; Cu²⁺ &lt; Hg²⁺ &lt; Ag⁺</td></tr>
+      <tr><td><b>Anions</b></td><td>SO₄²⁻ &lt; NO₃⁻ &lt; <b>OH⁻</b> &lt; Cl⁻ &lt; Br⁻ &lt; I⁻</td></tr>
+    </table></div>
+    <ul>
+      <li>In <b>aqueous</b> solutions, Na⁺, K⁺, Ca²⁺, Mg²⁺ and Al³⁺ are <b>never</b> discharged at an inert cathode: H⁺ from water is discharged instead (giving H₂). Cu²⁺ and Ag⁺ are discharged in preference to H⁺.</li>
+      <li>At the anode, SO₄²⁻ and NO₃⁻ are <b>not</b> discharged: OH⁻ is, giving O₂. In <b>dilute</b> chloride solutions OH⁻ is discharged (O₂); in <b>concentrated</b> chloride solutions Cl⁻ is discharged (Cl₂). Br⁻ and I⁻ are discharged readily.</li>
+      <li>In <b>molten</b> electrolytes there is no water, so the metal ion and the non-metal ion are discharged, whichever they are.</li>
+    </ul>
+
+    <h3>5. Electrolysis of common electrolytes</h3>
+    <div class="scroll"><table>
+      <tr><th>Electrolyte and electrodes</th><th>Cathode</th><th>Anode</th><th>Remarks</th></tr>
+      <tr><td>Molten NaCl (inert)</td><td>Na</td><td>Cl₂</td><td>Industrial source of sodium</td></tr>
+      <tr><td>Molten PbBr₂ (inert)</td><td>Grey lead bead</td><td>Br₂ (brown fumes)</td><td>Laboratory demonstration</td></tr>
+      <tr><td>Dilute H₂SO₄ (Pt)</td><td>H₂</td><td>O₂</td><td>Water is decomposed; volume ratio H₂ : O₂ = 2 : 1</td></tr>
+      <tr><td>Dilute NaOH, Na₂SO₄ or KNO₃ (Pt)</td><td>H₂</td><td>O₂</td><td>Water is decomposed; the salt ions stay in solution</td></tr>
+      <tr><td>Concentrated NaCl, brine (graphite)</td><td>H₂</td><td>Cl₂</td><td>NaOH remains in solution</td></tr>
+      <tr><td>Dilute NaCl (graphite)</td><td>H₂</td><td>O₂</td><td>OH⁻ preferred at low concentration</td></tr>
+      <tr><td>CuSO₄(aq) (graphite or Pt)</td><td>Pink-brown copper</td><td>O₂</td><td>Blue colour fades; solution becomes acidic (H₂SO₄ forms)</td></tr>
+      <tr><td>CuSO₄(aq) (copper electrodes)</td><td>Copper deposited</td><td>Copper dissolves</td><td>Concentration of Cu²⁺ stays constant; used for refining and plating</td></tr>
+      <tr><td>AgNO₃(aq) (Pt)</td><td>Silver</td><td>O₂</td><td>Solution becomes acidic (HNO₃)</td></tr>
+      <tr><td>AgNO₃(aq) (silver electrodes)</td><td>Silver deposited</td><td>Silver dissolves</td><td>Silver plating</td></tr>
+    </table></div>
+    <p><b>Half-equations:</b></p>
+    <div class="scroll"><table>
+      <tr><th>At the cathode (reduction)</th><th>At the anode (oxidation)</th></tr>
+      <tr><td>Na⁺ + e⁻ → Na<br>Pb²⁺ + 2e⁻ → Pb<br>Al³⁺ + 3e⁻ → Al</td><td>2Cl⁻ → Cl₂ + 2e⁻<br>2Br⁻ → Br₂ + 2e⁻<br>2O²⁻ → O₂ + 4e⁻</td></tr>
+      <tr><td>2H⁺ + 2e⁻ → H₂<br>Cu²⁺ + 2e⁻ → Cu<br>Ag⁺ + e⁻ → Ag</td><td>4OH⁻ → 2H₂O + O₂ + 4e⁻<br>Cu → Cu²⁺ + 2e⁻ (copper anode)<br>Ag → Ag⁺ + e⁻ (silver anode)</td></tr>
+    </table></div>
+
+    <figure>
+      <svg viewBox="0 0 320 262" role="img" aria-label="Hofmann voltameter: dilute sulphuric acid electrolysed between platinum electrodes; hydrogen collects at the cathode in twice the volume of oxygen at the anode">
+        <rect x="140" y="18" width="40" height="14" rx="2" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/>
+        <rect class="gl" x="148" y="30" width="24" height="168"/><rect class="liq" x="149" y="31" width="22" height="166"/>
+        <rect class="gl" x="58" y="50" width="38" height="148"/><rect class="gl" x="224" y="50" width="38" height="148"/>
+        <rect class="liq" x="59" y="110" width="36" height="87"/><rect class="liq" x="225" y="80" width="36" height="117"/>
+        <rect class="gl" x="58" y="198" width="204" height="16"/><rect class="liq" x="59" y="199" width="202" height="14"/>
+        <rect x="70" y="150" width="9" height="46" fill="#14292b"/><rect x="241" y="150" width="9" height="46" fill="#14292b"/>
+        <rect x="54" y="42" width="46" height="8" rx="2" fill="#14292b"/><rect x="220" y="42" width="46" height="8" rx="2" fill="#14292b"/>
+        <g fill="#ffffff" stroke="#14292b" stroke-width="1"><circle cx="72" cy="140" r="3"/><circle cx="80" cy="128" r="2.6"/><circle cx="74" cy="118" r="2.4"/><circle cx="246" cy="140" r="3"/><circle cx="252" cy="126" r="2.6"/></g>
+        <path class="ln" d="M74 214 L74 236 L136 236"/><path class="ln" d="M246 214 L246 236 L184 236"/>
+        <rect class="bat" x="136" y="224" width="48" height="24" rx="4"/><text class="lbl" x="146" y="240" text-anchor="middle" font-weight="700">−</text><text class="lbl" x="174" y="240" text-anchor="middle" font-weight="700">+</text>
+        <text class="bd" x="77" y="40" text-anchor="middle">H₂</text><text class="bd" x="243" y="40" text-anchor="middle">O₂</text>
+        <text class="xb" x="77" y="82" text-anchor="middle">2 volumes</text><text class="xb" x="243" y="68" text-anchor="middle">1 volume</text>
+        <text class="xs" x="77" y="166" text-anchor="middle" fill="#fff">Cathode</text>
+        <text class="xs" x="30" y="176" text-anchor="middle">Pt cathode (−)</text><text class="xs" x="290" y="176" text-anchor="middle">Pt anode (+)</text>
+        <text class="xs" x="160" y="14" text-anchor="middle">dilute H₂SO₄ added here</text>
+      </svg>
+      <figcaption>Hofmann voltameter: electrolysis of acidified water gives hydrogen and oxygen in the ratio 2 : 1 by volume</figcaption>
+    </figure>
+
+    <div class="work">
+      <p><b>Worked example 1 (molten electrolyte).</b> State the products of electrolysing molten lead(II) bromide with graphite electrodes and write the half-equations.</p>
+      <p>No water is present, so Pb²⁺ goes to the cathode and Br⁻ to the anode. Cathode: <b>Pb²⁺ + 2e⁻ → Pb</b> (grey lead bead). Anode: <b>2Br⁻ → Br₂ + 2e⁻</b> (red-brown fumes).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2 (aqueous copper(II) tetraoxosulphate(VI), inert electrodes).</b> Predict the products and the change in the solution.</p>
+      <p>Ions: Cu²⁺, H⁺, SO₄²⁻, OH⁻. Cu²⁺ is lower than H⁺ in the series, so Cu²⁺ is discharged: <b>Cu²⁺ + 2e⁻ → Cu</b>. OH⁻ is preferred to SO₄²⁻: <b>4OH⁻ → 2H₂O + O₂ + 4e⁻</b>.</p>
+      <p>Copper leaves and H⁺ and SO₄²⁻ remain, so the <b>blue colour fades and the solution becomes acidic (H₂SO₄)</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3 (effect of concentration).</b> Compare the anode products from dilute NaCl and from concentrated NaCl using graphite electrodes.</p>
+      <p>Dilute NaCl: OH⁻ is preferred, giving <b>oxygen</b>. Concentrated NaCl (brine): the high Cl⁻ concentration makes <b>chlorine</b> discharge. At the cathode both give hydrogen (Na⁺ is not discharged), so brine gives H₂, Cl₂ and NaOH solution.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4 (effect of electrode).</b> What happens when CuSO₄(aq) is electrolysed using copper electrodes?</p>
+      <p>Cathode: Cu²⁺ + 2e⁻ → Cu (the cathode grows). Anode: the copper anode itself dissolves, <b>Cu → Cu²⁺ + 2e⁻</b>, instead of OH⁻ being discharged. The anode loses mass equal to the mass the cathode gains and the blue colour stays the same.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (water as the electrolyte).</b> Dilute potassium trioxonitrate(V) is electrolysed with platinum electrodes. Name the products.</p>
+      <p>K⁺ is never discharged in water, so <b>H₂</b> forms at the cathode. NO₃⁻ is not discharged, so <b>O₂</b> forms at the anode. Only water is used up (2H₂O → 2H₂ + O₂), so the solution gets more concentrated.</p>
+    </div>
+
+    <h3 class="part">Part C: Uses of electrolysis</h3>
+
+    <h3>6. Electroplating</h3>
+    <p><b>Electroplating</b> coats an object with a thin layer of metal to protect it from corrosion and to improve its appearance (silver-plated spoons, chromium-plated taps and car parts, tin-plated cans, gold jewellery).</p>
+    <ul>
+      <li>The <b>object to be plated is the cathode</b>.</li>
+      <li>The <b>plating metal is the anode</b>.</li>
+      <li>The electrolyte is a <b>solution of a salt of the plating metal</b> (e.g. silver nitrate or potassium dicyanoargentate(I) for silver).</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 320 218" role="img" aria-label="Silver plating a spoon: silver anode connected to the positive terminal, the spoon as cathode connected to the negative terminal, in silver nitrate solution">
+        <rect class="bat" x="130" y="6" width="60" height="26" rx="4"/><text class="lbl" x="146" y="24" text-anchor="middle" font-weight="700">+</text><text class="lbl" x="174" y="24" text-anchor="middle" font-weight="700">−</text>
+        <path class="ln" d="M130 19 L87 19 L87 58"/><path class="ln" d="M190 19 L230 19 L230 58"/>
+        <path class="gl" d="M48 88 L48 190 Q48 198 56 198 L264 198 Q272 198 272 190 L272 88"/>
+        <rect class="liq" x="49" y="104" width="222" height="93"/>
+        <rect class="slv" x="80" y="58" width="14" height="108"/>
+        <rect class="slv" x="226" y="58" width="8" height="74"/><ellipse class="slv" cx="230" cy="146" rx="15" ry="22"/>
+        <text class="xb" x="87" y="182" text-anchor="middle">Silver anode (+)</text>
+        <text class="xb" x="230" y="188" text-anchor="middle">Spoon: cathode (−)</text>
+        <text class="xs" x="160" y="118" text-anchor="middle">silver nitrate solution</text>
+        <text class="xs" x="160" y="212" text-anchor="middle">Anode: Ag → Ag⁺ + e⁻ · Cathode: Ag⁺ + e⁻ → Ag (coats the spoon)</text>
+      </svg>
+      <figcaption>Electroplating a spoon with silver</figcaption>
+    </figure>
+
+    <h3>7. Extraction of metals</h3>
+    <p>Reactive metals (K, Na, Ca, Mg, Al) are too reactive to be reduced by carbon, so they are extracted by electrolysis of their <b>molten</b> compounds.</p>
+    <div class="scroll"><table>
+      <tr><th>Metal</th><th>Process</th><th>Key points</th></tr>
+      <tr><td><b>Aluminium</b></td><td>Hall–Héroult process: electrolysis of pure alumina (Al₂O₃, from bauxite) in molten cryolite (Na₃AlF₆)</td><td>Cryolite lowers the melting point from about 2050°C to about 950°C and improves conductivity. Cathode: carbon-lined steel tank, Al³⁺ + 3e⁻ → Al (molten, tapped off). Anode: graphite rods, 2O²⁻ → O₂ + 4e⁻; the oxygen burns the anodes (C + O₂ → CO₂) so they must be replaced often. Needs huge amounts of electricity, so smelters are sited near cheap power.</td></tr>
+      <tr><td><b>Sodium</b></td><td>Downs cell: electrolysis of molten NaCl mixed with CaCl₂</td><td>CaCl₂ lowers the melting point from 801°C to about 600°C. Cathode: Na⁺ + e⁻ → Na. Anode: 2Cl⁻ → Cl₂ + 2e⁻ (a useful by-product).</td></tr>
+      <tr><td><b>Magnesium, calcium</b></td><td>Electrolysis of molten MgCl₂ or CaCl₂</td><td>Metal at the cathode, chlorine at the anode</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 330 230" role="img" aria-label="Hall-Héroult cell: graphite anodes dip into alumina dissolved in molten cryolite, with a carbon-lined steel tank as the cathode and molten aluminium collecting at the bottom">
+        <rect x="30" y="64" width="270" height="140" rx="4" fill="#cfd8dc" stroke="#14292b" stroke-width="3"/>
+        <rect class="gry" x="40" y="74" width="250" height="120"/>
+        <rect class="liqo" x="48" y="96" width="234" height="74"/>
+        <rect class="slv" x="48" y="170" width="234" height="16"/>
+        <rect class="gry" x="92" y="34" width="22" height="104"/><rect class="gry" x="154" y="34" width="22" height="104"/><rect class="gry" x="216" y="34" width="22" height="104"/>
+        <path class="ln" d="M103 34 L103 24 L227 24 L227 34"/><path class="ln" d="M165 24 L165 12"/>
+        <text class="bd" x="172" y="10">+</text>
+        <g fill="#ffffff" stroke="#14292b" stroke-width="1"><circle cx="124" cy="116" r="3"/><circle cx="188" cy="122" r="3"/><circle cx="248" cy="112" r="3"/><circle cx="126" cy="134" r="2.4"/></g>
+        <text class="xs" x="124" y="106" text-anchor="middle">CO₂</text>
+        <path class="ln" d="M60 204 L60 218 L120 218"/><text class="bd" x="128" y="222">−</text>
+        <text class="xb" x="165" y="136" text-anchor="middle">Alumina in molten cryolite</text><text class="xs" x="165" y="148" text-anchor="middle">about 950°C</text>
+        <text class="xb" x="165" y="182" text-anchor="middle">Molten aluminium (tapped off)</text>
+        <text class="xs" x="270" y="48" text-anchor="middle">Graphite anodes (+)</text>
+        <text class="xs" x="165" y="84" text-anchor="middle" fill="#fff">Carbon lining = cathode (−)</text>
+      </svg>
+      <figcaption>The Hall–Héroult cell for aluminium</figcaption>
+    </figure>
+
+    <h3>8. Other industrial uses</h3>
+    <ul>
+      <li><b>Chlor-alkali industry (brine electrolysis):</b> gives chlorine (anode), hydrogen (cathode) and sodium hydroxide solution. Cells used: the <b>mercury-cathode cell</b> (Castner–Kellner: Na⁺ discharges at the mercury cathode as sodium amalgam, which reacts with water to give NaOH and H₂; mercury pollution is a problem), the diaphragm cell and the membrane cell (cleaner, now preferred).
+        <br>Uses: Cl₂ for bleach, water treatment and PVC; NaOH for soap, paper and textiles; H₂ for margarine and ammonia.</li>
+      <li><b>Refining copper:</b> impure copper is the anode, a thin sheet of pure copper is the cathode, and the electrolyte is acidified CuSO₄. Pure copper builds up on the cathode. Less reactive impurities (Ag, Au, Pt) fall to the bottom as <b>anode mud</b>; more reactive impurities (Zn, Fe) stay dissolved.</li>
+      <li><b>Anodising aluminium:</b> the aluminium object is made the anode in dilute H₂SO₄. A thicker, harder oxide layer forms that resists corrosion and can be dyed.</li>
+      <li><b>Hydrogen and oxygen:</b> from the electrolysis of water.</li>
+      <li><b>Fluorine:</b> from electrolysis of molten KHF₂ (potassium hydrogendifluoride).</li>
+    </ul>
+
+    <h3 class="part">Part D: Faraday's laws of electrolysis</h3>
+
+    <h3>9. The laws</h3>
+    <ul>
+      <li><b>First law:</b> the mass of a substance liberated at an electrode during electrolysis is directly proportional to the <b>quantity of electricity</b> that passes.</li>
+      <li><b>Second law:</b> when the same quantity of electricity passes through different electrolytes, the masses of substances liberated are proportional to their <b>equivalent masses</b> (relative atomic mass ÷ charge on the ion).</li>
+    </ul>
+    <div class="eq">Q = I × t &nbsp;&nbsp; (Q in coulombs, I in amperes, t in seconds)</div>
+    <div class="eq">1 faraday (F) = the charge of 1 mole of electrons = 96,500 C/mol</div>
+    <p>The faraday is the electron charge multiplied by Avogadro's number: 1.6 × 10⁻¹⁹ C × 6.02 × 10²³ ≈ 96,500 C.</p>
+    <div class="guide">
+      <h3>Simple steps for Faraday calculations</h3>
+      <ol>
+        <li>Find the charge: <b>Q = I × t</b> (change minutes to seconds).</li>
+        <li>Find the moles of electrons: <b>n(e⁻) = Q ÷ 96,500</b>.</li>
+        <li>Write the half-equation. It tells how many electrons are needed per atom or molecule (the charge on the ion).</li>
+        <li>Moles of substance = n(e⁻) ÷ electrons needed. Then multiply by M (mass) or by 22.4 dm³ (gas volume at s.t.p.).</li>
+      </ol>
+      <p>One formula: <b>mass = (I × t × M) ÷ (96,500 × z)</b>, where z is the charge on the ion.</p>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>Half-equation</th><th>Electrons per mole</th><th>1 faraday (1 mol e⁻) liberates</th></tr>
+      <tr><td>Ag⁺ + e⁻ → Ag</td><td>1</td><td>108 g of silver</td></tr>
+      <tr><td>Na⁺ + e⁻ → Na</td><td>1</td><td>23 g of sodium</td></tr>
+      <tr><td>Cu²⁺ + 2e⁻ → Cu</td><td>2</td><td>32 g of copper (Cu = 64)</td></tr>
+      <tr><td>Al³⁺ + 3e⁻ → Al</td><td>3</td><td>9 g of aluminium</td></tr>
+      <tr><td>2H⁺ + 2e⁻ → H₂</td><td>2 per H₂</td><td>11.2 dm³ of hydrogen at s.t.p.</td></tr>
+      <tr><td>2Cl⁻ → Cl₂ + 2e⁻</td><td>2 per Cl₂</td><td>11.2 dm³ of chlorine at s.t.p.</td></tr>
+      <tr><td>4OH⁻ → 2H₂O + O₂ + 4e⁻</td><td>4 per O₂</td><td>5.6 dm³ of oxygen at s.t.p.</td></tr>
+    </table></div>
+
+    <h3>10. Worked examples</h3>
+    <div class="work">
+      <p><b>Worked example 6 (quantity of electricity).</b> A current of 0.50 A flows for 20 minutes. Find the charge that passes.</p>
+      <p>t = 20 × 60 = 1200 s. Q = I × t = 0.50 × 1200 = <b>600 C</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7 (mass deposited).</b> A current of 2.0 A flows for 30 minutes through CuSO₄ solution. Find the mass of copper deposited. (Cu = 64, F = 96,500 C/mol)</p>
+      <p>Q = 2.0 × 1800 = 3600 C. n(e⁻) = 3600 ÷ 96,500 = 0.0373 mol. Cu²⁺ + 2e⁻ → Cu, so n(Cu) = 0.0373 ÷ 2 = 0.01865 mol.</p>
+      <p>Mass = 0.01865 × 64 = <b>1.19 g</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8 (time needed).</b> How long will a current of 1.5 A take to deposit 5.4 g of silver from AgNO₃ solution? (Ag = 108)</p>
+      <p>n(Ag) = 5.4 ÷ 108 = 0.05 mol. Ag⁺ + e⁻ → Ag, so n(e⁻) = 0.05 mol. Q = 0.05 × 96,500 = 4825 C.</p>
+      <p>t = Q ÷ I = 4825 ÷ 1.5 = <b>3217 s</b> (about 53.6 minutes).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9 (volume of gas).</b> Find the volume of hydrogen at s.t.p. liberated when 5.0 A flows for 965 s through dilute H₂SO₄.</p>
+      <p>Q = 5.0 × 965 = 4825 C. n(e⁻) = 0.05 mol. 2H⁺ + 2e⁻ → H₂, so n(H₂) = 0.025 mol. Volume = 0.025 × 22.4 = <b>0.56 dm³</b> (560 cm³).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10 (number of faradays).</b> How many faradays and how many coulombs are needed to deposit 27 g of aluminium from molten Al₂O₃? (Al = 27)</p>
+      <p>27 g = 1 mol of Al. Al³⁺ + 3e⁻ → Al, so 3 mol of electrons: <b>3 faradays</b>. Charge = 3 × 96,500 = <b>289,500 C</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 11 (second law, cells in series).</b> The same current passes through AgNO₃ solution and CuSO₄ solution connected in series. If 3.24 g of silver is deposited, what mass of copper is deposited? (Ag = 108, Cu = 64)</p>
+      <p>n(Ag) = 3.24 ÷ 108 = 0.03 mol = 0.03 mol of electrons. n(Cu) = 0.03 ÷ 2 = 0.015 mol. Mass = 0.015 × 64 = <b>0.96 g</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 12 (time for a gas).</b> How long must a current of 2.0 A flow to liberate 112 cm³ of oxygen at s.t.p.?</p>
+      <p>n(O₂) = 0.112 ÷ 22.4 = 0.005 mol. 4OH⁻ → 2H₂O + O₂ + 4e⁻, so n(e⁻) = 4 × 0.005 = 0.02 mol. Q = 0.02 × 96,500 = 1930 C. t = 1930 ÷ 2.0 = <b>965 s</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 13 (charge on an ion).</b> A current of 3.0 A for 1930 s deposits 1.95 g of a metal of relative atomic mass 65. Find the charge on its ion.</p>
+      <p>Q = 3.0 × 1930 = 5790 C, so n(e⁻) = 5790 ÷ 96,500 = 0.06 mol. n(metal) = 1.95 ÷ 65 = 0.03 mol. Electrons per atom = 0.06 ÷ 0.03 = <b>2</b>, so the ion is M²⁺ (zinc).</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Cathode = reduction and negative; anode = oxidation and positive. In aqueous solutions Na⁺ and K⁺ are never discharged. Convert minutes to seconds before using Q = It. Always write the half-equation first: the number of electrons per atom or molecule decides the answer. For gases, use 22.4 dm³ per mole at s.t.p.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Electrolyse copper(II) tetraoxosulphate(VI) solution with graphite electrodes, then with copper electrodes. Learners record what happens at each electrode and to the blue colour, and write the half-equations. Weigh a copper cathode before and after to compare with Faraday's calculation.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>State the products at each electrode for: (a) molten NaCl, (b) dilute H₂SO₄ with Pt, (c) CuSO₄(aq) with Cu electrodes, (d) concentrated brine with graphite.</li>
+      <li>Describe how a metal key is plated with nickel. Name the anode, cathode and electrolyte.</li>
+      <li>Calculate the mass of copper deposited when 3.0 A flows for 40 minutes through CuSO₄. (Cu = 64)</li>
+      <li>Calculate the time for 2.0 A to liberate 2.24 dm³ of chlorine at s.t.p. from brine.</li>
+      <li>Explain why cryolite is used in the extraction of aluminium and why the graphite anodes must be replaced.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: reversing anode and cathode, forgetting to convert minutes to seconds, using the wrong number of electrons per ion, and discharging Na⁺ or K⁺ from an aqueous solution.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The electrode connected to the positive terminal of a battery during electrolysis is the:", o:["Cathode","Anode","Electrolyte","Salt bridge"], a:1, e:"The anode is the positive electrode, where oxidation occurs."},
+      {q:"Which of the following is a non-electrolyte?", o:["Dilute H₂SO₄","Molten NaCl","Sugar solution","Brine"], a:2, e:"Sugar dissolves as molecules, not ions, so the solution does not conduct."},
+      {q:"During electrolysis, cations move to the:", o:["Anode","Battery","Salt bridge","Cathode"], a:3, e:"Positive ions are attracted to the negative electrode, the cathode."},
+      {q:"The laws of electrolysis were formulated by:", o:["Michael Faraday","Alessandro Volta","Humphry Davy","Luigi Galvani"], a:0, e:"Faraday stated them in 1833–1834."},
+      {q:"The quantity of electricity is measured in:", o:["Volts","Amperes","Coulombs","Ohms"], a:2, e:"Q = I × t, measured in coulombs."}
+    ],
+    post: [
+      {q:"The electrolytic extraction of aluminium from alumina was developed independently by Charles Hall and:", o:["Humphry Davy","Hamilton Castner","Karl Kellner","Paul Héroult"], a:3, e:"Hall (USA) and Héroult (France) both invented the process in 1886."},
+      {q:"In the electrolysis of acidified water with platinum electrodes, the ratio of the volume of hydrogen to oxygen is:", o:["1 : 2","2 : 1","1 : 1","4 : 1"], a:1, e:"2H₂O → 2H₂ + O₂, so 2 volumes of H₂ to 1 volume of O₂."},
+      {q:"When copper(II) tetraoxosulphate(VI) solution is electrolysed using copper electrodes, the anode:", o:["Dissolves","Releases oxygen","Releases hydrogen","Gains a coating of sulphur"], a:0, e:"The copper anode dissolves: Cu → Cu²⁺ + 2e⁻."},
+      {q:"Electrolysis of concentrated sodium chloride solution (brine) with graphite electrodes gives which gas at the anode?", o:["Oxygen","Chlorine","Sodium","Hydrogen"], a:1, e:"The high concentration of Cl⁻ makes chlorine discharge in preference to OH⁻."},
+      {q:"Which ion is discharged at the cathode when aqueous sodium tetraoxosulphate(VI) is electrolysed with platinum electrodes?", o:["Na⁺","SO₄²⁻","OH⁻","H⁺"], a:3, e:"Na⁺ is never discharged in water; H⁺ is discharged to give hydrogen."},
+      {q:"Aluminium is extracted by the electrolysis of alumina dissolved in molten:", o:["Bauxite","Brine","Cryolite","Limestone"], a:2, e:"Cryolite lowers the melting point and improves conductivity."},
+      {q:"A current of 2.0 A flows for 30 minutes. The quantity of electricity that passes is:", o:["60 C","1800 C","3600 C","7200 C"], a:2, e:"Q = 2.0 × (30 × 60) = 3600 C."},
+      {q:"What mass of copper is deposited by 4825 coulombs of electricity? (Cu = 64, 1 F = 96500 C)", o:["0.80 g","1.60 g","3.20 g","6.40 g"], a:1, e:"n(e⁻) = 0.05 mol; Cu²⁺ + 2e⁻ → Cu gives 0.025 mol; 0.025 × 64 = 1.60 g."},
+      {q:"How many faradays of electricity are needed to deposit one mole of aluminium from Al³⁺?", o:["1","2","3","6"], a:2, e:"Al³⁺ + 3e⁻ → Al needs 3 mol of electrons, i.e. 3 faradays."},
+      {q:"In electroplating a metal spoon with silver, the spoon is made the:", o:["Electrolyte","Anode","Salt bridge","Cathode"], a:3, e:"The object to be plated is the cathode; silver metal is the anode."},
+      {q:"How long will a current of 0.50 A take to deposit 0.54 g of silver? (Ag = 108, 1 F = 96500 C)", o:["965 s","482 s","1930 s","3860 s"], a:0, e:"n(Ag) = 0.005 mol; Q = 0.005 × 96500 = 482.5 C; t = 482.5 ÷ 0.50 = 965 s."},
+      {q:"What volume of oxygen at s.t.p. is liberated by 19300 coulombs of electricity? (1 F = 96500 C)", o:["1.12 dm³","2.24 dm³","4.48 dm³","0.56 dm³"], a:0, e:"n(e⁻) = 0.2 mol; 4e⁻ per O₂ gives 0.05 mol; 0.05 × 22.4 = 1.12 dm³."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w9d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 10."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

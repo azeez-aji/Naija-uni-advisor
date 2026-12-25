@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 16, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #14292b;margin-right:5px;vertical-align:-1px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 16, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Alkanes and Isomerism</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Alessandro Volta (Italian)</td><td>1776</td><td>Collected and studied methane from marshes ("marsh gas")</td></tr>
+      <tr><td>Humphry Davy (English)</td><td>1815</td><td>Invented the miners' safety lamp to prevent explosions of methane (firedamp)</td></tr>
+      <tr><td>Jean-Baptiste Dumas (French)</td><td>1830s</td><td>Discovered substitution reactions: chlorine replacing hydrogen</td></tr>
+      <tr><td>Charles Gerhardt (French)</td><td>1843</td><td>Introduced the idea of a homologous series</td></tr>
+      <tr><td>August Hofmann (German)</td><td>1866</td><td>Proposed the systematic endings -ane, -ene and -yne for the hydrocarbons</td></tr>
+      <tr><td>Paul Sabatier and Jean-Baptiste Senderens (French)</td><td>1902</td><td>Made methane from CO and hydrogen over a nickel catalyst (Sabatier, Nobel Prize 1912)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: The alkane series</h3>
+    <p><b>Alkanes</b> are saturated hydrocarbons (only C–C and C–H single bonds). General formula <b>CₙH₂ₙ₊₂</b>. Each carbon is bonded to four atoms in a tetrahedral arrangement (109.5°). They are also called <b>paraffins</b> (Latin <i>parum affinis</i>, little affinity) because they are so unreactive.</p>
+    <div class="scroll"><table>
+      <tr><th>n</th><th>Name</th><th>Formula</th><th>Condensed structure</th><th>Boiling point (°C)</th><th>State at 25°C</th></tr>
+      <tr><td>1</td><td>Methane</td><td>CH₄</td><td>CH₄</td><td>−162</td><td>Gas</td></tr>
+      <tr><td>2</td><td>Ethane</td><td>C₂H₆</td><td>CH₃CH₃</td><td>−89</td><td>Gas</td></tr>
+      <tr><td>3</td><td>Propane</td><td>C₃H₈</td><td>CH₃CH₂CH₃</td><td>−42</td><td>Gas</td></tr>
+      <tr><td>4</td><td>Butane</td><td>C₄H₁₀</td><td>CH₃(CH₂)₂CH₃</td><td>−1</td><td>Gas</td></tr>
+      <tr><td>5</td><td>Pentane</td><td>C₅H₁₂</td><td>CH₃(CH₂)₃CH₃</td><td>36</td><td>Liquid</td></tr>
+      <tr><td>6</td><td>Hexane</td><td>C₆H₁₄</td><td>CH₃(CH₂)₄CH₃</td><td>69</td><td>Liquid</td></tr>
+      <tr><td>7</td><td>Heptane</td><td>C₇H₁₆</td><td>CH₃(CH₂)₅CH₃</td><td>98</td><td>Liquid</td></tr>
+      <tr><td>8</td><td>Octane</td><td>C₈H₁₈</td><td>CH₃(CH₂)₆CH₃</td><td>126</td><td>Liquid</td></tr>
+      <tr><td>9</td><td>Nonane</td><td>C₉H₂₀</td><td>CH₃(CH₂)₇CH₃</td><td>151</td><td>Liquid</td></tr>
+      <tr><td>10</td><td>Decane</td><td>C₁₀H₂₂</td><td>CH₃(CH₂)₈CH₃</td><td>174</td><td>Liquid</td></tr>
+    </table></div>
+    <h3>Physical properties</h3>
+    <figure>
+      <svg viewBox="0 0 330 206" role="img" aria-label="Bar chart of the boiling points of methane, ethane, propane, butane, pentane and hexane, rising with chain length, with the isomers of pentane shown for comparison">
+        <line x1="40" y1="160" x2="320" y2="160" stroke="#14292b" stroke-width="1.6"/><line x1="40" y1="160" x2="40" y2="20" stroke="#14292b" stroke-width="1.6"/>
+        <rect x="52" y="155.8" width="30" height="4.2" fill="#2447b8"/><rect x="92" y="117.9" width="30" height="42.1" fill="#2447b8"/><rect x="132" y="93.4" width="30" height="66.6" fill="#2447b8"/>
+        <rect x="172" y="71.8" width="30" height="88.2" fill="#2447b8"/><rect x="212" y="52.9" width="30" height="107.1" fill="#2447b8"/><rect x="252" y="35.7" width="30" height="124.3" fill="#2447b8"/>
+        <g class="xb" text-anchor="middle"><text x="67" y="174">CH₄</text><text x="107" y="174">C₂H₆</text><text x="147" y="174">C₃H₈</text><text x="187" y="174">C₄H₁₀</text><text x="227" y="174">C₅H₁₂</text><text x="267" y="174">C₆H₁₄</text></g>
+        <g class="xs" text-anchor="middle"><text x="67" y="150">−162</text><text x="107" y="112">−89</text><text x="147" y="88">−42</text><text x="187" y="66">−1</text><text x="227" y="47">36</text><text x="267" y="30">69</text></g>
+        <text class="sm" x="44" y="14">Boiling point (°C): bars measured from −170°C</text>
+        <text class="xs" x="170" y="190" text-anchor="middle">Branched isomers boil lower: pentane 36°C, 2-methylbutane 28°C, 2,2-dimethylpropane 9.5°C</text>
+        <text class="xs" x="170" y="201" text-anchor="middle">(a compact molecule has less surface contact, so weaker dispersion forces)</text>
+      </svg>
+      <figcaption>Boiling points of the alkanes</figcaption>
+    </figure>
+    <ul>
+      <li>They are <b>non-polar</b>, so only weak London (dispersion) forces act between molecules. They are <b>insoluble in water</b> but dissolve in non-polar organic solvents. They are <b>less dense than water</b> (oil floats on water).</li>
+      <li><b>Melting and boiling points rise</b> with the number of carbon atoms (stronger dispersion forces). C₁–C₄ are gases, C₅–C₁₇ liquids, and C₁₈ upwards waxy solids.</li>
+      <li><b>Branching lowers the boiling point</b> of isomers (see the figure).</li>
+    </ul>
+    <h3>Sources</h3>
+    <p>Natural gas (mostly methane, with ethane, propane and butane), petroleum (fractional distillation and cracking), biogas and marsh gas (from the decay of plant matter without air), and coal gas.</p>
+
+    <h3 class="part">Part C: Methane</h3>
+    <figure>
+      <svg viewBox="0 0 330 202" role="img" aria-label="Laboratory preparation of methane: sodium ethanoate and soda lime heated in a boiling tube, methane collected over water in a gas jar">
+        <g transform="rotate(8 70 90)"><rect x="20" y="78" width="104" height="26" rx="10" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><rect x="24" y="86" width="56" height="10" fill="#e8dcc8"/><rect x="120" y="82" width="10" height="18" fill="#14292b"/></g>
+        <polygon points="46,130 54,114 62,130" fill="#ff9800"/><rect x="44" y="130" width="20" height="30" fill="#6b7b7c"/>
+        <path d="M134 100 L190 108 L190 168 L240 168 L240 132" stroke="#14292b" stroke-width="2" fill="none"/>
+        <rect x="170" y="144" width="150" height="50" rx="4" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><rect x="171" y="156" width="148" height="37" fill="#b9d7ff"/>
+        <rect x="215" y="72" width="50" height="94" fill="#ffffff" stroke="#14292b" stroke-width="2"/><rect x="216" y="130" width="48" height="35" fill="#b9d7ff"/>
+        <text class="xb" x="4" y="60">Sodium ethanoate</text><text class="xb" x="4" y="71">+ soda lime (heated)</text>
+        <text class="xb" x="240" y="104" text-anchor="middle">Methane</text><text class="xs" x="240" y="198" text-anchor="middle">collected over water</text>
+      </svg>
+      <figcaption>Laboratory preparation of methane</figcaption>
+    </figure>
+    <ul>
+      <li><b>Preparation:</b> heat anhydrous sodium ethanoate with soda lime (NaOH + CaO): <b>CH₃COONa + NaOH → CH₄ + Na₂CO₃</b>. Or add water to aluminium carbide: Al₄C₃ + 12H₂O → 4Al(OH)₃ + 3CH₄. Collect over water (it is insoluble) or by downward delivery (lighter than air, M = 16).</li>
+      <li><b>Properties:</b> colourless, odourless, almost insoluble in water, less dense than air, and neutral. It burns with a pale-blue flame. Mixed with air (5–15% methane) it explodes (firedamp).</li>
+      <li><b>Uses:</b> fuel (natural gas, biogas), making hydrogen (CH₄ + H₂O → CO + 3H₂), carbon black (inks, tyres), methanol, ethyne and chloromethanes.</li>
+      <li><b>Environmental note:</b> methane is a greenhouse gas; it escapes from refuse dumps, swamps, cattle and gas flaring.</li>
+    </ul>
+
+    <h3 class="part">Part D: Reactions of alkanes</h3>
+    <ol>
+      <li><b>Combustion:</b> complete: CH₄ + 2O₂ → CO₂ + 2H₂O. General: CₙH₂ₙ₊₂ + (3n+1)/2 O₂ → nCO₂ + (n+1)H₂O. Propane: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Incomplete (limited oxygen): CH₄ + 1½O₂ → CO + 2H₂O, or soot, C. Highly exothermic, so alkanes are good fuels.</li>
+      <li><b>Substitution with halogens</b> (in ultraviolet light or sunlight), by a <b>free-radical chain mechanism</b>. With excess chlorine all four hydrogen atoms are replaced in turn:<br>CH₄ → CH₃Cl (chloromethane) → CH₂Cl₂ (dichloromethane) → CHCl₃ (trichloromethane, chloroform) → CCl₄ (tetrachloromethane). The other product is always HCl. Bromine reacts more slowly, and iodine hardly at all.</li>
+      <li><b>Cracking:</b> heating long-chain alkanes with a catalyst gives shorter alkanes and alkenes (Week 13).</li>
+      <li><b>Steam reforming:</b> CH₄ + H₂O → CO + 3H₂ (nickel catalyst, 800°C).</li>
+      <li><b>Isomerisation and reforming:</b> straight-chain alkanes are changed to branched ones (higher octane number) over a platinum catalyst.</li>
+      <li><b>No reaction</b> with acids, alkalis, oxidising agents (acidified KMnO₄) or bromine water (in the dark). So <b>alkanes do not decolourise bromine water or acidified permanganate</b>: this is the test that distinguishes them from alkenes.</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 340 168" role="img" aria-label="Free radical substitution of methane by chlorine in three stages: initiation, propagation and termination">
+        <rect class="bx" x="4" y="12" width="104" height="104" rx="6"/><text class="xb" x="56" y="28" text-anchor="middle">1. Initiation</text><text class="xs" x="56" y="44" text-anchor="middle">UV light splits Cl₂</text><text class="xs" x="56" y="56" text-anchor="middle">(homolytic fission):</text><text class="xb" x="56" y="76" text-anchor="middle">Cl–Cl → 2Cl•</text><text class="xs" x="56" y="96" text-anchor="middle">chlorine free</text><text class="xs" x="56" y="106" text-anchor="middle">radicals form</text>
+        <rect class="bxw" x="118" y="12" width="104" height="104" rx="6"/><text class="xb" x="170" y="28" text-anchor="middle">2. Propagation</text><text class="xb" x="170" y="48" text-anchor="middle">Cl• + CH₄</text><text class="xb" x="170" y="60" text-anchor="middle">→ HCl + •CH₃</text><text class="xb" x="170" y="78" text-anchor="middle">•CH₃ + Cl₂</text><text class="xb" x="170" y="90" text-anchor="middle">→ CH₃Cl + Cl•</text><text class="xs" x="170" y="106" text-anchor="middle">the chain repeats</text>
+        <rect class="bxg" x="232" y="12" width="104" height="104" rx="6"/><text class="xb" x="284" y="28" text-anchor="middle">3. Termination</text><text class="xb" x="284" y="48" text-anchor="middle">Cl• + Cl• → Cl₂</text><text class="xb" x="284" y="64" text-anchor="middle">•CH₃ + Cl• → CH₃Cl</text><text class="xb" x="284" y="80" text-anchor="middle">•CH₃ + •CH₃ → C₂H₆</text><text class="xs" x="284" y="100" text-anchor="middle">two radicals combine</text><text class="xs" x="284" y="110" text-anchor="middle">and the chain stops</text>
+        <text class="xs" x="170" y="136" text-anchor="middle">Overall: CH₄ + Cl₂ → CH₃Cl + HCl (UV light)</text><text class="xs" x="170" y="150" text-anchor="middle">A radical is an atom or group with an unpaired electron (shown by a dot)</text>
+      </svg>
+      <figcaption>Free-radical substitution of methane</figcaption>
+    </figure>
+    <h3>Uses of alkanes and their products</h3>
+    <ul>
+      <li><b>LPG</b> (propane and butane): cooking gas. <b>Petrol</b> (C₅–C₁₀), <b>kerosene</b>, <b>diesel</b>: fuels. <b>Lubricating oils and paraffin wax</b> (candles, polish). <b>Bitumen</b>: roads.</li>
+      <li><b>Hexane</b> and similar alkanes: solvents (extraction of vegetable oils). CHCl₃ was used as an anaesthetic; CCl₄ as a dry-cleaning solvent and in old fire extinguishers; <b>CFCs</b> (haloalkanes) damaged the ozone layer (Week 12).</li>
+    </ul>
+
+    <h3 class="part">Part E: Isomerism in alkanes</h3>
+    <p>Alkanes show <b>chain isomerism</b>. The number of isomers grows quickly: C₄H₁₀ has 2, C₅H₁₂ has 3, <b>C₆H₁₄ has 5</b>, C₇H₁₆ has 9, C₈H₁₈ has 18, C₉H₂₀ has 35 and C₁₀H₂₂ has 75.</p>
+    <div class="scroll"><table>
+      <tr><th>Formula</th><th>Isomers</th></tr>
+      <tr><td>C₄H₁₀</td><td>Butane CH₃CH₂CH₂CH₃; 2-methylpropane CH₃CH(CH₃)CH₃</td></tr>
+      <tr><td>C₅H₁₂</td><td>Pentane; 2-methylbutane CH₃CH(CH₃)CH₂CH₃; 2,2-dimethylpropane C(CH₃)₄</td></tr>
+      <tr><td>C₆H₁₄</td><td>Hexane; 2-methylpentane; 3-methylpentane; 2,2-dimethylbutane; 2,3-dimethylbutane</td></tr>
+    </table></div>
+    <p>To find isomers: start with the straight chain, then shorten the main chain by one carbon and place that carbon as a methyl branch on every different position, then shorten again. Check that the same compound is not counted twice (the same name means the same compound). <b>Cycloalkanes</b> (CₙH₂ₙ, e.g. cyclohexane) are isomers of the alkenes.</p>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> Find the formula and relative molecular mass of the alkane with 8 carbons, and the formula of the alkane with Mr = 86. (C = 12, H = 1)</p><p>C₈H₁₈: Mr = 96 + 18 = <b>114</b>. For Mr 86: 14n + 2 = 86, so n = 6: <b>C₆H₁₄</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> What volumes of oxygen and carbon(IV) oxide are involved when 10 dm³ of propane burns completely (same conditions)?</p><p>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. O₂ = 5 × 10 = <b>50 dm³</b>; CO₂ = 3 × 10 = <b>30 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> Find the masses of CO₂ and H₂O formed when 16 g of methane burns completely. (C = 12, H = 1, O = 16)</p><p>n(CH₄) = 1.0 mol. CO₂ = 1.0 × 44 = <b>44 g</b>; H₂O = 2.0 × 18 = <b>36 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> What volume of air, containing 20% oxygen by volume, is needed to burn 10 dm³ of methane?</p><p>CH₄ + 2O₂ → CO₂ + 2H₂O: O₂ = 20 dm³. Air = 20 × 100 ÷ 20 = <b>100 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> What mass of sodium ethanoate gives 2.24 dm³ of methane at s.t.p.? (Na = 23, C = 12, H = 1, O = 16)</p><p>CH₃COONa → CH₄ (1 : 1). n(CH₄) = 0.10 mol. M(CH₃COONa) = 82. Mass = <b>8.2 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> What mass of aluminium carbide gives 6.72 dm³ of methane at s.t.p.? (Al = 27, C = 12)</p><p>Al₄C₃ + 12H₂O → 4Al(OH)₃ + 3CH₄. n(CH₄) = 0.30 mol, so n(Al₄C₃) = 0.10 mol. M = 144. Mass = <b>14.4 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> What mass of chloromethane forms from 8.0 g of methane, and what is it if the yield is 60%? (C = 12, H = 1, Cl = 35.5)</p><p>n(CH₄) = 0.50 mol. M(CH₃Cl) = 50.5. Theoretical mass = <b>25.3 g</b>. At 60%: 25.25 × 0.60 = <b>15.2 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> Compare the percentage of carbon in CH₄, C₂H₆ and C₃H₈.</p><p>CH₄: 12 ÷ 16 = <b>75.0%</b>. C₂H₆: 24 ÷ 30 = <b>80.0%</b>. C₃H₈: 36 ÷ 44 = <b>81.8%</b>. It increases with chain length and approaches 85.7% (the CH₂ ratio).</p></div>
+    <div class="work"><p><b>Worked example 9.</b> An alkane gives 0.44 g of CO₂ and 0.27 g of H₂O on complete combustion. Find its empirical formula.</p><p>C = 0.44 × 12 ÷ 44 = 0.12 g = 0.010 mol; H = 0.27 × 2 ÷ 18 = 0.030 g = 0.030 mol. C : H = 1 : 3. Empirical formula <b>CH₃</b>, so the alkane is <b>C₂H₆</b> (ethane).</p></div>
+    <div class="work"><p><b>Worked example 10.</b> Find the relative density of methane and of propane compared with air (Mr about 29) and say what it means for safety. (C = 12, H = 1)</p><p>Methane: 16 ÷ 29 = <b>0.55</b> (rises). Propane: 44 ÷ 29 = <b>1.52</b> (sinks and collects at floor level). So an LPG leak settles low: ventilate low-level spaces and keep flames away.</p></div>
+    <div class="work"><p><b>Worked example 11.</b> 20 cm³ of a gaseous alkane needs 130 cm³ of oxygen for complete combustion. Find its formula.</p><p>O₂ per volume = 130 ÷ 20 = 6.5 = (3n + 1) ÷ 2, so 3n + 1 = 13 and n = 4. The formula is <b>C₄H₁₀</b> (butane).</p></div>
+    <div class="work"><p><b>Worked example 12.</b> Write the five isomers of C₆H₁₄ and name each.</p><p>CH₃CH₂CH₂CH₂CH₂CH₃ <b>hexane</b>; CH₃CH(CH₃)CH₂CH₂CH₃ <b>2-methylpentane</b>; CH₃CH₂CH(CH₃)CH₂CH₃ <b>3-methylpentane</b>; (CH₃)₃CCH₂CH₃ <b>2,2-dimethylbutane</b>; (CH₃)₂CHCH(CH₃)₂ <b>2,3-dimethylbutane</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Alkanes undergo substitution (not addition) and need UV light. They do not decolourise bromine water. Boiling points increase with chain length and fall with branching. The product pairs are always the substituted compound and HCl. Count O₂ using (3n + 1) ÷ 2 for CₙH₂ₙ₊₂.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Learners build models of butane and 2-methylpropane, then pentane and its two isomers, and rank them by boiling point with reasons. Then they write the equations for the stepwise chlorination of methane.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Write the formulae and names of the first eight alkanes.</li>
+      <li>Describe the laboratory preparation of methane with an equation and diagram.</li>
+      <li>Describe the mechanism of the chlorination of methane in three stages.</li>
+      <li>Name and write the structure of all isomers of C₅H₁₂.</li>
+      <li>A gaseous alkane of volume 10 cm³ gives 40 cm³ of CO₂. Find its formula and the volume of oxygen used.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: calling the chlorination an addition reaction, forgetting the UV light, saying branched isomers boil higher, and miscounting oxygen in combustion equations.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The general formula of the alkanes is:", o:["CₙH₂ₙ","CₙH₂ₙ₊₂","CₙH₂ₙ₋₂","CₙHₙ"], a:1, e:"Alkanes are saturated: CₙH₂ₙ₊₂."},
+      {q:"The main constituent of natural gas is:", o:["Ethane","Propane","Methane","Butane"], a:2, e:"Natural gas is mostly methane."},
+      {q:"Alkanes are described as saturated because they contain:", o:["Double bonds","Triple bonds","Rings only","Only single bonds"], a:3, e:"All the carbon–carbon bonds are single."},
+      {q:"The IUPAC name of C₂H₆ is:", o:["Ethane","Ethene","Methane","Propane"], a:0, e:"Two carbons and only single bonds: ethane."},
+      {q:"The products of complete combustion of an alkane are:", o:["CO and H₂O","CO₂ and H₂O","C and H₂","CO₂ only"], a:1, e:"CₙH₂ₙ₊₂ + O₂ → nCO₂ + (n+1)H₂O."}
+    ],
+    post: [
+      {q:"How many hydrogen atoms are in a molecule of the alkane with 7 carbon atoms?", o:["14","15","16","18"], a:2, e:"C₇H₁₆: 2(7) + 2 = 16."},
+      {q:"Methane is prepared in the laboratory by heating sodium ethanoate with:", o:["Dilute hydrochloric acid","Concentrated tetraoxosulphate(VI) acid","Zinc","Soda lime"], a:3, e:"CH₃COONa + NaOH → CH₄ + Na₂CO₃."},
+      {q:"The reaction of methane with chlorine in ultraviolet light is a(n):", o:["Addition reaction","Substitution reaction","Polymerisation","Hydrolysis"], a:1, e:"Hydrogen atoms are replaced by chlorine atoms."},
+      {q:"In the chlorination of methane, the step Cl• + CH₄ → HCl + •CH₃ is:", o:["Initiation","Termination","Propagation","Inhibition"], a:2, e:"A radical is used and a new radical formed, so the chain continues."},
+      {q:"Which of the following has the highest boiling point?", o:["2-methylbutane","Pentane","2,2-dimethylpropane","Propane"], a:1, e:"Straight-chain pentane has the largest surface contact; propane is smaller."},
+      {q:"The number of structural isomers of C₆H₁₄ is:", o:["3","4","5","6"], a:2, e:"Hexane, 2-methylpentane, 3-methylpentane, 2,2-dimethylbutane and 2,3-dimethylbutane."},
+      {q:"The IUPAC name of CH₃CH(CH₃)CH₂CH₃ is:", o:["Pentane","2-methylpropane","3-methylbutane","2-methylbutane"], a:3, e:"The longest chain has four carbons, with a methyl on carbon 2."},
+      {q:"Alkanes do not decolourise bromine water because they are:", o:["Saturated and unreactive towards addition","Soluble in water","Acidic","Polar"], a:0, e:"There are no double bonds to add bromine to."},
+      {q:"What volume of oxygen is needed to burn 10 dm³ of propane completely (same conditions)?", o:["20 dm³","30 dm³","40 dm³","50 dm³"], a:3, e:"C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, so 5 × 10 = 50 dm³."},
+      {q:"The compound CCl₄ is called:", o:["Chloromethane","Tetrachloromethane","Trichloromethane","Dichloromethane"], a:1, e:"Four chlorine atoms replace the four hydrogen atoms of methane."},
+      {q:"The main component of biogas is:", o:["Methane","Hydrogen","Carbon(II) oxide","Ethene"], a:0, e:"Biogas forms from the decay of organic matter without air."},
+      {q:"The miners' safety lamp, which prevents methane (firedamp) explosions, was invented by:", o:["Humphry Davy","Alessandro Volta","Charles Gerhardt","August Hofmann"], a:0, e:"Davy invented it in 1815."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w16d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

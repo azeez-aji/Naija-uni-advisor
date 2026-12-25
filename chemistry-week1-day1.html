@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 1, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+p{margin:0 0 12px}
+ul{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn{display:none}section{display:block!important}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 1, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Matter and Separation Techniques</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">Results</button>
+</div></nav>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer before the lesson starts. It shows what learners already know.</p>
+    <div id="pre-q"></div>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Go to lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+
+    <h3>1. Matter</h3>
+    <p>Matter is anything that has mass and occupies space. It is classified into <b>pure substances</b> and <b>mixtures</b>.</p>
+
+    <h3>2. Pure substances</h3>
+    <ul>
+      <li><b>Element:</b> one kind of atom only. It cannot be broken down chemically (Fe, S, O₂).</li>
+      <li><b>Compound:</b> two or more elements chemically combined in a fixed ratio (H₂O, NaCl, CO₂).</li>
+    </ul>
+
+    <h3>3. Mixtures</h3>
+    <p>Two or more substances physically combined in any proportion.</p>
+    <ul>
+      <li><b>Homogeneous:</b> uniform throughout (salt solution, air, brass).</li>
+      <li><b>Heterogeneous:</b> visibly different parts (sand and water, oil and water).</li>
+    </ul>
+
+    <h3>Compound vs mixture</h3>
+    <div class="scroll"><table>
+      <tr><th>Compound</th><th>Mixture</th></tr>
+      <tr><td>Fixed composition</td><td>Variable composition</td></tr>
+      <tr><td>Properties differ from its elements</td><td>Components keep their own properties</td></tr>
+      <tr><td>Separated only by chemical means</td><td>Separated by physical means</td></tr>
+      <tr><td>Energy change on formation</td><td>Little or no energy change</td></tr>
+    </table></div>
+
+    <h3>4. Separation techniques</h3>
+    <div class="scroll"><table>
+      <tr><th>Method</th><th>Principle</th><th>Example</th></tr>
+      <tr><td>Filtration</td><td>Insoluble solid from liquid</td><td>Sand from water</td></tr>
+      <tr><td>Decantation</td><td>Pour off liquid from settled solid</td><td>Muddy water</td></tr>
+      <tr><td>Evaporation</td><td>Remove solvent by heating</td><td>Salt from salt solution</td></tr>
+      <tr><td>Crystallisation</td><td>Cool a saturated solution to form crystals</td><td>CuSO₄ crystals</td></tr>
+      <tr><td>Simple distillation</td><td>Different boiling points (one volatile component)</td><td>Water from salt solution</td></tr>
+      <tr><td>Fractional distillation</td><td>Close boiling points of miscible liquids</td><td>Ethanol from water, crude oil fractions</td></tr>
+      <tr><td>Sublimation</td><td>One solid sublimes on heating</td><td>NH₄Cl from sand, iodine from sand</td></tr>
+      <tr><td>Chromatography</td><td>Different solubility or adsorption rates</td><td>Dyes in ink</td></tr>
+      <tr><td>Separating funnel</td><td>Immiscible liquids (different densities)</td><td>Oil and water</td></tr>
+      <tr><td>Magnetic separation</td><td>Magnetic vs non-magnetic</td><td>Iron filings from sulphur</td></tr>
+    </table></div>
+
+    <div class="tip"><b>Exam tips.</b> Match the method to the property: solubility, boiling point, sublimation, density or magnetism. Fractional distillation works because of different boiling points. This is a frequent JAMB question.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Name the separation method for each mixture: sand and salt, ink, iron and sulphur, ethanol and water, oil and water.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Define element, compound and mixture with two examples each.</li>
+      <li>Name the method to separate each of: sand and salt, ethanol and water, iodine and sand.</li>
+      <li>Draw and label the fractional distillation setup.</li>
+      <li>State two differences between a compound and a mixture.</li>
+      <li>Why is air a mixture?</li>
+    </ul>
+
+    <div class="row"><button class="btn" id="to-post">Go to post-test</button></div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer after the lesson. Correct answers show after you submit.</p>
+    <div id="post-q"></div>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: calling brass a compound, and mixing up simple and fractional distillation.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var DATA = {
+    pre: [
+      {q:"Which of these is a pure substance?", o:["Air","Seawater","Distilled water","Soil"], a:2},
+      {q:"Which of these is a mixture?", o:["Sodium chloride","Carbon dioxide","Brass","Oxygen"], a:2},
+      {q:"Sand can be separated from water by:", o:["Distillation","Filtration","Sublimation","Chromatography"], a:1},
+      {q:"Which of these is an element?", o:["Water","Sulphur","Common salt","Ammonia"], a:1},
+      {q:"Pure water boils at what temperature at standard pressure?", o:["90°C","100°C","110°C","120°C"], a:1}
+    ],
+    post: [
+      {q:"Two miscible liquids with close boiling points are best separated by:", o:["Filtration","Fractional distillation","Sublimation","Decantation"], a:1},
+      {q:"A mixture of ammonium chloride and sand is best separated by:", o:["Sublimation","Filtration","Chromatography","Decantation"], a:0},
+      {q:"Oil and water can be separated using:", o:["Evaporation","Sublimation","A separating funnel","Crystallisation"], a:2},
+      {q:"Which of these is a compound?", o:["Brass","Air","Sodium chloride","Sulphur"], a:2},
+      {q:"The different dyes in ink are separated by:", o:["Distillation","Chromatography","Filtration","Sublimation"], a:1},
+      {q:"Common salt is obtained from seawater by:", o:["Filtration","Evaporation","Sublimation","Chromatography"], a:1},
+      {q:"Iron filings can be separated from sulphur powder by:", o:["Using a magnet","Filtration","Fractional distillation","Chromatography"], a:0},
+      {q:"Which statement is true of a compound but NOT of a mixture?", o:["Components keep their own properties","It has a fixed composition","It can be separated by physical means","It has a variable composition"], a:1},
+      {q:"Crude oil fractions are separated by fractional distillation because they differ in:", o:["Solubility","Boiling point","Density","Melting point"], a:1},
+      {q:"Which of these is a homogeneous mixture?", o:["Muddy water","Sand and salt","Salt solution","Oil and water"], a:2}
+    ]
+  };
+  var KEY = "jamb-chem-w1d1";
+  var L = ["A","B","C","D"];
+  var state = {pre:{ans:[],done:false}, post:{ans:[],done:false}};
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ state = JSON.parse(s); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  function $(id){ return document.getElementById(id); }
+
+  function show(tab){
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    var btns = document.querySelectorAll(".tabs button");
+    for(var j=0;j<btns.length;j++){ btns[j].setAttribute("aria-selected", btns[j].getAttribute("data-tab")===tab ? "true":"false"); }
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+  }
+
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      box.appendChild(d);
+    });
+    $(name+"-submit").disabled = st.done;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+list.length : "";
+  }
+
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+
+  function submit(name){
+    var st = state[name], list = DATA[name], unanswered = 0;
+    for(var i=0;i<list.length;i++){ if(typeof st.ans[i] !== "number") unanswered++; }
+    if(unanswered > 0 && !window.confirm(unanswered+" question(s) unanswered. Submit anyway?")) return;
+    st.done = true; save(); renderQuiz(name);
+  }
+
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and start over?")) return;
+    state = {pre:{ans:[],done:false}, post:{ans:[],done:false}};
+    save(); renderQuiz("pre"); renderQuiz("post"); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

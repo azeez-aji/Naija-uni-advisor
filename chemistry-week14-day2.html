@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 14, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 14, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Metals II: Extraction, Iron and Steel, and Alloys</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Abraham Darby (English)</td><td>1709</td><td>First smelted iron ore with coke instead of charcoal</td></tr>
+      <tr><td>Hans Christian Ørsted (Danish) and Friedrich Wöhler (German)</td><td>1825, 1827</td><td>First isolated aluminium (as a powder or impure metal)</td></tr>
+      <tr><td>Henri Sainte-Claire Deville (French)</td><td>1854</td><td>First commercial production of aluminium (reducing the chloride with sodium)</td></tr>
+      <tr><td>Henry Bessemer (English)</td><td>1856</td><td>Blowing air through molten pig iron to make steel</td></tr>
+      <tr><td>Karl Bayer (Austrian)</td><td>1887</td><td>Bayer process for purifying bauxite</td></tr>
+      <tr><td>Charles Hall (American) and Paul Héroult (French)</td><td>1886</td><td>Electrolytic extraction of aluminium from alumina in cryolite</td></tr>
+      <tr><td>Harry Brearley (English)</td><td>1913</td><td>Invented stainless steel</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Ores and general steps in extraction</h3>
+    <div class="scroll"><table>
+      <tr><th>Metal</th><th>Main ores</th></tr>
+      <tr><td>Aluminium</td><td>Bauxite, Al₂O₃·2H₂O</td></tr>
+      <tr><td>Zinc</td><td>Zinc blende (ZnS), calamine (ZnCO₃)</td></tr>
+      <tr><td>Iron</td><td>Haematite (Fe₂O₃), magnetite (Fe₃O₄), siderite (FeCO₃), iron pyrites (FeS₂)</td></tr>
+      <tr><td>Copper</td><td>Copper pyrites (CuFeS₂), malachite (CuCO₃·Cu(OH)₂), cuprite (Cu₂O); also native copper</td></tr>
+      <tr><td>Lead</td><td>Galena (PbS), cerussite (PbCO₃)</td></tr>
+      <tr><td>Tin</td><td>Cassiterite (SnO₂), found in Nigeria on the Jos Plateau</td></tr>
+    </table></div>
+    <ol>
+      <li><b>Concentration:</b> remove earthy waste (gangue) by gravity separation (dense ores such as cassiterite) or <b>froth flotation</b> (sulphide ores).</li>
+      <li><b>Conversion to the oxide:</b> <b>roasting</b> a sulphide in air (2ZnS + 3O₂ → 2ZnO + 2SO₂; the SO₂ is used to make H₂SO₄) or <b>calcination</b> of a carbonate (ZnCO₃ → ZnO + CO₂).</li>
+      <li><b>Reduction</b> of the oxide with carbon or carbon(II) oxide (Zn, Fe, Pb, Sn, Cu), or electrolysis (Al).</li>
+      <li><b>Refining</b> (e.g. electrolytic refining of copper, Week 9).</li>
+    </ol>
+
+    <h3 class="part">Part C: Aluminium</h3>
+    <ul>
+      <li><b>Purification of bauxite (Bayer process):</b> hot conc. NaOH dissolves the amphoteric alumina: Al₂O₃ + 2NaOH + 3H₂O → 2NaAl(OH)₄. Iron(III) oxide and other impurities do not dissolve and are filtered off (red mud). On cooling and seeding, Al(OH)₃ precipitates and is heated to give pure alumina: 2Al(OH)₃ → Al₂O₃ + 3H₂O.</li>
+      <li><b>Extraction:</b> electrolysis of alumina dissolved in molten cryolite (Hall–Héroult, Week 9): Al³⁺ + 3e⁻ → Al at the carbon cathode; 2O²⁻ → O₂ + 4e⁻ at the graphite anodes.</li>
+      <li><b>Properties:</b> silvery, light (2.7 g/cm³), malleable, ductile, a good conductor of heat and electricity. It resists corrosion because of a thin, tough layer of Al₂O₃. It is <b>amphoteric</b>: 2Al + 6HCl → 2AlCl₃ + 3H₂; 2Al + 2NaOH + 6H₂O → 2NaAl(OH)₄ + 3H₂. Conc. HNO₃ passivates it. It burns when powdered and reduces other oxides (thermite).</li>
+      <li><b>Uses:</b> overhead cables (steel-cored), cooking pots, roofing sheets, cans and foil, aircraft and vehicle bodies (alloys), window frames, paints (aluminium powder), thermite welding.</li>
+    </ul>
+
+    <h3 class="part">Part D: Zinc</h3>
+    <ul>
+      <li><b>Extraction:</b> roast the sulphide: 2ZnS + 3O₂ → 2ZnO + 2SO₂. Reduce the oxide with coke at about 1200°C: ZnO + C → Zn + CO; the zinc boils off as vapour and is condensed. Alternatively dissolve ZnO in H₂SO₄ and electrolyse the ZnSO₄ solution.</li>
+      <li><b>Properties:</b> bluish-white, brittle when cold but malleable at 100–150°C, reactive: Zn + 2HCl → ZnCl₂ + H₂. ZnO and Zn(OH)₂ are <b>amphoteric</b>: Zn + 2NaOH + 2H₂O → Na₂Zn(OH)₄ + H₂.</li>
+      <li><b>Uses:</b> galvanising iron, brass and other alloys, dry-cell cases, sacrificial anodes, zinc oxide (paint, ointments).</li>
+    </ul>
+
+    <h3 class="part">Part E: Iron and steel</h3>
+    <figure>
+      <svg viewBox="0 0 340 250" role="img" aria-label="Blast furnace: ore, coke and limestone enter at the top, hot air at the bottom; carbon monoxide reduces the iron oxide; slag and molten iron are tapped at the bottom">
+        <defs><marker id="ah161" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <polygon points="130,32 210,32 230,96 248,152 216,218 124,218 92,152 110,96" fill="#f4ead0" stroke="#14292b" stroke-width="2.4"/>
+        <polygon points="110,96 230,96 248,152 92,152" fill="#ffd9a8" opacity=".55"/><polygon points="124,200 216,200 216,218 124,218" fill="#ffb74d"/>
+        <path d="M170 6 L170 34" stroke="#14292b" stroke-width="2.4" fill="none" marker-end="url(#ah161)"/><text class="xb" x="176" y="14">Haematite, coke, limestone</text>
+        <path d="M246 28 L246 8" stroke="#14292b" stroke-width="2" fill="none"/><text class="xs" x="250" y="20">Waste gases (N₂, CO, CO₂)</text>
+        <path d="M20 190 L92 190" stroke="#b4532a" stroke-width="2.4" fill="none" marker-end="url(#ah161)"/><path d="M320 190 L250 190" stroke="#b4532a" stroke-width="2.4" fill="none" marker-end="url(#ah161)"/>
+        <text class="xb" x="4" y="180">Hot air</text><text class="xb" x="296" y="180">Hot air</text>
+        <text class="xs" x="170" y="62" text-anchor="middle">CaCO₃ → CaO + CO₂</text><text class="xs" x="170" y="73" text-anchor="middle">(about 800°C)</text>
+        <text class="xb" x="170" y="112" text-anchor="middle">Fe₂O₃ + 3CO → 2Fe + 3CO₂</text><text class="xs" x="170" y="124" text-anchor="middle">(about 700°C: reduction)</text><text class="xs" x="170" y="136" text-anchor="middle">CaO + SiO₂ → CaSiO₃ (slag)</text>
+        <text class="xb" x="170" y="168" text-anchor="middle">C + O₂ → CO₂</text><text class="xs" x="170" y="179" text-anchor="middle">CO₂ + C → 2CO (about 1500°C)</text>
+        <path d="M218 206 L262 206" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah161)"/><text class="xb" x="266" y="204">Molten slag</text>
+        <path d="M170 220 L170 240" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah161)"/><text class="xb" x="176" y="238">Molten iron (pig iron)</text>
+      </svg>
+      <figcaption>The blast furnace</figcaption>
+    </figure>
+    <ul>
+      <li><b>Charge:</b> haematite, <b>coke</b> and <b>limestone</b>, fed in at the top; a blast of hot air enters at the bottom.</li>
+      <li><b>Reactions:</b> burning coke: C + O₂ → CO₂ (exothermic, heats the furnace); CO₂ + C → 2CO; <b>reduction:</b> Fe₂O₃ + 3CO → 2Fe + 3CO₂. Limestone decomposes: CaCO₃ → CaO + CO₂, and the CaO combines with silica (sand) impurities: CaO + SiO₂ → CaSiO₃ (<b>slag</b>). The slag floats on the molten iron and is tapped off (used in road-building and cement).</li>
+      <li>The iron is run off as <b>pig iron</b> (about 4% carbon). The hot waste gases heat the incoming air.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Carbon content and properties</th><th>Uses</th></tr>
+      <tr><td><b>Cast iron</b></td><td>3–4% C; hard, brittle, cannot be forged, melts easily, can be moulded</td><td>Cooking pots, pipes, engine blocks, manhole covers</td></tr>
+      <tr><td><b>Wrought iron</b></td><td>Under 0.1% C; soft, malleable and tough</td><td>Gates, chains, ornamental iron work</td></tr>
+      <tr><td><b>Mild steel</b></td><td>0.1–0.3% C; strong, malleable</td><td>Car bodies, nails, buildings, bridges, roofing sheets</td></tr>
+      <tr><td><b>High-carbon steel</b></td><td>0.6–1.5% C; very hard, less malleable</td><td>Tools, drill bits, springs, knives</td></tr>
+      <tr><td><b>Stainless steel</b></td><td>Fe + about 18% Cr and 8% Ni; does not rust</td><td>Cutlery, sinks, surgical instruments, chemical plant</td></tr>
+      <tr><td><b>Manganese steel</b>; <b>tungsten steel</b></td><td>Very hard and tough; keeps its hardness when hot</td><td>Rail points, safes; high-speed cutting tools</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Making steel:</b> in the <b>basic oxygen process</b>, pure oxygen is blown into molten pig iron with CaO: carbon burns to CO/CO₂, and silicon, phosphorus and sulphur form oxides that join the slag (Bessemer, 1856). Scrap steel is recycled in electric arc furnaces.</li>
+      <li><b>Reactions of iron:</b> Fe + 2HCl → FeCl₂ + H₂ (iron(II)); 2Fe + 3Cl₂ → 2FeCl₃ (iron(III)); Fe + S → FeS; rusting (Week 10). Conc. HNO₃ passivates it.</li>
+    </ul>
+
+    <h3 class="part">Part F: Copper, lead and tin</h3>
+    <ul>
+      <li><b>Copper from copper pyrites:</b> concentrate by froth flotation; roast in limited air: 2CuFeS₂ + 4O₂ → Cu₂S + 2FeO + 3SO₂; smelt with sand so that FeO forms a slag (FeO + SiO₂ → FeSiO₃); in a converter blow air through the molten copper(I) sulphide: 2Cu₂S + 3O₂ → 2Cu₂O + 2SO₂; then 2Cu₂O + Cu₂S → 6Cu + SO₂. The 98% "blister copper" is refined by <b>electrolysis</b> (impure anode, pure cathode, acidified CuSO₄; Ag and Au collect as anode mud).</li>
+      <li><b>Properties of copper:</b> reddish-brown, malleable, ductile, an excellent conductor. It does not react with dilute HCl or H₂SO₄ (below hydrogen); it reacts with oxidising acids: Cu + 4HNO₃(conc.) → Cu(NO₃)₂ + 2NO₂ + 2H₂O. On heating in air it forms black CuO, and in damp air a green coating of basic copper carbonate. <b>Uses:</b> electric wiring, water pipes, coins, cooking vessels, heat exchangers, brass and bronze, copper sulphate (fungicide).</li>
+      <li><b>Lead:</b> roast galena: 2PbS + 3O₂ → 2PbO + 2SO₂; reduce: PbO + C → Pb + CO. It is soft, very dense (11.3 g/cm³), with a low melting point (327°C), and poisonous. <b>Uses:</b> car batteries, radiation shields, roofing, cable covering, solder, shot. Lead pollution is a health hazard.</li>
+      <li><b>Tin:</b> cassiterite is concentrated by washing (it is dense), roasted to remove sulphur and arsenic, and reduced with carbon: SnO₂ + 2C → Sn + 2CO. Tin is soft, silvery, malleable, resists corrosion and melts at 232°C. <b>Uses:</b> tin plating of steel cans, solder, bronze, pewter.</li>
+    </ul>
+
+    <h3 class="part">Part G: Alloys</h3>
+    <p>An <b>alloy</b> is a mixture of a metal with other metals or non-metals (e.g. carbon). Alloys are usually <b>harder and stronger</b>, more resistant to corrosion and with a lower melting point than the pure metal.</p>
+    <figure>
+      <svg viewBox="0 0 320 130" role="img" aria-label="Pure metal: layers of equal-sized atoms slide easily. Alloy: atoms of a different size disrupt the layers so they cannot slide">
+        <text class="bd" x="80" y="14" text-anchor="middle">Pure metal</text><text class="bd" x="240" y="14" text-anchor="middle">Alloy</text>
+        <g fill="#e3e9fb" stroke="#14292b" stroke-width="1.2"><circle cx="30" cy="38" r="9"/><circle cx="50" cy="38" r="9"/><circle cx="70" cy="38" r="9"/><circle cx="90" cy="38" r="9"/><circle cx="110" cy="38" r="9"/><circle cx="130" cy="38" r="9"/>
+        <circle cx="30" cy="57" r="9"/><circle cx="50" cy="57" r="9"/><circle cx="70" cy="57" r="9"/><circle cx="90" cy="57" r="9"/><circle cx="110" cy="57" r="9"/><circle cx="130" cy="57" r="9"/>
+        <circle cx="30" cy="76" r="9"/><circle cx="50" cy="76" r="9"/><circle cx="70" cy="76" r="9"/><circle cx="90" cy="76" r="9"/><circle cx="110" cy="76" r="9"/><circle cx="130" cy="76" r="9"/></g>
+        <path d="M28 96 L136 96" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah161)"/><text class="xs" x="80" y="112" text-anchor="middle">layers slide: soft and malleable</text>
+        <g fill="#e3e9fb" stroke="#14292b" stroke-width="1.2"><circle cx="190" cy="38" r="9"/><circle cx="210" cy="38" r="9"/><circle cx="250" cy="38" r="9"/><circle cx="270" cy="38" r="9"/><circle cx="290" cy="38" r="9"/>
+        <circle cx="190" cy="57" r="9"/><circle cx="230" cy="57" r="9"/><circle cx="250" cy="57" r="9"/><circle cx="290" cy="57" r="9"/><circle cx="190" cy="76" r="9"/><circle cx="210" cy="76" r="9"/><circle cx="230" cy="76" r="9"/><circle cx="270" cy="76" r="9"/><circle cx="290" cy="76" r="9"/></g>
+        <g fill="#ffd9a8" stroke="#14292b" stroke-width="1.2"><circle cx="230" cy="38" r="12"/><circle cx="210" cy="57" r="6"/><circle cx="270" cy="57" r="13"/><circle cx="250" cy="76" r="7"/></g>
+        <text class="xs" x="240" y="100" text-anchor="middle">different-sized atoms stop the layers sliding:</text><text class="xs" x="240" y="112" text-anchor="middle">harder and stronger</text>
+      </svg>
+      <figcaption>Why alloys are harder than pure metals</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Alloy</th><th>Composition</th><th>Properties and uses</th></tr>
+      <tr><td>Brass</td><td>Copper 60–70%, zinc 30–40%</td><td>Strong, shiny, does not rust: door handles, taps, musical instruments, bullet cases</td></tr>
+      <tr><td>Bronze</td><td>Copper about 90%, tin about 10%</td><td>Hard, resists corrosion: statues, medals, bells, bearings, coins</td></tr>
+      <tr><td>Solder</td><td>Tin and lead (about 1 : 1)</td><td>Low melting point: joins wires and pipes</td></tr>
+      <tr><td>Duralumin</td><td>Al 95%, Cu 4%, Mg and Mn 1%</td><td>Light and strong: aircraft, vehicles</td></tr>
+      <tr><td>Stainless steel</td><td>Fe 74%, Cr 18%, Ni 8%</td><td>Rustless: cutlery, sinks, instruments</td></tr>
+      <tr><td>Steel</td><td>Iron with 0.1–1.5% carbon</td><td>Construction, tools, vehicles</td></tr>
+      <tr><td>Cupronickel</td><td>Copper 75%, nickel 25%</td><td>Silver-coloured coins</td></tr>
+      <tr><td>Nichrome</td><td>Nickel, chromium and iron</td><td>High melting point: heating elements of irons and heaters</td></tr>
+      <tr><td>Pewter</td><td>Tin 90% with antimony and copper</td><td>Tableware, ornaments</td></tr>
+      <tr><td>Amalgam</td><td>Mercury with another metal</td><td>Dental fillings, extracting gold</td></tr>
+    </table></div>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> What mass of iron can be obtained from 1.0 tonne of pure iron(III) oxide? (Fe = 56, O = 16)</p><p>Fe₂O₃ = 160, with 112 of Fe. Mass = 1000 kg × 112 ÷ 160 = <b>700 kg</b> (70% of the oxide is iron).</p></div>
+    <div class="work"><p><b>Worked example 2.</b> What mass of haematite ore containing 80% Fe₂O₃ is needed to make 560 kg of iron?</p><p>Fe₂O₃ needed = 560 ÷ 0.70 = 800 kg. Ore = 800 ÷ 0.80 = <b>1000 kg</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What mass of limestone is needed to convert 60 g of silica into slag, CaO + SiO₂ → CaSiO₃? (Si = 28, O = 16, Ca = 40, C = 12)</p><p>n(SiO₂) = 60 ÷ 60 = 1.0 mol, so n(CaO) = 1.0 mol and n(CaCO₃) = 1.0 mol. Mass = <b>100 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> What mass of aluminium is obtained from 102 g of alumina, and how many coulombs are needed? (Al = 27, O = 16; 1 F = 96,500 C)</p><p>n(Al₂O₃) = 1.0 mol gives 2.0 mol of Al = <b>54 g</b>. Each Al needs 3e⁻: 6.0 mol e⁻ = 6 × 96,500 = <b>579,000 C</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> How long does a current of 9.65 A take to deposit 27 g of aluminium?</p><p>27 g = 1.0 mol, needing 3 faradays: Q = 289,500 C. t = 289,500 ÷ 9.65 = <b>30,000 s</b> (about 8.3 hours).</p></div>
+    <div class="work"><p><b>Worked example 6.</b> Roasting 97 g of zinc blende, ZnS. Find the mass of zinc obtained and the volume of SO₂ at s.t.p. (Zn = 65, S = 32)</p><p>n(ZnS) = 97 ÷ 97 = 1.0 mol. Zn = <b>65 g</b>. SO₂ = 1.0 mol = <b>22.4 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> Find the percentage of copper in CuFeS₂ and the mass of copper in 1.0 tonne of the ore (assume pure CuFeS₂). (Cu = 64, Fe = 56, S = 32)</p><p>M = 64 + 56 + 64 = 184. % Cu = 64 ÷ 184 × 100 = <b>34.8%</b>. Mass = <b>348 kg</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> What mass of lead can be obtained from 239 g of galena, PbS? (Pb = 207, S = 32)</p><p>n(PbS) = 239 ÷ 239 = 1.0 mol = n(Pb). Mass = <b>207 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> What percentage of cassiterite, SnO₂, is tin, and what mass of tin is obtained from 1.51 kg of SnO₂? (Sn = 119, O = 16)</p><p>M = 151. % Sn = 119 ÷ 151 × 100 = <b>78.8%</b>. Mass = 1.51 × 0.788 = <b>1.19 kg</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> What mass of NaOH is needed in the Bayer process to dissolve 102 g of alumina? (Na = 23, O = 16, H = 1)</p><p>Al₂O₃ + 2NaOH + 3H₂O → 2NaAl(OH)₄. n(Al₂O₃) = 1.0 mol, so n(NaOH) = 2.0 mol = <b>80 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 11.</b> A 2.0 kg brass object is 65% copper. Find the mass of copper and of zinc.</p><p>Copper = 2.0 × 0.65 = <b>1.3 kg</b>. Zinc = 2.0 − 1.3 = <b>0.7 kg</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Limestone in the blast furnace removes silica as slag (CaSiO₃); CO is the reducing agent. Aluminium and zinc oxides are amphoteric. Roast sulphide ores, calcine carbonate ores. Alloys are harder because different-sized atoms stop the layers sliding. Brass is Cu + Zn; bronze is Cu + Sn; solder is Sn + Pb.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Test the amphoteric behaviour of zinc and aluminium: add dilute HCl and then NaOH solution to separate pieces of zinc and aluminium foil. Learners record the bubbles, write the equations, and say which metals dissolve in both.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Describe the extraction of iron in a blast furnace with equations, naming the raw materials and the products.</li>
+      <li>Explain why steel is harder than pure iron and give the composition and uses of three steels.</li>
+      <li>Describe the Bayer process and the electrolysis of alumina, with equations.</li>
+      <li>State the ores of Zn, Cu, Pb and Sn and one use of each metal.</li>
+      <li>Give the composition and one use of brass, bronze, solder and duralumin.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: saying limestone is the reducing agent, mixing up roasting and calcination, confusing the composition of brass and bronze, and forgetting that aluminium and zinc are amphoteric.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The ore from which aluminium is extracted is:", o:["Haematite","Bauxite","Galena","Cassiterite"], a:1, e:"Bauxite is hydrated aluminium oxide."},
+      {q:"The main ore of iron is:", o:["Bauxite","Galena","Haematite","Zinc blende"], a:2, e:"Haematite is Fe₂O₃."},
+      {q:"Brass is an alloy of copper and:", o:["Tin","Lead","Aluminium","Zinc"], a:3, e:"Brass is copper with 30–40% zinc."},
+      {q:"Tin ore in Nigeria is found mainly on the:", o:["Jos Plateau","Niger Delta","Lagos coast","Sokoto plains"], a:0, e:"Cassiterite occurs on the Jos Plateau."},
+      {q:"The ore of lead is:", o:["Cassiterite","Galena","Bauxite","Malachite"], a:1, e:"Galena is lead(II) sulphide."}
+    ],
+    post: [
+      {q:"In the blast furnace, limestone is added to:", o:["Remove silica as slag","Reduce the iron ore","Provide heat","Increase the carbon content"], a:0, e:"CaO + SiO₂ → CaSiO₃."},
+      {q:"The main reducing agent in the blast furnace is:", o:["Limestone","Carbon(II) oxide","Oxygen","Slag"], a:1, e:"Fe₂O₃ + 3CO → 2Fe + 3CO₂."},
+      {q:"The slag from the blast furnace is mainly:", o:["Calcium carbonate","Iron(III) oxide","Calcium silicate","Carbon"], a:2, e:"CaSiO₃ floats on the molten iron."},
+      {q:"Aluminium oxide dissolves in both acids and alkalis because it is:", o:["Basic","Acidic","Neutral","Amphoteric"], a:3, e:"Amphoteric oxides react with both acids and bases."},
+      {q:"Pure alumina is obtained from bauxite by the:", o:["Haber process","Contact process","Bayer process","Solvay process"], a:2, e:"Hot NaOH dissolves the alumina and leaves the iron oxide."},
+      {q:"Stainless steel is an alloy of iron with:", o:["Copper and zinc","Chromium and nickel","Tin and lead","Carbon only"], a:1, e:"About 18% chromium and 8% nickel."},
+      {q:"The alloy used for aircraft bodies because it is light and strong is:", o:["Brass","Bronze","Solder","Duralumin"], a:3, e:"Duralumin is mainly aluminium with copper."},
+      {q:"Zinc blende is converted to zinc oxide by:", o:["Electrolysis","Reduction with carbon","Heating in nitrogen","Roasting in air"], a:3, e:"2ZnS + 3O₂ → 2ZnO + 2SO₂."},
+      {q:"Galvanised iron is iron coated with:", o:["Tin","Zinc","Lead","Copper"], a:1, e:"Zinc protects the iron by sacrificial protection."},
+      {q:"Solder is an alloy of:", o:["Copper and tin","Copper and zinc","Tin and lead","Iron and carbon"], a:2, e:"It has a low melting point."},
+      {q:"What mass of iron can be obtained from 160 kg of pure Fe₂O₃? (Fe = 56, O = 16)", o:["112 kg","56 kg","160 kg","224 kg"], a:0, e:"160 kg × 112 ÷ 160 = 112 kg."},
+      {q:"The process of making steel by blowing air through molten pig iron was invented by:", o:["Henry Bessemer","Harry Brearley","Karl Bayer","Abraham Darby"], a:0, e:"Bessemer introduced it in 1856."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w14d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 15."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

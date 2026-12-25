@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 13, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 13, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>The Halogens and the Noble Gases</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Carl Scheele (Swedish)</td><td>1774</td><td>First prepared chlorine (from MnO₂ and hydrochloric acid)</td></tr>
+      <tr><td>Humphry Davy (English)</td><td>1810</td><td>Showed that chlorine is an element and named it (Greek <i>chloros</i>, green)</td></tr>
+      <tr><td>Bernard Courtois (French)</td><td>1811</td><td>Discovered iodine in seaweed ash</td></tr>
+      <tr><td>Antoine Balard (French)</td><td>1826</td><td>Discovered bromine</td></tr>
+      <tr><td>Henri Moissan (French)</td><td>1886</td><td>Isolated fluorine by electrolysis of KHF₂ in liquid HF (Nobel Prize 1906)</td></tr>
+      <tr><td>Pierre Janssen (French) and Norman Lockyer (English)</td><td>1868</td><td>Found helium in the Sun's spectrum</td></tr>
+      <tr><td>Lord Rayleigh (English) and William Ramsay (Scottish)</td><td>1894–1898</td><td>Discovered argon, then isolated helium, neon, krypton and xenon (Ramsay, with Morris Travers)</td></tr>
+      <tr><td>Neil Bartlett (British-Canadian)</td><td>1962</td><td>Made the first noble gas compound, XePtF₆</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: The halogens (Group 17)</h3>
+    <p>Fluorine, chlorine, bromine, iodine and astatine have <b>7 outer electrons</b> (ns² np⁵). They form <b>diatomic molecules</b> (X₂), gain one electron to form X⁻ (oxidation number −1), and are the most reactive non-metals.</p>
+    <div class="scroll"><table>
+      <tr><th>Halogen</th><th>State and colour at room temperature</th><th>Colour in organic solvent (e.g. hexane)</th><th>Boiling point (°C)</th></tr>
+      <tr><td>Fluorine, F₂</td><td>Pale-yellow gas</td><td>–</td><td>−188</td></tr>
+      <tr><td>Chlorine, Cl₂</td><td>Greenish-yellow gas</td><td>Pale green</td><td>−34</td></tr>
+      <tr><td>Bromine, Br₂</td><td>Red-brown volatile liquid</td><td>Orange</td><td>59</td></tr>
+      <tr><td>Iodine, I₂</td><td>Grey-black shiny solid; sublimes to violet vapour</td><td>Violet</td><td>184</td></tr>
+    </table></div>
+    <h3>Trends down the group</h3>
+    <ul>
+      <li>Melting point, boiling point, density and colour depth <b>increase</b> (stronger van der Waals forces between larger molecules).</li>
+      <li>Atomic radius increases; electronegativity and <b>oxidising power decrease</b>: F₂ &gt; Cl₂ &gt; Br₂ &gt; I₂.</li>
+      <li>Solubility in water decreases. Iodine dissolves in aqueous potassium iodide to give a brown solution (I₂ + I⁻ ⇌ I₃⁻), and in organic solvents to give a violet solution.</li>
+    </ul>
+
+    <h3>Chlorine: laboratory preparation</h3>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Laboratory preparation of chlorine: manganese dioxide and concentrated hydrochloric acid heated in a flask, the gas passed through water and concentrated sulphuric acid, and collected by upward delivery in a gas jar">
+        <polygon points="78,60 92,60 92,86 122,150 44,150 78,86" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/>
+        <polygon points="56,128 114,128 122,150 44,150" fill="#d6f1dc"/><circle cx="66" cy="146" r="3" fill="#4a4f52"/><circle cx="80" cy="147" r="3" fill="#4a4f52"/><circle cx="94" cy="146" r="3" fill="#4a4f52"/>
+        <rect x="74" y="54" width="22" height="9" rx="2" fill="#14292b"/>
+        <path d="M85 54 L85 28" stroke="#14292b" stroke-width="2" fill="none"/><polygon points="66,10 104,10 92,28 78,28" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><path d="M85 28 L85 140" stroke="#14292b" stroke-width="2" fill="none"/>
+        <polygon points="64,152 72,138 80,152" fill="#ff9800"/><rect x="62" y="152" width="20" height="26" fill="#6b7b7c"/>
+        <rect x="128" y="100" width="44" height="80" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><rect x="129" y="132" width="42" height="47" fill="#b9d7ff"/>
+        <rect x="188" y="100" width="44" height="80" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><rect x="189" y="132" width="42" height="47" fill="#ffe9a8"/>
+        <rect x="262" y="104" width="48" height="84" fill="#eaf7d8" stroke="#14292b" stroke-width="2"/>
+        <path d="M96 62 L112 62 L112 170 L146 170" stroke="#14292b" stroke-width="2" fill="none"/>
+        <path d="M160 100 L160 84 L206 84 L206 170" stroke="#14292b" stroke-width="2" fill="none"/>
+        <path d="M218 100 L218 84 L286 84 L286 182" stroke="#14292b" stroke-width="2" fill="none"/>
+        <text class="xb" x="4" y="170">MnO₂ + conc. HCl</text><text class="xs" x="4" y="181">(heated)</text><text class="xs" x="108" y="8">conc. HCl</text>
+        <text class="xb" x="150" y="96" text-anchor="middle">Water</text><text class="xs" x="150" y="194" text-anchor="middle">removes HCl</text>
+        <text class="xb" x="210" y="96" text-anchor="middle">Conc. H₂SO₄</text><text class="xs" x="210" y="194" text-anchor="middle">dries the gas</text>
+        <text class="xb" x="286" y="94" text-anchor="middle">Chlorine</text><text class="xs" x="286" y="124" text-anchor="middle">gas jar,</text><text class="xs" x="286" y="134" text-anchor="middle">upward delivery</text>
+      </svg>
+      <figcaption>Laboratory preparation of chlorine</figcaption>
+    </figure>
+    <ul>
+      <li><b>Reaction:</b> MnO₂ + 4HCl(conc.) → MnCl₂ + Cl₂ + 2H₂O (heat). Without heating: 2KMnO₄ + 16HCl → 2KCl + 2MnCl₂ + 8H₂O + 5Cl₂.</li>
+      <li>Pass the gas through <b>water</b> (removes HCl vapour), then <b>conc. H₂SO₄</b> (dries it). Collect by <b>upward delivery</b> (chlorine is denser than air, M = 71), not over water (it is fairly soluble).</li>
+      <li><b>Test:</b> it turns damp blue litmus red and then bleaches it; it turns starch–iodide paper blue-black.</li>
+      <li><b>Industrial:</b> electrolysis of brine (Week 9).</li>
+    </ul>
+    <h3>Chemical properties of chlorine</h3>
+    <ul>
+      <li><b>With metals:</b> 2Na + Cl₂ → 2NaCl; 2Fe + 3Cl₂ → 2FeCl₃ (iron(III), brown fumes); Cu + Cl₂ → CuCl₂. <b>With hydrogen:</b> H₂ + Cl₂ → 2HCl (explosive in sunlight; hydrogen burns in chlorine).</li>
+      <li><b>With water:</b> Cl₂ + H₂O ⇌ HCl + HOCl (chloric(I) acid). HOCl is the bleach: it oxidises dyes. In sunlight 2HOCl → 2HCl + O₂.</li>
+      <li><b>With sodium hydroxide (disproportionation):</b> cold, dilute: Cl₂ + 2NaOH → NaCl + NaOCl + H₂O (household bleach); hot, concentrated: 3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O. With slaked lime: Cl₂ + Ca(OH)₂ → CaOCl₂ + H₂O (bleaching powder).</li>
+      <li><b>Oxidising agent:</b> 2FeCl₂ + Cl₂ → 2FeCl₃; H₂S + Cl₂ → 2HCl + S; SO₂ + Cl₂ + 2H₂O → H₂SO₄ + 2HCl.</li>
+      <li><b>Displacement of less reactive halogens:</b> Cl₂ + 2KBr → 2KCl + Br₂ (solution turns orange-brown); Cl₂ + 2KI → 2KCl + I₂ (brown; blue-black with starch); Br₂ + 2KI → 2KBr + I₂. A less reactive halogen cannot displace a more reactive one.</li>
+      <li><b>Substitution:</b> CH₄ + Cl₂ → CH₃Cl + HCl in ultraviolet light.</li>
+      <li><b>Uses:</b> sterilising drinking water and swimming pools, bleaching paper and textiles, PVC and solvents (CCl₄, CHCl₃), HCl, pesticides, antiseptics.</li>
+    </ul>
+
+    <h3>Hydrogen halides and halide ions</h3>
+    <div class="scroll"><table>
+      <tr><th></th><th>HF</th><th>HCl</th><th>HBr</th><th>HI</th></tr>
+      <tr><td>Boiling point (°C)</td><td>20 (hydrogen bonding)</td><td>−85</td><td>−67</td><td>−35</td></tr>
+      <tr><td>Acid strength in water</td><td>Weak</td><td>Strong</td><td>Stronger</td><td>Strongest</td></tr>
+      <tr><td>Thermal stability</td><td>Highest</td><td>High</td><td>Lower</td><td>Lowest (decomposes easily)</td></tr>
+    </table></div>
+    <ul>
+      <li><b>HCl in the laboratory:</b> NaCl + H₂SO₄(conc.) → NaHSO₄ + HCl; dry with conc. H₂SO₄ and collect by upward delivery. It is very soluble in water (fountain experiment), giving hydrochloric acid. <b>Test:</b> dense white fumes with ammonia (NH₄Cl); turns damp blue litmus red.</li>
+      <li><b>HF</b> etches glass: SiO₂ + 4HF → SiF₄ + 2H₂O.</li>
+      <li><b>With conc. H₂SO₄:</b> chlorides give only HCl; bromides give HBr and then some Br₂ and SO₂; iodides are strongly reducing and give I₂ (and H₂S).</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Test for halide ions</th><th>Add dilute HNO₃, then AgNO₃ solution</th><th>Effect of ammonia solution</th></tr>
+      <tr><td>Chloride (Cl⁻)</td><td>White precipitate, AgCl</td><td>Dissolves in dilute NH₃</td></tr>
+      <tr><td>Bromide (Br⁻)</td><td>Cream precipitate, AgBr</td><td>Dissolves in conc. NH₃ only</td></tr>
+      <tr><td>Iodide (I⁻)</td><td>Yellow precipitate, AgI</td><td>Insoluble</td></tr>
+      <tr><td>Fluoride (F⁻)</td><td>No precipitate (AgF is soluble)</td><td>–</td></tr>
+    </table></div>
+    <p>Silver halides darken in light (2AgBr → 2Ag + Br₂): the basis of black-and-white photography.</p>
+    <p><b>Other uses:</b> iodised salt (KIO₃ or KI) prevents goitre; fluoride in toothpaste prevents tooth decay; iodine solution is an antiseptic; PTFE (Teflon) contains fluorine.</p>
+
+    <h3 class="part">Part C: The noble gases (Group 18)</h3>
+    <ul>
+      <li><b>Helium, neon, argon, krypton, xenon and radon</b>: a complete outer shell (8 electrons; helium 2), so they are <b>monatomic</b>, colourless, odourless and very <b>unreactive</b> (inert gases). They have the highest ionisation energy in their periods.</li>
+      <li>Boiling points rise down the group because the atoms get larger and the dispersion forces get stronger. Helium has the lowest boiling point of any element (−269°C).</li>
+      <li>Only the heavier ones react: xenon forms XeF₂, XeF₄, XeF₆ and XeO₃ (Bartlett, 1962).</li>
+      <li><b>Sources:</b> argon, neon, krypton and xenon by fractional distillation of liquid air (argon is 0.93% of air); helium from natural gas; radon from the decay of radium (radioactive).</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 330 190" role="img" aria-label="Bar chart of the boiling points of the noble gases rising from helium at minus 269 to radon at minus 62 degrees Celsius">
+        <line x1="40" y1="160" x2="310" y2="160" stroke="#14292b" stroke-width="1.6"/><line x1="40" y1="160" x2="40" y2="20" stroke="#14292b" stroke-width="1.6"/>
+        <rect x="58" y="154.1" width="28" height="5.9" fill="#2447b8"/><rect x="100" y="141.6" width="28" height="18.4" fill="#2447b8"/><rect x="142" y="109.2" width="28" height="50.8" fill="#2447b8"/>
+        <rect x="184" y="91.4" width="28" height="68.6" fill="#2447b8"/><rect x="226" y="67.1" width="28" height="92.9" fill="#2447b8"/><rect x="268" y="42.3" width="28" height="117.7" fill="#2447b8"/>
+        <g class="xb" text-anchor="middle"><text x="72" y="174">He</text><text x="114" y="174">Ne</text><text x="156" y="174">Ar</text><text x="198" y="174">Kr</text><text x="240" y="174">Xe</text><text x="282" y="174">Rn</text></g>
+        <g class="xs" text-anchor="middle"><text x="72" y="148">−269</text><text x="114" y="136">−246</text><text x="156" y="104">−186</text><text x="198" y="86">−153</text><text x="240" y="62">−108</text><text x="282" y="37">−62</text></g>
+        <text class="sm" x="44" y="14">Boiling point (°C): higher bar = higher boiling point</text>
+      </svg>
+      <figcaption>Boiling points of the noble gases (bars measured from −280°C)</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Gas</th><th>Uses</th></tr>
+      <tr><td>Helium</td><td>Balloons and airships (non-flammable), deep-sea divers' breathing mixtures, cooling superconducting magnets (MRI), weather balloons</td></tr>
+      <tr><td>Neon</td><td>Red-orange advertising signs and lasers</td></tr>
+      <tr><td>Argon</td><td>Filling filament bulbs, inert atmosphere for welding</td></tr>
+      <tr><td>Krypton and xenon</td><td>High-intensity lamps, camera flash, headlamps, lasers; xenon as an anaesthetic</td></tr>
+      <tr><td>Radon</td><td>Radiotherapy (radioactive); a health hazard when it collects in buildings</td></tr>
+    </table></div>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> What mass of manganese(IV) oxide gives 2.24 dm³ of chlorine at s.t.p. with excess conc. HCl? (Mn = 55, O = 16)</p><p>MnO₂ + 4HCl → MnCl₂ + Cl₂ + 2H₂O. n(Cl₂) = 0.10 mol = n(MnO₂). Mass = 0.10 × 87 = <b>8.7 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> What volume of chlorine at s.t.p. is obtained from 15.8 g of KMnO₄ and excess conc. HCl? (K = 39, Mn = 55, O = 16)</p><p>2KMnO₄ → 5Cl₂. n(KMnO₄) = 15.8 ÷ 158 = 0.10 mol, so n(Cl₂) = 0.25 mol. V = 0.25 × 22.4 = <b>5.6 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What mass of AgCl forms when 25.0 cm³ of 0.20 mol/dm³ NaCl is added to excess AgNO₃? (Ag = 108, Cl = 35.5)</p><p>n(NaCl) = 0.20 × 0.0250 = 0.0050 mol = n(AgCl). Mass = 0.0050 × 143.5 = <b>0.718 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> What volume of HCl gas at s.t.p. forms from 11.7 g of NaCl and excess conc. H₂SO₄? What is the concentration if it is dissolved in 500 cm³ of water? (Na = 23, Cl = 35.5)</p><p>n(NaCl) = 11.7 ÷ 58.5 = 0.20 mol. V = 0.20 × 22.4 = <b>4.48 dm³</b>. C = 0.20 ÷ 0.500 = <b>0.40 mol/dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> What mass of sodium chlorate(I) forms when 7.1 g of chlorine reacts with cold dilute NaOH? (Na = 23, O = 16, Cl = 35.5)</p><p>Cl₂ + 2NaOH → NaCl + NaOCl + H₂O. n(Cl₂) = 0.10 mol = n(NaOCl). Mass = 0.10 × 74.5 = <b>7.45 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> What mass of slaked lime is needed to make bleaching powder from 14.2 g of chlorine? (Ca = 40)</p><p>Cl₂ + Ca(OH)₂ → CaOCl₂ + H₂O. n(Cl₂) = 0.20 mol, so n(Ca(OH)₂) = 0.20 mol. Mass = 0.20 × 74 = <b>14.8 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> What mass of iodine is liberated when 0.10 mol of chlorine reacts with excess potassium iodide solution? (I = 127)</p><p>Cl₂ + 2KI → 2KCl + I₂. n(I₂) = 0.10 mol. Mass = 0.10 × 254 = <b>25.4 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> Find the percentage of chlorine in sodium chloride. (Na = 23, Cl = 35.5)</p><p>(35.5 ÷ 58.5) × 100 = <b>60.7%</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> 25.0 cm³ of an iodine solution needs 20.0 cm³ of 0.100 mol/dm³ sodium thiosulphate: I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻. Find the concentration of the iodine.</p><p>n(S₂O₃²⁻) = 0.100 × 0.0200 = 0.00200 mol; n(I₂) = 0.00100 mol. C = 0.00100 ÷ 0.0250 = <b>0.0400 mol/dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> What volume does 2.0 g of helium occupy at s.t.p.? (He = 4)</p><p>n = 2.0 ÷ 4 = 0.50 mol (helium is monatomic). V = 0.50 × 22.4 = <b>11.2 dm³</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Oxidising power falls down Group 17, so a halogen displaces only the halides below it. Chlorine bleaches because of chloric(I) acid and it is collected by upward delivery, never over water. For halide tests, add dilute HNO₃ first, then AgNO₃: white (Cl⁻, soluble in dilute NH₃), cream (Br⁻, soluble in conc. NH₃), yellow (I⁻, insoluble). Noble gases are monatomic.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Add chlorine water to potassium bromide and to potassium iodide solutions, then add hexane and shake. Learners record the colour in each layer, write the equations and state which halogen is the stronger oxidising agent.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Write equations for the laboratory preparation of chlorine and explain how it is purified, dried and collected.</li>
+      <li>Describe and explain three trends down Group 17.</li>
+      <li>Describe the tests that distinguish chloride, bromide and iodide ions.</li>
+      <li>Write equations for chlorine with (a) cold NaOH, (b) hot concentrated NaOH, (c) water.</li>
+      <li>State why the noble gases are unreactive, and give one use each of helium, neon and argon.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: reversing the order of halogen reactivity, collecting chlorine over water, forgetting dilute HNO₃ in the silver nitrate test, and saying noble gases form no compounds at all.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"Which of the following halogens is a liquid at room temperature?", o:["Fluorine","Chlorine","Bromine","Iodine"], a:2, e:"Bromine is a red-brown volatile liquid."},
+      {q:"The most reactive halogen is:", o:["Iodine","Bromine","Chlorine","Fluorine"], a:3, e:"Reactivity decreases down the group."},
+      {q:"Which of the following gases bleaches damp litmus paper?", o:["Chlorine","Hydrogen","Nitrogen","Carbon(IV) oxide"], a:0, e:"Chlorine forms chloric(I) acid with the water, which bleaches."},
+      {q:"The noble gases are unreactive because they:", o:["Have incomplete outer shells","Have complete outer electron shells","Are all liquids","Are radioactive"], a:1, e:"A full outer shell is very stable."},
+      {q:"Which noble gas is used to fill weather balloons?", o:["Argon","Neon","Helium","Krypton"], a:2, e:"Helium is very light and non-flammable."}
+    ],
+    post: [
+      {q:"Chlorine is prepared in the laboratory by heating manganese(IV) oxide with:", o:["Dilute hydrochloric acid","Concentrated hydrochloric acid","Dilute tetraoxosulphate(VI) acid","Concentrated sodium hydroxide"], a:1, e:"MnO₂ + 4HCl → MnCl₂ + Cl₂ + 2H₂O."},
+      {q:"Chlorine is collected by upward delivery because it is:", o:["Lighter than air","Insoluble in water","Colourless","Heavier than air"], a:3, e:"Its molar mass (71) is much greater than that of air."},
+      {q:"Which of the following is used to dry chlorine?", o:["Quicklime","Soda lime","Concentrated tetraoxosulphate(VI) acid","Concentrated ammonia"], a:2, e:"Basic drying agents would react with chlorine."},
+      {q:"When chlorine is passed into potassium iodide solution, the solution turns brown because:", o:["Iodine is liberated","Bromine is liberated","Chloride is oxidised","Potassium is liberated"], a:0, e:"Cl₂ + 2KI → 2KCl + I₂."},
+      {q:"Which of the following halogens is the strongest oxidising agent?", o:["Cl₂","Br₂","I₂","F₂"], a:3, e:"Oxidising power decreases down the group."},
+      {q:"The white precipitate formed when silver nitrate is added to a chloride solution dissolves in:", o:["Dilute nitric acid","Excess silver nitrate","Water","Dilute ammonia solution"], a:3, e:"AgCl forms the soluble complex [Ag(NH₃)₂]⁺."},
+      {q:"Hydrogen chloride is prepared in the laboratory by adding concentrated sulphuric acid to:", o:["Sodium chloride","Sodium sulphate","Calcium carbonate","Zinc"], a:0, e:"NaCl + H₂SO₄ → NaHSO₄ + HCl."},
+      {q:"Which of the following hydrogen halides has the highest boiling point?", o:["HCl","HF","HBr","HI"], a:1, e:"HF molecules are linked by hydrogen bonds."},
+      {q:"Chlorine reacts with cold dilute sodium hydroxide to form:", o:["NaCl and NaClO₃","NaCl and NaClO","NaClO₄ only","NaCl only"], a:1, e:"Cl₂ + 2NaOH → NaCl + NaClO + H₂O (disproportionation)."},
+      {q:"Which noble gas has the lowest boiling point?", o:["Neon","Argon","Helium","Xenon"], a:2, e:"Helium has the weakest dispersion forces."},
+      {q:"What volume of chlorine at s.t.p. is liberated when 8.7 g of MnO₂ reacts with excess concentrated HCl? (Mn = 55, O = 16)", o:["2.24 dm³","1.12 dm³","4.48 dm³","22.4 dm³"], a:0, e:"n(MnO₂) = 0.10 mol, giving 0.10 mol of Cl₂ = 2.24 dm³."},
+      {q:"Fluorine was first isolated by electrolysis by:", o:["Carl Scheele","Antoine Balard","Henri Moissan","Humphry Davy"], a:2, e:"Henri Moissan isolated it in 1886."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w13d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

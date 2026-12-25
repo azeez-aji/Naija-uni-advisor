@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 11, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 11, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Chemical Equilibrium and Le Chatelier's Principle</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Reversible reactions and dynamic equilibrium</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Claude Berthollet (French)</td><td>1803</td><td>Recognised that some reactions are reversible, after noticing sodium carbonate forming at the Egyptian soda lakes</td></tr>
+      <tr><td>Cato Guldberg and Peter Waage (Norwegian)</td><td>1864</td><td>Law of mass action and the equilibrium constant</td></tr>
+      <tr><td>Jacobus van 't Hoff (Dutch)</td><td>1884</td><td>Showed how the equilibrium constant changes with temperature (Nobel Prize 1901)</td></tr>
+      <tr><td>Henri Le Chatelier (French) and Karl Ferdinand Braun (German)</td><td>1884, 1887</td><td>Le Chatelier's principle: a system at equilibrium opposes any change imposed on it</td></tr>
+      <tr><td>Max Bodenstein (German)</td><td>1890s</td><td>Precise study of the hydrogen–iodine equilibrium</td></tr>
+      <tr><td>Fritz Haber (German)</td><td>1909</td><td>Showed that ammonia can be made from nitrogen and hydrogen over a catalyst at high pressure (Nobel Prize 1918)</td></tr>
+      <tr><td>Carl Bosch (German)</td><td>1913</td><td>Scaled the Haber process up to industrial production (Nobel Prize 1931)</td></tr>
+    </table></div>
+
+    <h3>2. Reversible reactions</h3>
+    <p>An <b>irreversible reaction</b> goes to completion in one direction (burning wood, neutralisation of HCl by NaOH). A <b>reversible reaction</b> can go both ways and is shown with the sign <b>⇌</b>:</p>
+    <div class="eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</div>
+    <p>If a reversible reaction is carried out in a <b>closed system</b> (nothing enters or leaves), the forward and reverse reactions eventually run at the same rate and the system is at <b>dynamic equilibrium</b>.</p>
+    <ul>
+      <li>The forward and reverse reaction <b>rates are equal</b>, so the <b>concentrations stay constant</b> (they are not necessarily equal to each other).</li>
+      <li>It is <b>dynamic</b>: both reactions continue, but there is no overall change.</li>
+      <li>It needs a <b>closed system</b> and can be reached from either direction.</li>
+      <li>The <b>properties</b> (colour, pressure, density, concentrations) stop changing.</li>
+      <li>A <b>catalyst</b> does not change the position of equilibrium; it only gets there faster.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 196" role="img" aria-label="Two graphs: on the left, the forward rate falls and the reverse rate rises until they are equal at equilibrium; on the right, the concentration of reactants falls and of products rises until both become constant">
+        <text class="bd" x="92" y="14" text-anchor="middle">Rates</text><text class="bd" x="268" y="14" text-anchor="middle">Concentrations</text>
+        <line class="ax" x1="24" y1="152" x2="162" y2="152"/><line class="ax" x1="24" y1="152" x2="24" y2="22"/>
+        <line class="ax" x1="200" y1="152" x2="338" y2="152"/><line class="ax" x1="200" y1="152" x2="200" y2="22"/>
+        <path class="c1" d="M24 34 C40 70 70 90 100 100 L160 100"/><path class="c2" d="M24 150 C40 130 70 108 100 100 L160 100"/>
+        <line class="tg" x1="100" y1="152" x2="100" y2="24"/>
+        <text class="xb" x="34" y="62" style="fill:#2447b8">Forward rate</text><text class="xb" x="34" y="138" style="fill:#b4532a">Reverse rate</text>
+        <text class="xs" x="102" y="34">Equilibrium</text><text class="xs" x="130" y="94" text-anchor="middle">rates equal</text>
+        <path class="c1" d="M200 34 C220 74 250 100 276 110 L336 110"/><path class="c2" d="M200 150 C220 120 250 80 276 70 L336 70"/>
+        <line class="tg" x1="276" y1="152" x2="276" y2="24"/>
+        <text class="xb" x="210" y="62" style="fill:#2447b8">Reactants</text><text class="xb" x="210" y="138" style="fill:#b4532a">Products</text>
+        <text class="xs" x="278" y="34">Equilibrium</text><text class="xs" x="306" y="124" text-anchor="middle">constant</text>
+        <text class="sm" x="92" y="168" text-anchor="middle">Time</text><text class="sm" x="268" y="168" text-anchor="middle">Time</text>
+        <text class="xs" x="170" y="188" text-anchor="middle">At equilibrium the concentrations are constant, not necessarily equal</text>
+      </svg>
+      <figcaption>Approach to dynamic equilibrium</figcaption>
+    </figure>
+    <p><b>Examples of equilibria:</b> N₂O₄(g) ⇌ 2NO₂(g); H₂(g) + I₂(g) ⇌ 2HI(g); CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O; CO₂(g) ⇌ CO₂(aq) in a sealed soft-drink bottle; a saturated solution (solid ⇌ dissolved); CaCO₃(s) ⇌ CaO(s) + CO₂(g) in a closed vessel.</p>
+
+    <h3 class="part">Part B: The equilibrium constant</h3>
+
+    <h3>3. Kc and Kp</h3>
+    <p>For the reversible reaction <b>aA + bB ⇌ cC + dD</b> at equilibrium, the <b>law of mass action</b> (Guldberg and Waage) gives:</p>
+    <div class="eq">Kc = [C]ᶜ [D]ᵈ ÷ ([A]ᵃ [B]ᵇ) &nbsp;&nbsp; (concentrations in mol/dm³)</div>
+    <div class="eq">Kp = (pC)ᶜ (pD)ᵈ ÷ ((pA)ᵃ (pB)ᵇ) &nbsp;&nbsp; (partial pressures, for gases)</div>
+    <ul>
+      <li>Products go on top, reactants below. Each concentration is raised to the power of its coefficient.</li>
+      <li><b>Pure solids and pure liquids are left out</b> of the expression (their concentrations are constant). For CaCO₃(s) ⇌ CaO(s) + CO₂(g): Kc = [CO₂], Kp = p(CO₂).</li>
+      <li><b>Size of K:</b> K ≫ 1 means the equilibrium lies to the right (mostly products); K ≪ 1 means it lies to the left (mostly reactants).</li>
+      <li><b>K depends only on temperature.</b> It does not change with concentration, pressure or a catalyst.</li>
+      <li>The units of K come from the expression. Kc for H₂ + I₂ ⇌ 2HI has no units, because the units cancel.</li>
+      <li>Reversing the reaction gives 1/K. Doubling the equation squares K.</li>
+      <li><b>Relation:</b> Kp = Kc (RT)^Δn, where Δn = moles of gaseous products − moles of gaseous reactants.</li>
+    </ul>
+    <p><b>Reaction quotient (Q):</b> Q has the same form as K but uses the concentrations at any moment. If <b>Q &lt; K</b> the reaction proceeds <b>forward</b>; if <b>Q &gt; K</b> it proceeds <b>backward</b>; if <b>Q = K</b> it is at equilibrium.</p>
+
+    <div class="work">
+      <p><b>Worked example 1 (writing Kc and its unit).</b> Write Kc and its unit for (a) N₂ + 3H₂ ⇌ 2NH₃, (b) 2SO₂ + O₂ ⇌ 2SO₃, (c) PCl₅ ⇌ PCl₃ + Cl₂, (d) CaCO₃(s) ⇌ CaO(s) + CO₂(g).</p>
+      <p>(a) Kc = [NH₃]² ÷ ([N₂][H₂]³); unit = mol² dm⁻⁶ ÷ (mol dm⁻³ × mol³ dm⁻⁹) = <b>dm⁶ mol⁻²</b>.</p>
+      <p>(b) Kc = [SO₃]² ÷ ([SO₂]²[O₂]); unit <b>dm³ mol⁻¹</b>. (c) Kc = [PCl₃][Cl₂] ÷ [PCl₅]; unit <b>mol dm⁻³</b>. (d) Kc = <b>[CO₂]</b>; unit mol dm⁻³.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2 (Kc from equilibrium amounts).</b> At equilibrium a mixture has [N₂] = 0.50, [H₂] = 1.50 and [NH₃] = 0.20 mol/dm³. Find Kc for N₂ + 3H₂ ⇌ 2NH₃.</p>
+      <p>Kc = (0.20)² ÷ (0.50 × 1.50³) = 0.040 ÷ (0.50 × 3.375) = 0.040 ÷ 1.6875 = <b>0.0237 dm⁶ mol⁻²</b> (the equilibrium lies to the left at this temperature).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3 (no units).</b> For H₂ + I₂ ⇌ 2HI, the equilibrium concentrations are [H₂] = 0.10, [I₂] = 0.10 and [HI] = 0.70 mol/dm³. Find Kc.</p>
+      <p>Kc = (0.70)² ÷ (0.10 × 0.10) = 0.49 ÷ 0.010 = <b>49</b> (no units).</p>
+    </div>
+    <div class="guide">
+      <h3>ICE table method (Initial, Change, Equilibrium)</h3>
+      <ol>
+        <li>Write the balanced equation and the initial concentrations (or moles ÷ volume).</li>
+        <li>Let x be the amount that reacts. Use the coefficients to find the change in each substance.</li>
+        <li>Write the equilibrium concentrations: initial ± change.</li>
+        <li>Substitute into the Kc expression and solve.</li>
+      </ol>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4 (ICE table).</b> 1.00 mol of H₂ and 1.00 mol of I₂ are heated in a 1.00 dm³ flask. At equilibrium 1.56 mol of HI is present. Find Kc for H₂ + I₂ ⇌ 2HI.</p>
+      <p>HI formed = 1.56 mol, which is 2x, so x = 0.78 mol. At equilibrium: [H₂] = 1.00 − 0.78 = 0.22; [I₂] = 0.22; [HI] = 1.56.</p>
+      <p>Kc = (1.56)² ÷ (0.22 × 0.22) = 2.434 ÷ 0.0484 = <b>50.3</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (percentage dissociation).</b> 1.0 mol of PCl₅ is heated in a 2.0 dm³ vessel. At equilibrium 40% has dissociated: PCl₅ ⇌ PCl₃ + Cl₂. Find Kc.</p>
+      <p>Initial [PCl₅] = 0.50 mol/dm³. Dissociated = 40% of 0.50 = 0.20. At equilibrium: [PCl₅] = 0.30; [PCl₃] = 0.20; [Cl₂] = 0.20.</p>
+      <p>Kc = (0.20 × 0.20) ÷ 0.30 = <b>0.133 mol/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6 (Kp).</b> At equilibrium for N₂O₄(g) ⇌ 2NO₂(g), p(N₂O₄) = 0.40 atm and p(NO₂) = 0.60 atm. Find Kp.</p>
+      <p>Kp = (0.60)² ÷ 0.40 = 0.36 ÷ 0.40 = <b>0.90 atm</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7 (using Q).</b> For H₂ + I₂ ⇌ 2HI, K = 50. A mixture has [H₂] = 0.10, [I₂] = 0.10 and [HI] = 1.0 mol/dm³. In which direction will the reaction proceed?</p>
+      <p>Q = (1.0)² ÷ (0.10 × 0.10) = 100. Q &gt; K, so there is too much HI: the reaction proceeds in the <b>reverse direction</b> (HI breaks down) until Q = 50.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8 (finding the yield from K).</b> For CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O, Kc = 4.0. If 1.0 mol of each reactant is mixed, how much ester forms at equilibrium?</p>
+      <p>Let x mol of ester form (the volume V cancels because the number of moles is the same on both sides). Kc = x² ÷ (1 − x)² = 4.0, so x ÷ (1 − x) = 2, giving x = 2(1 − x) and <b>x = 0.67 mol</b>. The yield is 67% of the maximum.</p>
+    </div>
+
+    <h3 class="part">Part C: Le Chatelier's principle</h3>
+    <p><b>Le Chatelier's principle:</b> if a change is made to the conditions of a system at equilibrium, the position of equilibrium shifts in the direction that <b>opposes (reduces) the change</b>.</p>
+    <div class="scroll"><table>
+      <tr><th>Change</th><th>Shift of equilibrium</th><th>Effect on K</th></tr>
+      <tr><td><b>Increase the concentration of a reactant</b></td><td>To the right (uses up the added reactant)</td><td>None</td></tr>
+      <tr><td><b>Remove a product</b></td><td>To the right (makes more product)</td><td>None</td></tr>
+      <tr><td><b>Add a product</b></td><td>To the left</td><td>None</td></tr>
+      <tr><td><b>Increase the pressure</b> (gases)</td><td>To the side with <b>fewer moles of gas</b></td><td>None</td></tr>
+      <tr><td><b>Decrease the pressure</b></td><td>To the side with <b>more moles of gas</b></td><td>None</td></tr>
+      <tr><td><b>Raise the temperature</b></td><td>In the <b>endothermic</b> direction (absorbs heat)</td><td><b>K changes</b>: it increases for an endothermic forward reaction and decreases for an exothermic one</td></tr>
+      <tr><td><b>Lower the temperature</b></td><td>In the <b>exothermic</b> direction (releases heat)</td><td>K changes</td></tr>
+      <tr><td><b>Add a catalyst</b></td><td>No shift; equilibrium is reached faster</td><td>None</td></tr>
+      <tr><td><b>Add an inert gas at constant volume</b></td><td>No shift (concentrations unchanged)</td><td>None</td></tr>
+    </table></div>
+    <p>If the number of moles of gas is the <b>same on both sides</b> (H₂ + I₂ ⇌ 2HI) pressure has no effect on the position. <b>Only a change in temperature changes the value of K.</b></p>
+
+    <div class="scroll"><table>
+      <tr><th>Equilibrium</th><th>Observations</th></tr>
+      <tr><td>N₂O₄(g) ⇌ 2NO₂(g); ΔH = +57 kJ<br>(colourless ⇌ brown)</td><td>Heating makes the gas darker brown (shifts right). Cooling in ice makes it paler. Compressing the gas makes it paler after the first darkening (shifts to N₂O₄, fewer moles).</td></tr>
+      <tr><td>Fe³⁺(aq) + SCN⁻(aq) ⇌ [Fe(SCN)]²⁺(aq)<br>(yellow ⇌ blood red)</td><td>Adding Fe³⁺ or SCN⁻ deepens the red colour. Adding Ag⁺ (which removes SCN⁻ as a precipitate) makes it paler.</td></tr>
+      <tr><td>2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O<br>(yellow ⇌ orange)</td><td>Adding acid turns it orange; adding alkali (which removes H⁺) turns it yellow.</td></tr>
+      <tr><td>[Co(H₂O)₆]²⁺ + 4Cl⁻ ⇌ [CoCl₄]²⁻ + 6H₂O; endothermic to the right<br>(pink ⇌ blue)</td><td>Adding conc. HCl or heating makes it blue; adding water or cooling makes it pink.</td></tr>
+      <tr><td>CO₂(g) ⇌ CO₂(aq) in a fizzy drink</td><td>Opening the bottle lowers the pressure, so CO₂ escapes (fizzing). A warm drink loses its gas faster because gas solubility falls as temperature rises.</td></tr>
+      <tr><td>CaCO₃(s) ⇌ CaO(s) + CO₂(g); endothermic</td><td>In an open kiln the CO₂ is carried away, so the equilibrium shifts right until all the limestone is decomposed.</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 9 (applying Le Chatelier).</b> For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH = −92 kJ/mol, state the effect on the equilibrium of (a) increasing the pressure, (b) increasing the temperature, (c) removing NH₃ as it forms, (d) adding a catalyst.</p>
+      <p>(a) 4 mol of gas become 2 mol, so the equilibrium shifts <b>right</b> (more NH₃). (b) The forward reaction is exothermic, so heating shifts it <b>left</b> and K decreases. (c) It shifts <b>right</b>. (d) <b>No shift</b>; equilibrium is reached sooner.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10 (equal moles of gas).</b> Explain the effect of pressure and temperature on H₂(g) + I₂(g) ⇌ 2HI(g), ΔH = −9.6 kJ/mol.</p>
+      <p>There are 2 mol of gas on each side, so <b>pressure has no effect</b> on the position. The forward reaction is exothermic, so raising the temperature shifts it <b>left</b> (less HI) and lowering it shifts right.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 11 (Kp and Kc).</b> Kc for N₂O₄ ⇌ 2NO₂ is 4.6 × 10⁻³ mol/dm³ at 298 K. Find Kp. (R = 0.0821 dm³ atm K⁻¹ mol⁻¹)</p>
+      <p>Δn = 2 − 1 = +1. RT = 0.0821 × 298 = 24.5. Kp = Kc (RT)¹ = 4.6 × 10⁻³ × 24.5 = <b>0.113 atm</b>.</p>
+    </div>
+
+    <h3 class="part">Part D: Equilibrium in industry</h3>
+
+    <h3>4. The Haber process (ammonia)</h3>
+    <div class="eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g) &nbsp;&nbsp; ΔH = −92 kJ/mol</div>
+    <ul>
+      <li><b>Nitrogen</b> is obtained from liquid air. <b>Hydrogen</b> is obtained from natural gas and steam (CH₄ + H₂O → CO + 3H₂).</li>
+      <li><b>High pressure (about 200 atm)</b> favours the forward reaction (4 mol of gas become 2 mol) but is expensive, so a compromise is used.</li>
+      <li><b>Low temperature</b> would favour the exothermic forward reaction but makes the rate too slow, so a compromise of <b>about 450°C</b> is used.</li>
+      <li><b>Catalyst:</b> finely divided <b>iron</b> (with promoters such as Al₂O₃ and K₂O) to speed up the reaction. It does not change the yield.</li>
+      <li>Only about <b>15%</b> of the gas mixture is converted on each pass. The ammonia is <b>cooled and liquefied</b> and removed, and the unreacted N₂ and H₂ are <b>recycled</b>, which shifts the equilibrium to the right.</li>
+      <li><b>Uses of ammonia:</b> fertilisers (ammonium nitrate, ammonium sulphate, urea), nitric acid, explosives, nylon and cleaning agents.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 186" role="img" aria-label="Haber process flow: nitrogen and hydrogen are compressed, passed over iron catalyst at 450 degrees Celsius, cooled so that ammonia liquefies, and unreacted gases are recycled">
+        <defs><marker id="ah121" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="6" y="14" width="84" height="44" rx="6"/><text class="xb" x="48" y="30" text-anchor="middle">N₂ (liquid air)</text><text class="xb" x="48" y="42" text-anchor="middle">+ H₂ (natural</text><text class="xb" x="48" y="54" text-anchor="middle">gas and steam)</text>
+        <rect class="bx" x="106" y="14" width="84" height="44" rx="6"/><text class="xb" x="148" y="32" text-anchor="middle">Compressor</text><text class="xs" x="148" y="46" text-anchor="middle">about 200 atm</text>
+        <rect class="bxw" x="206" y="14" width="128" height="44" rx="6"/><text class="xb" x="270" y="30" text-anchor="middle">Reactor</text><text class="xs" x="270" y="42" text-anchor="middle">iron catalyst, about 450°C</text><text class="xs" x="270" y="53" text-anchor="middle">N₂ + 3H₂ ⇌ 2NH₃</text>
+        <path class="ln" d="M92 36 L104 36" marker-end="url(#ah121)"/><path class="ln" d="M192 36 L204 36" marker-end="url(#ah121)"/>
+        <path class="ln" d="M270 60 L270 94" marker-end="url(#ah121)"/>
+        <rect class="bxw" x="206" y="96" width="128" height="44" rx="6"/><text class="xb" x="270" y="114" text-anchor="middle">Cooler / condenser</text><text class="xs" x="270" y="128" text-anchor="middle">NH₃ liquefies</text>
+        <path class="ln" d="M204 118 L190 118" marker-end="url(#ah121)"/>
+        <rect class="bxg" x="106" y="96" width="84" height="44" rx="6"/><text class="xb" x="148" y="114" text-anchor="middle">Liquid</text><text class="xb" x="148" y="126" text-anchor="middle">ammonia</text>
+        <path class="ln" d="M270 142 L270 164 L148 164 L148 62" marker-end="url(#ah121)"/>
+        <text class="xs" x="210" y="160" text-anchor="middle">Unreacted N₂ and H₂ recycled</text>
+      </svg>
+      <figcaption>Flow diagram of the Haber process</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 330 224" role="img" aria-label="Approximate percentage of ammonia at equilibrium against temperature at 100 and 200 atmospheres: the yield falls as the temperature rises and rises as the pressure rises">
+        <line class="gd" x1="50" y1="21" x2="300" y2="21"/><line class="gd" x1="50" y1="106" x2="300" y2="106"/>
+        <line class="ax" x1="50" y1="190" x2="300" y2="190"/><line class="ax" x1="50" y1="190" x2="50" y2="14"/>
+        <g class="xs" text-anchor="end"><text x="46" y="193">0</text><text x="46" y="109">50</text><text x="46" y="24">100</text></g>
+        <g class="xs" text-anchor="middle"><text x="50" y="203">200</text><text x="130" y="203">300</text><text x="210" y="203">400</text><text x="290" y="203">500</text></g>
+        <polyline class="c1" points="50,38.7 130,76.1 210,123.7 290,159.4"/><polyline class="c2" points="50,50.6 130,101.6 210,147.5 290,171.3"/>
+        <g class="pt"><circle cx="50" cy="38.7" r="3.5"/><circle cx="130" cy="76.1" r="3.5"/><circle cx="210" cy="123.7" r="3.5"/><circle cx="290" cy="159.4" r="3.5"/><circle cx="50" cy="50.6" r="3.5"/><circle cx="130" cy="101.6" r="3.5"/><circle cx="210" cy="147.5" r="3.5"/><circle cx="290" cy="171.3" r="3.5"/></g>
+        <text class="xb" x="150" y="68" style="fill:#2447b8">200 atm</text><text class="xb" x="196" y="170" style="fill:#b4532a">100 atm</text>
+        <text class="sm" x="300" y="218" text-anchor="end">Temperature (°C)</text><text class="sm" x="54" y="10">% NH₃ at equilibrium (approximate values)</text>
+      </svg>
+      <figcaption>Lower temperature and higher pressure give a higher equilibrium yield of ammonia</figcaption>
+    </figure>
+
+    <h3>5. The Contact process (tetraoxosulphate(VI) acid)</h3>
+    <div class="eq">2SO₂(g) + O₂(g) ⇌ 2SO₃(g) &nbsp;&nbsp; ΔH = −196 kJ/mol</div>
+    <ul>
+      <li><b>Stage 1:</b> sulphur (or a sulphide ore) is burned in air: S + O₂ → SO₂. The gases are purified.</li>
+      <li><b>Stage 2 (the equilibrium):</b> 3 mol of gas become 2 mol, and the forward reaction is exothermic. The catalyst is <b>vanadium(V) oxide, V₂O₅</b>, at about <b>450°C</b>.</li>
+      <li>A pressure of only <b>1 to 2 atm</b> is used because the yield is already about 98% to 99%, so the cost of high pressure is not justified.</li>
+      <li><b>Stage 3:</b> SO₃ is absorbed in concentrated H₂SO₄ to give oleum: SO₃ + H₂SO₄ → H₂S₂O₇. The oleum is then diluted with water: H₂S₂O₇ + H₂O → 2H₂SO₄. (SO₃ is not added directly to water because it forms a harmful acid mist.)</li>
+      <li><b>Uses:</b> fertilisers (superphosphate, ammonium sulphate), car batteries, detergents, paints, dyes, and refining of petroleum.</li>
+    </ul>
+
+    <h3>6. Ionic equilibria and buffers</h3>
+    <ul>
+      <li>A weak acid is in equilibrium with its ions: CH₃COOH ⇌ H⁺ + CH₃COO⁻, with Ka = [H⁺][CH₃COO⁻] ÷ [CH₃COOH] (Week 8). Water is in equilibrium too: H₂O ⇌ H⁺ + OH⁻ (Kw = 1.0 × 10⁻¹⁴).</li>
+      <li><b>Common ion effect:</b> adding sodium ethanoate (CH₃COO⁻) to ethanoic acid shifts the equilibrium to the left, lowering [H⁺] and raising the pH.</li>
+      <li>A <b>buffer solution</b> resists changes in pH when small amounts of acid or alkali are added. It is a weak acid with its salt (CH₃COOH and CH₃COONa) or a weak base with its salt (NH₃ and NH₄Cl). Blood is buffered at pH 7.4 by H₂CO₃ and HCO₃⁻.</li>
+    </ul>
+
+    <div class="tip"><b>Exam tips.</b> A catalyst never changes the position of equilibrium or K. Only temperature changes K. For pressure questions, count the moles of <b>gas</b> on each side. For temperature questions, look at the sign of ΔH: heating favours the endothermic direction. Pure solids and liquids do not appear in K. At equilibrium the rates, not the concentrations, are equal.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Show the equilibrium Fe³⁺ + SCN⁻ ⇌ [Fe(SCN)]²⁺ in a test tube: add a little iron(III) chloride, then more thiocyanate, then a drop of silver nitrate. Learners record each colour change and explain it using Le Chatelier's principle.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Define dynamic equilibrium and list four features of a system at equilibrium.</li>
+      <li>Write the Kc expression and unit for 2NO₂ ⇌ N₂O₄ and for 4NH₃ + 5O₂ ⇌ 4NO + 6H₂O (gases).</li>
+      <li>At equilibrium [N₂O₄] = 0.040 and [NO₂] = 0.012 mol/dm³ for N₂O₄ ⇌ 2NO₂. Calculate Kc.</li>
+      <li>Explain why a pressure of 200 atm and a temperature of 450°C are used in the Haber process.</li>
+      <li>State and explain the effect on 2SO₂ + O₂ ⇌ 2SO₃ (ΔH = −196 kJ) of (a) adding O₂, (b) raising the temperature, (c) adding V₂O₅.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: saying the concentrations are equal at equilibrium, including solids in K, thinking a catalyst increases the yield, and applying Le Chatelier's principle without checking the sign of ΔH or counting moles of gas.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"A chemical equilibrium is described as dynamic because:", o:["The forward and reverse reactions continue at equal rates","All reactions stop","Only the forward reaction occurs","The concentrations keep changing"], a:0, e:"Both reactions go on, but with no overall change."},
+      {q:"In a reversible reaction at equilibrium, the rate of the forward reaction is ______ the rate of the reverse reaction.", o:["Greater than","Less than","Twice","Equal to"], a:3, e:"Equal rates give constant concentrations."},
+      {q:"According to Le Chatelier's principle, when a system at equilibrium is disturbed, it shifts to:", o:["Increase the change","Oppose the change","Stop reacting","Double the rate"], a:1, e:"The equilibrium shifts to reduce the effect of the change."},
+      {q:"Which of the following does NOT change the position of equilibrium?", o:["Concentration","Temperature","A catalyst","Pressure (unequal moles of gas)"], a:2, e:"A catalyst speeds up both reactions equally."},
+      {q:"The catalyst used in the Haber process is:", o:["Vanadium(V) oxide","Nickel","Platinum","Iron"], a:3, e:"Finely divided iron with promoters."}
+    ],
+    post: [
+      {q:"The expression for Kc for the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g) is:", o:["[NH₃]² ÷ ([N₂][H₂]³)","[NH₃] ÷ ([N₂][H₂])","[N₂][H₂]³ ÷ [NH₃]²","[2NH₃] ÷ ([N₂][3H₂])"], a:0, e:"Products over reactants, each raised to the power of its coefficient."},
+      {q:"Increasing the pressure on the equilibrium N₂(g) + 3H₂(g) ⇌ 2NH₃(g) will:", o:["Shift the equilibrium to the left","Have no effect","Decrease the value of Kc","Shift the equilibrium to the right, increasing the yield of NH₃"], a:3, e:"4 mol of gas become 2 mol, so higher pressure favours NH₃."},
+      {q:"The formation of ammonia is exothermic. Increasing the temperature will:", o:["Increase the yield of ammonia at equilibrium","Decrease the yield of ammonia at equilibrium","Have no effect on the yield","Increase the value of Kc"], a:1, e:"Heating favours the endothermic (reverse) reaction and lowers K."},
+      {q:"The role of a catalyst in a reversible reaction is to:", o:["Increase the equilibrium yield","Shift the equilibrium to the right","Change the value of K","Increase the rate at which equilibrium is reached"], a:3, e:"A catalyst does not alter K or the position of equilibrium."},
+      {q:"For H₂ + I₂ ⇌ 2HI, the equilibrium concentrations are [H₂] = 0.10, [I₂] = 0.10 and [HI] = 0.70 mol/dm³. The value of Kc is:", o:["4.9","7.0","49","490"], a:2, e:"Kc = 0.70² ÷ (0.10 × 0.10) = 0.49 ÷ 0.010 = 49."},
+      {q:"In the Contact process, the temperature used for the oxidation of SO₂ over vanadium(V) oxide is about:", o:["200°C","450°C","900°C","1200°C"], a:1, e:"About 450°C is a compromise between rate and yield."},
+      {q:"Which of the following equilibria is unaffected by a change in pressure?", o:["N₂(g) + 3H₂(g) ⇌ 2NH₃(g)","2SO₂(g) + O₂(g) ⇌ 2SO₃(g)","H₂(g) + I₂(g) ⇌ 2HI(g)","N₂O₄(g) ⇌ 2NO₂(g)"], a:2, e:"There are 2 mol of gas on each side."},
+      {q:"For N₂O₄(g) ⇌ 2NO₂(g), the forward reaction is endothermic. N₂O₄ is colourless and NO₂ is brown. On heating the mixture, the colour becomes:", o:["Paler","Colourless","Unchanged","Darker brown"], a:3, e:"Heating favours the endothermic direction, forming more NO₂."},
+      {q:"The equilibrium constant of a reaction changes only with a change in:", o:["Concentration","Temperature","Pressure","Catalyst"], a:1, e:"Only temperature changes the value of K."},
+      {q:"For the equilibrium CaCO₃(s) ⇌ CaO(s) + CO₂(g), the expression for Kc is:", o:["[CO₂]","[CaO][CO₂] ÷ [CaCO₃]","[CaCO₃] ÷ ([CaO][CO₂])","[CaO]"], a:0, e:"Pure solids are left out of the expression."},
+      {q:"For H₂ + I₂ ⇌ 2HI, K = 50. A mixture has [H₂] = 0.10, [I₂] = 0.10 and [HI] = 1.0 mol/dm³. The reaction will proceed:", o:["In the forward direction","No change: it is at equilibrium","In the reverse direction","Until [HI] = 2.0 mol/dm³"], a:2, e:"Q = 1.0² ÷ (0.10 × 0.10) = 100, which is greater than K, so the reverse reaction occurs."},
+      {q:"The principle that a system at equilibrium opposes any change imposed on it was stated by:", o:["Henri Le Chatelier","Fritz Haber","Cato Guldberg","Carl Bosch"], a:0, e:"Le Chatelier stated it in 1884."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w11d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 12."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

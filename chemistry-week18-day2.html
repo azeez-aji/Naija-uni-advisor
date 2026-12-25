@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 18, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #14292b;margin-right:5px;vertical-align:-1px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 18, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Carbohydrates, Proteins and Enzymes</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Andreas Marggraf (German)</td><td>1747</td><td>Isolated sucrose from sugar beet</td></tr>
+      <tr><td>Anselme Payen and Jean-François Persoz (French)</td><td>1833</td><td>Discovered the first enzyme, diastase (amylase)</td></tr>
+      <tr><td>Jean-Baptiste Dumas (French)</td><td>1838</td><td>Gave glucose its name</td></tr>
+      <tr><td>Gerardus Mulder (Dutch)</td><td>1838</td><td>Named "protein" (Greek <i>proteios</i>, of first importance)</td></tr>
+      <tr><td>Johan Kjeldahl (Danish)</td><td>1883</td><td>The Kjeldahl method for the nitrogen (protein) content of foods</td></tr>
+      <tr><td>Emil Fischer (German)</td><td>1891–1902</td><td>Worked out the structure of glucose; the lock-and-key idea for enzymes (1894); the peptide link in proteins (Nobel Prize 1902)</td></tr>
+      <tr><td>Norman Haworth (British)</td><td>1926</td><td>Ring structures of sugars (Nobel Prize 1937)</td></tr>
+      <tr><td>James Sumner (American)</td><td>1926</td><td>Crystallised urease and showed that enzymes are proteins (Nobel Prize 1946)</td></tr>
+      <tr><td>Linus Pauling (American)</td><td>1951</td><td>The α-helix and β-sheet shapes of proteins</td></tr>
+      <tr><td>Frederick Sanger (British)</td><td>1953</td><td>Sequenced insulin, proving that a protein has a definite amino-acid order (Nobel Prize 1958)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Carbohydrates</h3>
+    <p><b>Carbohydrates</b> are compounds of carbon, hydrogen and oxygen, usually with the formula <b>Cₓ(H₂O)ᵧ</b> (hydrates of carbon). They are <b>polyhydroxy aldehydes or ketones</b>, or compounds that give these on hydrolysis. They are made by plants in <b>photosynthesis</b>: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (chlorophyll, light).</p>
+    <div class="scroll"><table>
+      <tr><th>Class</th><th>Examples</th><th>Formula</th><th>Hydrolysis</th></tr>
+      <tr><td><b>Monosaccharides</b> (simple sugars)</td><td>Glucose, fructose, galactose (hexoses); ribose (pentose)</td><td>C₆H₁₂O₆</td><td>Cannot be hydrolysed</td></tr>
+      <tr><td><b>Disaccharides</b></td><td>Sucrose, maltose, lactose</td><td>C₁₂H₂₂O₁₁</td><td>Give two monosaccharides</td></tr>
+      <tr><td><b>Polysaccharides</b></td><td>Starch, cellulose, glycogen</td><td>(C₆H₁₀O₅)ₙ</td><td>Give many monosaccharides</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 340 196" role="img" aria-label="Open-chain structures of glucose, an aldose with a CHO group, and fructose, a ketose with a C=O group in the second position">
+        <text class="bd" x="100" y="14" text-anchor="middle">Glucose (aldose)</text><text class="bd" x="250" y="14" text-anchor="middle">Fructose (ketose)</text>
+        <g stroke="#14292b" stroke-width="2"><line x1="100" y1="32" x2="100" y2="152"/><line x1="250" y1="32" x2="250" y2="152"/>
+          <line x1="100" y1="58" x2="122" y2="58"/><line x1="100" y1="84" x2="78" y2="84"/><line x1="100" y1="110" x2="122" y2="110"/><line x1="100" y1="136" x2="122" y2="136"/>
+          <line x1="250" y1="58" x2="272" y2="58"/><line x1="250" y1="58" x2="272" y2="52"/><line x1="250" y1="84" x2="228" y2="84"/><line x1="250" y1="110" x2="272" y2="110"/><line x1="250" y1="136" x2="272" y2="136"/></g>
+        <g class="xb" text-anchor="middle"><text x="100" y="28">C1 HC=O</text><text x="100" y="164">C6 CH₂OH</text><text x="250" y="28">C1 CH₂OH</text><text x="250" y="164">C6 CH₂OH</text>
+          <text x="132" y="62">OH</text><text x="68" y="88">OH</text><text x="132" y="114">OH</text><text x="132" y="140">OH</text>
+          <text x="282" y="56">O</text><text x="218" y="88">OH</text><text x="282" y="114">OH</text><text x="282" y="140">OH</text></g>
+        <g class="xs" text-anchor="middle"><text x="100" y="62" style="fill:#b4532a">2</text><text x="86" y="100" style="fill:#b4532a">3</text><text x="100" y="124" style="fill:#b4532a">4</text><text x="100" y="150" style="fill:#b4532a">5</text><text x="262" y="72" style="fill:#b4532a">2</text></g>
+        <text class="xs" x="170" y="184" text-anchor="middle">Both are C₆H₁₂O₆ (isomers): glucose has an aldehyde group, fructose a ketone group</text>
+        <text class="xs" x="170" y="194" text-anchor="middle">(in solution they exist mainly as six- and five-membered rings)</text>
+      </svg>
+      <figcaption>Glucose and fructose (Fischer projections)</figcaption>
+    </figure>
+    <h3>Monosaccharides and disaccharides</h3>
+    <ul>
+      <li><b>Glucose</b> (grape sugar, blood sugar): white, crystalline, sweet, soluble in water; found in fruits, honey and blood. <b>Fructose</b> (fruit sugar) is the sweetest sugar. <b>Galactose</b> occurs in milk sugar.</li>
+      <li><b>Sucrose</b> (table sugar, from sugar cane and beet) = glucose + fructose. <b>Maltose</b> (malt sugar) = glucose + glucose. <b>Lactose</b> (milk sugar) = glucose + galactose.</li>
+      <li>Monosaccharides join by a <b>glycosidic link</b> (–C–O–C–) in a <b>condensation reaction</b> that loses water: 2C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O. The reverse is <b>hydrolysis</b> (dilute acid, heat, or an enzyme).</li>
+      <li><b>Sucrose hydrolysis (inversion):</b> C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose). The mixture is called <b>invert sugar</b> (the dilute acid or the enzyme <b>invertase</b> changes the rotation of polarised light from + to −). Honey is mainly invert sugar.</li>
+      <li><b>Reducing sugars</b> have a free aldehyde (or hemiacetal) group and reduce Fehling's and Benedict's solutions (to red-brown Cu₂O) and Tollens' reagent (silver mirror). Glucose, fructose, maltose and lactose are reducing. <b>Sucrose is non-reducing</b> because the glycosidic link uses both reducing groups; it reduces only after hydrolysis.</li>
+    </ul>
+    <h3>Polysaccharides</h3>
+    <figure>
+      <svg viewBox="0 0 340 168" role="img" aria-label="Breakdown of carbohydrates: starch to maltose to glucose by amylase and maltase; sucrose to glucose and fructose by invertase; lactose to glucose and galactose by lactase">
+        <defs><marker id="ah231" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="4" y="10" width="76" height="32" rx="6"/><text class="xb" x="42" y="30" text-anchor="middle">Starch</text>
+        <rect class="bxw" x="132" y="10" width="76" height="32" rx="6"/><text class="xb" x="170" y="30" text-anchor="middle">Maltose</text>
+        <rect class="bxg" x="260" y="10" width="76" height="32" rx="6"/><text class="xb" x="298" y="30" text-anchor="middle">Glucose</text>
+        <path d="M82 26 L130 26" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah231)"/><text class="xs" x="106" y="20" text-anchor="middle">amylase</text>
+        <path d="M210 26 L258 26" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah231)"/><text class="xs" x="234" y="20" text-anchor="middle">maltase</text>
+        <rect class="bx" x="4" y="66" width="76" height="32" rx="6"/><text class="xb" x="42" y="86" text-anchor="middle">Sucrose</text>
+        <rect class="bxg" x="132" y="66" width="204" height="32" rx="6"/><text class="xb" x="234" y="86" text-anchor="middle">Glucose + fructose (invert sugar)</text>
+        <path d="M82 82 L130 82" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah231)"/><text class="xs" x="106" y="76" text-anchor="middle">invertase</text>
+        <rect class="bx" x="4" y="120" width="76" height="32" rx="6"/><text class="xb" x="42" y="140" text-anchor="middle">Lactose</text>
+        <rect class="bxg" x="132" y="120" width="204" height="32" rx="6"/><text class="xb" x="234" y="140" text-anchor="middle">Glucose + galactose</text>
+        <path d="M82 136 L130 136" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah231)"/><text class="xs" x="106" y="130" text-anchor="middle">lactase</text>
+        <text class="xs" x="170" y="164" text-anchor="middle">Each step is hydrolysis (dilute acid with heat, or the enzyme shown)</text>
+      </svg>
+      <figcaption>Hydrolysis of polysaccharides and disaccharides</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th></th><th>Starch</th><th>Cellulose</th><th>Glycogen</th></tr>
+      <tr><td>Made of</td><td>α-glucose units: amylose (straight chain, about 20–30%) and amylopectin (branched)</td><td>β-glucose units, long straight chains with β-1,4 links</td><td>α-glucose units, very highly branched</td></tr>
+      <tr><td>Source and role</td><td>Plant energy store: cassava, yam, maize, rice, potato, plantain</td><td>Plant cell walls: wood, cotton (90%), paper</td><td>"Animal starch" in liver and muscle</td></tr>
+      <tr><td>Digestion</td><td>Digested by amylase (humans)</td><td><b>Not digested</b> by humans (no cellulase); acts as dietary fibre</td><td>Broken down to glucose when needed</td></tr>
+      <tr><td>Test</td><td><b>Blue-black</b> colour with iodine</td><td>No colour with iodine</td><td>Red-brown with iodine</td></tr>
+      <tr><td>Uses</td><td>Food, laundry starch, adhesives, ethanol (fermentation)</td><td>Paper, cotton cloth, rayon, cellulose acetate, celluloid and explosives (nitrocellulose)</td><td>Energy reserve</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Hydrolysis of starch:</b> boil with dilute HCl, or use amylase (saliva): starch → dextrins → maltose → glucose. The product now gives a red precipitate with Fehling's solution and no longer gives a blue-black colour with iodine.</li>
+      <li><b>Roles of carbohydrates:</b> energy source (about 17 kJ/g; respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O, ΔH = −2803 kJ/mol), dietary fibre, structural material, and raw materials for ethanol, paper and textiles.</li>
+      <li><b>Concentrated H₂SO₄</b> dehydrates carbohydrates to black carbon: C₁₂H₂₂O₁₁ → 12C + 11H₂O.</li>
+    </ul>
+
+    <h3 class="part">Part C: Amino acids and proteins</h3>
+    <p>Proteins are polymers of <b>α-amino acids</b>. An α-amino acid has an amino group (–NH₂) and a carboxyl group (–COOH) on the same carbon: <b>H₂N–CHR–COOH</b>. In <b>glycine</b>, R = H (H₂NCH₂COOH, 2-aminoethanoic acid, the simplest); in <b>alanine</b>, R = CH₃.</p>
+    <ul>
+      <li>Amino acids are <b>crystalline, high-melting, soluble in water</b>, and <b>amphoteric</b>: in solution they exist as <b>zwitterions</b> (H₃N⁺–CHR–COO⁻) that react with both acids and bases. They are optically active (except glycine).</li>
+      <li>There are about <b>20</b> amino acids in proteins. <b>Essential amino acids</b> cannot be made by the body and must come from food (adults need nine: for example lysine, leucine, valine, phenylalanine and tryptophan).</li>
+      <li><b>Peptide bond:</b> the –COOH of one amino acid and the –NH₂ of another join by <b>condensation</b>, losing water, to give the amide link –CO–NH–. Glycine + alanine → the dipeptide glycylalanine + H₂O: H₂N–CH₂–CO–NH–CH(CH₃)–COOH. Many amino acids give a <b>polypeptide</b>; a protein has 50 to thousands.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Level of structure</th><th>Description</th></tr>
+      <tr><td><b>Primary</b></td><td>The sequence of amino acids (held by peptide bonds)</td></tr>
+      <tr><td><b>Secondary</b></td><td>Regular folding: the α-helix and β-pleated sheet, held by hydrogen bonds between C=O and N–H groups</td></tr>
+      <tr><td><b>Tertiary</b></td><td>The overall 3-D shape of one chain, held by hydrogen bonds, ionic attractions, disulphide (–S–S–) bridges and hydrophobic interactions</td></tr>
+      <tr><td><b>Quaternary</b></td><td>Several chains packed together (haemoglobin has four)</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Fibrous proteins</b> are long and insoluble (keratin in hair, nails and feathers; collagen in skin and tendons; silk). <b>Globular proteins</b> are rounded and soluble (enzymes, haemoglobin, albumin, insulin).</li>
+      <li><b>Denaturation:</b> heat, strong acids or alkalis, heavy-metal ions (Pb²⁺, Hg²⁺), ethanol and ultraviolet light destroy the secondary and tertiary structure without breaking peptide bonds. The protein loses its shape and function and is usually insoluble, as when an egg white is boiled or milk curdles.</li>
+      <li><b>Hydrolysis:</b> boiling with 6 mol/dm³ HCl for 24 hours, or <b>protease enzymes</b> (pepsin in the stomach, trypsin in the intestine), breaks the peptide bonds to give amino acids. The amino acids can be separated by paper chromatography and located with ninhydrin (<b>R<sub>f</sub> = distance moved by the spot ÷ distance moved by the solvent</b>).</li>
+      <li><b>Sources:</b> meat, fish, eggs, milk, beans (moi-moi, akara), groundnut, soya and nuts. <b>Roles:</b> growth and repair (muscles), enzymes, hormones (insulin), antibodies, haemoglobin and structural materials. <b>Kwashiorkor</b>, with swollen belly and thin limbs in young children, is caused by a lack of protein.</li>
+    </ul>
+    <h3>Enzymes</h3>
+    <figure>
+      <svg viewBox="0 0 340 156" role="img" aria-label="Lock and key action of an enzyme: the substrate fits the active site of the enzyme to make an enzyme-substrate complex, which gives products and releases the enzyme unchanged">
+        <defs><marker id="ah232" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <text class="bd" x="56" y="14" text-anchor="middle">1. Substrate</text><text class="bd" x="170" y="14" text-anchor="middle">2. Complex</text><text class="bd" x="284" y="14" text-anchor="middle">3. Products</text>
+        <path d="M20 66 L42 66 L42 80 L68 80 L68 66 L90 66 L90 110 L20 110 Z" fill="#cfe3ff" stroke="#14292b" stroke-width="2"/><rect x="42" y="30" width="26" height="14" fill="#ffd9a8" stroke="#14292b" stroke-width="1.6"/>
+        <path d="M55 46 L55 62" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah232)"/>
+        <text class="xs" x="55" y="124" text-anchor="middle">Enzyme with active site</text><text class="xs" x="55" y="135" text-anchor="middle">fits only its substrate</text>
+        <path d="M134 66 L156 66 L156 80 L182 80 L182 66 L204 66 L204 110 L134 110 Z" fill="#cfe3ff" stroke="#14292b" stroke-width="2"/><rect x="156" y="66" width="26" height="14" fill="#ffd9a8" stroke="#14292b" stroke-width="1.6"/>
+        <text class="xs" x="170" y="124" text-anchor="middle">Enzyme–substrate complex</text><text class="xs" x="170" y="135" text-anchor="middle">(bond strained or made)</text>
+        <path d="M248 66 L270 66 L270 80 L296 80 L296 66 L318 66 L318 110 L248 110 Z" fill="#cfe3ff" stroke="#14292b" stroke-width="2"/><rect x="262" y="30" width="12" height="14" fill="#ffd9a8" stroke="#14292b" stroke-width="1.6"/><rect x="292" y="40" width="12" height="14" fill="#ffd9a8" stroke="#14292b" stroke-width="1.6"/>
+        <text class="xs" x="284" y="124" text-anchor="middle">Products leave; the enzyme</text><text class="xs" x="284" y="135" text-anchor="middle">is unchanged and re-used</text>
+        <path d="M100 88 L130 88" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah232)"/><path d="M212 88 L244 88" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah232)"/>
+      </svg>
+      <figcaption>Lock-and-key action of an enzyme</figcaption>
+    </figure>
+    <ul>
+      <li><b>Enzymes</b> are <b>globular proteins that act as biological catalysts</b>: they lower the activation energy and are not used up. Names end in <b>-ase</b>.</li>
+      <li><b>Specific:</b> each fits one substrate or type of reaction in its <b>active site</b> (<b>lock-and-key</b> model, Fischer 1894; the later <b>induced-fit</b> idea says the site adjusts slightly).</li>
+      <li><b>Conditions:</b> they work best at an <b>optimum temperature</b> (about 37°C in humans) and <b>optimum pH</b> (pepsin about pH 2, amylase about pH 7, trypsin about pH 8). Rate rises with temperature up to the optimum, then <b>falls steeply as the enzyme is denatured</b>. Low temperatures slow but do not destroy them.</li>
+      <li><b>Examples:</b> amylase (starch → maltose), maltase, <b>invertase</b> (sucrose), lactase, <b>pepsin</b> and trypsin (proteins), lipase (fats), <b>zymase</b> (sugar → ethanol), <b>catalase</b> (2H₂O₂ → 2H₂O + O₂, in liver and potato), urease (urea → CO₂ + NH₃).</li>
+      <li><b>Uses:</b> brewing and baking, cheese making, protein-digesting detergents, tenderising meat, medicines, and removing hair from hides.</li>
+    </ul>
+    <h3>Tests on foods</h3>
+    <div class="scroll"><table>
+      <tr><th>Food class</th><th>Test</th><th>Positive result</th></tr>
+      <tr><td>Starch</td><td>Add iodine solution</td><td>Blue-black</td></tr>
+      <tr><td>Reducing sugar</td><td>Heat with Benedict's or Fehling's solution</td><td>Green, yellow, then brick-red precipitate</td></tr>
+      <tr><td>Non-reducing sugar (sucrose)</td><td>Boil with dilute HCl, neutralise, then test as above</td><td>Brick-red precipitate after hydrolysis</td></tr>
+      <tr><td>Protein</td><td><b>Biuret:</b> add NaOH, then a few drops of dilute CuSO₄. <b>Ninhydrin</b> (amino acids)</td><td>Violet or purple</td></tr>
+      <tr><td>Protein (aromatic)</td><td><b>Xanthoproteic:</b> warm with conc. HNO₃, then add alkali</td><td>Yellow, then orange</td></tr>
+      <tr><td>Fat or oil</td><td>Shake with ethanol, then add water (emulsion test); or rub on paper</td><td>Cloudy white emulsion; translucent grease spot</td></tr>
+      <tr><td>Vitamin C</td><td>Add DCPIP (blue)</td><td>Decolourised</td></tr>
+    </table></div>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> Find the molar masses of glucose and sucrose and the percentage of carbon in glucose. (C = 12, H = 1, O = 16)</p><p>C₆H₁₂O₆ = 72 + 12 + 96 = <b>180</b>. C₁₂H₂₂O₁₁ = 144 + 22 + 176 = <b>342</b>. % C in glucose = 72 ÷ 180 × 100 = <b>40%</b> (empirical formula CH₂O).</p></div>
+    <div class="work"><p><b>Worked example 2.</b> 34.2 g of sucrose is hydrolysed completely. Find the masses of glucose and fructose formed.</p><p>n(sucrose) = 34.2 ÷ 342 = 0.100 mol, giving 0.100 mol of each. Glucose = <b>18 g</b>; fructose = <b>18 g</b>. (Total 36 g = 34.2 g + 1.8 g of water used.)</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What mass of glucose forms when 162 g of starch is hydrolysed completely?</p><p>(C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆. Each unit is 162 g and gives 180 g of glucose: <b>180 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> 18 g of glucose is oxidised completely in respiration (ΔH = −2803 kJ/mol). Find the energy released and the volume of CO₂ at s.t.p.</p><p>n = 0.10 mol. Energy = 0.10 × 2803 = <b>280 kJ</b>. CO₂ = 0.60 mol × 22.4 = <b>13.44 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> What masses of CO₂ and of O₂ are involved when a plant makes 90 g of glucose by photosynthesis? (C = 12, O = 16)</p><p>n(glucose) = 0.50 mol. CO₂ absorbed = 3.0 mol = <b>132 g</b>. O₂ released = 3.0 mol = <b>96 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> What mass of copper(I) oxide forms when 0.010 mol of glucose reduces excess Fehling's solution (1 : 1)? (Cu = 64, O = 16)</p><p>n(Cu₂O) = 0.010 mol; M = 144. Mass = <b>1.44 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> Find the molecular formula and the molar mass of the dipeptide from two glycine molecules, and the mass of the tripeptide Gly-Gly-Gly. (glycine C₂H₅NO₂ = 75)</p><p>Dipeptide = 2 C₂H₅NO₂ − H₂O = <b>C₄H₈N₂O₃</b>, M = 150 − 18 = <b>132</b>. Tripeptide: 3 × 75 − 2 × 18 = <b>189</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> How many peptide bonds are in a polypeptide of 100 amino acids, and how many different tripeptides can be made from three different amino acids used once each?</p><p>Peptide bonds = 100 − 1 = <b>99</b>. Tripeptides = 3! = <b>6</b>.</p></div>
+    <div class="work"><p><b>Worked example 9 (Kjeldahl).</b> The ammonia released from 1.00 g of a food neutralises 20.0 cm³ of 0.100 mol/dm³ HCl. Find the protein content (protein = % N × 6.25). (N = 14)</p><p>n(HCl) = 0.00200 mol = n(NH₃) = n(N). Mass of N = 0.00200 × 14 = 0.028 g, which is 2.8%. Protein = 2.8 × 6.25 = <b>17.5%</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> Find the percentage of nitrogen in glycine, H₂NCH₂COOH. (C = 12, H = 1, N = 14, O = 16)</p><p>M = 75. % N = 14 ÷ 75 × 100 = <b>18.7%</b>.</p></div>
+    <div class="work"><p><b>Worked example 11.</b> Catalase in a potato decomposes 6.8 g of hydrogen peroxide. What volume of oxygen forms at s.t.p.? (H = 1, O = 16)</p><p>2H₂O₂ → 2H₂O + O₂. n(H₂O₂) = 6.8 ÷ 34 = 0.20 mol, so n(O₂) = 0.10 mol. V = <b>2.24 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 12.</b> On a chromatogram the solvent front moved 8.0 cm and an amino acid spot 3.2 cm. Find its R<sub>f</sub> value.</p><p>R<sub>f</sub> = 3.2 ÷ 8.0 = <b>0.40</b>.</p></div>
+    <div class="work"><p><b>Worked example 13.</b> 200 g of cassava contains 30% starch. What mass of glucose can be obtained by complete hydrolysis? (C₆H₁₀O₅ = 162, glucose = 180)</p><p>Starch = 60 g. Glucose = 60 × 180 ÷ 162 = <b>66.7 g</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Sucrose is a non-reducing sugar; hydrolyse it first. Starch gives blue-black with iodine, cellulose is not digested by humans, and glycogen is the animal store. Peptide bonds form by condensation and break by hydrolysis. Denaturation destroys the shape (not the peptide bonds). Biuret is violet for protein; Benedict's is brick-red for a reducing sugar. Enzymes work at about 37°C and are denatured by heat.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Learners chew a piece of cooked cassava or bread for two minutes, then test the saliva with Benedict's solution (the starch has been partly hydrolysed to maltose), and test a second sample of the food with iodine. They also test a boiled egg white and a raw egg white with the biuret reagent.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Classify carbohydrates with two examples each, and state the sugars formed on hydrolysis of sucrose, maltose and lactose.</li>
+      <li>Explain why sucrose is a non-reducing sugar but invert sugar is reducing.</li>
+      <li>Distinguish starch from cellulose and from glycogen.</li>
+      <li>Write the equation for the formation of the dipeptide glycylalanine and explain what a peptide bond is.</li>
+      <li>Describe four ways in which a protein can be denatured, and explain why enzymes work best at about 37°C.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: calling sucrose a reducing sugar, saying denaturation breaks peptide bonds, confusing starch, cellulose and glycogen, and saying enzymes are used up in the reaction.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The molecular formula of glucose is:", o:["C₁₂H₂₂O₁₁","C₆H₁₂O₆","C₆H₁₀O₅","C₂H₅OH"], a:1, e:"Glucose is C₆H₁₂O₆."},
+      {q:"The test for starch is:", o:["Fehling's solution gives a red precipitate","Biuret reagent gives a violet colour","Iodine solution gives a blue-black colour","Bromine water is decolourised"], a:2, e:"Iodine is trapped in the amylose helix."},
+      {q:"Proteins are polymers of:", o:["Glucose","Fatty acids","Glycerol","Amino acids"], a:3, e:"Amino acids join by peptide bonds."},
+      {q:"Which of the following is a disaccharide?", o:["Sucrose","Glucose","Starch","Cellulose"], a:0, e:"Sucrose is glucose joined to fructose."},
+      {q:"Enzymes are:", o:["Carbohydrates","Biological catalysts (proteins)","Fats","Vitamins"], a:1, e:"They speed up reactions in living things."}
+    ],
+    post: [
+      {q:"Which of the following is a reducing sugar?", o:["Sucrose","Glucose","Starch","Cellulose"], a:1, e:"Glucose has a free aldehyde (hemiacetal) group."},
+      {q:"The hydrolysis of sucrose gives:", o:["Two molecules of glucose","Glucose and galactose","Glucose and fructose","Fructose only"], a:2, e:"The mixture is called invert sugar."},
+      {q:"Starch is hydrolysed completely to:", o:["Fructose","Sucrose","Amino acids","Glucose"], a:3, e:"Starch is a polymer of glucose."},
+      {q:"Cellulose differs from starch in having:", o:["Peptide links","β-glycosidic links","Ester links","Ionic links"], a:1, e:"Cellulose has β-1,4 links, which humans cannot digest."},
+      {q:"The linkage that joins amino acids in a protein is the:", o:["Glycosidic bond","Ester bond","Ionic bond","Peptide (amide) bond"], a:3, e:"It forms between –COOH and –NH₂ with loss of water."},
+      {q:"A violet colour with the biuret test shows the presence of:", o:["Starch","Glucose","Protein","Fat"], a:2, e:"Copper(II) ions are complexed by peptide links."},
+      {q:"Denaturation of an enzyme by heat is due to:", o:["Formation of new peptide bonds","Hydrolysis of the enzyme to glucose","An increase in the number of active sites","Loss of its three-dimensional shape"], a:3, e:"The folded structure is lost."},
+      {q:"The simplest amino acid is:", o:["Glycine","Alanine","Valine","Lysine"], a:0, e:"Glycine has R = H."},
+      {q:"Sucrose does not reduce Fehling's solution because:", o:["It contains no oxygen","It is a protein","Its two reducing groups are joined in the glycosidic link","It is insoluble"], a:2, e:"It has no free aldehyde or hemiacetal group."},
+      {q:"Kwashiorkor is caused by a deficiency of:", o:["Protein","Vitamin C","Iodine","Iron"], a:0, e:"It is a disease of protein shortage in young children."},
+      {q:"What mass of glucose is obtained by complete hydrolysis of 162 g of starch (C₆H₁₀O₅)ₙ? (C = 12, H = 1, O = 16)", o:["162 g","180 g","198 g","324 g"], a:1, e:"Each 162 g unit takes up 18 g of water to give 180 g of glucose."},
+      {q:"The first enzyme to be crystallised, urease, was shown to be a protein by:", o:["James Sumner","Frederick Sanger","Linus Pauling","Emil Fischer"], a:0, e:"Sumner crystallised urease in 1926."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w18d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 19."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

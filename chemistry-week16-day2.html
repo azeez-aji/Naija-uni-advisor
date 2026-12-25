@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 16, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #14292b;margin-right:5px;vertical-align:-1px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 16, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Alkenes and Alkynes</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Dutch chemists (Deiman, Troostwijk, Bondt and Lauwerenburgh)</td><td>1795</td><td>Prepared ethene ("oil-forming gas", hence "olefins")</td></tr>
+      <tr><td>Edmund Davy (Irish)</td><td>1836</td><td>Discovered ethyne (acetylene)</td></tr>
+      <tr><td>Marcellin Berthelot (French)</td><td>1860–1862</td><td>Named acetylene and made it from carbon and hydrogen in an electric arc</td></tr>
+      <tr><td>Friedrich Wöhler (German)</td><td>1862</td><td>Prepared ethyne from calcium carbide and water</td></tr>
+      <tr><td>Vladimir Markovnikov (Russian)</td><td>1869</td><td>Markovnikov's rule for the addition of HX to alkenes</td></tr>
+      <tr><td>Adolf von Baeyer (German)</td><td>1880s</td><td>Baeyer's test for unsaturation (cold dilute permanganate)</td></tr>
+      <tr><td>Thomas Willson (Canadian) and Henri Moissan (French)</td><td>1892</td><td>Made calcium carbide commercially in an electric furnace</td></tr>
+      <tr><td>Eric Fawcett and Reginald Gibson (British)</td><td>1933</td><td>Discovered polythene at ICI</td></tr>
+      <tr><td>Karl Ziegler (German) and Giulio Natta (Italian)</td><td>1953–1954</td><td>Catalysts for low-pressure polymerisation (Nobel Prize 1963)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: The alkenes</h3>
+    <p><b>Alkenes</b> are unsaturated hydrocarbons with one carbon–carbon <b>double bond</b> (C=C). General formula <b>CₙH₂ₙ</b>. The carbons of the double bond are trigonal planar (120°), and the double bond cannot rotate. They were called <b>olefins</b>.</p>
+    <div class="scroll"><table>
+      <tr><th>n</th><th>Name</th><th>Formula</th><th>Structure</th><th>Boiling point (°C)</th></tr>
+      <tr><td>2</td><td>Ethene</td><td>C₂H₄</td><td>CH₂=CH₂</td><td>−104</td></tr>
+      <tr><td>3</td><td>Propene</td><td>C₃H₆</td><td>CH₃CH=CH₂</td><td>−48</td></tr>
+      <tr><td>4</td><td>But-1-ene</td><td>C₄H₈</td><td>CH₃CH₂CH=CH₂</td><td>−6</td></tr>
+      <tr><td>5</td><td>Pent-1-ene</td><td>C₅H₁₀</td><td>CH₃CH₂CH₂CH=CH₂</td><td>30</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Naming:</b> the suffix <b>-ene</b>; number the chain from the end nearest the double bond, and give the position of the double bond (but-2-ene). There is no "methene". The first member is ethene.</li>
+      <li><b>Isomerism in C₄H₈ alkenes:</b> position isomers but-1-ene and but-2-ene; chain isomer 2-methylpropene; and <b>geometric (cis–trans) isomers</b> of but-2-ene, because each carbon of the C=C carries two different groups. Cycloalkanes (cyclobutane) are also isomers of C₄H₈.</li>
+      <li><b>Physical properties:</b> like the alkanes but slightly more reactive; non-polar, insoluble in water, boiling points rise with chain length.</li>
+    </ul>
+
+    <h3>Preparation of ethene</h3>
+    <figure>
+      <svg viewBox="0 0 340 196" role="img" aria-label="Laboratory preparation of ethene: ethanol and concentrated sulphuric acid heated at 170 degrees Celsius in a flask, gases passed through sodium hydroxide solution, and ethene collected over water">
+        <polygon points="60,50 76,50 76,70 106,120 30,120 60,70" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><polygon points="38,102 98,102 106,120 30,120" fill="#e8dcc8"/>
+        <rect x="56" y="44" width="24" height="9" rx="2" fill="#14292b"/>
+        <polygon points="50,126 58,110 66,126" fill="#ff9800"/><rect x="46" y="126" width="24" height="30" fill="#6b7b7c"/>
+        <path d="M80 48 L110 48 L110 110 L142 110" stroke="#14292b" stroke-width="2" fill="none"/>
+        <rect x="138" y="76" width="46" height="84" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><rect x="139" y="104" width="44" height="55" fill="#fff0b3"/>
+        <path d="M156 78 L156 62 L214 62 L214 164 L252 164 L252 128" stroke="#14292b" stroke-width="2" fill="none"/>
+        <rect x="200" y="142" width="130" height="46" rx="4" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><rect x="201" y="154" width="128" height="33" fill="#b9d7ff"/>
+        <rect x="228" y="70" width="48" height="96" fill="#ffffff" stroke="#14292b" stroke-width="2"/><rect x="229" y="130" width="46" height="35" fill="#b9d7ff"/>
+        <text class="xb" x="4" y="22">Ethanol + conc. H₂SO₄</text><text class="xs" x="4" y="33">(with pumice or sand), 170°C</text>
+        <text class="xb" x="160" y="174" text-anchor="middle">NaOH(aq)</text><text class="xs" x="160" y="186" text-anchor="middle">removes CO₂, SO₂</text>
+        <text class="xb" x="252" y="104" text-anchor="middle">Ethene</text><text class="xs" x="274" y="196" text-anchor="middle">collected over water</text>
+      </svg>
+      <figcaption>Laboratory preparation of ethene</figcaption>
+    </figure>
+    <ul>
+      <li><b>Laboratory:</b> dehydration of ethanol by heating with excess concentrated H₂SO₄ at about <b>170°C</b>: C₂H₅OH → C₂H₄ + H₂O. Or pass ethanol vapour over heated aluminium oxide. Wash the gas with NaOH(aq) to remove CO₂ and SO₂ (side products), and collect over water. At 140°C with excess alcohol, ethoxyethane forms instead.</li>
+      <li><b>Industrial:</b> cracking of petroleum fractions and steam cracking of ethane or naphtha at about 800°C.</li>
+    </ul>
+
+    <h3>Properties and reactions of ethene</h3>
+    <ul>
+      <li><b>Physical:</b> colourless gas with a faint sweet smell, slightly soluble in water, slightly less dense than air (M = 28). It burns with a <b>bright, smoky (luminous) flame</b>: C₂H₄ + 3O₂ → 2CO₂ + 2H₂O. It is a plant hormone that ripens fruit.</li>
+      <li>Because of the C=C bond (a σ bond and a weaker, electron-rich π bond), the characteristic reaction is <b>addition</b>.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 232" role="img" aria-label="Reactions of ethene: with hydrogen and nickel to give ethane; with bromine to give 1,2-dibromoethane; with hydrogen bromide to give bromoethane; with cold dilute permanganate to give ethane-1,2-diol; polymerisation to polyethene; with steam to give ethanol">
+        <defs><marker id="ah191" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bxw" x="115" y="98" width="110" height="34" rx="6"/><text class="xb" x="170" y="112" text-anchor="middle">Ethene</text><text class="xb" x="170" y="125" text-anchor="middle">CH₂=CH₂</text>
+        <rect class="bx" x="4" y="8" width="104" height="36" rx="6"/><text class="xb" x="56" y="23" text-anchor="middle">Ethane</text><text class="xs" x="56" y="36" text-anchor="middle">CH₃CH₃</text>
+        <rect class="bx" x="118" y="8" width="104" height="36" rx="6"/><text class="xb" x="170" y="23" text-anchor="middle">1,2-dibromoethane</text><text class="xs" x="170" y="36" text-anchor="middle">CH₂BrCH₂Br</text>
+        <rect class="bx" x="232" y="8" width="104" height="36" rx="6"/><text class="xb" x="284" y="23" text-anchor="middle">Bromoethane</text><text class="xs" x="284" y="36" text-anchor="middle">CH₃CH₂Br</text>
+        <rect class="bxg" x="4" y="186" width="104" height="36" rx="6"/><text class="xb" x="56" y="201" text-anchor="middle">Ethane-1,2-diol</text><text class="xs" x="56" y="214" text-anchor="middle">HOCH₂CH₂OH</text>
+        <rect class="bxg" x="118" y="186" width="104" height="36" rx="6"/><text class="xb" x="170" y="201" text-anchor="middle">Polyethene</text><text class="xs" x="170" y="214" text-anchor="middle">(–CH₂CH₂–)ₙ</text>
+        <rect class="bxg" x="232" y="186" width="104" height="36" rx="6"/><text class="xb" x="284" y="201" text-anchor="middle">Ethanol</text><text class="xs" x="284" y="214" text-anchor="middle">CH₃CH₂OH</text>
+        <path d="M130 96 L72 46" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah191)"/><text class="xs" x="88" y="66" text-anchor="end">H₂, Ni, 150°C</text>
+        <path d="M170 96 L170 46" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah191)"/><text class="xs" x="176" y="72">Br₂ (or bromine water)</text>
+        <path d="M210 96 L268 46" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah191)"/><text class="xs" x="252" y="66">HBr</text>
+        <path d="M130 134 L72 184" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah191)"/><text class="xs" x="88" y="164" text-anchor="end">cold dilute KMnO₄/H⁺</text>
+        <path d="M170 134 L170 184" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah191)"/><text class="xs" x="176" y="162">n C₂H₄, high pressure</text>
+        <path d="M210 134 L268 184" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah191)"/><text class="xs" x="252" y="164">steam, H₃PO₄, 300°C</text>
+      </svg>
+      <figcaption>Reactions of ethene</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Reaction</th><th>Equation and conditions</th><th>Note</th></tr>
+      <tr><td>Hydrogenation</td><td>CH₂=CH₂ + H₂ → CH₃CH₃ (nickel, about 150°C)</td><td>Hardening of vegetable oils to margarine</td></tr>
+      <tr><td>Halogenation</td><td>CH₂=CH₂ + Br₂ → CH₂BrCH₂Br</td><td><b>Test for unsaturation:</b> orange-brown bromine water turns <b>colourless</b></td></tr>
+      <tr><td>Addition of HX</td><td>CH₂=CH₂ + HBr → CH₃CH₂Br</td><td>For propene, <b>Markovnikov's rule</b>: the H goes to the carbon that already has more H atoms, so CH₃CH=CH₂ + HBr → CH₃CHBrCH₃ (2-bromopropane) mainly</td></tr>
+      <tr><td>Hydration</td><td>CH₂=CH₂ + H₂O → CH₃CH₂OH (steam, H₃PO₄, 300°C, 60–70 atm)</td><td>Industrial ethanol</td></tr>
+      <tr><td>Oxidation</td><td>CH₂=CH₂ + [O] + H₂O → HOCH₂CH₂OH (cold dilute acidified KMnO₄)</td><td><b>Test:</b> purple permanganate turns <b>colourless</b>. Ethane-1,2-diol is antifreeze</td></tr>
+      <tr><td>Addition polymerisation</td><td>n CH₂=CH₂ → (–CH₂CH₂–)ₙ</td><td><b>Polyethene</b> (polythene): bags, bottles, films, insulation</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Other polymers by addition:</b> propene → polypropene; chloroethene (vinyl chloride) → <b>PVC</b> (pipes, cables); tetrafluoroethene → <b>PTFE</b> (Teflon, non-stick pans); phenylethene (styrene) → polystyrene.</li>
+      <li><b>Test to distinguish an alkene from an alkane:</b> the alkene decolourises bromine water and acidified KMnO₄; the alkane does not.</li>
+    </ul>
+
+    <h3 class="part">Part C: The alkynes</h3>
+    <p><b>Alkynes</b> have one carbon–carbon <b>triple bond</b> (C≡C), general formula <b>CₙH₂ₙ₋₂</b>. The four atoms around the triple bond lie in a <b>straight line</b> (180°). Members: ethyne C₂H₂, propyne C₃H₄, but-1-yne and but-2-yne (C₄H₆, position isomers).</p>
+    <ul>
+      <li><b>Preparation of ethyne (acetylene):</b> add water to calcium carbide: <b>CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂</b>. Collect over water (it is only slightly soluble). The garlic-like smell of the crude gas is due to impurities (PH₃, H₂S). Industrially, calcium carbide is made from lime and coke in an electric furnace (CaO + 3C → CaC₂ + CO), or ethyne is made by the partial oxidation of methane.</li>
+      <li><b>Properties:</b> colourless, slightly soluble in water, burns in air with a <b>very smoky, luminous</b> flame because of its high carbon content (92%): 2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O. In pure oxygen the <b>oxy-acetylene flame</b> reaches about 3000°C and is used for <b>welding and cutting steel</b>.</li>
+      <li><b>Addition reactions (two stages):</b> with H₂/Ni, ethyne gives ethene and then ethane; with Br₂, it gives CHBr=CHBr and then CHBr₂CHBr₂ (1,1,2,2-tetrabromoethane); with HCl (HgCl₂ catalyst) it gives chloroethene, the monomer of PVC; with water (HgSO₄/H₂SO₄) it gives ethanal.</li>
+      <li><b>Terminal alkynes</b> (R–C≡C–H) have a weakly acidic hydrogen: ethyne gives a white precipitate of silver ethynide with ammoniacal silver nitrate (and a red one with ammoniacal copper(I) chloride). This distinguishes ethyne from ethene. The dry precipitates are explosive.</li>
+      <li><b>Polymerisation:</b> passing ethyne through a red-hot tube gives benzene: 3C₂H₂ → C₆H₆.</li>
+      <li><b>Uses:</b> oxy-acetylene welding, making ethanal, chloroethene (PVC), synthetic rubber (neoprene), solvents (tetrachloroethane), and carbide lamps.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Test</th><th>Ethane</th><th>Ethene</th><th>Ethyne</th></tr>
+      <tr><td>Bromine water</td><td>No change</td><td>Decolourised</td><td>Decolourised</td></tr>
+      <tr><td>Acidified KMnO₄</td><td>No change</td><td>Decolourised</td><td>Decolourised</td></tr>
+      <tr><td>Ammoniacal AgNO₃</td><td>No change</td><td>No change</td><td>White precipitate</td></tr>
+      <tr><td>Flame</td><td>Almost non-luminous</td><td>Luminous, smoky</td><td>Very smoky</td></tr>
+    </table></div>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> Find the formula of (a) the alkene with 6 carbons, (b) the alkene with Mr = 70, (c) the alkyne with Mr = 54. (C = 12, H = 1)</p><p>(a) <b>C₆H₁₂</b> (Mr 84). (b) 14n = 70, so n = 5: <b>C₅H₁₀</b>. (c) 14n − 2 = 54, so n = 4: <b>C₄H₆</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> Name the alkenes of formula C₄H₈ and say which show cis–trans isomerism.</p><p><b>But-1-ene</b>, <b>but-2-ene</b> (cis and trans) and <b>2-methylpropene</b>. Only but-2-ene shows cis–trans isomerism (CH₃ and H on each carbon of the double bond).</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What volume of ethene at s.t.p. forms from 4.6 g of ethanol, and what is the volume at 80% yield? (C = 12, H = 1, O = 16)</p><p>n(C₂H₅OH) = 4.6 ÷ 46 = 0.10 mol. V = 0.10 × 22.4 = <b>2.24 dm³</b>. At 80%: 2.24 × 0.80 = <b>1.79 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> What volume of ethyne at s.t.p. forms from 6.4 g of calcium carbide? (Ca = 40, C = 12)</p><p>CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂. n(CaC₂) = 6.4 ÷ 64 = 0.10 mol. V = <b>2.24 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> What mass of 1,2-dibromoethane forms when 5.6 dm³ of ethene at s.t.p. reacts with excess bromine? (C = 12, H = 1, Br = 80)</p><p>n(C₂H₄) = 0.25 mol. M(C₂H₄Br₂) = 188. Mass = 0.25 × 188 = <b>47 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> What volume of hydrogen reacts with 20 cm³ of (a) ethene, (b) ethyne, to give ethane (same conditions)?</p><p>(a) C₂H₄ + H₂ → C₂H₆: <b>20 cm³</b>. (b) C₂H₂ + 2H₂ → C₂H₆: <b>40 cm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> A gaseous hydrocarbon (10 cm³) needs (a) 30 cm³ of oxygen and gives 20 cm³ of CO₂; (b) 25 cm³ of oxygen and gives 20 cm³ of CO₂. Find each formula.</p><p>CₓHᵧ + (x + y/4)O₂ → xCO₂. Both have x = 2. (a) O₂ per volume = 3 = 2 + y/4, so y = 4: <b>C₂H₄</b>. (b) 2.5 = 2 + y/4, so y = 2: <b>C₂H₂</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> A polyethene sample has a relative molecular mass of 28,000. How many ethene units does it contain? What mass of ethene is needed for 100 kg of polymer? (C = 12, H = 1)</p><p>n = 28,000 ÷ 28 = <b>1000</b>. In addition polymerisation nothing is lost, so <b>100 kg</b> of ethene gives 100 kg of polymer.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> What mass of bromine is decolourised by 2.8 g of ethene? (C = 12, H = 1, Br = 80)</p><p>n(C₂H₄) = 0.10 mol = n(Br₂). Mass = 0.10 × 160 = <b>16 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> What mass of ethanol forms when 28 g of ethene is hydrated with 40% conversion? (C = 12, H = 1, O = 16)</p><p>n(C₂H₄) = 1.0 mol. Theoretical ethanol = 46 g. At 40%: <b>18.4 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 11.</b> Predict the main product when (a) propene and (b) but-1-ene react with HBr.</p><p>By Markovnikov's rule the hydrogen adds to the carbon with more hydrogens: (a) <b>2-bromopropane</b>, CH₃CHBrCH₃; (b) <b>2-bromobutane</b>, CH₃CHBrCH₂CH₃.</p></div>
+    <div class="work"><p><b>Worked example 12.</b> Three colourless gases are ethane, ethene and ethyne. How would you identify each?</p><p>Bubble each through bromine water: ethane does not change it (<b>ethane</b>). Of the two that decolourise it, ethyne gives a white precipitate with ammoniacal silver nitrate; ethene does not.</p></div>
+    <div class="work"><p><b>Worked example 13.</b> Compare the percentage of carbon in C₂H₆, C₂H₄ and C₂H₂ and explain the flames. (C = 12, H = 1)</p><p>C₂H₆: 24 ÷ 30 = <b>80.0%</b>; C₂H₄: 24 ÷ 28 = <b>85.7%</b>; C₂H₂: 24 ÷ 26 = <b>92.3%</b>. The more carbon, the more oxygen is needed for complete burning, so the flame becomes smokier (soot).</p></div>
+    <div class="work"><p><b>Worked example 14.</b> What volume of oxygen is needed to burn 5.0 dm³ of ethyne completely (same conditions)?</p><p>2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O. O₂ = 5.0 × 5 ÷ 2 = <b>12.5 dm³</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Alkenes and alkynes undergo addition; alkanes undergo substitution. Decolourisation of bromine water or purple KMnO₄ shows unsaturation, and only a terminal alkyne gives a precipitate with ammoniacal silver nitrate. Ethene is made by dehydrating ethanol at 170°C; ethyne from calcium carbide and water. Use Markovnikov's rule for HX with propene.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Teacher demonstration in a fume cupboard: add small pieces of calcium carbide to water, collect the gas, and test it with bromine water and with acidified KMnO₄. Learners write the equations and the observations.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Write the formulae and names of the first four alkenes and the first three alkynes.</li>
+      <li>Describe the laboratory preparation of ethene and of ethyne, with equations.</li>
+      <li>Write equations for the reactions of ethene with H₂, Br₂, HBr, steam and KMnO₄, and for its polymerisation.</li>
+      <li>Explain how to distinguish ethane, ethene and ethyne.</li>
+      <li>State two uses each of polyethene and ethyne.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: calling the bromine reaction substitution, forgetting Markovnikov's rule, thinking ethene gives a precipitate with ammoniacal silver nitrate, and using the wrong temperature for dehydrating ethanol.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The general formula of the alkenes is:", o:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"], a:1, e:"Alkenes have one C=C bond: CₙH₂ₙ."},
+      {q:"The functional group of the alkynes is:", o:["C=C","–OH","C≡C","–COOH"], a:2, e:"Alkynes have a carbon–carbon triple bond."},
+      {q:"Which reagent distinguishes ethene from ethane?", o:["Lime water","Dilute hydrochloric acid","Water","Bromine water"], a:3, e:"Ethene decolourises bromine water; ethane does not."},
+      {q:"Ethyne is prepared from calcium carbide and:", o:["Water","Dilute hydrochloric acid","Ethanol","Hydrogen"], a:0, e:"CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂."},
+      {q:"The polymerisation of ethene gives:", o:["PVC","Polyethene","Nylon","Starch"], a:1, e:"n CH₂=CH₂ → (–CH₂CH₂–)ₙ."}
+    ],
+    post: [
+      {q:"The reaction of ethene with bromine water is a(n):", o:["Substitution reaction","Addition reaction","Elimination reaction","Condensation reaction"], a:1, e:"Bromine adds across the C=C bond."},
+      {q:"Ethene is prepared in the laboratory by heating ethanol with excess concentrated H₂SO₄ at about:", o:["25°C","100°C","170°C","300°C"], a:2, e:"Dehydration needs about 170°C."},
+      {q:"Which of the following decolourises acidified potassium permanganate?", o:["Ethane","Methane","Propane","Ethene"], a:3, e:"The C=C bond is oxidised."},
+      {q:"The main product when HBr adds to propene is:", o:["2-bromopropane","1-bromopropane","Bromoethane","Propan-2-ol"], a:0, e:"Markovnikov's rule: H goes to the carbon with more hydrogens."},
+      {q:"The product of the hydration of ethene is:", o:["Ethanal","Ethanol","Ethanoic acid","Ethane"], a:1, e:"CH₂=CH₂ + H₂O → CH₃CH₂OH."},
+      {q:"A hydrocarbon of formula C₄H₆ (with one triple bond) belongs to the:", o:["Alkenes","Alkanes","Alkynes","Aromatic hydrocarbons"], a:2, e:"CₙH₂ₙ₋₂ is the alkyne formula."},
+      {q:"Ethyne burns with a smoky, luminous flame because:", o:["It has no hydrogen","It has a high percentage of carbon","It is a liquid","It is polar"], a:1, e:"C₂H₂ is 92% carbon, so burning is incomplete."},
+      {q:"The oxy-acetylene flame is used for:", o:["Cooking","Heating homes","Lighting rooms","Welding and cutting metals"], a:3, e:"It reaches about 3000°C."},
+      {q:"The catalyst used in the hydrogenation of alkenes is:", o:["Nickel","Iron","Vanadium(V) oxide","Manganese(IV) oxide"], a:0, e:"Finely divided nickel at about 150°C."},
+      {q:"How many moles of hydrogen are needed to convert one mole of ethyne to ethane?", o:["4","1","2","3"], a:2, e:"C₂H₂ + 2H₂ → C₂H₆."},
+      {q:"Which gas gives a white precipitate with ammoniacal silver nitrate?", o:["Ethene","Ethane","Methane","Ethyne"], a:3, e:"Terminal alkynes form a silver ethynide."},
+      {q:"Polythene was discovered by accident at ICI in 1933 by Eric Fawcett and:", o:["Reginald Gibson","Giulio Natta","Karl Ziegler","Marcellin Berthelot"], a:0, e:"Fawcett and Gibson, 1933."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w16d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 17."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

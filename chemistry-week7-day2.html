@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 7, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.gs{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linejoin:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linejoin:round}
+.pt{fill:var(--warm)}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.ion{fill:#ffe3c2;stroke:var(--warm);stroke-width:1.6}
+.anion{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.ow{fill:#ffd9d4;stroke:var(--ink);stroke-width:1.2}
+.hw{fill:#ffffff;stroke:var(--ink);stroke-width:1}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 7, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Solubility, Solutions, Colloids and Suspensions</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Solutions and solubility</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Michael Faraday (English)</td><td>1857</td><td>Prepared the first colloidal gold sol and noticed that it scattered a beam of light</td></tr>
+      <tr><td>Robert Brown (Scottish)</td><td>1827</td><td>Observed the random zig-zag motion of pollen grains in water (Brownian motion)</td></tr>
+      <tr><td>Thomas Graham (Scottish)</td><td>1861</td><td>Coined the word "colloid"; separated colloids from true solutions by dialysis</td></tr>
+      <tr><td>John Tyndall (Irish)</td><td>1869</td><td>Studied the scattering of light by colloidal particles (Tyndall effect)</td></tr>
+      <tr><td>William Henry (English)</td><td>1803</td><td>Henry's law: gas solubility rises with pressure</td></tr>
+      <tr><td>Svante Arrhenius (Swedish)</td><td>1884</td><td>Explained that electrolytes break up into ions in water</td></tr>
+      <tr><td>Richard Zsigmondy (Austrian-German)</td><td>1903</td><td>Invented the ultramicroscope to see colloidal particles; Nobel Prize 1925</td></tr>
+      <tr><td>Frederick Cottrell (American)</td><td>1907</td><td>Electrostatic precipitator that removes smoke particles from industrial gases</td></tr>
+    </table></div>
+
+    <h3>2. Solutions</h3>
+    <p>A <b>solution</b> is a homogeneous mixture of a <b>solute</b> (the substance that dissolves) in a <b>solvent</b> (the substance that does the dissolving). It is clear and its particles are smaller than 1 nm.</p>
+    <div class="scroll"><table>
+      <tr><th>Solute in solvent</th><th>Example</th></tr>
+      <tr><td>Gas in gas</td><td>Air (oxygen in nitrogen)</td></tr>
+      <tr><td>Gas in liquid</td><td>Carbon(IV) oxide in a soft drink</td></tr>
+      <tr><td>Liquid in liquid</td><td>Ethanol in water</td></tr>
+      <tr><td>Solid in liquid</td><td>Sugar or salt in water</td></tr>
+      <tr><td>Solid in solid</td><td>Alloys such as brass</td></tr>
+    </table></div>
+    <p><b>Miscible</b> liquids mix completely (ethanol and water). <b>Immiscible</b> liquids form separate layers (oil and water).</p>
+
+    <h3>3. Saturated, unsaturated and supersaturated</h3>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Meaning</th></tr>
+      <tr><td><b>Unsaturated</b></td><td>Can still dissolve more solute at that temperature</td></tr>
+      <tr><td><b>Saturated</b></td><td>Holds the maximum amount of solute at that temperature; any extra solute stays undissolved (dissolving and crystallising occur at equal rates)</td></tr>
+      <tr><td><b>Supersaturated</b></td><td>Holds more solute than a saturated solution at that temperature. It is unstable: a seed crystal or a scratch makes the excess crystallise suddenly (e.g. sodium ethanoate hand warmers)</td></tr>
+    </table></div>
+    <p><b>Dilute</b> and <b>concentrated</b> only describe the amount of solute compared with the solvent; they are not the same as unsaturated and saturated.</p>
+
+    <h3>4. Solubility</h3>
+    <p>The <b>solubility</b> of a solute is the maximum mass of the solute that dissolves in 100 g (or 1 dm³) of solvent at a given temperature to form a saturated solution. It is expressed in <b>g per 100 g of water</b>, g/dm³, or mol/dm³.</p>
+    <div class="eq">Solubility (g per 100 g water) = (mass of solute ÷ mass of water in the saturated solution) × 100</div>
+
+    <h3>5. Factors affecting solubility</h3>
+    <div class="scroll"><table>
+      <tr><th>Factor</th><th>Effect</th></tr>
+      <tr><td><b>Temperature (solids)</b></td><td>Solubility of most solids <b>increases</b> with temperature (KNO₃, NaNO₃, sugar). It changes little for NaCl and <b>falls</b> for a few, such as Ca(OH)₂.</td></tr>
+      <tr><td><b>Temperature (gases)</b></td><td>Solubility of gases <b>decreases</b> as temperature rises (warm soft drinks lose their gas).</td></tr>
+      <tr><td><b>Pressure (gases)</b></td><td>Solubility of gases <b>increases</b> with pressure (Henry's law). It has almost no effect on solids and liquids.</td></tr>
+      <tr><td><b>Nature of solute and solvent</b></td><td><b>"Like dissolves like":</b> ionic and polar substances dissolve in polar solvents (water); non-polar substances (fats, oils, iodine, sulphur) dissolve in non-polar organic solvents (hexane, tetrachloromethane, ethanol, propanone).</td></tr>
+      <tr><td><b>Particle size and stirring</b></td><td>These change only the <i>rate</i> of dissolving, not the solubility.</td></tr>
+    </table></div>
+
+    <h3>6. Why ionic compounds dissolve in water</h3>
+    <p>Water molecules are polar (O is δ−, H is δ+). They surround each ion and pull it out of the crystal: the <b>δ− oxygen ends</b> are attracted to cations and the <b>δ+ hydrogen ends</b> to anions. This is <b>hydration</b>, and the attractions are <b>ion–dipole</b> forces. They are strong enough to overcome the attraction between the ions in the lattice. Electrolytes then conduct because they exist as free ions (Arrhenius).</p>
+    <figure>
+      <svg viewBox="0 0 340 145" role="img" aria-label="Water molecules around a sodium ion with oxygen ends pointing in, and around a chloride ion with hydrogen ends pointing in">
+        <circle class="ion" cx="85" cy="70" r="15"/><text class="lbl" x="85" y="74" text-anchor="middle">Na⁺</text>
+        <g><circle class="ow" cx="85" cy="32" r="8"/><circle class="hw" cx="78" cy="19" r="4"/><circle class="hw" cx="92" cy="19" r="4"/>
+        <circle class="ow" cx="85" cy="108" r="8"/><circle class="hw" cx="78" cy="121" r="4"/><circle class="hw" cx="92" cy="121" r="4"/>
+        <circle class="ow" cx="47" cy="70" r="8"/><circle class="hw" cx="34" cy="63" r="4"/><circle class="hw" cx="34" cy="77" r="4"/>
+        <circle class="ow" cx="123" cy="70" r="8"/><circle class="hw" cx="136" cy="63" r="4"/><circle class="hw" cx="136" cy="77" r="4"/></g>
+        <circle class="anion" cx="255" cy="70" r="17"/><text class="lbl" x="255" y="74" text-anchor="middle">Cl⁻</text>
+        <g><circle class="ow" cx="255" cy="22" r="8"/><circle class="hw" cx="249" cy="37" r="4"/><circle class="hw" cx="261" cy="37" r="4"/>
+        <circle class="ow" cx="255" cy="118" r="8"/><circle class="hw" cx="249" cy="103" r="4"/><circle class="hw" cx="261" cy="103" r="4"/>
+        <circle class="ow" cx="209" cy="70" r="8"/><circle class="hw" cx="224" cy="64" r="4"/><circle class="hw" cx="224" cy="76" r="4"/>
+        <circle class="ow" cx="301" cy="70" r="8"/><circle class="hw" cx="286" cy="64" r="4"/><circle class="hw" cx="286" cy="76" r="4"/></g>
+        <text class="sm" x="85" y="141" text-anchor="middle">Oxygen ends (δ−) face Na⁺</text>
+        <text class="sm" x="255" y="141" text-anchor="middle">Hydrogen ends (δ+) face Cl⁻</text>
+      </svg>
+      <figcaption>Hydration of ions: large circles with two small circles are water molecules</figcaption>
+    </figure>
+    <p><b>Energy changes:</b> dissolving NaOH or conc. H₂SO₄ in water <b>gives out heat</b> (the solution gets hot); dissolving NH₄NO₃ or KNO₃ <b>absorbs heat</b> (the solution gets cold; used in cold packs). If dissolving is endothermic, solubility rises with temperature (Le Chatelier).</p>
+
+    <h3>7. Solubility curves</h3>
+    <p>A <b>solubility curve</b> is a graph of solubility against temperature. It is used to read the solubility at a given temperature, the temperature at which a given mass dissolves, and the mass of crystals formed on cooling.</p>
+    <figure>
+      <svg viewBox="0 0 330 250" role="img" aria-label="Solubility curves of potassium nitrate, which rises steeply from 13 to 246 grams per 100 grams of water between 0 and 100 degrees Celsius, and sodium chloride, which is nearly flat at about 36 to 40">
+        <line class="gd" x1="45" y1="167" x2="305" y2="167"/><line class="gd" x1="45" y1="129" x2="305" y2="129"/><line class="gd" x1="45" y1="91" x2="305" y2="91"/><line class="gd" x1="45" y1="53" x2="305" y2="53"/><line class="gd" x1="45" y1="15" x2="305" y2="15"/>
+        <line class="ax" x1="45" y1="205" x2="305" y2="205"/><line class="ax" x1="45" y1="205" x2="45" y2="12"/>
+        <text class="xs" x="41" y="208" text-anchor="end">0</text><text class="xs" x="41" y="170" text-anchor="end">50</text><text class="xs" x="41" y="132" text-anchor="end">100</text><text class="xs" x="41" y="94" text-anchor="end">150</text><text class="xs" x="41" y="56" text-anchor="end">200</text><text class="xs" x="41" y="18" text-anchor="end">250</text>
+        <text class="xs" x="45" y="218" text-anchor="middle">0</text><text class="xs" x="95" y="218" text-anchor="middle">20</text><text class="xs" x="145" y="218" text-anchor="middle">40</text><text class="xs" x="195" y="218" text-anchor="middle">60</text><text class="xs" x="245" y="218" text-anchor="middle">80</text><text class="xs" x="295" y="218" text-anchor="middle">100</text>
+        <line class="gs" x1="195" y1="205" x2="195" y2="121.4"/><line class="gs" x1="45" y1="121.4" x2="195" y2="121.4"/>
+        <line class="gs" x1="95" y1="205" x2="95" y2="180.7"/>
+        <polyline class="c1" points="45,195.1 70,189 95,180.7 120,170 145,156.4 170,140.4 195,121.4 220,100.1 245,76.6 270,51.5 295,18"/>
+        <polyline class="c2" points="45,177.9 170,176.9 295,174.8"/>
+        <circle class="pt" cx="195" cy="121.4" r="4"/><circle class="pt" cx="95" cy="180.7" r="4"/>
+        <text class="lbl" x="150" y="102" text-anchor="middle">KNO₃</text><text class="lbl" x="250" y="167" text-anchor="middle">NaCl</text>
+        <text class="xs" x="200" y="196">60°C: 110 g · 20°C: 32 g (KNO₃)</text>
+        <text class="sm" x="305" y="236" text-anchor="end">Temperature (°C)</text>
+        <text class="sm" x="48" y="9">Solubility (g per 100 g water)</text>
+      </svg>
+      <figcaption>Solubility curves of KNO₃ (rises steeply) and NaCl (almost flat)</figcaption>
+    </figure>
+
+    <h3>8. Solubility calculations</h3>
+    <div class="work">
+      <p><b>Worked example 1.</b> 3.0 g of a solid just saturates 10 g of water at 25°C. Find its solubility.</p>
+      <p>Solubility = (3.0 ÷ 10) × 100 = <b>30 g per 100 g of water</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2.</b> 50 g of a saturated solution of a salt at 25°C is evaporated to dryness and leaves 10 g of residue. Find the solubility and the percentage by mass of the solute.</p>
+      <p>Mass of water = 50 − 10 = 40 g. Solubility = (10 ÷ 40) × 100 = <b>25 g per 100 g of water</b>. % solute = (10 ÷ 50) × 100 = <b>20%</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3.</b> A saturated solution of calcium hydroxide contains 1.48 g per dm³. Find its solubility in mol/dm³. (Ca = 40, O = 16, H = 1)</p>
+      <p>M[Ca(OH)₂] = 74 g/mol. Solubility = 1.48 ÷ 74 = <b>0.02 mol/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4 (crystals on cooling).</b> Use the curve: KNO₃ is 110 g per 100 g of water at 60°C and 32 g at 20°C. What mass of crystals forms when 200 g of water saturated at 60°C is cooled to 20°C?</p>
+      <p>Dissolved at 60°C = 2 × 110 = 220 g. Can stay dissolved at 20°C = 2 × 32 = 64 g. Crystals = 220 − 64 = <b>156 g</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (mass of water needed).</b> At 40°C the solubility of KNO₃ is 64 g per 100 g of water. What mass of water dissolves 55 g of KNO₃ at 40°C?</p>
+      <p>Water = (55 ÷ 64) × 100 = <b>85.9 g</b> (about 86 g).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6 (reading the curve).</b> At what temperature does 100 g of water dissolve 85 g of KNO₃?</p>
+      <p>Read across from 85 g to the curve and down to the axis: <b>50°C</b>.</p>
+    </div>
+    <p><b>Crystallisation:</b> a solid is obtained from solution by evaporating the solvent or by cooling a hot saturated solution (as in the crystals of KNO₃ and in making salt from sea water).</p>
+
+    <h3 class="part">Part B: Colloids and suspensions</h3>
+
+    <h3>9. Three kinds of mixture compared</h3>
+    <figure>
+      <svg viewBox="0 0 340 110" role="img" aria-label="Particle sizes: true solution under 1 nanometre, colloid 1 to 1000 nanometres, suspension over 1000 nanometres">
+        <rect x="10" y="22" width="100" height="34" fill="#d6f1dc" stroke="#14292b" stroke-width="1.4"/><text class="lbl" x="60" y="43" text-anchor="middle">Solution</text>
+        <rect x="110" y="22" width="120" height="34" fill="#ffe3c2" stroke="#14292b" stroke-width="1.4"/><text class="lbl" x="170" y="43" text-anchor="middle">Colloid</text>
+        <rect x="230" y="22" width="100" height="34" fill="#e3e9fb" stroke="#14292b" stroke-width="1.4"/><text class="lbl" x="280" y="43" text-anchor="middle">Suspension</text>
+        <line class="ax" x1="110" y1="56" x2="110" y2="70"/><line class="ax" x1="230" y1="56" x2="230" y2="70"/>
+        <text class="sm" x="60" y="18" text-anchor="middle">smaller than 1 nm</text><text class="sm" x="170" y="18" text-anchor="middle">1 nm to 1000 nm</text><text class="sm" x="280" y="18" text-anchor="middle">larger than 1000 nm</text>
+        <text class="sm" x="110" y="82" text-anchor="middle">1 nm</text><text class="sm" x="230" y="82" text-anchor="middle">1000 nm (1 µm)</text>
+        <text class="xs" x="170" y="102" text-anchor="middle">Particle size increases from left to right (1 nm = 10⁻⁹ m)</text>
+      </svg>
+      <figcaption>Particle size separates solutions, colloids and suspensions</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Property</th><th>True solution</th><th>Colloid</th><th>Suspension</th></tr>
+      <tr><td>Particle size</td><td>Below 1 nm</td><td>1 to 1000 nm</td><td>Above 1000 nm</td></tr>
+      <tr><td>Appearance</td><td>Clear, transparent</td><td>Translucent or cloudy</td><td>Opaque, cloudy</td></tr>
+      <tr><td>Settles on standing?</td><td>No</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Passes through filter paper?</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Passes through a semipermeable membrane?</td><td>Yes</td><td>No</td><td>No</td></tr>
+      <tr><td>Scatters light (Tyndall effect)?</td><td>No</td><td>Yes</td><td>Yes (but it clears as it settles)</td></tr>
+      <tr><td>Examples</td><td>Salt water, sugar solution</td><td>Milk, starch solution, fog, blood</td><td>Muddy water, chalk in water, sand in water</td></tr>
+    </table></div>
+
+    <figure>
+      <svg viewBox="0 0 340 170" role="img" aria-label="A beam of light passes unseen through a true solution, is visible as a bright band in a colloid, and a suspension is cloudy with sediment at the bottom">
+        <rect x="14" y="30" width="86" height="100" rx="4" fill="#eaf4ff" stroke="#14292b" stroke-width="2"/>
+        <rect x="127" y="30" width="86" height="100" rx="4" fill="#fff6e8" stroke="#14292b" stroke-width="2"/>
+        <rect x="240" y="30" width="86" height="100" rx="4" fill="#e8dcc8" stroke="#14292b" stroke-width="2"/>
+        <rect x="128" y="76" width="84" height="12" fill="#ffd54a" opacity=".85"/>
+        <g fill="#8d7b5c"><circle cx="255" cy="104" r="3"/><circle cx="270" cy="112" r="3"/><circle cx="285" cy="106" r="3"/><circle cx="300" cy="114" r="3"/><circle cx="262" cy="122" r="3"/><circle cx="292" cy="122" r="3"/><circle cx="310" cy="120" r="3"/></g>
+        <rect x="241" y="118" width="84" height="11" fill="#9b8660"/>
+        <path d="M2 82 L12 82" stroke="#e0a800" stroke-width="3"/><path d="M115 82 L125 82" stroke="#e0a800" stroke-width="3"/><path d="M228 82 L238 82" stroke="#e0a800" stroke-width="3"/>
+        <text class="sm" x="57" y="148" text-anchor="middle">True solution</text><text class="xs" x="57" y="160" text-anchor="middle">beam not seen</text>
+        <text class="sm" x="170" y="148" text-anchor="middle">Colloid</text><text class="xs" x="170" y="160" text-anchor="middle">beam seen: Tyndall effect</text>
+        <text class="sm" x="283" y="148" text-anchor="middle">Suspension</text><text class="xs" x="283" y="160" text-anchor="middle">cloudy, settles</text>
+        <text class="xs" x="170" y="20" text-anchor="middle">Yellow = beam of light shone through each container</text>
+      </svg>
+      <figcaption>Tyndall effect in a solution, a colloid and a suspension</figcaption>
+    </figure>
+
+    <h3>10. Colloids</h3>
+    <p>A <b>colloid</b> has particles (the <b>dispersed phase</b>) spread through another substance (the <b>dispersion medium</b>). The mixture looks uniform but is not a true solution.</p>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Dispersed phase in medium</th><th>Examples</th></tr>
+      <tr><td>Sol</td><td>Solid in liquid</td><td>Paint, ink, starch in water, gold sol</td></tr>
+      <tr><td>Gel</td><td>Liquid in solid</td><td>Jelly, cheese, silica gel, agar</td></tr>
+      <tr><td>Emulsion</td><td>Liquid in liquid</td><td>Milk, butter, mayonnaise, cod liver oil emulsion</td></tr>
+      <tr><td>Foam</td><td>Gas in liquid (or solid)</td><td>Whipped cream, shaving foam, soap lather; bread and pumice (in solid)</td></tr>
+      <tr><td>Aerosol</td><td>Liquid or solid in gas</td><td>Fog, cloud, mist (liquid in gas); smoke, dust (solid in gas)</td></tr>
+    </table></div>
+    <p>An <b>emulsifying agent</b> keeps an emulsion from separating. Examples: soap or detergent, egg yolk (lecithin), gum arabic.</p>
+
+    <h3>11. Properties of colloids</h3>
+    <ul>
+      <li><b>Tyndall effect:</b> the particles scatter light, so a beam passing through is visible from the side.</li>
+      <li><b>Brownian motion:</b> particles move randomly because they are bombarded by molecules of the medium. This prevents them from settling.</li>
+      <li><b>Electrophoresis:</b> the particles carry an electric charge and move to one electrode in an electric field. All the particles in a sol carry the same charge, so they repel one another and stay dispersed.</li>
+      <li><b>Coagulation:</b> adding an electrolyte (or heating) neutralises the charge and the particles clump together and settle. Trivalent ions such as Al³⁺ and Fe³⁺ are the most effective.</li>
+      <li><b>Dialysis:</b> colloidal particles cannot pass through a semipermeable membrane, but ions and small molecules can (Graham).</li>
+      <li>They pass through ordinary filter paper but are held back by ultrafilters.</li>
+    </ul>
+
+    <h3>12. Preparation of colloids</h3>
+    <ul>
+      <li><b>Dispersion (breaking down large particles):</b> grinding in a colloid mill, and peptisation (adding a small amount of electrolyte to a precipitate so it forms a sol).</li>
+      <li><b>Condensation (building up small particles):</b> adding iron(III) chloride solution to boiling water gives a red-brown iron(III) hydroxide sol; sulphur sol from sodium thiosulphate and acid; shaking oil and water with an emulsifier.</li>
+    </ul>
+
+    <h3>13. Uses and everyday examples</h3>
+    <ul>
+      <li><b>Water treatment:</b> alum coagulates suspended clay particles so that they settle.</li>
+      <li><b>Rubber:</b> latex is a sol; acid (ethanoic acid) coagulates it into rubber.</li>
+      <li><b>River deltas:</b> clay sols meet salts in sea water, coagulate and form deltas.</li>
+      <li><b>Smoke removal:</b> the Cottrell precipitator removes charged smoke particles from chimney gases.</li>
+      <li><b>Medicine:</b> kidney dialysis; colloidal medicines; blood stops flowing when Fe³⁺ (alum) coagulates the blood.</li>
+      <li><b>Cleaning:</b> soap emulsifies grease so it can be washed away.</li>
+      <li><b>Paints, ink, photographic films and cosmetics</b> are colloids.</li>
+    </ul>
+
+    <div class="work">
+      <p><b>Worked example 7.</b> Classify each as a solution, colloid or suspension: (a) sea water, (b) milk, (c) muddy river water, (d) fog.</p>
+      <p>(a) sea water: <b>true solution</b> (clear, no scattering). (b) milk: <b>colloid (emulsion)</b>. (c) muddy water: <b>suspension</b> (settles). (d) fog: <b>colloid (aerosol: liquid in gas)</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8.</b> A beam of light is visible when passed through liquid X, which does not settle and passes through filter paper. A semipermeable membrane holds it back. What is X?</p>
+      <p>It scatters light (Tyndall), does not settle, passes filter paper, but not a membrane: X is a <b>colloid</b>.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> A saturated solution is not the same as a concentrated one. Gases get <i>less</i> soluble as temperature rises, but most solids get <i>more</i> soluble. For crystals on cooling, subtract the solubility at the lower temperature from the solubility at the higher temperature, then scale to the mass of water given. Muddy water is a suspension, milk is a colloid.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Shine a torch beam through a glass of salt water, a glass of starch or milk solution and a glass of muddy water. Learners record what they see and classify each mixture.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Define solubility, saturated solution and supersaturated solution.</li>
+      <li>Use the solubility curve: find the mass of KNO₃ that crystallises when 150 g of water saturated at 80°C is cooled to 40°C. (169 g at 80°C, 64 g at 40°C per 100 g)</li>
+      <li>1.17 g of NaCl dissolves in 200 cm³ of solution. Find the concentration in mol/dm³. (Na = 23, Cl = 35.5)</li>
+      <li>State four differences between a colloid and a suspension.</li>
+      <li>Explain why alum is used in water treatment and why a river delta forms.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: confusing saturated with concentrated, treating muddy water as a colloid, saying gases dissolve better when hot, and mixing up the dispersed phase and the dispersion medium.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"A solution that holds the maximum amount of solute it can dissolve at a given temperature is said to be:", o:["Unsaturated","Saturated","Dilute","Supersaturated"], a:1, e:"A saturated solution cannot dissolve any more solute at that temperature."},
+      {q:"As the temperature rises, the solubility of most solid solutes in water generally:", o:["Decreases","Remains unchanged","Increases","Becomes zero"], a:2, e:"Dissolving is usually endothermic, so solubility rises with temperature."},
+      {q:"A colloid in which one liquid is dispersed in another liquid is called a(n):", o:["Sol","Gel","Foam","Emulsion"], a:3, e:"Milk and butter are emulsions."},
+      {q:"The scattering of a beam of light by colloidal particles is called the:", o:["Tyndall effect","Brownian motion","Electrolysis","Diffusion"], a:0, e:"John Tyndall studied this scattering."},
+      {q:"The word \"colloid\" was introduced by:", o:["John Dalton","Amedeo Avogadro","Antoine Lavoisier","Thomas Graham"], a:3, e:"Thomas Graham coined the term in 1861."}
+    ],
+    post: [
+      {q:"As the temperature of water increases, the solubility of a gas in it:", o:["Increases","Decreases","Remains the same","Doubles"], a:1, e:"Gases become less soluble in warm water."},
+      {q:"The solubility of KNO₃ is 110 g per 100 g of water at 60°C and 32 g at 20°C. What mass of crystals forms when 200 g of water saturated at 60°C is cooled to 20°C?", o:["78 g","110 g","220 g","156 g"], a:3, e:"(2 × 110) − (2 × 32) = 220 − 64 = 156 g."},
+      {q:"50 g of a saturated salt solution is evaporated to dryness and leaves 10 g of solid. The solubility of the salt, in g per 100 g of water, is:", o:["10","20","25","40"], a:2, e:"Water = 40 g; solubility = (10 ÷ 40) × 100 = 25."},
+      {q:"A saturated solution of Ca(OH)₂ contains 1.48 g per dm³. Its solubility in mol/dm³ is: (Ca = 40, O = 16, H = 1)", o:["0.02 mol/dm³","0.20 mol/dm³","0.74 mol/dm³","2.00 mol/dm³"], a:0, e:"M = 74; 1.48 ÷ 74 = 0.02 mol/dm³."},
+      {q:"A solution that contains more solute than a saturated solution at the same temperature is:", o:["Saturated","Dilute","Supersaturated","Unsaturated"], a:2, e:"Supersaturated solutions are unstable; adding a seed crystal makes the excess crystallise."},
+      {q:"Which of the following is a colloid?", o:["Salt solution","Muddy water","Sugar solution","Milk"], a:3, e:"Milk is an emulsion. Muddy water is a suspension; salt and sugar solutions are true solutions."},
+      {q:"Fog is a colloid in which:", o:["A liquid is dispersed in a gas","A gas is dispersed in a liquid","A solid is dispersed in a gas","A liquid is dispersed in a liquid"], a:0, e:"Fog is an aerosol of liquid droplets in air."},
+      {q:"The movement of charged colloidal particles towards an electrode in an electric field is called:", o:["Tyndall effect","Brownian motion","Electrophoresis","Diffusion"], a:2, e:"Colloidal particles carry charge and move in an electric field (electrophoresis)."},
+      {q:"Compared with a true solution, a suspension:", o:["Passes through filter paper","Settles on standing","Is transparent","Does not scatter light"], a:1, e:"Suspension particles are large enough to settle."},
+      {q:"Sodium chloride dissolves in water because:", o:["Water molecules are non-polar","Attractions between the ions and water molecules (hydration) overcome the attractions in the lattice","Sodium chloride is a covalent compound","Water reacts chemically with sodium chloride"], a:1, e:"Polar water molecules surround the ions (ion–dipole attraction) and pull them from the crystal."},
+      {q:"The random motion of pollen grains in water was first reported by:", o:["John Tyndall","Thomas Graham","Richard Zsigmondy","Robert Brown"], a:3, e:"Robert Brown observed it in 1827 (Brownian motion)."},
+      {q:"In dialysis, colloidal particles are separated from ions in a true solution because the colloidal particles:", o:["Are too large to pass through a semipermeable membrane","Are too small to pass through filter paper","Are more soluble in water","Carry no charge"], a:0, e:"Ions and small molecules pass through the membrane; colloidal particles do not (Graham)."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w7d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 8."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

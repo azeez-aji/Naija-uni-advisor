@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 2, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:420px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.cv{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.ds{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-dasharray:6 5}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.pt{fill:var(--warm)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 2, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Gas Laws I: Boyle, Charles, Pressure Law and the Combined Gas Law</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">Results</button>
+</div></nav>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer before the lesson starts. It shows what learners already know.</p>
+    <div id="pre-q"></div>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Go to lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+
+    <h3>1. Variables and units</h3>
+    <p>A fixed mass of gas is described by three variables: <b>pressure (P)</b>, <b>volume (V)</b> and <b>temperature (T)</b>.</p>
+    <div class="scroll"><table>
+      <tr><th>Quantity</th><th>Units and conversions</th></tr>
+      <tr><td>Temperature</td><td>T (K) = t (°C) + 273. Always use kelvin in gas law calculations.</td></tr>
+      <tr><td>Pressure</td><td>1 atm = 760 mmHg = 101.3 kPa (101,325 Pa)</td></tr>
+      <tr><td>Volume</td><td>1 dm³ = 1000 cm³ = 1 litre</td></tr>
+      <tr><td>s.t.p.</td><td>Standard temperature 273 K (0°C) and standard pressure 760 mmHg (1 atm)</td></tr>
+    </table></div>
+    <div class="tip"><b>Absolute zero</b> is 0 K, which is −273°C. It is the lowest possible temperature, where particles have minimum kinetic energy.</div>
+
+    <h3>2. Boyle's law</h3>
+    <p>The volume of a fixed mass of gas is <b>inversely proportional</b> to its pressure at constant temperature.</p>
+    <div class="eq">P ∝ 1/V &nbsp;&nbsp;or&nbsp;&nbsp; PV = constant &nbsp;&nbsp;or&nbsp;&nbsp; P₁V₁ = P₂V₂</div>
+    <p>Explanation: when the volume is reduced, the particles hit the walls more often, so the pressure rises.</p>
+
+    <div class="figs">
+      <figure>
+        <svg viewBox="0 0 260 200" role="img" aria-label="Graph of pressure against volume: a downward-curving hyperbola">
+          <line class="ax" x1="40" y1="165" x2="245" y2="165"/><line class="ax" x1="40" y1="165" x2="40" y2="15"/>
+          <path class="cv" d="M58 28 C66 105 105 148 235 156"/>
+          <text class="lbl" x="243" y="182" text-anchor="end">V</text><text class="lbl" x="22" y="22">P</text>
+        </svg>
+        <figcaption>P against V: a curve (hyperbola)</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 260 200" role="img" aria-label="Graph of pressure against 1 over volume: a straight line through the origin">
+          <line class="ax" x1="40" y1="165" x2="245" y2="165"/><line class="ax" x1="40" y1="165" x2="40" y2="15"/>
+          <line class="cv" x1="40" y1="165" x2="225" y2="35"/>
+          <text class="lbl" x="243" y="182" text-anchor="end">1/V</text><text class="lbl" x="22" y="22">P</text>
+        </svg>
+        <figcaption>P against 1/V: straight line through the origin</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 260 200" role="img" aria-label="Graph of PV against P: a horizontal straight line">
+          <line class="ax" x1="40" y1="165" x2="245" y2="165"/><line class="ax" x1="40" y1="165" x2="40" y2="15"/>
+          <line class="cv" x1="40" y1="80" x2="225" y2="80"/>
+          <text class="lbl" x="243" y="182" text-anchor="end">P</text><text class="lbl" x="14" y="22">PV</text>
+        </svg>
+        <figcaption>PV against P: horizontal line (PV is constant)</figcaption>
+      </figure>
+    </div>
+
+    <div class="work">
+      <p><b>Worked example 1.</b> A gas occupies 500 cm³ at 760 mmHg. What is its volume at 950 mmHg at constant temperature?</p>
+      <p>P₁V₁ = P₂V₂, so V₂ = (760 × 500) ÷ 950 = <b>400 cm³</b></p>
+    </div>
+
+    <h3>3. Charles' law</h3>
+    <p>The volume of a fixed mass of gas is <b>directly proportional to its absolute temperature</b> at constant pressure.</p>
+    <div class="eq">V ∝ T &nbsp;&nbsp;or&nbsp;&nbsp; V/T = constant &nbsp;&nbsp;or&nbsp;&nbsp; V₁/T₁ = V₂/T₂</div>
+    <p>A graph of V against t (°C) is a straight line. When extended backwards (dashed), it meets the temperature axis at <b>−273°C</b>, which is absolute zero. A graph of V against T (K) is a straight line through the origin.</p>
+
+    <div class="figs">
+      <figure>
+        <svg viewBox="0 0 260 200" role="img" aria-label="Graph of volume against temperature in degrees Celsius: a straight line extended back to minus 273 degrees Celsius">
+          <line class="ax" x1="20" y1="150" x2="250" y2="150"/><line class="ax" x1="110" y1="150" x2="110" y2="15"/>
+          <line class="ds" x1="30" y1="150" x2="110" y2="108"/>
+          <line class="cv" x1="110" y1="108" x2="240" y2="40"/>
+          <circle class="pt" cx="30" cy="150" r="4"/>
+          <text class="lbl" x="30" y="168" text-anchor="middle">−273</text>
+          <text class="lbl" x="110" y="168" text-anchor="middle">0</text>
+          <text class="lbl" x="250" y="182" text-anchor="end">t / °C</text><text class="lbl" x="96" y="22">V</text>
+        </svg>
+        <figcaption>V against t (°C): extrapolates to −273°C</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 260 200" role="img" aria-label="Graph of volume against temperature in kelvin: a straight line through the origin">
+          <line class="ax" x1="40" y1="150" x2="245" y2="150"/><line class="ax" x1="40" y1="150" x2="40" y2="15"/>
+          <line class="cv" x1="40" y1="150" x2="235" y2="40"/>
+          <text class="lbl" x="40" y="168" text-anchor="middle">0</text>
+          <text class="lbl" x="243" y="182" text-anchor="end">T / K</text><text class="lbl" x="22" y="22">V</text>
+        </svg>
+        <figcaption>V against T (K): straight line through the origin</figcaption>
+      </figure>
+    </div>
+
+    <div class="work">
+      <p><b>Worked example 2.</b> 300 cm³ of a gas at 27°C is heated to 127°C at constant pressure. Find the new volume.</p>
+      <p>T₁ = 27 + 273 = 300 K; T₂ = 127 + 273 = 400 K</p>
+      <p>V₂ = V₁ × T₂ ÷ T₁ = 300 × 400 ÷ 300 = <b>400 cm³</b></p>
+    </div>
+
+    <h3>4. The pressure law (Gay-Lussac's law of pressure)</h3>
+    <p>The pressure of a fixed mass of gas is <b>directly proportional to its absolute temperature</b> at constant volume.</p>
+    <div class="eq">P ∝ T &nbsp;&nbsp;or&nbsp;&nbsp; P₁/T₁ = P₂/T₂</div>
+    <div class="figs">
+      <figure>
+        <svg viewBox="0 0 260 200" role="img" aria-label="Graph of pressure against temperature in kelvin: a straight line through the origin">
+          <line class="ax" x1="40" y1="150" x2="245" y2="150"/><line class="ax" x1="40" y1="150" x2="40" y2="15"/>
+          <line class="cv" x1="40" y1="150" x2="235" y2="40"/>
+          <text class="lbl" x="40" y="168" text-anchor="middle">0</text>
+          <text class="lbl" x="243" y="182" text-anchor="end">T / K</text><text class="lbl" x="22" y="22">P</text>
+        </svg>
+        <figcaption>P against T (K): straight line through the origin</figcaption>
+      </figure>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3.</b> A gas in a sealed container is at 2 atm and 27°C. What is the pressure at 127°C?</p>
+      <p>P₂ = P₁ × T₂ ÷ T₁ = 2 × 400 ÷ 300 = <b>2.67 atm</b></p>
+    </div>
+    <div class="tip"><b>Do not confuse:</b> "Gay-Lussac's law of combining volumes" is a different law. It states that gases react in simple whole-number volume ratios at the same temperature and pressure. It returns in stoichiometry.</div>
+
+    <h3>5. Combined gas law</h3>
+    <div class="eq">P₁V₁/T₁ = P₂V₂/T₂</div>
+    <div class="work">
+      <p><b>Worked example 4.</b> 200 cm³ of gas at 27°C and 800 mmHg. Find its volume at s.t.p.</p>
+      <p>P₁ = 800 mmHg, V₁ = 200 cm³, T₁ = 300 K; P₂ = 760 mmHg, T₂ = 273 K</p>
+      <p>V₂ = (800 × 200 × 273) ÷ (300 × 760) = <b>191.6 cm³</b></p>
+    </div>
+
+    <h3>6. Exam tips</h3>
+    <ul>
+      <li>Convert every temperature to kelvin before substituting.</li>
+      <li>Check the direction: more pressure means less volume (Boyle); more temperature means more volume or pressure (Charles, pressure law).</li>
+      <li>Graph questions: P-V is a curve, P-1/V is a line through the origin, V-T (K) is a line through the origin, and V-t (°C) meets the axis at −273°C.</li>
+    </ul>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Let learners sketch all five graphs from memory in 3 minutes, then swap and mark them.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>A gas occupies 250 cm³ at 2 atm. Find its volume at 5 atm (constant temperature).</li>
+      <li>200 cm³ of gas at 17°C is heated to 87°C at constant pressure. Find the new volume.</li>
+      <li>A gas at 1.5 atm and 27°C is cooled to −23°C in a rigid container. Find the new pressure.</li>
+      <li>Find the s.t.p. volume of 480 cm³ of gas measured at 27°C and 760 mmHg.</li>
+      <li>Sketch the graph of V against t (°C) and explain what −273°C represents.</li>
+    </ul>
+
+    <div class="row"><button class="btn" id="to-post">Go to post-test</button></div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer after the lesson. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: using °C instead of K, inverting the ratio in a calculation, and mixing up the shapes of the Boyle and Charles graphs.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var DATA = {
+    pre: [
+      {q:"What is 27°C on the kelvin scale?", o:["246 K","273 K","300 K","327 K"], a:2, e:"T (K) = 27 + 273 = 300 K."},
+      {q:"Standard pressure is equal to:", o:["76 mmHg","760 mmHg","1000 mmHg","7600 mmHg"], a:1, e:"Standard pressure is 760 mmHg (1 atm)."},
+      {q:"The law relating the pressure and volume of a gas at constant temperature is:", o:["Charles' law","Boyle's law","Graham's law","Dalton's law"], a:1, e:"Boyle's law links P and V at constant temperature."},
+      {q:"When a fixed mass of gas is heated at constant pressure, its volume:", o:["Decreases","Increases","Remains constant","Becomes zero"], a:1, e:"Volume increases with temperature (Charles' law)."},
+      {q:"Absolute zero is:", o:["0°C","−100°C","−273°C","273°C"], a:2, e:"Absolute zero is 0 K, which equals −273°C."}
+    ],
+    post: [
+      {q:"A gas occupies 600 cm³ at 760 mmHg. What is its volume at 1520 mmHg at constant temperature?", o:["300 cm³","600 cm³","1200 cm³","1520 cm³"], a:0, e:"V₂ = (760 × 600) ÷ 1520 = 300 cm³."},
+      {q:"A given mass of gas occupies 300 cm³ at 27°C. At what temperature will its volume double at constant pressure?", o:["54°C","300°C","327°C","600°C"], a:2, e:"600 cm³ needs T = 600 K, and 600 − 273 = 327°C."},
+      {q:"A gas at 300 K exerts a pressure of 1.5 atm in a rigid container. What is its pressure at 600 K?", o:["0.75 atm","1.5 atm","3.0 atm","6.0 atm"], a:2, e:"P₂ = 1.5 × 600 ÷ 300 = 3.0 atm."},
+      {q:"At constant temperature, a graph of the pressure of a fixed mass of gas against the reciprocal of its volume (1/V) is:", o:["A straight line through the origin","A hyperbola","A straight line parallel to the 1/V axis","A parabola"], a:0, e:"P ∝ 1/V, so the graph is a straight line through the origin."},
+      {q:"The volume–temperature graph of a gas at constant pressure, when extrapolated, cuts the temperature axis at:", o:["0°C","−273°C","273°C","100°C"], a:1, e:"V falls to zero at −273°C (absolute zero)."},
+      {q:"600 cm³ of a gas at 27°C and 760 mmHg occupies what volume at s.t.p.?", o:["540 cm³","546 cm³","600 cm³","660 cm³"], a:1, e:"V₂ = 600 × 273 ÷ 300 = 546 cm³."},
+      {q:"At constant pressure, a gas has volume V at 0°C. What is its volume at 273°C?", o:["V","2V","V/2","4V"], a:1, e:"T goes from 273 K to 546 K, so the volume doubles."},
+      {q:"In a Boyle's law experiment, the product PV for a fixed mass of gas at constant temperature:", o:["Increases as P increases","Decreases as P increases","Remains constant","Equals zero"], a:2, e:"PV = constant at constant temperature."},
+      {q:"The pressure of a gas in a rigid vessel is 2 atm at 27°C. At what temperature will the pressure be 3 atm?", o:["150°C","177°C","450°C","600°C"], a:1, e:"T₂ = 300 × 3 ÷ 2 = 450 K, and 450 − 273 = 177°C."},
+      {q:"A fixed mass of gas occupies 500 cm³ at 760 mmHg and 0°C. What is its volume at 380 mmHg and 273°C?", o:["500 cm³","1000 cm³","2000 cm³","4000 cm³"], a:2, e:"V₂ = (760 × 500 × 546) ÷ (273 × 380) = 2000 cm³."}
+    ]
+  };
+  var KEY = "jamb-chem-w2d1";
+  var L = ["A","B","C","D"];
+  var state = {pre:{ans:[],done:false}, post:{ans:[],done:false}};
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ state = JSON.parse(s); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  function $(id){ return document.getElementById(id); }
+
+  function show(tab){
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    var btns = document.querySelectorAll(".tabs button");
+    for(var j=0;j<btns.length;j++){ btns[j].setAttribute("aria-selected", btns[j].getAttribute("data-tab")===tab ? "true":"false"); }
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+  }
+
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    $(name+"-submit").disabled = st.done;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+list.length : "";
+  }
+
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+
+  function submit(name){
+    var st = state[name], list = DATA[name], unanswered = 0;
+    for(var i=0;i<list.length;i++){ if(typeof st.ans[i] !== "number") unanswered++; }
+    if(unanswered > 0 && !window.confirm(unanswered+" question(s) unanswered. Submit anyway?")) return;
+    st.done = true; save(); renderQuiz(name);
+  }
+
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and start over?")) return;
+    state = {pre:{ans:[],done:false}, post:{ans:[],done:false}};
+    save(); renderQuiz("pre"); renderQuiz("post"); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

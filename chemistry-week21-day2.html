@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 21, Day 2</title>
+<style>
+:root{--bg:#eef2f0;--panel:#fff;--ink:#14292b;--muted:#53686a;--line:#cfdad6;--accent:#2447b8;--soft:#e3e9fb;--good:#1f7a4d;--good-bg:#def3e8;--bad:#b3261e;--bad-bg:#fbe3e1;--warm:#b4532a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.tag,table,.status,.msg,figcaption,.stat{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:20px 16px 16px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 4px;font-family:"Trebuchet MS",Arial,sans-serif}
+header h1{margin:0;font-size:24px;line-height:1.2}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px}
+.tabs .wrap{display:flex;gap:6px}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 8px;border-radius:8px;font-size:15px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px;font-family:"Trebuchet MS",Arial,sans-serif}
+main{padding:16px 14px 60px}
+section{display:none}section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:21px}h3{margin:20px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}ul,ol{padding-left:22px;margin:0 0 12px}li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}table{border-collapse:collapse;width:100%;min-width:420px;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--ink);color:#fff}tr:nth-child(even) td{background:#f5f8f7}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work p{margin-bottom:6px}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS",Arial,sans-serif}.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}.status b{color:var(--accent)}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.dopt:focus-visible,.tabs button:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.note{color:var(--muted);font-size:15px;font-family:"Trebuchet MS",Arial,sans-serif}
+.q{border-top:1px solid var(--line);padding:16px 0}.q:first-of-type{border-top:0}
+.q .wk{font-size:13px;color:var(--muted);font-family:"Trebuchet MS",Arial,sans-serif;margin:0 0 4px}
+.q p.t{font-weight:700;margin-bottom:8px}
+.dopt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.dopt:hover:not(:disabled){border-color:var(--accent)}.dopt.right{border-color:var(--good);background:var(--good-bg)}.dopt.wrong{border-color:var(--bad);background:var(--bad-bg)}.dopt:disabled{cursor:default}
+.why{font-size:15px;color:var(--muted);margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}.stat b{display:block;font-size:24px}.stat span{font-size:13px;color:var(--muted)}
+td.weak{color:var(--bad);font-weight:700}.hide{display:none}
+@media print{header,.tabs,.status,.row,.btn,.gate,#drills{display:none}#lesson{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p class="meta">JAMB/UTME Chemistry · Week 21, Day 2 · Princeko Edubiz Enterprise</p><h1>Exam Tips, Time Management, Formula Sheet and Drill 3</h1></div></header>
+<nav class="tabs" aria-label="Steps"><div class="wrap">
+  <button data-tab="lesson" aria-selected="true">1. Exam guide</button>
+  <button data-tab="drills" aria-selected="false" id="tabdrills">2. Drill 3 (40 questions)</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+<main class="wrap">
+<section id="lesson" class="active">
+  <div class="card">
+    <span class="tag">Exam guide · read to the end</span>
+    <h2>Exam tips, time management and formula sheet</h2>
+    <div class="status" id="lstatus" aria-live="off"></div>
+    <h3 class="part">Part A: What the UTME chemistry paper is like</h3>
+<ul>
+  <li>The UTME is a <b>computer-based test</b> of <b>four subjects in about two hours</b>. Chemistry has <b>40 questions</b> and, with your other subjects, the average works out at under a minute for each question. Each chemistry question is worth 2.5 marks on the 100-mark subject scale.</li>
+  <li>Questions are four-option multiple choice (A to D). To the best of my knowledge the UTME does <b>not</b> take marks off for wrong answers, so never leave a question blank. Confirm this in the current JAMB brochure, and remember that the mocks in this class sometimes used negative marking for practice.</li>
+  <li>Past papers show a steady mix: about a quarter of the questions need <b>calculations</b>, a large share test <b>facts</b> (tests, processes, uses, names), and the rest test <b>understanding</b> (explaining trends, predicting results). The syllabus topics you covered all appear every year.</li>
+  <li>Your exam is on <b>15 March 2027</b> (UTME begins). Check your slip for the exact date, time and centre as soon as it is printed.</li>
+</ul>
+
+<h3 class="part">Part B: Time management</h3>
+<p>Aim to spend about <b>30 minutes</b> on chemistry and keep the rest for your other subjects. Use <b>three passes</b> through the questions instead of working in order and getting stuck.</p>
+<figure>
+  <svg viewBox="0 0 340 150" role="img" aria-label="A 30-minute plan for chemistry: pass 1 (12 minutes) answers the quick questions, pass 2 (12 minutes) tackles the calculations and deductions, pass 3 (4 minutes) returns to flagged questions and eliminates options, and a 2-minute check">
+    <text class="bd" x="170" y="16" text-anchor="middle">A 30-minute plan for 40 questions</text>
+    <rect x="20" y="30" width="120" height="34" fill="#2447b8"/><rect x="140" y="30" width="120" height="34" fill="#b4532a"/><rect x="260" y="30" width="40" height="34" fill="#1f7a4d"/><rect x="300" y="30" width="20" height="34" fill="#6b7b7c"/>
+    <g style="fill:#fff;font-size:11px;font-family:'Trebuchet MS',Arial,sans-serif;font-weight:700" text-anchor="middle"><text x="80" y="52">Pass 1</text><text x="200" y="52">Pass 2</text><text x="280" y="52">Pass 3</text></g>
+    <g class="xs" text-anchor="middle"><text x="20" y="78">0</text><text x="140" y="78">12 min</text><text x="260" y="78">24 min</text><text x="300" y="78">28</text><text x="320" y="78">30</text></g>
+    <text class="xb" x="80" y="98" text-anchor="middle">Quick answers</text><text class="xs" x="80" y="109" text-anchor="middle">recall, tests, names; flag</text><text class="xs" x="80" y="120" text-anchor="middle">anything longer than 1 minute</text>
+    <text class="xb" x="200" y="98" text-anchor="middle">Calculations, deductions</text><text class="xs" x="200" y="109" text-anchor="middle">the flagged questions;</text><text class="xs" x="200" y="120" text-anchor="middle">show your working on paper</text>
+    <text class="xb" x="282" y="98" text-anchor="middle">Eliminate and guess</text><text class="xs" x="282" y="109" text-anchor="middle">remaining flags</text>
+    <text class="xs" x="170" y="142" text-anchor="middle">The last 2 minutes: check that every question has an answer</text>
+  </svg>
+  <figcaption>The three-pass plan</figcaption>
+</figure>
+<div class="scroll"><table>
+  <tr><th>Type of question</th><th>Target time</th><th>How to handle it</th></tr>
+  <tr><td>Recall (names, uses, tests, processes)</td><td>15 to 30 seconds</td><td>Answer at once. If you do not know it, eliminate and move on.</td></tr>
+  <tr><td>Deductive (trends, predictions, identifying a substance from clues)</td><td>45 to 60 seconds</td><td>Use each clue to remove options.</td></tr>
+  <tr><td>Calculation</td><td>90 to 120 seconds</td><td>Write the equation and mole ratio. Do these in Pass 2.</td></tr>
+  <tr><td>Analytical (several steps, data or reasoning)</td><td>2 to 3 minutes</td><td>Leave until last, then work through it step by step or guess by elimination.</td></tr>
+</table></div>
+<ul>
+  <li>If you are stuck for more than <b>one minute</b>, flag the question and move on. One hard question is worth no more than an easy one.</li>
+  <li>Watch the clock at fixed points: you should have finished Pass 1 by 12 minutes. Do not spend more than 3 minutes on any single question.</li>
+</ul>
+
+<h3 class="part">Part C: Answering strategies</h3>
+<ol>
+  <li><b>Read the whole question and every option.</b> Words such as NOT, EXCEPT, MOST, LEAST, always, only and "at s.t.p." change the answer.</li>
+  <li><b>Eliminate first.</b> Cross out options that break a rule (wrong units, impossible charge, a gas collected the wrong way). Removing two options turns a 25% guess into a 50% guess.</li>
+  <li><b>Predict the answer before looking at the options</b> (for calculations, and for recall questions you know), then look for it. This protects you from tempting wrong options.</li>
+  <li><b>Check the units and the sizes of the answer.</b> If the question gives cm³ and dm³ together, convert before you calculate. A pH of 15, or a percentage above 100, is wrong.</li>
+  <li><b>Trap options are built from common slips:</b> using the atomic mass instead of the molar mass (N instead of N₂), forgetting the mole ratio, mixing up pH and pOH, forgetting to square a concentration in Kc. Know the slip and avoid it.</li>
+  <li><b>Do not change an answer</b> unless you can name the specific mistake in your first choice.</li>
+  <li><b>Guess intelligently.</b> Among similar-looking options, the correct answer is often the one that differs from the others in one detail, or the "middle" numerical value. Still, rely on reasoning first.</li>
+</ol>
+
+<h3 class="part">Part D: Calculation toolkit</h3>
+<figure>
+  <svg viewBox="0 0 340 190" role="img" aria-label="Mole map: moles are found from mass divided by molar mass, gas volume divided by 22.4 dm3 at s.t.p., concentration times volume for solutions, number of particles divided by Avogadro's number, and from the ideal gas equation">
+    <g stroke="#14292b" stroke-width="1.6"><line x1="170" y1="92" x2="62" y2="42"/><line x1="170" y1="92" x2="278" y2="42"/><line x1="170" y1="92" x2="62" y2="148"/><line x1="170" y1="92" x2="278" y2="148"/><line x1="170" y1="92" x2="170" y2="174"/></g>
+    <ellipse cx="170" cy="92" rx="48" ry="22" fill="#14292b"/><text x="170" y="96" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700;font-family:'Trebuchet MS',Arial,sans-serif">n (moles)</text>
+    <rect class="bx" x="8" y="14" width="108" height="40" rx="6"/><text class="xb" x="62" y="30" text-anchor="middle">Mass</text><text class="xs" x="62" y="44" text-anchor="middle">n = m ÷ M</text>
+    <rect class="bxw" x="224" y="14" width="108" height="40" rx="6"/><text class="xb" x="278" y="30" text-anchor="middle">Gas at s.t.p.</text><text class="xs" x="278" y="44" text-anchor="middle">n = V ÷ 22.4 dm³</text>
+    <rect class="bxg" x="8" y="126" width="108" height="40" rx="6"/><text class="xb" x="62" y="142" text-anchor="middle">Solution</text><text class="xs" x="62" y="156" text-anchor="middle">n = C × V (dm³)</text>
+    <rect class="bx" x="224" y="126" width="108" height="40" rx="6"/><text class="xb" x="278" y="142" text-anchor="middle">Particles</text><text class="xs" x="278" y="156" text-anchor="middle">n = N ÷ 6.0 × 10²³</text>
+    <rect class="bxw" x="112" y="162" width="116" height="26" rx="6" style="transform:translateY(0)"/><text class="xs" x="170" y="179" text-anchor="middle">Any gas: n = PV ÷ RT</text>
+  </svg>
+  <figcaption>The mole map: change everything to moles first</figcaption>
+</figure>
+<p><b>Standard method for any calculation:</b> (1) write the balanced equation; (2) convert the given quantity to moles; (3) use the mole ratio from the equation; (4) convert the answer to the required unit.</p>
+<div class="work"><p><b>Quick example 1 (dilution).</b> 50 cm³ of 0.40 mol/dm³ acid is diluted to 200 cm³. Use C₁V₁ = C₂V₂: C₂ = 0.40 × 50 ÷ 200 = <b>0.10 mol/dm³</b>. No mole conversion is needed.</p></div>
+<div class="work"><p><b>Quick example 2 (percentage composition).</b> % of an element = (atoms × atomic mass ÷ molar mass) × 100. For N in NH₄NO₃: 28 ÷ 80 × 100 = <b>35%</b>.</p></div>
+<div class="work"><p><b>Quick example 3 (electrolysis).</b> Q = I × t, then moles of e⁻ = Q ÷ 96,500, then divide by the charge on the ion. 2.0 A for 965 s on Cu²⁺: Q = 1930 C, n(e⁻) = 0.020 mol, n(Cu) = 0.010 mol, mass = <b>0.64 g</b>.</p></div>
+<div class="work"><p><b>Quick example 4 (pH).</b> pH = −log[H⁺]. [H⁺] = 10⁻³ gives pH 3. For [H⁺] = 2 × 10⁻⁴: pH = 4 − log 2 = 4 − 0.30 = <b>3.7</b>. For a base, find pOH first, then pH = 14 − pOH.</p></div>
+<div class="work"><p><b>Quick example 5 (half-life).</b> Number of half-lives = time ÷ t½. Fraction left = (½)ⁿ. After 3 half-lives, 160 g becomes <b>20 g</b>.</p></div>
+
+<h3 class="part">Part E: Formula sheet</h3>
+<div class="scroll"><table>
+  <tr><th>Topic</th><th>Formula</th></tr>
+  <tr><td>Moles</td><td>n = m ÷ M; n = V ÷ 22.4 dm³ (s.t.p.), 24 dm³ (room temperature and pressure); n = N ÷ 6.02 × 10²³</td></tr>
+  <tr><td>Concentration</td><td>C = n ÷ V (V in dm³); g/dm³ = mol/dm³ × M; n = C × V(cm³) ÷ 1000</td></tr>
+  <tr><td>Titration</td><td>C<sub>A</sub>V<sub>A</sub> ÷ C<sub>B</sub>V<sub>B</sub> = n<sub>A</sub> ÷ n<sub>B</sub> (the mole ratio in the equation)</td></tr>
+  <tr><td>Gas laws</td><td>Boyle: P₁V₁ = P₂V₂. Charles: V₁ ÷ T₁ = V₂ ÷ T₂. Pressure law: P₁ ÷ T₁ = P₂ ÷ T₂. Combined: P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂. PV = nRT. Graham: r₁ ÷ r₂ = √(M₂ ÷ M₁). Dalton: P(total) = ΣP(partial)</td></tr>
+  <tr><td>Yield and purity</td><td>% yield = actual ÷ theoretical × 100; % purity = pure mass ÷ sample mass × 100</td></tr>
+  <tr><td>pH</td><td>pH = −log[H⁺]; pOH = −log[OH⁻]; pH + pOH = 14; Kw = [H⁺][OH⁻] = 10⁻¹⁴; weak acid [H⁺] = √(Ka × C)</td></tr>
+  <tr><td>Electrolysis</td><td>Q = It; 1 F = 96,500 C; n(e⁻) = Q ÷ 96,500; n(substance) = n(e⁻) ÷ charge on the ion</td></tr>
+  <tr><td>Electrochemical cells</td><td>E°cell = E°(cathode) − E°(anode)</td></tr>
+  <tr><td>Energy</td><td>q = mcΔT (c = 4.2 J g⁻¹ K⁻¹ for water); ΔH(reaction) = ΣΔHf(products) − ΣΔHf(reactants); ΔH = Σ(bonds broken) − Σ(bonds formed); ΔG = ΔH − TΔS</td></tr>
+  <tr><td>Rates and equilibrium</td><td>Rate = k[A]ᵐ[B]ⁿ; first order t½ = 0.693 ÷ k; Kc = [products] ÷ [reactants] (powers equal the coefficients); Kp = Kc(RT)^Δn</td></tr>
+  <tr><td>Radioactivity</td><td>Remaining = original × (½)ⁿ, where n = time ÷ half-life</td></tr>
+  <tr><td>Organic</td><td>Alkane CₙH₂ₙ₊₂; alkene CₙH₂ₙ; alkyne CₙH₂ₙ₋₂; alkanol CₙH₂ₙ₊₁OH; alkanoic acid CₙH₂ₙ₊₁COOH; molecular formula = n × empirical formula</td></tr>
+</table></div>
+<h3>Constants and conversions</h3>
+<div class="scroll"><table>
+  <tr><th>Quantity</th><th>Value</th></tr>
+  <tr><td>Avogadro constant (L)</td><td>6.02 × 10²³ mol⁻¹ (6.0 × 10²³ is used in many questions)</td></tr>
+  <tr><td>Molar volume</td><td>22.4 dm³ at s.t.p.; 24 dm³ at room temperature and pressure</td></tr>
+  <tr><td>S.T.P.</td><td>273 K (0°C) and 1 atm (760 mmHg, 101.3 kPa)</td></tr>
+  <tr><td>Gas constant (R)</td><td>0.082 atm dm³ K⁻¹ mol⁻¹ or 8.314 J K⁻¹ mol⁻¹</td></tr>
+  <tr><td>Faraday (F)</td><td>96,500 C mol⁻¹</td></tr>
+  <tr><td>Kw at 25°C</td><td>1.0 × 10⁻¹⁴ mol² dm⁻⁶</td></tr>
+  <tr><td>Conversions</td><td>K = °C + 273; 1 dm³ = 1000 cm³ = 1 litre; 1 atm = 760 mmHg</td></tr>
+</table></div>
+<h3>Relative atomic masses</h3>
+<div class="scroll"><table>
+  <tr><td>H 1</td><td>He 4</td><td>Li 7</td><td>C 12</td><td>N 14</td><td>O 16</td><td>F 19</td><td>Ne 20</td></tr>
+  <tr><td>Na 23</td><td>Mg 24</td><td>Al 27</td><td>Si 28</td><td>P 31</td><td>S 32</td><td>Cl 35.5</td><td>K 39</td></tr>
+  <tr><td>Ca 40</td><td>Mn 55</td><td>Fe 56</td><td>Cu 64</td><td>Zn 65</td><td>Br 80</td><td>Ag 108</td><td>Sn 119</td></tr>
+  <tr><td>I 127</td><td>Ba 137</td><td>Pb 207</td><td colspan="5">(use the values given in the question)</td></tr>
+</table></div>
+<h3>Reactivity series and electrode potentials</h3>
+<p><b>Mnemonic:</b> <i>Please Stop Calling Me A Careless Zebra Instead Try Learning How Copper Saves Gold</i>: K, Na, Ca, Mg, Al, C, Zn, Fe, Sn, Pb, H, Cu, Ag, Au.</p>
+<div class="scroll"><table>
+  <tr><th>Half-reaction</th><th>E° (V)</th><th>Half-reaction</th><th>E° (V)</th></tr>
+  <tr><td>K⁺ + e⁻ → K</td><td>−2.93</td><td>Fe²⁺ + 2e⁻ → Fe</td><td>−0.44</td></tr>
+  <tr><td>Ca²⁺ + 2e⁻ → Ca</td><td>−2.87</td><td>Pb²⁺ + 2e⁻ → Pb</td><td>−0.13</td></tr>
+  <tr><td>Na⁺ + e⁻ → Na</td><td>−2.71</td><td>2H⁺ + 2e⁻ → H₂</td><td>0.00</td></tr>
+  <tr><td>Mg²⁺ + 2e⁻ → Mg</td><td>−2.37</td><td>Cu²⁺ + 2e⁻ → Cu</td><td>+0.34</td></tr>
+  <tr><td>Al³⁺ + 3e⁻ → Al</td><td>−1.66</td><td>Ag⁺ + e⁻ → Ag</td><td>+0.80</td></tr>
+  <tr><td>Zn²⁺ + 2e⁻ → Zn</td><td>−0.76</td><td>Cl₂ + 2e⁻ → 2Cl⁻</td><td>+1.36</td></tr>
+</table></div>
+<h3>Solubility rules, colours and indicators</h3>
+<div class="scroll"><table>
+  <tr><th>Rule</th><th>Detail</th></tr>
+  <tr><td>Always soluble</td><td>All nitrates; all salts of Na⁺, K⁺ and NH₄⁺; most chlorides (not AgCl, PbCl₂); most sulphates (not BaSO₄, PbSO₄; CaSO₄ slightly)</td></tr>
+  <tr><td>Mostly insoluble</td><td>Carbonates, phosphates and sulphides (except those of Na⁺, K⁺, NH₄⁺); hydroxides (except Na⁺, K⁺, Ba²⁺; Ca(OH)₂ slightly)</td></tr>
+</table></div>
+<div class="scroll"><table>
+  <tr><th>Ion or precipitate</th><th>Colour</th><th>Ion or precipitate</th><th>Colour</th></tr>
+  <tr><td>Cu²⁺ (aq); Cu(OH)₂</td><td>Blue; pale blue</td><td>Fe(OH)₂; Fe(OH)₃</td><td>Dirty green; red-brown</td></tr>
+  <tr><td>Fe²⁺; Fe³⁺ (aq)</td><td>Pale green; yellow-brown</td><td>AgCl; AgBr; AgI</td><td>White; cream; yellow</td></tr>
+  <tr><td>MnO₄⁻; Cr₂O₇²⁻; CrO₄²⁻</td><td>Purple; orange; yellow</td><td>PbI₂; PbS; CuS</td><td>Yellow; black; black</td></tr>
+</table></div>
+<div class="scroll"><table>
+  <tr><th>Indicator</th><th>Acid colour</th><th>Alkali colour</th><th>Range (pH)</th></tr>
+  <tr><td>Methyl orange</td><td>Red</td><td>Yellow</td><td>3.1 to 4.4</td></tr>
+  <tr><td>Litmus</td><td>Red</td><td>Blue</td><td>5 to 8</td></tr>
+  <tr><td>Bromothymol blue</td><td>Yellow</td><td>Blue</td><td>6.0 to 7.6</td></tr>
+  <tr><td>Phenolphthalein</td><td>Colourless</td><td>Pink</td><td>8.3 to 10</td></tr>
+</table></div>
+<h3>Industrial processes and key conditions</h3>
+<div class="scroll"><table>
+  <tr><th>Process</th><th>Product</th><th>Catalyst and conditions</th></tr>
+  <tr><td>Haber</td><td>Ammonia</td><td>Iron, about 450°C, 200 atm</td></tr>
+  <tr><td>Contact</td><td>Sulphuric acid</td><td>V₂O₅, about 450°C, 1 to 2 atm; SO₃ absorbed in conc. H₂SO₄</td></tr>
+  <tr><td>Ostwald</td><td>Nitric acid</td><td>Pt–Rh gauze, about 900°C</td></tr>
+  <tr><td>Solvay</td><td>Sodium carbonate</td><td>Brine, NH₃, CO₂ (from limestone); NH₃ recycled</td></tr>
+  <tr><td>Hall–Héroult</td><td>Aluminium</td><td>Al₂O₃ in molten cryolite, graphite electrodes</td></tr>
+  <tr><td>Blast furnace</td><td>Iron</td><td>Haematite, coke, limestone, hot air; slag is CaSiO₃</td></tr>
+  <tr><td>Hydrogenation</td><td>Margarine</td><td>Nickel, about 150°C</td></tr>
+  <tr><td>Hydration of ethene</td><td>Ethanol</td><td>H₃PO₄, 300°C, 60 to 70 atm</td></tr>
+  <tr><td>Cracking</td><td>Petrol, alkenes</td><td>Aluminosilicate, about 500°C</td></tr>
+</table></div>
+<h3>Tests for gases and for ions</h3>
+<div class="scroll"><table>
+  <tr><th>Gas</th><th>Test</th></tr>
+  <tr><td>H₂</td><td>Burns with a pop</td></tr><tr><td>O₂</td><td>Relights a glowing splint</td></tr><tr><td>CO₂</td><td>Turns lime water milky</td></tr>
+  <tr><td>NH₃</td><td>Turns damp red litmus blue; white fumes with HCl</td></tr><tr><td>Cl₂</td><td>Bleaches damp litmus; turns starch–iodide paper blue-black</td></tr>
+  <tr><td>SO₂</td><td>Turns acidified K₂Cr₂O₇ paper from orange to green</td></tr><tr><td>H₂S</td><td>Turns lead(II) ethanoate paper black</td></tr>
+</table></div>
+<div class="scroll"><table>
+  <tr><th>Ion</th><th>Test and result</th></tr>
+  <tr><td>Cl⁻, Br⁻, I⁻</td><td>HNO₃ then AgNO₃: white, cream, yellow precipitates (soluble in dilute NH₃, conc. NH₃, insoluble)</td></tr>
+  <tr><td>SO₄²⁻</td><td>HCl then BaCl₂: white precipitate insoluble in acid</td></tr>
+  <tr><td>CO₃²⁻</td><td>Dilute acid: CO₂ effervescence</td></tr>
+  <tr><td>NO₃⁻</td><td>Brown ring test (FeSO₄ and conc. H₂SO₄)</td></tr>
+  <tr><td>NH₄⁺</td><td>Warm with NaOH: NH₃ released</td></tr>
+  <tr><td>Al³⁺, Zn²⁺, Pb²⁺</td><td>White precipitate with NaOH that dissolves in excess; with NH₃: Zn²⁺ dissolves, Al³⁺ and Pb²⁺ do not</td></tr>
+  <tr><td>Fe²⁺, Fe³⁺, Cu²⁺</td><td>Dirty-green, red-brown and pale-blue precipitates with NaOH; Cu²⁺ gives a deep blue solution in excess NH₃</td></tr>
+</table></div>
+<h3>Organic chemistry summary</h3>
+<div class="scroll"><table>
+  <tr><th>Group</th><th>Functional group</th><th>Key test or reaction</th></tr>
+  <tr><td>Alkanes</td><td>C–C</td><td>Substitution with halogens in UV light; no reaction with bromine water</td></tr>
+  <tr><td>Alkenes</td><td>C=C</td><td>Decolourise bromine water and acidified KMnO₄; addition reactions</td></tr>
+  <tr><td>Alkynes</td><td>C≡C</td><td>As alkenes; ethyne gives a precipitate with ammoniacal AgNO₃</td></tr>
+  <tr><td>Alkanols</td><td>–OH</td><td>Orange dichromate turns green on oxidation; reaction with sodium gives H₂</td></tr>
+  <tr><td>Alkanals</td><td>–CHO</td><td>Silver mirror (Tollens'); red precipitate (Fehling's)</td></tr>
+  <tr><td>Alkanones</td><td>C=O</td><td>Orange precipitate with 2,4-DNPH; no silver mirror</td></tr>
+  <tr><td>Alkanoic acids</td><td>–COOH</td><td>Effervescence with NaHCO₃; esterification with alcohols</td></tr>
+  <tr><td>Alkanoates (esters)</td><td>–COO–</td><td>Fruity smell; alkaline hydrolysis gives soap from fats</td></tr>
+</table></div>
+
+<h3 class="part">Part F: Common traps by topic</h3>
+<ul>
+  <li><b>Gases:</b> use kelvin for temperature; do not mix cm³ and dm³; N₂ is 28 g/mol; "s.t.p." means 22.4 dm³/mol.</li>
+  <li><b>Atoms and bonding:</b> positive ions have fewer electrons than protons; molar mass is not the reason HF boils higher than HCl (hydrogen bonding is).</li>
+  <li><b>Acids and bases:</b> H₂SO₄ is dibasic (two H⁺); strong base: pOH first, then pH = 14 − pOH; the indicator must suit the acid and base.</li>
+  <li><b>Redox and electrolysis:</b> oxidation is loss of electrons; the anode is where oxidation occurs; check the charge on the ion before using Faraday's law; in aqueous solutions water may be discharged instead.</li>
+  <li><b>Energy:</b> exothermic means negative ΔH; use the total mass of the solution in q = mcΔT; Hess's law adds the steps.</li>
+  <li><b>Rates and equilibrium:</b> a catalyst does not change K, ΔH or the yield; only temperature changes K; count moles of gas for pressure questions.</li>
+  <li><b>Inorganic:</b> do not dry NH₃ with acids or CaCl₂; dilute HNO₃ gives NO, concentrated gives NO₂; SO₂ bleaches by reduction, Cl₂ by oxidation.</li>
+  <li><b>Organic:</b> number the chain to give the functional group the lowest number; primary alcohol, aldehyde, acid; a tertiary alcohol resists oxidation; sucrose is a non-reducing sugar; condensation polymers lose water.</li>
+</ul>
+
+<h3 class="part">Part G: The last days and the exam day</h3>
+<ul>
+  <li><b>Revision:</b> spend the final days on your weakest weeks from the mocks, the formula sheet, and timed sets of 20 past questions. Re-do every wrong answer from Mocks 1 to 3 and say aloud why the right option is right.</li>
+  <li><b>The night before:</b> check your exam slip, identification and the way to the centre. Sleep well. Do not start new topics.</li>
+  <li><b>On the day:</b> have a proper meal, arrive early, and stay calm. Follow the centre's rules and use the practice time to get used to the computer screen.</li>
+  <li><b>In the hall:</b> read every question completely, follow the three-pass plan, show your working on the paper provided, and keep checking the clock.</li>
+  <li><b>If you panic:</b> breathe slowly, then do the next easy question. Confidence comes back after a few correct answers.</li>
+</ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lhint">Read to the end and stay on this guide for the required time to unlock Drill 3.</p>
+    <div class="row"><button class="btn" id="ldone" disabled>I have finished reading the guide</button><button class="btn ghost" id="togo" hidden>Go to Drill 3</button></div>
+  </div>
+</section>
+<section id="drills">
+  <div class="card" id="dintro">
+    <span class="tag">40 questions · instant feedback</span>
+    <h2>Past-question drill 3</h2>
+    <p>Forty questions in the style of UTME past questions, in six topic areas. Tap an answer to see at once whether it is right, with the explanation. Time yourself: aim for 30 minutes. You cannot change an answer after tapping it.</p>
+    <div class="status">Answered: <b id="dans">0</b> of 40 · Score: <b id="dscore">0</b></div>
+  </div>
+  <div class="card"><div id="dlist"></div></div>
+  <div class="card hide" id="dres"></div>
+</section>
+</main>
+<script>
+(function(){
+  /* Minimum seconds the guide must stay open before Drill 3 unlocks. */
+  var MIN_SECONDS = 120;
+  var DR = [{"t":"Matter, gases and atoms","q":"Which of the following is a chemical property of a substance?","o":["Colour","Density","Flammability","Boiling point"],"a":2,"e":"Flammability describes how a substance reacts (burns), so it is a chemical property. The others can be measured without a reaction."},{"t":"Matter, gases and atoms","q":"According to the kinetic theory, the particles of a gas:","o":["Are held by strong attractions","Are fixed in position","Occupy a fixed volume","Move randomly and rapidly in all directions"],"a":3,"e":"Gas particles are far apart, move at random and fill their container."},{"t":"Matter, gases and atoms","q":"A gas has a volume of 200 cm³ at a pressure of 2.0 atm. At the same temperature it expands to 800 cm³. The new pressure is:","o":["0.5 atm","1.0 atm","4.0 atm","8.0 atm"],"a":0,"e":"Boyle's law: P₂ = 2.0 × 200 ÷ 800 = 0.5 atm."},{"t":"Matter, gases and atoms","q":"Which of the following contains the same number of molecules as 16 g of oxygen at the same temperature and pressure? (H = 1, C = 12, N = 14, O = 16)","o":["32 g of methane, CH₄","16 g of nitrogen, N₂","44 g of carbon(IV) oxide","14 g of nitrogen, N₂"],"a":3,"e":"16 g of O₂ is 0.50 mol. 14 g of N₂ is 14 ÷ 28 = 0.50 mol. The others are 0.57, 2.0 and 1.0 mol."},{"t":"Matter, gases and atoms","q":"The number of electrons in the outermost shell of an atom of atomic number 15 is:","o":["3","5","7","15"],"a":1,"e":"The arrangement is 2,8,5."},{"t":"Matter, gases and atoms","q":"In beta decay, the atomic number of the nucleus:","o":["Decreases by 1","Decreases by 2","Remains the same","Increases by 1"],"a":3,"e":"A neutron changes into a proton and an electron (the beta particle) is emitted; the mass number is unchanged."},{"t":"Matter, gases and atoms","q":"The electronic configuration of the sodium ion, Na⁺ (atomic number 11), is:","o":["1s² 2s² 2p⁶ 3s¹","1s² 2s² 2p⁶ 3s²","1s² 2s² 2p⁶","1s² 2s² 2p⁵"],"a":2,"e":"Sodium loses its 3s electron, leaving the neon arrangement."},{"t":"Periodicity and bonding","q":"Across Period 3 from sodium to chlorine, the atomic radius:","o":["Increases","Increases and then decreases","Decreases","Stays constant"],"a":2,"e":"The nuclear charge increases while the shell number stays the same, so the atoms shrink."},{"t":"Periodicity and bonding","q":"Which of the following oxides is acidic?","o":["CaO","SO₃","Na₂O","MgO"],"a":1,"e":"Non-metal oxides such as SO₃ are acidic; oxides of metals such as Na, Mg and Ca are basic."},{"t":"Periodicity and bonding","q":"An element X forms the ion X²⁻. X is in Group:","o":["17 (VII)","2 (II)","16 (VI)","14 (IV)"],"a":2,"e":"It gains two electrons to complete its octet, so it has six outer electrons."},{"t":"Periodicity and bonding","q":"In which of the following compounds is the bonding mainly covalent?","o":["NaCl","KF","HCl","MgO"],"a":2,"e":"HCl is formed from two non-metals. The others contain a metal and a non-metal and are ionic."},{"t":"Periodicity and bonding","q":"Which of the following has a giant covalent structure?","o":["Silicon(IV) oxide","Carbon(IV) oxide","Ice","Sodium chloride"],"a":0,"e":"Silicon(IV) oxide (silica) is a network of covalent bonds, as in quartz."},{"t":"Periodicity and bonding","q":"The main intermolecular attraction between hydrogen chloride molecules is:","o":["Hydrogen bonding","Ionic bonding","Metallic bonding","Dipole–dipole attraction"],"a":3,"e":"HCl is polar but chlorine is too large to form hydrogen bonds."},{"t":"Periodicity and bonding","q":"The shape of the sulphate ion, SO₄²⁻, is:","o":["Trigonal planar","Pyramidal","Linear","Tetrahedral"],"a":3,"e":"Four bond pairs around sulphur give a tetrahedral shape."},{"t":"Calculations","q":"What mass of NaCl is needed to prepare 250 cm³ of 0.20 mol/dm³ solution? (Na = 23, Cl = 35.5)","o":["1.46 g","2.93 g","5.85 g","11.7 g"],"a":1,"e":"n = 0.20 × 0.250 = 0.050 mol; mass = 0.050 × 58.5 = 2.93 g."},{"t":"Calculations","q":"What volume of hydrogen at s.t.p. is produced when 6.5 g of zinc reacts with excess dilute hydrochloric acid? (Zn = 65)","o":["1.12 dm³","2.24 dm³","4.48 dm³","6.5 dm³"],"a":1,"e":"n(Zn) = 0.10 mol = n(H₂); V = 0.10 × 22.4 = 2.24 dm³."},{"t":"Calculations","q":"A compound has the empirical formula CH₂O and a relative molecular mass of 180. Its molecular formula is: (C = 12, H = 1, O = 16)","o":["C₁₂H₂₂O₁₁","C₅H₁₀O₅","C₆H₁₂O₆","C₃H₆O₃"],"a":2,"e":"CH₂O = 30 and 180 ÷ 30 = 6, so C₆H₁₂O₆."},{"t":"Calculations","q":"How many coulombs are needed to liberate 0.10 mol of hydrogen gas from acidified water? (1 F = 96,500 C)","o":["9,650 C","19,300 C","96,500 C","193,000 C"],"a":1,"e":"2H⁺ + 2e⁻ → H₂, so 0.10 mol of H₂ needs 0.20 mol of electrons: 0.20 × 96,500 = 19,300 C."},{"t":"Calculations","q":"The pH of a solution is 4. The hydrogen ion concentration is:","o":["1 × 10⁻⁴ mol/dm³","1 × 10⁻¹⁰ mol/dm³","0.4 mol/dm³","4 mol/dm³"],"a":0,"e":"[H⁺] = 10⁻ᵖᴴ = 10⁻⁴ mol/dm³."},{"t":"Calculations","q":"What is the percentage of water of crystallisation in CuSO₄·5H₂O? (Cu = 64, S = 32, O = 16, H = 1)","o":["18%","25%","36%","64%"],"a":2,"e":"M = 250 and 5H₂O = 90, so 90 ÷ 250 × 100 = 36%."},{"t":"Calculations","q":"20.0 cm³ of 0.10 mol/dm³ H₂SO₄ is neutralised by 25.0 cm³ of NaOH solution. The concentration of the NaOH is:","o":["0.080 mol/dm³","0.16 mol/dm³","0.20 mol/dm³","0.32 mol/dm³"],"a":1,"e":"n(H₂SO₄) = 0.0020 mol; H₂SO₄ + 2NaOH, so n(NaOH) = 0.0040 mol; C = 0.0040 ÷ 0.0250 = 0.16 mol/dm³."},{"t":"Reactions","q":"Which of the following is a strong oxidising agent?","o":["Chlorine","Carbon","Sodium","Hydrogen"],"a":0,"e":"Chlorine readily gains electrons. Hydrogen, carbon and sodium are reducing agents."},{"t":"Reactions","q":"A rise in temperature increases the rate of reaction mainly because:","o":["The activation energy decreases","A catalyst forms","More particles have energy equal to or greater than the activation energy","The concentration increases"],"a":2,"e":"A larger fraction of collisions has enough energy to react."},{"t":"Reactions","q":"For N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (exothermic), the equilibrium yield of ammonia is increased by:","o":["Adding a catalyst","Decreasing the pressure and raising the temperature","Removing nitrogen","Increasing the pressure and lowering the temperature"],"a":3,"e":"High pressure favours fewer moles of gas and low temperature favours the exothermic direction. A catalyst does not change the yield."},{"t":"Reactions","q":"Which of the following 0.1 mol/dm³ solutions has the highest pH?","o":["HCl","NaOH","NH₃","NaCl"],"a":1,"e":"NaOH is a strong base, fully ionised, so it has the highest [OH⁻]."},{"t":"Reactions","q":"In the electrolysis of aqueous copper(II) sulphate with inert electrodes, the product at the anode is:","o":["Oxygen","Sulphur(IV) oxide","Copper","Hydrogen"],"a":0,"e":"OH⁻ is discharged in preference to SO₄²⁻: 4OH⁻ → 2H₂O + O₂ + 4e⁻. Copper forms at the cathode."},{"t":"Reactions","q":"Which of the following reactions is endothermic?","o":["Decomposition of calcium carbonate","Combustion of methane","Neutralisation of an acid by an alkali","Respiration"],"a":0,"e":"Thermal decomposition of limestone absorbs heat; the others release heat."},{"t":"Reactions","q":"As a Zn/Zn²⁺ and Cu/Cu²⁺ galvanic cell operates:","o":["The zinc electrode loses mass","Zinc ions are reduced","The copper electrode loses mass","Electrons flow from copper to zinc"],"a":0,"e":"Zn → Zn²⁺ + 2e⁻ at the anode, so the zinc electrode dissolves. Electrons flow from zinc to copper."},{"t":"Inorganic and analysis","q":"Nitrogen is obtained industrially by:","o":["Electrolysis of water","Heating ammonium nitrite","Cracking of petroleum","Fractional distillation of liquid air"],"a":3,"e":"Liquid air is fractionally distilled; nitrogen boils at −196°C."},{"t":"Inorganic and analysis","q":"Ammonia is used mainly for the manufacture of:","o":["Bleach","Cement","Glass","Nitric acid and fertilisers"],"a":3,"e":"Ammonia is oxidised to nitric acid (Ostwald process) and converted to ammonium fertilisers and urea."},{"t":"Inorganic and analysis","q":"The brown fumes seen when concentrated nitric acid reacts with copper are:","o":["Ammonia","Nitrogen(IV) oxide","Hydrogen","Nitrogen(II) oxide"],"a":1,"e":"Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O."},{"t":"Inorganic and analysis","q":"Which ion gives a white precipitate with silver nitrate solution that dissolves in dilute ammonia solution?","o":["I⁻","Cl⁻","Br⁻","SO₄²⁻"],"a":1,"e":"AgCl dissolves in dilute ammonia, AgBr only in concentrated ammonia and AgI not at all."},{"t":"Inorganic and analysis","q":"Which of the following is NOT an allotrope of carbon?","o":["Graphite","Diamond","Fullerene","Silica"],"a":3,"e":"Silica is silicon(IV) oxide, a compound."},{"t":"Inorganic and analysis","q":"The gas liberated when zinc reacts with sodium hydroxide solution is:","o":["Hydrogen","Ammonia","Oxygen","Carbon(IV) oxide"],"a":0,"e":"Zn + 2NaOH + 2H₂O → Na₂Zn(OH)₄ + H₂ (zinc is amphoteric)."},{"t":"Organic chemistry","q":"The IUPAC name of CH₃CH₂CH(CH₃)CH₂CH₃ is:","o":["2-ethylbutane","2-methylpentane","3-methylpentane","Hexane"],"a":2,"e":"The longest chain has five carbons, with a methyl group on carbon 3."},{"t":"Organic chemistry","q":"Which of the following hydrocarbons burns with the most smoky flame?","o":["Ethyne","Ethane","Methane","Ethene"],"a":0,"e":"Ethyne has the highest percentage of carbon (92%), so combustion is the most incomplete."},{"t":"Organic chemistry","q":"The compound CH₃CHO is:","o":["Ethanol","Ethanal","Ethanoic acid","Ethane"],"a":1,"e":"The –CHO group makes it an aldehyde with two carbons."},{"t":"Organic chemistry","q":"Ethanoic acid reacts with sodium hydroxide to give:","o":["Ethyl ethanoate","Sodium ethoxide","Ethanal","Sodium ethanoate and water"],"a":3,"e":"Neutralisation: CH₃COOH + NaOH → CH₃COONa + H₂O."},{"t":"Organic chemistry","q":"The alkaline hydrolysis of an ester is called:","o":["Esterification","Hydration","Saponification","Fermentation"],"a":2,"e":"It gives the sodium salt of the acid and the alcohol, as in soap making."},{"t":"Organic chemistry","q":"Which of the following is a natural polymer?","o":["Rubber","Nylon","PVC","Terylene"],"a":0,"e":"Natural rubber is a polymer of isoprene. Nylon, PVC and Terylene are synthetic."}];
+  var KEY = "jamb-chem-w21d2", L = ["A","B","C","D"], WA = "2347085102249";
+  var AREAS = ["Matter, gases and atoms","Periodicity and bonding","Calculations","Reactions","Inorganic and analysis","Organic chemistry"];
+  var state = {secs:0, ended:false, done:false, drill:{}}, tab = "lesson";
+  function $(id){ return document.getElementById(id); }
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); if(p && p.drill){ state = p; } } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function waLink(msg){ return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg); }
+  function twoStep(btn, armedText, fn){
+    var orig = btn.textContent, armed = false, t = null;
+    btn.addEventListener("click", function(){
+      if(armed){ clearTimeout(t); armed = false; btn.textContent = orig; fn(); return; }
+      armed = true; btn.textContent = armedText; t = setTimeout(function(){ armed = false; btn.textContent = orig; }, 6000);
+    });
+  }
+  function gate(m){ var g = $("gate"); if(m){ g.textContent = m; g.hidden = false; } else { g.hidden = true; } }
+  function updateTabs(){
+    var b = $("tabdrills"); b.classList.toggle("locked", !state.done); b.setAttribute("aria-disabled", state.done ? "false" : "true");
+    var all = document.querySelectorAll(".tabs button");
+    for(var i=0;i<all.length;i++){ all[i].setAttribute("aria-selected", all[i].getAttribute("data-tab")===tab ? "true" : "false"); }
+  }
+  function show(t){
+    if(t==="drills" && !state.done){ gate("Locked: read the whole exam guide first (scroll to the end and stay for the required time), then press the completion button."); return; }
+    gate(""); tab = t;
+    $("lesson").classList.toggle("active", t==="lesson"); $("drills").classList.toggle("active", t==="drills");
+    updateTabs(); window.scrollTo(0,0); if(t==="drills"){ renderDrills(); }
+  }
+  /* ---- reading gate ---- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){ if(tab!=="lesson" || state.ended) return; var r = $("lesson-end").getBoundingClientRect(); if(r.top < window.innerHeight){ state.ended = true; save(); updateLesson(); } }
+  function updateLesson(){
+    var ready = state.ended && state.secs >= MIN_SECONDS;
+    $("lstatus").innerHTML = state.done ? "<b>Guide completed.</b> Drill 3 is open." : "Reading time: <b>"+fmt(Math.min(state.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of guide reached: <b>"+(state.ended?"yes":"not yet")+"</b>";
+    $("ldone").disabled = state.done || !ready; $("ldone").hidden = state.done; $("togo").hidden = !state.done;
+    $("lhint").textContent = state.done ? "" : (ready ? "You may now confirm that you have finished the guide." : "Read to the end and stay on this guide for the required time to unlock Drill 3.");
+  }
+  setInterval(function(){ if(tab==="lesson" && !state.done && !document.hidden){ state.secs += 1; if(state.secs % 5 === 0){ save(); } checkEnd(); updateLesson(); } }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+  /* ---- drill ---- */
+  function dScore(){ var s=0, n=0; DR.forEach(function(q,i){ if(typeof state.drill[i]==="number"){ n++; if(state.drill[i]===q.a) s++; } }); return {s:s, n:n}; }
+  function paintD(i, box){
+    var q = DR[i], btns = box.querySelectorAll(".dopt"), ans = state.drill[i], done = typeof ans === "number";
+    for(var k=0;k<btns.length;k++){ btns[k].className = "dopt"; if(done){ btns[k].disabled = true; if(k===q.a){ btns[k].className = "dopt right"; } else if(k===ans){ btns[k].className = "dopt wrong"; } } }
+    var w = box.querySelector(".why"); if(w) w.remove();
+    if(done){ var p = document.createElement("p"); p.className = "why"; p.textContent = (ans===q.a ? "Correct. " : "Not quite. The answer is "+L[q.a]+". ")+q.e; box.appendChild(p); }
+  }
+  function updateD(){ var c = dScore(); $("dans").textContent = c.n; $("dscore").textContent = c.s; if(c.n === DR.length){ showDres(); } }
+  function showDres(){
+    var c = dScore(), N = DR.length, by = {};
+    DR.forEach(function(q,i){ if(!by[q.t]) by[q.t] = {c:0,n:0}; by[q.t].n++; if(state.drill[i]===q.a) by[q.t].c++; });
+    var pc = Math.round(c.s/N*100), mark = Math.round(c.s/N*100);
+    var h = '<h2>Drill 3 results</h2><div class="stats"><div class="stat"><b>'+c.s+'/'+N+'</b><span>Score</span></div><div class="stat"><b>'+pc+'%</b><span>Percentage</span></div><div class="stat"><b>'+(N-c.s)+'</b><span>To revise</span></div></div>';
+    h += '<h3>By topic area</h3><div class="scroll"><table><tr><th>Area</th><th>Correct</th><th>Out of</th><th>%</th></tr>';
+    AREAS.forEach(function(a){ var w = by[a]; if(!w) return; var p = Math.round(w.c/w.n*100); h += '<tr><td>'+a+'</td><td>'+w.c+'</td><td>'+w.n+'</td><td'+(p<60?' class="weak"':'')+'>'+p+'%</td></tr>'; });
+    h += '</table></div><p class="note">Areas in red are below 60%: revise those lessons and retry the drill. Good luck on 15 March 2027.</p>';
+    h += '<div class="row"><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="'+waLink("JAMB Chemistry Drill 3 result: "+c.s+" out of "+N+" ("+pc+"%).")+'">Send my score on WhatsApp</a><button class="btn ghost" id="dreset">Retry Drill 3</button></div>';
+    var r = $("dres"); r.innerHTML = h; r.classList.remove("hide");
+    twoStep($("dreset"), "Tap again to clear and retry", function(){ state.drill = {}; save(); r.classList.add("hide"); renderDrills(); window.scrollTo(0,0); });
+  }
+  function renderDrills(){
+    var box = $("dlist"); box.innerHTML = "";
+    DR.forEach(function(q, i){
+      var d = document.createElement("div"); d.className = "q";
+      var w = document.createElement("p"); w.className = "wk"; w.textContent = "Drill "+(i+1)+" · "+q.t; d.appendChild(w);
+      var p = document.createElement("p"); p.className = "t"; p.textContent = q.q; d.appendChild(p);
+      q.o.forEach(function(text, k){
+        var b = document.createElement("button"); b.type = "button"; b.className = "dopt"; b.textContent = L[k]+". "+text;
+        b.addEventListener("click", function(){ if(typeof state.drill[i]==="number") return; state.drill[i] = k; save(); paintD(i, d); updateD(); });
+        d.appendChild(b);
+      });
+      paintD(i, d); box.appendChild(d);
+    });
+    $("dres").classList.add("hide"); updateD();
+  }
+  load();
+  var tb = document.querySelectorAll(".tabs button");
+  for(var i=0;i<tb.length;i++){ (function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); }); })(tb[i]); }
+  $("ldone").addEventListener("click", function(){ if(state.ended && state.secs >= MIN_SECONDS){ state.done = true; save(); updateTabs(); updateLesson(); show("drills"); } });
+  $("togo").addEventListener("click", function(){ show("drills"); });
+  updateLesson(); updateTabs();
+})();
+</script>
+</body>
+</html>

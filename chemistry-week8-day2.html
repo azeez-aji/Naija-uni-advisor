@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 8, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+.ca{stroke:var(--accent);stroke-width:2.8;fill:none;stroke-linejoin:round}
+.cb{stroke:var(--warm);stroke-width:2.8;fill:none;stroke-linejoin:round}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 8, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Salts, Their Preparation and Titration Calculations</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Salts and their types</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Johann Glauber (German)</td><td>1625</td><td>Discovered sodium tetraoxosulphate(VI) decahydrate, Na₂SO₄·10H₂O, known as Glauber's salt</td></tr>
+      <tr><td>Guillaume-François Rouelle (French)</td><td>1744</td><td>First distinguished neutral (normal), acid and basic salts</td></tr>
+      <tr><td>Justus von Liebig (German)</td><td>1838</td><td>Defined a salt as an acid in which hydrogen has been replaced by a metal</td></tr>
+      <tr><td>Joseph Louis Gay-Lussac (French)</td><td>1820s</td><td>Developed volumetric analysis (titration) and improved the burette and pipette</td></tr>
+      <tr><td>Karl Friedrich Mohr (German)</td><td>1855</td><td>Mohr burette and standard titration methods; Mohr's salt is a stable double salt used in titrations</td></tr>
+      <tr><td>Svante Arrhenius (Swedish)</td><td>1884</td><td>Showed that salts split into ions in solution</td></tr>
+      <tr><td>Alfred Werner (Swiss)</td><td>1893</td><td>Coordination theory of complex salts (Nobel Prize 1913)</td></tr>
+    </table></div>
+
+    <h3>2. What is a salt?</h3>
+    <p>A <b>salt</b> is a compound formed when some or all of the replaceable hydrogen of an acid is replaced by a metal ion or by the ammonium ion, NH₄⁺. It is made of a <b>cation</b> (from the base) and an <b>anion</b> (from the acid).</p>
+    <p><b>Naming (JAMB style):</b> sulphate is tetraoxosulphate(VI), nitrate is trioxonitrate(V), carbonate is trioxocarbonate(IV), phosphate is tetraoxophosphate(V).</p>
+
+    <h3>3. Types of salts</h3>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Meaning</th><th>Examples</th></tr>
+      <tr><td><b>Normal salt</b></td><td>All the replaceable hydrogen of the acid has been replaced. Neither H⁺ nor OH⁻ is left in the formula.</td><td>NaCl, Na₂SO₄, K₂CO₃, CaCO₃, (NH₄)₂SO₄</td></tr>
+      <tr><td><b>Acid salt</b></td><td>Only part of the replaceable hydrogen has been replaced, so the salt still contains hydrogen that can ionise. Formed when the acid is in excess.</td><td>NaHSO₄ (sodium hydrogentetraoxosulphate(VI)), NaHCO₃, NaH₂PO₄</td></tr>
+      <tr><td><b>Basic salt</b></td><td>Contains OH⁻ or O²⁻ in addition to the anion of the acid. Formed when the base is in excess.</td><td>Zn(OH)Cl, Mg(OH)Cl, basic copper(II) carbonate Cu₂(OH)₂CO₃, basic lead(II) carbonate</td></tr>
+      <tr><td><b>Double salt</b></td><td>Two different cations (or anions) in one crystal; it dissolves to give the ions of both salts.</td><td>Potash alum KAl(SO₄)₂·12H₂O, Mohr's salt (NH₄)₂Fe(SO₄)₂·6H₂O</td></tr>
+      <tr><td><b>Complex salt</b></td><td>Contains a complex ion: a central metal ion bonded to ligands by dative bonds (Werner). The complex ion stays together in solution.</td><td>K₄[Fe(CN)₆] (potassium hexacyanoferrate(II)), [Cu(NH₃)₄]SO₄, Na[Al(OH)₄], Na₂[Zn(OH)₄]</td></tr>
+      <tr><td><b>Mixed salt</b></td><td>One cation with two different anions.</td><td>Bleaching powder, CaOCl₂ (Ca(OCl)Cl)</td></tr>
+      <tr><td><b>Hydrated salt</b></td><td>Has water of crystallisation in the crystal.</td><td>CuSO₄·5H₂O, Na₂CO₃·10H₂O, MgSO₄·7H₂O</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 1.</b> Classify: NaHCO₃, Zn(OH)Cl, KAl(SO₄)₂·12H₂O, K₄[Fe(CN)₆], CaSO₄.</p>
+      <p>NaHCO₃: <b>acid salt</b> (one H left). Zn(OH)Cl: <b>basic salt</b> (contains OH⁻). KAl(SO₄)₂·12H₂O: <b>double salt</b> (two cations, K⁺ and Al³⁺). K₄[Fe(CN)₆]: <b>complex salt</b>. CaSO₄: <b>normal salt</b>.</p>
+    </div>
+
+    <h3>4. Solubility of salts</h3>
+    <div class="scroll"><table>
+      <tr><th>Soluble in water</th><th>Insoluble (or sparingly soluble) exceptions</th></tr>
+      <tr><td>All salts of sodium, potassium and ammonium</td><td>None</td></tr>
+      <tr><td>All trioxonitrates(V) (nitrates)</td><td>None</td></tr>
+      <tr><td>Chlorides, bromides, iodides</td><td>Silver and lead(II) salts (PbCl₂ dissolves in hot water); mercury(I) chloride</td></tr>
+      <tr><td>Tetraoxosulphates(VI) (sulphates)</td><td>BaSO₄, PbSO₄ (insoluble); CaSO₄ and Ag₂SO₄ (sparingly soluble)</td></tr>
+      <tr><td>Hydrogencarbonates (e.g. Ca(HCO₃)₂)</td><td>None</td></tr>
+    </table></div>
+    <div class="scroll"><table>
+      <tr><th>Insoluble in water</th><th>Soluble exceptions</th></tr>
+      <tr><td>Trioxocarbonates(IV) (carbonates)</td><td>Na, K and NH₄ salts</td></tr>
+      <tr><td>Phosphates, sulphides</td><td>Na, K and NH₄ salts</td></tr>
+      <tr><td>Hydroxides</td><td>NaOH, KOH, NH₃(aq), Ba(OH)₂; Ca(OH)₂ is sparingly soluble</td></tr>
+    </table></div>
+    <p><b>Colours of common precipitates:</b> AgCl white; AgBr cream; AgI and PbI₂ yellow; BaSO₄, PbSO₄ and CaCO₃ white; CuCO₃ green; CuS and PbS black.</p>
+
+    <h3 class="part">Part B: Preparation and recovery of salts</h3>
+
+    <h3>5. Choosing a method</h3>
+    <figure>
+      <svg viewBox="0 0 340 252" role="img" aria-label="Choosing a method to prepare a salt: if insoluble use precipitation; if soluble use acid with a metal, acid with an insoluble base, oxide or carbonate, or titration of an acid with an alkali">
+        <defs><marker id="ah91" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="95" y="6" width="150" height="30" rx="6"/><text class="xb" x="170" y="25" text-anchor="middle">Is the salt soluble in water?</text>
+        <path class="ln" d="M130 38 L58 70" marker-end="url(#ah91)"/><text class="xs" x="82" y="52" text-anchor="middle">No</text>
+        <path class="ln" d="M210 38 L250 62" marker-end="url(#ah91)"/><text class="xs" x="240" y="48" text-anchor="middle">Yes</text>
+        <rect class="bxw" x="6" y="72" width="104" height="70" rx="6"/>
+        <text class="xb" x="58" y="88" text-anchor="middle">Precipitation</text><text class="xs" x="58" y="101" text-anchor="middle">Mix solutions of two</text><text class="xs" x="58" y="112" text-anchor="middle">soluble salts, filter,</text><text class="xs" x="58" y="123" text-anchor="middle">wash and dry the</text><text class="xs" x="58" y="134" text-anchor="middle">precipitate</text>
+        <rect class="bx" x="130" y="64" width="204" height="24" rx="6"/><text class="xb" x="232" y="80" text-anchor="middle">Choose by the starting material</text>
+        <path class="ln" d="M165 90 L165 104" marker-end="url(#ah91)"/><path class="ln" d="M232 90 L232 104" marker-end="url(#ah91)"/><path class="ln" d="M299 90 L299 104" marker-end="url(#ah91)"/>
+        <rect class="bxg" x="130" y="106" width="70" height="104" rx="6"/>
+        <text class="xb" x="165" y="121" text-anchor="middle">Acid + metal</text><text class="xs" x="165" y="135" text-anchor="middle">Mg, Zn, Fe</text><text class="xs" x="165" y="147" text-anchor="middle">Na, K: too</text><text class="xs" x="165" y="158" text-anchor="middle">violent</text><text class="xs" x="165" y="170" text-anchor="middle">Cu, Ag: no</text><text class="xs" x="165" y="181" text-anchor="middle">reaction</text>
+        <rect class="bxg" x="202" y="106" width="60" height="104" rx="6"/>
+        <text class="xb" x="232" y="121" text-anchor="middle">Acid +</text><text class="xb" x="232" y="132" text-anchor="middle">insoluble</text><text class="xs" x="232" y="145" text-anchor="middle">base, oxide</text><text class="xs" x="232" y="156" text-anchor="middle">or carbonate</text><text class="xs" x="232" y="170" text-anchor="middle">add solid</text><text class="xs" x="232" y="181" text-anchor="middle">in excess,</text><text class="xs" x="232" y="192" text-anchor="middle">filter</text>
+        <rect class="bxg" x="264" y="106" width="70" height="104" rx="6"/>
+        <text class="xb" x="299" y="121" text-anchor="middle">Acid + alkali</text><text class="xs" x="299" y="135" text-anchor="middle">(titration)</text><text class="xs" x="299" y="147" text-anchor="middle">for Na, K and</text><text class="xs" x="299" y="158" text-anchor="middle">NH₄ salts;</text><text class="xs" x="299" y="170" text-anchor="middle">repeat with no</text><text class="xs" x="299" y="181" text-anchor="middle">indicator, then</text><text class="xs" x="299" y="192" text-anchor="middle">evaporate</text>
+        <text class="xs" x="170" y="232" text-anchor="middle">All soluble salts are then recovered by evaporation and crystallisation</text>
+      </svg>
+      <figcaption>Decision chart for preparing a salt</figcaption>
+    </figure>
+
+    <div class="scroll"><table>
+      <tr><th>Method</th><th>Used for</th><th>Example</th></tr>
+      <tr><td><b>Acid + metal</b></td><td>Salts of moderately reactive metals</td><td>Zn + H₂SO₄ → ZnSO₄ + H₂<br>Mg + 2HCl → MgCl₂ + H₂</td></tr>
+      <tr><td><b>Acid + insoluble base or oxide</b></td><td>Soluble salts of Cu, Zn, Fe, Pb (warm the acid, add the solid in excess)</td><td>CuO + H₂SO₄ → CuSO₄ + H₂O</td></tr>
+      <tr><td><b>Acid + carbonate</b></td><td>Soluble salts from insoluble carbonates, and Na, K salts from their carbonates</td><td>CuCO₃ + H₂SO₄ → CuSO₄ + H₂O + CO₂<br>Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂</td></tr>
+      <tr><td><b>Acid + alkali (titration)</b></td><td>Sodium, potassium and ammonium salts</td><td>NaOH + HCl → NaCl + H₂O<br>2NH₃ + H₂SO₄ → (NH₄)₂SO₄</td></tr>
+      <tr><td><b>Precipitation (double decomposition)</b></td><td>Insoluble salts</td><td>AgNO₃ + NaCl → AgCl↓ + NaNO₃<br>BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl<br>Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃</td></tr>
+      <tr><td><b>Direct combination</b></td><td>Anhydrous chlorides and sulphides</td><td>Fe + S → FeS; 2Fe + 3Cl₂ → 2FeCl₃; 2Na + Cl₂ → 2NaCl</td></tr>
+    </table></div>
+    <p><b>Why not calcium carbonate with sulphuric acid?</b> An insoluble product (CaSO₄) coats the carbonate and stops the reaction. Likewise, lead and calcium react poorly with dilute H₂SO₄.</p>
+
+    <h3>6. Recovery of a soluble salt</h3>
+    <figure>
+      <svg viewBox="0 0 340 168" role="img" aria-label="Six steps to recover a salt: warm the acid and add excess solid, filter, evaporate to the crystallisation point, cool slowly, filter and wash the crystals, dry between filter papers">
+        <defs><marker id="ah92" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="6" y="14" width="92" height="52" rx="6"/><text class="xs" x="52" y="33" text-anchor="middle">1 Warm the acid and</text><text class="xs" x="52" y="45" text-anchor="middle">add the solid in</text><text class="xs" x="52" y="57" text-anchor="middle">excess</text>
+        <rect class="bx" x="124" y="14" width="92" height="52" rx="6"/><text class="xs" x="170" y="33" text-anchor="middle">2 Filter off the</text><text class="xs" x="170" y="45" text-anchor="middle">excess solid</text><text class="xs" x="170" y="57" text-anchor="middle">(filtrate = salt)</text>
+        <rect class="bx" x="242" y="14" width="92" height="52" rx="6"/><text class="xs" x="288" y="33" text-anchor="middle">3 Evaporate to the</text><text class="xs" x="288" y="45" text-anchor="middle">crystallisation</text><text class="xs" x="288" y="57" text-anchor="middle">point</text>
+        <path class="ln" d="M100 40 L122 40" marker-end="url(#ah92)"/><path class="ln" d="M218 40 L240 40" marker-end="url(#ah92)"/><path class="ln" d="M288 68 L288 90" marker-end="url(#ah92)"/>
+        <rect class="bxw" x="242" y="92" width="92" height="52" rx="6"/><text class="xs" x="288" y="111" text-anchor="middle">4 Cool slowly so</text><text class="xs" x="288" y="123" text-anchor="middle">large crystals</text><text class="xs" x="288" y="135" text-anchor="middle">form</text>
+        <rect class="bxw" x="124" y="92" width="92" height="52" rx="6"/><text class="xs" x="170" y="111" text-anchor="middle">5 Filter and wash</text><text class="xs" x="170" y="123" text-anchor="middle">the crystals with a</text><text class="xs" x="170" y="135" text-anchor="middle">little cold water</text>
+        <rect class="bxw" x="6" y="92" width="92" height="52" rx="6"/><text class="xs" x="52" y="111" text-anchor="middle">6 Dry between</text><text class="xs" x="52" y="123" text-anchor="middle">filter papers or in</text><text class="xs" x="52" y="135" text-anchor="middle">a desiccator</text>
+        <path class="ln" d="M240 118 L218 118" marker-end="url(#ah92)"/><path class="ln" d="M122 118 L100 118" marker-end="url(#ah92)"/>
+        <text class="xs" x="170" y="162" text-anchor="middle">Crystallisation point: a drop on a cold glass rod forms crystals as it cools</text>
+      </svg>
+      <figcaption>Steps for recovering a soluble salt from solution</figcaption>
+    </figure>
+    <ul>
+      <li><b>Evaporation to dryness</b> is used only for salts that do not contain water of crystallisation and do not decompose (NaCl).</li>
+      <li><b>Crystallisation</b> is used for hydrated salts (CuSO₄·5H₂O) and for salts that decompose on strong heating.</li>
+      <li>An <b>insoluble salt</b> is recovered by <b>filtration</b>, then washed with distilled water and dried.</li>
+      <li>Filtration separates an undissolved solid; <b>decantation</b> pours off the liquid from a settled solid.</li>
+    </ul>
+
+    <div class="work">
+      <p><b>Worked example 2 (choose the method).</b> Suggest a method for (a) BaSO₄, (b) ZnSO₄, (c) NaNO₃.</p>
+      <p>(a) BaSO₄ is insoluble, so use <b>precipitation</b> (BaCl₂ + Na₂SO₄). (b) ZnSO₄: <b>zinc (or ZnO or ZnCO₃) + dilute H₂SO₄</b>, then crystallise. (c) NaNO₃: sodium is too reactive for a metal reaction, so use <b>NaOH + HNO₃ by titration</b> and evaporate.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3 (mass of salt).</b> 5.00 g of copper(II) oxide reacts with excess dilute H₂SO₄. What is the theoretical mass of crystals of CuSO₄·5H₂O? (Cu = 64, S = 32, O = 16, H = 1)</p>
+      <p>CuO + H₂SO₄ → CuSO₄ + H₂O. n(CuO) = 5.00 ÷ 80 = 0.0625 mol. M(CuSO₄·5H₂O) = 160 + 90 = 250. Mass = 0.0625 × 250 = <b>15.6 g</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4 (mass of precipitate).</b> 20.0 cm³ of 0.100 mol/dm³ AgNO₃ is added to excess NaCl solution. Find the mass of AgCl formed. (Ag = 108, Cl = 35.5)</p>
+      <p>n(AgNO₃) = 0.100 × 0.0200 = 0.00200 mol, and the ratio is 1 : 1. Mass = 0.00200 × 143.5 = <b>0.287 g</b>.</p>
+    </div>
+
+    <h3 class="part">Part C: Behaviour of salts</h3>
+
+    <h3>7. Hydrolysis: acidic, alkaline or neutral solutions</h3>
+    <div class="scroll"><table>
+      <tr><th>Salt made from</th><th>pH of its solution</th><th>Examples</th><th>Reason</th></tr>
+      <tr><td>Strong acid + strong base</td><td>7 (neutral)</td><td>NaCl, Na₂SO₄, KNO₃</td><td>Neither ion reacts with water</td></tr>
+      <tr><td>Strong acid + weak base</td><td>Below 7 (acidic)</td><td>NH₄Cl, CuSO₄, ZnSO₄, FeCl₃, Al₂(SO₄)₃</td><td>The cation takes OH⁻ from water: NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺</td></tr>
+      <tr><td>Weak acid + strong base</td><td>Above 7 (alkaline)</td><td>Na₂CO₃, CH₃COONa, NaHCO₃, K₂CO₃</td><td>The anion takes H⁺ from water: CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻</td></tr>
+      <tr><td>Acid salt of a strong acid</td><td>Below 7 (acidic)</td><td>NaHSO₄</td><td>HSO₄⁻ still ionises to give H⁺</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 5.</b> State whether solutions of (a) NH₄Cl, (b) CH₃COONa, (c) KNO₃ are acidic, alkaline or neutral, and why.</p>
+      <p>(a) <b>Acidic</b>: strong acid HCl + weak base NH₃. (b) <b>Alkaline</b>: weak acid CH₃COOH + strong base NaOH. (c) <b>Neutral</b>: strong acid HNO₃ + strong base KOH.</p>
+    </div>
+
+    <h3>8. Action of heat on salts</h3>
+    <div class="scroll"><table>
+      <tr><th>Salt</th><th>On heating</th></tr>
+      <tr><td>Carbonates of Na and K</td><td>Do not decompose with a Bunsen flame</td></tr>
+      <tr><td>Other carbonates</td><td>Metal oxide + CO₂: CaCO₃ → CaO + CO₂; CuCO₃ (green) → CuO (black) + CO₂; ZnCO₃ → ZnO (yellow when hot, white when cold) + CO₂</td></tr>
+      <tr><td>Hydrogencarbonates</td><td>2NaHCO₃ → Na₂CO₃ + H₂O + CO₂</td></tr>
+      <tr><td>Nitrates of Na and K</td><td>Nitrite + oxygen: 2KNO₃ → 2KNO₂ + O₂</td></tr>
+      <tr><td>Nitrates of other metals (Pb, Cu, Zn)</td><td>Oxide + brown fumes of NO₂ + O₂: 2Cu(NO₃)₂ → 2CuO + 4NO₂ + O₂</td></tr>
+      <tr><td>Silver nitrate</td><td>2AgNO₃ → 2Ag + 2NO₂ + O₂ (metal left)</td></tr>
+      <tr><td>Ammonium chloride</td><td>Sublimes by reversible decomposition: NH₄Cl ⇌ NH₃ + HCl</td></tr>
+      <tr><td>Hydrated copper(II) tetraoxosulphate(VI)</td><td>CuSO₄·5H₂O (blue) → CuSO₄ (white) + 5H₂O</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 6.</b> Write the equation for heating copper(II) trioxonitrate(V) and state two observations.</p>
+      <p>2Cu(NO₃)₂ → 2CuO + 4NO₂ + O₂. <b>Brown fumes (NO₂)</b> are given off and the blue-green solid turns <b>black (CuO)</b>.</p>
+    </div>
+    <p><b>Uses of salts:</b> NaCl (food, preservative, making NaOH and Cl₂); Na₂CO₃ (glass, washing soda); NaHCO₃ (baking soda, antacid); CaCO₃ (cement, lime); CaSO₄·½H₂O (plaster of Paris for casts); KNO₃ (gunpowder, fertiliser); NH₄NO₃ and (NH₄)₂SO₄ (fertilisers); CuSO₄ (fungicide); MgSO₄ (Epsom salt); alum (water treatment).</p>
+
+    <h3 class="part">Part D: Titration calculations</h3>
+
+    <h3>9. Key ideas</h3>
+    <ul>
+      <li><b>Standard solution:</b> a solution of accurately known concentration.</li>
+      <li><b>Primary standard:</b> a substance pure and stable enough to make a standard solution by weighing: anhydrous Na₂CO₃, oxalic acid dihydrate (H₂C₂O₄·2H₂O), potassium hydrogen phthalate (KHP, an organic acid), Mohr's salt. NaOH (absorbs CO₂ and moisture) and conc. HCl (volatile) are <b>not</b> primary standards.</li>
+      <li><b>Titre:</b> the volume from the burette at the end point. Titres must be concordant (within 0.10 cm³).</li>
+      <li><b>End point</b> is where the indicator changes colour; the <b>equivalence point</b> is where the acid and base have reacted exactly.</li>
+    </ul>
+    <div class="guide">
+      <h3>Steps for every titration calculation</h3>
+      <ol>
+        <li>Write the <b>balanced equation</b> to get the mole ratio.</li>
+        <li>Work out the <b>moles of the known solution</b>: n = C × V (V in dm³ = cm³ ÷ 1000).</li>
+        <li>Use the <b>mole ratio</b> to get the moles of the unknown.</li>
+        <li>Divide by the volume to get the <b>concentration</b>, and multiply by M to get g/dm³.</li>
+      </ol>
+      <p>Shortcut: <b>(C<sub>A</sub> V<sub>A</sub>) ÷ (C<sub>B</sub> V<sub>B</sub>) = n<sub>A</sub> ÷ n<sub>B</sub></b>, where n<sub>A</sub> and n<sub>B</sub> are the balanced-equation coefficients of the acid and the base.</p>
+    </div>
+    <div class="scroll"><table>
+      <tr><th>Titration</th><th>Equation</th><th>Mole ratio</th><th>Suitable indicator</th></tr>
+      <tr><td>HCl + NaOH</td><td>HCl + NaOH → NaCl + H₂O</td><td>1 : 1</td><td>Methyl orange or phenolphthalein</td></tr>
+      <tr><td>H₂SO₄ + NaOH</td><td>H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</td><td>1 : 2</td><td>Methyl orange or phenolphthalein</td></tr>
+      <tr><td>HCl + Na₂CO₃</td><td>2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</td><td>2 : 1</td><td>Methyl orange</td></tr>
+      <tr><td>CH₃COOH + NaOH</td><td>CH₃COOH + NaOH → CH₃COONa + H₂O</td><td>1 : 1</td><td>Phenolphthalein</td></tr>
+      <tr><td>H₂C₂O₄ + NaOH</td><td>H₂C₂O₄ + 2NaOH → Na₂C₂O₄ + 2H₂O</td><td>1 : 2</td><td>Phenolphthalein</td></tr>
+      <tr><td>HCl + NH₃ (or amine)</td><td>HCl + NH₃ → NH₄Cl</td><td>1 : 1</td><td>Methyl orange</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 330 250" role="img" aria-label="Titration curves of 0.1 mol per dm cubed hydrochloric acid and ethanoic acid with sodium hydroxide: the strong acid curve jumps from about 4 to 10 at 25 cm cubed; the weak acid curve starts higher and its equivalence point is near pH 8.7. Methyl orange and phenolphthalein ranges are shaded.">
+        <rect x="40" y="142.8" width="260" height="16.9" fill="#f9c5c0" opacity=".55"/>
+        <rect x="40" y="70" width="260" height="22.1" fill="#f6b8d6" opacity=".55"/>
+        <line class="ax" x1="40" y1="200" x2="300" y2="200"/><line class="ax" x1="40" y1="200" x2="40" y2="14"/>
+        <line class="gd" x1="40" y1="109" x2="300" y2="109"/><line class="gd" x1="170" y1="200" x2="170" y2="14"/>
+        <polyline class="ca" points="40,187 92,181.8 144,174.7 164.8,164.9 169.5,151.9 170,109 170.5,66.1 175.2,53.1 196,44 300,37.5"/>
+        <polyline class="cb" points="40,162.7 66,146.2 92,140.7 105,138.4 144,130.6 164.8,120.4 169.5,107.2 170,86.6 170.5,66.1 175.2,53.1 196,44 300,37.5"/>
+        <g class="xs" text-anchor="end"><text x="36" y="203">0</text><text x="36" y="112">7</text><text x="36" y="21">14</text></g>
+        <g class="xs" text-anchor="middle"><text x="40" y="212">0</text><text x="92" y="212">10</text><text x="144" y="212">20</text><text x="170" y="212">25</text><text x="196" y="212">30</text><text x="248" y="212">40</text><text x="300" y="212">50</text></g>
+        <text class="sm" x="300" y="226" text-anchor="end">Volume of 0.1 mol/dm³ NaOH added (cm³)</text>
+        <text class="sm" x="44" y="10">pH</text>
+        <text class="xs" x="212" y="154">methyl orange range</text><text class="xs" x="212" y="84">phenolphthalein range</text>
+        <line class="ca" x1="48" y1="238" x2="68" y2="238"/><text class="xs" x="72" y="241">HCl (strong acid)</text>
+        <line class="cb" x1="160" y1="238" x2="180" y2="238"/><text class="xs" x="184" y="241">CH₃COOH (weak acid)</text>
+      </svg>
+      <figcaption>Titration curves: 25 cm³ of 0.1 mol/dm³ acid against 0.1 mol/dm³ NaOH</figcaption>
+    </figure>
+    <p>The strong acid curve falls steeply across <b>both</b> indicator ranges. The ethanoic acid curve has its equivalence point near pH 8.7, so only <b>phenolphthalein</b> changes colour at the right place; methyl orange would change too early.</p>
+
+    <h3>10. Mineral (inorganic) acids and bases</h3>
+    <div class="work">
+      <p><b>Worked example 7.</b> 25.0 cm³ of NaOH solution needs 20.0 cm³ of 0.100 mol/dm³ HCl. Find the concentration of the NaOH in mol/dm³ and g/dm³. (Na = 23, O = 16, H = 1)</p>
+      <p>HCl + NaOH → NaCl + H₂O (1 : 1). n(HCl) = 0.100 × 0.0200 = 0.00200 mol = n(NaOH).</p>
+      <p>C(NaOH) = 0.00200 ÷ 0.0250 = <b>0.0800 mol/dm³</b>. Mass concentration = 0.0800 × 40 = <b>3.20 g/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8.</b> 20.0 cm³ of H₂SO₄ is neutralised by 25.0 cm³ of 0.200 mol/dm³ NaOH. Find the concentration of the acid in mol/dm³ and g/dm³. (H = 1, S = 32, O = 16)</p>
+      <p>H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O. n(NaOH) = 0.200 × 0.0250 = 0.00500 mol. n(H₂SO₄) = 0.00500 ÷ 2 = 0.00250 mol.</p>
+      <p>C = 0.00250 ÷ 0.0200 = <b>0.125 mol/dm³</b>. g/dm³ = 0.125 × 98 = <b>12.25 g/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9 (sodium carbonate and HCl).</b> 25.0 cm³ of Na₂CO₃ solution needs 22.5 cm³ of 0.100 mol/dm³ HCl with methyl orange. Find the concentration in mol/dm³ and g/dm³. (Na = 23, C = 12, O = 16)</p>
+      <p>2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂ (2 : 1). n(HCl) = 0.100 × 0.0225 = 0.00225 mol, so n(Na₂CO₃) = 0.001125 mol.</p>
+      <p>C = 0.001125 ÷ 0.0250 = <b>0.0450 mol/dm³</b>. g/dm³ = 0.0450 × 106 = <b>4.77 g/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10 (percentage purity of a base).</b> 1.00 g of impure NaOH is dissolved and made up to 250 cm³. 25.0 cm³ of it needs 20.0 cm³ of 0.100 mol/dm³ HCl. Find the percentage purity. (Na = 23, O = 16, H = 1)</p>
+      <p>n(HCl) = 0.100 × 0.0200 = 0.00200 mol = n(NaOH) in 25.0 cm³. In 250 cm³: 0.00200 × 10 = 0.0200 mol. Mass = 0.0200 × 40 = 0.800 g.</p>
+      <p>% purity = (0.800 ÷ 1.00) × 100 = <b>80%</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 11 (household ammonia).</b> 10.0 cm³ of a cleaning solution is diluted to 250 cm³. 25.0 cm³ of the diluted solution needs 18.5 cm³ of 0.100 mol/dm³ HCl (methyl orange). Find the concentration of NH₃ in the cleaner in g/dm³. (N = 14, H = 1)</p>
+      <p>NH₃ + HCl → NH₄Cl (1 : 1). n(HCl) = 0.100 × 0.0185 = 0.00185 mol = n(NH₃) in 25.0 cm³. In 250 cm³ (= 10.0 cm³ of cleaner): 0.0185 mol.</p>
+      <p>C = 0.0185 ÷ 0.0100 = 1.85 mol/dm³. Mass concentration = 1.85 × 17 = <b>31.5 g/dm³</b>.</p>
+    </div>
+
+    <h3>11. Organic acids and organic bases</h3>
+    <div class="work">
+      <p><b>Worked example 12 (vinegar, ethanoic acid).</b> 25.0 cm³ of vinegar is diluted to 250 cm³. 25.0 cm³ of the diluted solution needs 20.8 cm³ of 0.100 mol/dm³ NaOH (phenolphthalein). Find the concentration of ethanoic acid in the vinegar in mol/dm³, g/dm³ and % (w/v). (C = 12, H = 1, O = 16)</p>
+      <p>CH₃COOH + NaOH → CH₃COONa + H₂O (1 : 1). n(NaOH) = 0.100 × 0.0208 = 0.00208 mol = n(acid) in 25.0 cm³ of diluted solution.</p>
+      <p>C(diluted) = 0.00208 ÷ 0.0250 = 0.0832 mol/dm³. Dilution was 10 times, so C(vinegar) = <b>0.832 mol/dm³</b>.</p>
+      <p>g/dm³ = 0.832 × 60 = <b>49.9 g/dm³</b>, which is about <b>5.0 g per 100 cm³ (5% w/v)</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 13 (oxalic acid as a primary standard).</b> 3.15 g of oxalic acid dihydrate, H₂C₂O₄·2H₂O, is made up to 250 cm³. 25.0 cm³ of it needs 20.0 cm³ of NaOH. Find the concentration of the NaOH. (H = 1, C = 12, O = 16)</p>
+      <p>M = 2 + 24 + 64 + 36 = 126. n = 3.15 ÷ 126 = 0.0250 mol, so C(acid) = 0.0250 ÷ 0.250 = 0.100 mol/dm³.</p>
+      <p>H₂C₂O₄ + 2NaOH → Na₂C₂O₄ + 2H₂O. n(acid) in 25.0 cm³ = 0.00250 mol, so n(NaOH) = 0.00500 mol.</p>
+      <p>C(NaOH) = 0.00500 ÷ 0.0200 = <b>0.250 mol/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 14 (potassium hydrogen phthalate).</b> 0.510 g of KHP (a monobasic organic acid, M = 204 g/mol) is dissolved in water and needs 25.0 cm³ of NaOH for neutralisation. Find the concentration of the NaOH.</p>
+      <p>n(KHP) = 0.510 ÷ 204 = 0.00250 mol. The ratio is 1 : 1, so n(NaOH) = 0.00250 mol.</p>
+      <p>C = 0.00250 ÷ 0.0250 = <b>0.100 mol/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 15 (citric acid in lemon juice).</b> 10.0 cm³ of lemon juice needs 15.0 cm³ of 0.100 mol/dm³ NaOH. Citric acid, H₃C₆H₅O₇, is tribasic (M = 192 g/mol). Find its concentration in g/dm³.</p>
+      <p>H₃C₆H₅O₇ + 3NaOH → Na₃C₆H₅O₇ + 3H₂O (1 : 3). n(NaOH) = 0.100 × 0.0150 = 0.00150 mol, so n(acid) = 0.000500 mol.</p>
+      <p>C = 0.000500 ÷ 0.0100 = 0.0500 mol/dm³. Mass concentration = 0.0500 × 192 = <b>9.6 g/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 16 (an organic base).</b> 25.0 cm³ of methylamine solution, CH₃NH₂, is neutralised by 18.0 cm³ of 0.100 mol/dm³ HCl (methyl orange). Find its concentration in mol/dm³ and g/dm³. (C = 12, H = 1, N = 14)</p>
+      <p>CH₃NH₂ + HCl → CH₃NH₃Cl (1 : 1). n(HCl) = 0.100 × 0.0180 = 0.00180 mol = n(base).</p>
+      <p>C = 0.00180 ÷ 0.0250 = <b>0.0720 mol/dm³</b>. M(CH₃NH₂) = 31, so g/dm³ = 0.0720 × 31 = <b>2.23 g/dm³</b>.</p>
+    </div>
+
+    <h3>12. Back titration and water of crystallisation</h3>
+    <div class="work">
+      <p><b>Worked example 17 (back titration).</b> 1.00 g of impure CaCO₃ (limestone) reacts with 50.0 cm³ of 0.500 mol/dm³ HCl, which is in excess. The excess acid needs 30.0 cm³ of 0.200 mol/dm³ NaOH. Find the percentage of CaCO₃. (Ca = 40, C = 12, O = 16)</p>
+      <p>Total HCl = 0.500 × 0.0500 = 0.0250 mol. Excess HCl = n(NaOH) = 0.200 × 0.0300 = 0.00600 mol.</p>
+      <p>HCl used = 0.0250 − 0.00600 = 0.0190 mol. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂, so n(CaCO₃) = 0.0190 ÷ 2 = 0.00950 mol.</p>
+      <p>Mass = 0.00950 × 100 = 0.950 g. % CaCO₃ = (0.950 ÷ 1.00) × 100 = <b>95%</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 18 (water of crystallisation).</b> A solution contains 14.3 g/dm³ of hydrated sodium carbonate, Na₂CO₃·xH₂O. 25.0 cm³ of it needs 25.0 cm³ of 0.100 mol/dm³ HCl. Find x. (Na = 23, C = 12, O = 16, H = 1)</p>
+      <p>n(HCl) = 0.100 × 0.0250 = 0.00250 mol, so n(Na₂CO₃) = 0.00125 mol in 25.0 cm³. C = 0.00125 ÷ 0.0250 = 0.0500 mol/dm³.</p>
+      <p>Molar mass = 14.3 ÷ 0.0500 = 286 g/mol. Na₂CO₃ = 106, so 18x = 286 − 106 = 180 and <b>x = 10</b> (Na₂CO₃·10H₂O).</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Convert cm³ to dm³ before multiplying. Always use the mole ratio from the balanced equation: 1 : 1 for HCl/NaOH and CH₃COOH/NaOH, but 1 : 2 for H₂SO₄ or oxalic acid with NaOH and 2 : 1 for HCl with Na₂CO₃. For a diluted sample, multiply back by the dilution factor. Choose phenolphthalein for a weak acid with a strong base, and methyl orange for a strong acid with a weak base.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>In groups, choose a salt (CuSO₄, NaNO₃, BaSO₄, ZnCl₂, NH₄Cl) and write the preparation method, the equation and how the salt is recovered. Groups then swap and check the method against the decision chart.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Classify and give one example each of normal, acid, basic, double and complex salts.</li>
+      <li>Write an equation and the method for preparing (a) lead(II) iodide, (b) magnesium tetraoxosulphate(VI), (c) ammonium tetraoxosulphate(VI).</li>
+      <li>25.0 cm³ of KOH needs 18.0 cm³ of 0.150 mol/dm³ H₂SO₄. Find the concentration of the KOH in mol/dm³ and g/dm³. (K = 39)</li>
+      <li>20.0 cm³ of vinegar diluted to 250 cm³: 25.0 cm³ of this needs 16.0 cm³ of 0.100 mol/dm³ NaOH. Find the % (w/v) of ethanoic acid.</li>
+      <li>25.0 cm³ of ethylamine solution, C₂H₅NH₂, needs 20.0 cm³ of 0.100 mol/dm³ HCl. Find the concentration in g/dm³. (C = 12, H = 1, N = 14)</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: using 1 : 1 for H₂SO₄ and NaOH, forgetting to convert cm³ to dm³, forgetting the dilution factor, and using methyl orange for a weak acid with a strong base.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"A salt formed when all the replaceable hydrogen of an acid has been replaced by a metal is called a:", o:["Acid salt","Basic salt","Double salt","Normal salt"], a:3, e:"A normal salt has no replaceable hydrogen or hydroxide left."},
+      {q:"Which of the following chlorides is insoluble in cold water?", o:["NaCl","AgCl","KCl","CaCl₂"], a:1, e:"Silver chloride is a white precipitate; the other chlorides are soluble."},
+      {q:"Sodium hydrogencarbonate, NaHCO₃, is an example of a(n):", o:["Normal salt","Basic salt","Complex salt","Acid salt"], a:3, e:"It still contains one replaceable hydrogen."},
+      {q:"Sodium chloride is best prepared from NaOH and HCl by:", o:["Precipitation","Direct combination","Titration (acid and alkali)","Displacement"], a:2, e:"Sodium is too reactive for a metal reaction, so titrate the alkali with the acid and evaporate."},
+      {q:"Which indicator is best for titrating ethanoic acid with sodium hydroxide?", o:["Phenolphthalein","Methyl orange","Litmus","Bromothymol blue"], a:0, e:"The equivalence point is above pH 7, which suits phenolphthalein."}
+    ],
+    post: [
+      {q:"Which of the following is an acid salt?", o:["Na₂SO₄","NaHSO₄","NaCl","Zn(OH)Cl"], a:1, e:"NaHSO₄ still has one replaceable hydrogen."},
+      {q:"Potash alum, KAl(SO₄)₂·12H₂O, is an example of a:", o:["Normal salt","Basic salt","Complex salt","Double salt"], a:3, e:"It contains two different cations, K⁺ and Al³⁺."},
+      {q:"Which of the following salts is insoluble in water?", o:["NaNO₃","K₂CO₃","BaSO₄","NH₄Cl"], a:2, e:"BaSO₄ is the insoluble sulphate; the others contain Na, K or NH₄ or are nitrates."},
+      {q:"The most suitable method of preparing lead(II) iodide is:", o:["Acid + metal","Precipitation (double decomposition)","Titration","Direct combination"], a:1, e:"PbI₂ is insoluble: mix Pb(NO₃)₂ and KI solutions and filter."},
+      {q:"Which of the following salts gives an acidic solution in water?", o:["Na₂CO₃","CH₃COONa","NaCl","NH₄Cl"], a:3, e:"NH₄Cl is a salt of a strong acid and a weak base, so NH₄⁺ hydrolyses to give H₃O⁺."},
+      {q:"The brown fumes given off on heating copper(II) trioxonitrate(V) are:", o:["NO₂","NO","N₂O","N₂"], a:0, e:"2Cu(NO₃)₂ → 2CuO + 4NO₂ + O₂; NO₂ is brown."},
+      {q:"25.0 cm³ of NaOH solution needs 15.0 cm³ of 0.200 mol/dm³ HCl for neutralisation. The concentration of the NaOH in mol/dm³ is:", o:["0.0750","0.120","0.267","0.333"], a:1, e:"n(HCl) = 0.200 × 0.0150 = 0.00300 mol; C = 0.00300 ÷ 0.0250 = 0.120 mol/dm³."},
+      {q:"25.0 cm³ of H₂SO₄ is neutralised by 30.0 cm³ of 0.100 mol/dm³ NaOH. The concentration of the acid in mol/dm³ is:", o:["0.0300","0.0833","0.120","0.0600"], a:3, e:"n(NaOH) = 0.00300 mol, so n(H₂SO₄) = 0.00150 mol; C = 0.00150 ÷ 0.0250 = 0.0600 mol/dm³."},
+      {q:"25.0 cm³ of an ethanoic acid solution needs 20.0 cm³ of 0.100 mol/dm³ NaOH. The concentration of the acid in g/dm³ is: (C = 12, H = 1, O = 16)", o:["2.40 g/dm³","6.00 g/dm³","4.80 g/dm³","12.0 g/dm³"], a:2, e:"C = (0.100 × 20.0) ÷ 25.0 = 0.0800 mol/dm³; 0.0800 × 60 = 4.80 g/dm³."},
+      {q:"25.0 cm³ of a methylamine solution (CH₃NH₂) is neutralised by 15.0 cm³ of 0.100 mol/dm³ HCl. The concentration of the amine in mol/dm³ is:", o:["0.0600","0.0400","0.150","0.0150"], a:0, e:"CH₃NH₂ + HCl → CH₃NH₃Cl (1 : 1); C = (0.100 × 15.0) ÷ 25.0 = 0.0600 mol/dm³."},
+      {q:"1.00 g of impure CaCO₃ was treated with 50.0 cm³ of 0.500 mol/dm³ HCl. The excess acid needed 30.0 cm³ of 0.200 mol/dm³ NaOH. The percentage of CaCO₃ in the sample is: (Ca = 40, C = 12, O = 16)", o:["47.5%","80%","95%","90%"], a:2, e:"HCl used = 0.0250 − 0.00600 = 0.0190 mol; CaCO₃ = 0.00950 mol = 0.950 g, so 95%."},
+      {q:"The coordination theory that explains the structure of complex salts was proposed by:", o:["Alfred Werner","Svante Arrhenius","Karl Mohr","Antoine Lavoisier"], a:0, e:"Alfred Werner (1893) explained complex compounds in terms of a central ion and ligands."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w8d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 9."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 19, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status,.wk{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.tabs button.run{background:#fff4e5;border-color:#f0c27a;color:#6b4200;font-weight:700}
+.tabs button.run[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.sub{display:none}
+.sub.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ar1{stroke:#1f7a4d;stroke-width:3;fill:none}
+.ar2{stroke:#b3261e;stroke-width:3;fill:none}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.q p.qt{font-size:18px}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible,.nav button:focus-visible,summary:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm2{padding:8px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:700;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 0;font-size:14px;cursor:pointer}
+.nav button.done{background:var(--soft);border-color:var(--accent)}
+.nav button.flag{border-color:var(--warm);box-shadow:inset 0 -3px 0 var(--warm)}
+.nav button.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wk{margin:10px 0;font-size:15px}
+.wk .t{display:flex;justify-content:space-between;gap:8px}
+.wk .b{height:12px;background:#e6ecea;border-radius:6px;overflow:hidden;margin-top:4px}
+.wk .b i{display:block;height:100%;background:var(--accent)}
+.wk .b i.low{background:var(--bad)}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin-bottom:6px}
+.rev .ok{color:var(--good);font-weight:700}
+.rev .no{color:var(--bad);font-weight:700}
+.rev .why{color:var(--muted);font-size:15px}
+.tbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:15px;margin-bottom:6px}
+.tbar b.t{color:var(--accent);font-size:18px}
+.tbar b.low{color:var(--bad)}
+.pay{border:2px solid var(--accent);border-radius:10px;background:#f4f7ff;padding:14px 16px;margin:12px 0}
+.pay dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.pay dt{color:var(--muted);font-size:14px}
+.pay dd{margin:0;font-weight:700;word-break:break-word}
+.pay .acct{font-size:22px;letter-spacing:.04em}
+a.btn{text-decoration:none;display:inline-block;text-align:center}
+.btn.wa{background:#128c4a}
+label.fl{display:block;font-weight:700;margin:12px 0 4px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:15px}
+input.tx{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:17px;font-family:inherit}
+input.tx:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.msg{margin:10px 0 0;padding:10px 14px;border-radius:8px;font-size:15px;display:none;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.msg.err{display:block;background:var(--bad-bg);color:var(--bad);border:1px solid #e6aaa5}
+.msg.ok{display:block;background:var(--good-bg);color:var(--good);border:1px solid #9fd3b8}
+.lockbox{border:1px dashed var(--muted);border-radius:10px;padding:14px;text-align:center;color:var(--muted);margin:14px 0;background:#f5f8f7}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.liq{fill:#cfe3ff;stroke:none}.wat{fill:#b9d7ff;stroke:none}.sol{fill:#8a8f94}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.arw{stroke:var(--warm);stroke-width:2.2;fill:none}
+@media print{header,.tabs,.row,.btn,.gate,.status,details{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 19, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Test 5 and Revision Lesson</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="t2" aria-selected="true" id="tab-t2">1. Test 5</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<!-- ================= TEST 2 ================= -->
+<section id="t2" class="active">
+
+  <div class="sub on" id="t2-lock">
+    <div class="card">
+      <span class="tag">Test 5 locked</span>
+      <h2>Unlock Test 5</h2>
+      <p>Test 5 has <b>80 UTME-standard questions</b> on Weeks 1 to 18. It is <b>compulsory</b> before today's lesson, and the questions are locked until your payment is confirmed.</p>
+      <h3>Step 1: Pay ₦500</h3>
+      <div class="pay">
+        <dl>
+          <dt>Bank</dt><dd>PalmPay</dd>
+          <dt>Account number</dt><dd class="acct" id="acct">8030618883</dd>
+          <dt>Account name</dt><dd>AZEEZ Kabiru Olalekan</dd>
+          <dt>Amount</dt><dd>₦500</dd>
+        </dl>
+        <div class="row"><button class="btn ghost sm2" id="copyacct" type="button">Copy account number</button></div>
+      </div>
+      <h3>Step 2: Send your receipt on WhatsApp</h3>
+      <p>Send a screenshot of your payment receipt, together with your full name, to <b>07085102249</b> on WhatsApp. You will receive your access code after your payment is confirmed.</p>
+      <label class="fl" for="nm">Your full name</label>
+      <input class="tx" type="text" id="nm" autocomplete="name" placeholder="e.g. Ayo Adebayo">
+      <div class="row"><a class="btn wa" id="walink" href="#" target="_blank" rel="noopener">Open WhatsApp and send receipt</a></div>
+      <h3>Step 3: Enter your access code</h3>
+      <label class="fl" for="cd">Access code</label>
+      <input class="tx" type="text" id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter the code you received">
+      <div class="row"><button class="btn" id="unlock" type="button">Unlock Test 5</button></div>
+      <div class="msg" id="lockmsg" role="alert"></div>
+      <div class="lockbox" aria-hidden="true">🔒 The 80 questions are encrypted until you enter a valid access code.</div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-intro">
+    <div class="card">
+      <span class="tag">Compulsory · 80 questions</span>
+      <h2 id="t2-hello">Test 5: Weeks 1 to 18</h2>
+      <p>You must attempt and submit this test before you can open today's revision lesson.</p>
+      <ul>
+        <li><b>80 UTME-standard questions</b>, options A to D: 34 on Weeks 1 to 15 (revision) and 46 on Weeks 16 to 18 (new since Test 4).</li>
+        <li><b>60 minutes.</b> The clock starts when you press Start and keeps running if you close the page. The test is submitted automatically when time ends.</li>
+        <li>You can move between questions, change answers and flag questions to review.</li>
+        <li>After submission you will see your score, a breakdown by week, and every answer with an explanation. Then the lesson unlocks.</li>
+      </ul>
+      <div class="row"><button class="btn" id="t2-start" type="button">Start Test 5</button></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-exam">
+    <div class="card q">
+      <div class="tbar"><span id="t2-barq">Question 1 of 80</span><span id="t2-bara">Answered: 0</span><b class="t" id="t2-timer">60:00</b></div>
+      <span class="tag" id="t2-wk">Week 1</span>
+      <p class="qt" id="t2-text" style="margin-top:10px"></p>
+      <div id="t2-opts"></div>
+      <div class="row">
+        <button class="btn ghost" id="t2-prev" type="button">Previous</button>
+        <button class="btn ghost" id="t2-flag" type="button">Flag for review</button>
+        <button class="btn" id="t2-next" type="button">Next</button>
+      </div>
+    </div>
+    <details class="card">
+      <summary>All questions (tap a number)</summary>
+      <div class="nav" id="t2-nav"></div>
+      <p class="note" style="margin-top:10px">Blue = answered · orange line = flagged</p>
+    </details>
+    <div class="row"><button class="btn" id="t2-submit" type="button" style="width:100%">Submit Test 5</button></div>
+  </div>
+
+  <div class="sub" id="t2-result">
+    <div class="card">
+      <span class="tag">Test 5 completed</span>
+      <h2>Your Test 5 result</h2>
+      <div class="stats">
+        <div class="stat"><b id="t2r-s">–</b><span>Score (out of 80)</span></div>
+        <div class="stat"><b id="t2r-p">–</b><span>Percentage</span></div>
+        <div class="stat"><b id="t2r-u">–</b><span>UTME scale (out of 100)</span></div>
+      </div>
+      <p id="t2r-msg"></p>
+      <h3>Performance by week</h3>
+      <div id="t2-weeks"></div>
+      <div class="tip" id="t2-revise"></div>
+      <div class="row"><button class="btn" id="t2-continue" type="button">Continue to today's lesson</button><a class="btn wa" id="t2-share" href="#" target="_blank" rel="noopener">Send my result on WhatsApp</a></div>
+    </div>
+    <div class="card">
+      <h2>Review answers</h2>
+      <div class="row" style="margin-top:0"><button class="btn ghost sm2" id="t2-onlywrong" type="button">Show only wrong or unanswered</button></div>
+      <div id="t2-review"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LESSON ================= -->
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Revision Lesson: Weeks 1 to 18</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Use your Test 5 results</h3>
+    <ul>
+      <li>Open the <b>Results</b> page of Test 5. It shows your score for each week. Any week below <b>60%</b> goes at the top of your revision list.</li>
+      <li>For each missed question, read the explanation and write one line in your notebook: the rule, the equation or the formula you did not know.</li>
+      <li>Redo the lesson app for your weakest week (pre-test, lesson and post-test) before the mock examination.</li>
+    </ul>
+
+    <h3 class="part">Part B: The big picture</h3>
+    <figure>
+      <svg viewBox="0 0 340 236" role="img" aria-label="Revision map of UTME chemistry: matter and gases; periodic table and bonding; calculations; reactions; inorganic chemistry; organic chemistry">
+        <g stroke="#14292b" stroke-width="1.6"><line x1="170" y1="118" x2="58" y2="50"/><line x1="170" y1="118" x2="170" y2="50"/><line x1="170" y1="118" x2="282" y2="50"/><line x1="170" y1="118" x2="58" y2="186"/><line x1="170" y1="118" x2="170" y2="186"/><line x1="170" y1="118" x2="282" y2="186"/></g>
+        <ellipse cx="170" cy="118" rx="62" ry="22" fill="#14292b"/><text x="170" y="115" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:700;font-family:'Trebuchet MS',Arial,sans-serif">UTME</text><text x="170" y="128" text-anchor="middle" style="fill:#fff;font-size:11px;font-weight:700;font-family:'Trebuchet MS',Arial,sans-serif">Chemistry</text>
+        <rect class="bx" x="6" y="8" width="104" height="44" rx="6"/><text class="xb" x="58" y="22" text-anchor="middle">Matter and gases</text><text class="xs" x="58" y="34" text-anchor="middle">separation, kinetic theory,</text><text class="xs" x="58" y="45" text-anchor="middle">gas laws, atoms, radioactivity</text>
+        <rect class="bxw" x="118" y="8" width="104" height="44" rx="6"/><text class="xb" x="170" y="22" text-anchor="middle">Periodicity, bonding</text><text class="xs" x="170" y="34" text-anchor="middle">trends, ionic, covalent,</text><text class="xs" x="170" y="45" text-anchor="middle">metallic, shapes, forces</text>
+        <rect class="bxg" x="230" y="8" width="104" height="44" rx="6"/><text class="xb" x="282" y="22" text-anchor="middle">Calculations</text><text class="xs" x="282" y="34" text-anchor="middle">mole, titration, yield,</text><text class="xs" x="282" y="45" text-anchor="middle">pH, electrolysis, energy</text>
+        <rect class="bxg" x="6" y="184" width="104" height="44" rx="6"/><text class="xb" x="58" y="198" text-anchor="middle">Reactions</text><text class="xs" x="58" y="210" text-anchor="middle">acids and salts, redox, cells,</text><text class="xs" x="58" y="221" text-anchor="middle">rates, equilibrium</text>
+        <rect class="bxw" x="118" y="184" width="104" height="44" rx="6"/><text class="xb" x="170" y="198" text-anchor="middle">Inorganic</text><text class="xs" x="170" y="210" text-anchor="middle">air, water, H, N, S, halogens,</text><text class="xs" x="170" y="221" text-anchor="middle">carbon, metals, tests</text>
+        <rect class="bx" x="230" y="184" width="104" height="44" rx="6"/><text class="xb" x="282" y="198" text-anchor="middle">Organic</text><text class="xs" x="282" y="210" text-anchor="middle">alkanes to proteins,</text><text class="xs" x="282" y="221" text-anchor="middle">isomers, polymers</text>
+      </svg>
+      <figcaption>The six areas of UTME chemistry</figcaption>
+    </figure>
+
+    <h3 class="part">Part C: Key formulae</h3>
+    <div class="scroll"><table>
+      <tr><th>Topic</th><th>Formula</th></tr>
+      <tr><td>Moles</td><td>n = m ÷ M; n = V ÷ 22.4 dm³ at s.t.p. (24 dm³ at room temperature and pressure); n = N ÷ (6.02 × 10²³)</td></tr>
+      <tr><td>Concentration</td><td>C = n ÷ V (V in dm³); n = C × V(cm³) ÷ 1000; g/dm³ = mol/dm³ × M</td></tr>
+      <tr><td>Titration</td><td>(C<sub>A</sub>V<sub>A</sub>) ÷ (C<sub>B</sub>V<sub>B</sub>) = n<sub>A</sub> ÷ n<sub>B</sub> (the mole ratio in the equation)</td></tr>
+      <tr><td>Gas laws</td><td>P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂ (T in kelvin: K = °C + 273); PV = nRT (R = 0.082 atm dm³ K⁻¹ mol⁻¹); Graham: r₁ ÷ r₂ = √(M₂ ÷ M₁)</td></tr>
+      <tr><td>Yield</td><td>% yield = (actual ÷ theoretical) × 100; % purity = (pure mass ÷ sample mass) × 100</td></tr>
+      <tr><td>Acids and bases</td><td>pH = −log[H⁺]; pH + pOH = 14; Kw = [H⁺][OH⁻] = 10⁻¹⁴; weak acid [H⁺] = √(Ka × C)</td></tr>
+      <tr><td>Electrolysis</td><td>Q = I × t; 1 faraday = 96,500 C; moles of electrons = Q ÷ 96,500; moles of metal = moles of e⁻ ÷ charge on the ion</td></tr>
+      <tr><td>Cells</td><td>E°cell = E°(cathode) − E°(anode); the more negative E° is the anode</td></tr>
+      <tr><td>Energy</td><td>q = mcΔT (c = 4.2 J g⁻¹ K⁻¹ for water); ΔH = Σ(bonds broken) − Σ(bonds formed); ΔG = ΔH − TΔS (spontaneous if ΔG &lt; 0)</td></tr>
+      <tr><td>Rates and equilibrium</td><td>Rate = k[A]ᵐ[B]ⁿ; first-order t½ = 0.693 ÷ k; Kc = [products] ÷ [reactants] (powers = coefficients); Q &lt; K: forward</td></tr>
+      <tr><td>Radioactivity</td><td>Remaining = original × (½)ⁿ, where n = time ÷ half-life</td></tr>
+      <tr><td>Organic formulae</td><td>Alkane CₙH₂ₙ₊₂; alkene CₙH₂ₙ; alkyne CₙH₂ₙ₋₂; alkanol CₙH₂ₙ₊₁OH; alkanoic acid CₙH₂ₙ₊₁COOH; Mr = 14n + constant</td></tr>
+    </table></div>
+
+    <h3 class="part">Part D: Key facts by week</h3>
+    <div class="scroll"><table>
+      <tr><th>Week</th><th>Must-know points</th></tr>
+      <tr><td>1</td><td>Pure substance vs mixture; separation methods (filtration, evaporation, distillation, fractional distillation, chromatography, sublimation); kinetic theory; physical and chemical changes</td></tr>
+      <tr><td>2</td><td>Boyle (P ∝ 1/V), Charles (V ∝ T), pressure law, combined law, Avogadro, Graham, Dalton, ideal gas equation</td></tr>
+      <tr><td>3</td><td>Atom: protons, neutrons, electrons; isotopes and relative atomic mass; s, p, d, f orbitals; Aufbau, Pauli, Hund; α, β, γ; half-life</td></tr>
+      <tr><td>4</td><td>Periodic trends (radius, ionisation energy, electronegativity); ionic, covalent, dative bonds; properties of ionic and covalent compounds</td></tr>
+      <tr><td>5</td><td>Metallic bonding; hydrogen bonding and London forces; shapes: linear, bent, trigonal planar, pyramidal, tetrahedral</td></tr>
+      <tr><td>6</td><td>Laws of chemical combination; mole; empirical and molecular formulae; limiting reagent; molarity; titration</td></tr>
+      <tr><td>7</td><td>Composition of air; oxygen; water and hardness; solubility curves; colloids; deliquescence and efflorescence</td></tr>
+      <tr><td>8</td><td>Acid–base theories; pH; indicators; salt types; hydrolysis; preparation of salts; titration calculations</td></tr>
+      <tr><td>9</td><td>Oxidation numbers; oxidising and reducing agents; half-equations; electrolysis (products, Faraday's laws, industrial uses)</td></tr>
+      <tr><td>10</td><td>Galvanic cells and E°; corrosion and prevention; enthalpy, Hess's law, bond energy, entropy, free energy</td></tr>
+      <tr><td>11</td><td>Collision theory; factors affecting rate; catalysts; rate laws; equilibrium, Kc and Le Chatelier; Haber and Contact processes</td></tr>
+      <tr><td>12</td><td>Hydrogen, nitrogen and compounds (NH₃, HNO₃, nitrogen cycle, fertilisers); sulphur and compounds; pollution (acid rain, greenhouse effect, ozone)</td></tr>
+      <tr><td>13</td><td>Halogens (chlorine, HCl, tests); noble gases; carbon allotropes, CO and CO₂, Solvay process; petroleum and fuels</td></tr>
+      <tr><td>14</td><td>Reactivity series; Group 1 and 2 metals; flame tests; extraction of Al, Zn, Fe, Cu, Pb, Sn; steel; alloys</td></tr>
+      <tr><td>15</td><td>Tests for cations (NaOH, NH₃), anions and gases; systematic analysis</td></tr>
+      <tr><td>16</td><td>Alkanes (methane, substitution, isomers); alkenes and alkynes (addition, tests, polymerisation, ethyne)</td></tr>
+      <tr><td>17</td><td>Alkanols, alkanals, alkanones (tests); alkanoic acids, esters, fats, soaps and detergents</td></tr>
+      <tr><td>18</td><td>Benzene (substitution), phenol; addition and condensation polymers, rubber; carbohydrates, proteins, enzymes</td></tr>
+    </table></div>
+
+    <h3 class="part">Part E: Who discovered what</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Contribution</th></tr>
+      <tr><td>Dalton</td><td>Atomic theory; law of partial pressures</td></tr>
+      <tr><td>J. J. Thomson; Rutherford; Chadwick</td><td>Electron; nucleus (gold-foil experiment); neutron</td></tr>
+      <tr><td>Bohr; Schrödinger</td><td>Energy levels; wave-mechanical (orbital) model</td></tr>
+      <tr><td>Mendeleev; Moseley</td><td>Periodic table by atomic mass; atomic number</td></tr>
+      <tr><td>Boyle; Charles; Avogadro; Graham</td><td>Pressure–volume law; volume–temperature law; equal volumes, equal molecules; diffusion law</td></tr>
+      <tr><td>Lavoisier; Proust</td><td>Conservation of mass; constant composition</td></tr>
+      <tr><td>Arrhenius; Brønsted and Lowry; Lewis</td><td>Ionisation and acids; proton transfer; electron-pair acceptors</td></tr>
+      <tr><td>Faraday; Volta; Davy</td><td>Laws of electrolysis; the voltaic pile; isolation of Na, K, Ca, Mg by electrolysis</td></tr>
+      <tr><td>Hess; Le Chatelier; Guldberg and Waage</td><td>Heat summation; equilibrium shifts; law of mass action</td></tr>
+      <tr><td>Haber and Bosch; Ostwald; Solvay</td><td>Ammonia; nitric acid; sodium carbonate</td></tr>
+      <tr><td>Kekulé; Wöhler; Markovnikov</td><td>Benzene ring; urea from inorganic substances; addition rule for HX to alkenes</td></tr>
+      <tr><td>Fischer; Sanger; Sumner</td><td>Structure of sugars and lock-and-key; sequencing of insulin; enzymes are proteins</td></tr>
+    </table></div>
+
+    <h3 class="part">Part F: Exam technique</h3>
+    <ul>
+      <li><b>Time:</b> the UTME gives about 2 hours for four subjects. That is roughly 40 seconds per question, so answer the easy items first and flag the long calculations to return to.</li>
+      <li><b>Elimination:</b> cross out options that break a rule (wrong units, impossible charges, a gas that cannot be collected that way). Even removing two options doubles your chance.</li>
+      <li><b>Calculations:</b> write the balanced equation, convert everything to moles, use the mole ratio, and then convert back. Check units (cm³ to dm³, °C to K, g to mol).</li>
+      <li><b>Read the wording:</b> "NOT", "except", "most", "least", "approximately", "at s.t.p." change the answer.</li>
+      <li><b>Equations:</b> always balance them and check the state symbols for gas volumes.</li>
+      <li><b>Practical questions:</b> state the observation (colour, precipitate, gas) and the reagent; name the gas by its test.</li>
+      <li><b>Guess wisely:</b> there is no penalty for a wrong answer, so never leave a question blank.</li>
+    </ul>
+
+    <h3 class="part">Part G: Mixed worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> What mass of CO₂ is in 5.6 dm³ at s.t.p.? (C = 12, O = 16)</p><p>n = 5.6 ÷ 22.4 = 0.25 mol. Mass = 0.25 × 44 = <b>11 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> 25.0 cm³ of HCl is neutralised by 20.0 cm³ of 0.100 mol/dm³ NaOH. Find the concentration of the acid.</p><p>n(NaOH) = 0.00200 mol = n(HCl). C = 0.00200 ÷ 0.0250 = <b>0.0800 mol/dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> 2.0 dm³ of gas at 27°C and 1.0 atm is brought to s.t.p. (0°C, 1.0 atm). Find the new volume.</p><p>V₂ = 2.0 × 273 ÷ 300 = <b>1.82 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> How long does a current of 0.50 A take to deposit 0.32 g of copper from Cu²⁺? (Cu = 64, 1 F = 96,500 C)</p><p>n(Cu) = 0.0050 mol, so n(e⁻) = 0.010 mol and Q = 965 C. t = 965 ÷ 0.50 = <b>1930 s</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> The neutralisation of 0.050 mol of acid releases 2.85 kJ in 100 g of water. Find the temperature rise. (c = 4.2 J g⁻¹ K⁻¹)</p><p>ΔT = 2850 ÷ (100 × 4.2) = <b>6.8°C</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> For 2SO₂ + O₂ ⇌ 2SO₃, the equilibrium concentrations are [SO₂] = 0.20, [O₂] = 0.10 and [SO₃] = 0.40 mol/dm³. Find Kc.</p><p>Kc = (0.40)² ÷ ((0.20)² × 0.10) = 0.16 ÷ 0.0040 = <b>40 dm³ mol⁻¹</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> A hydrocarbon (1.4 g) gives 4.4 g of CO₂ and 1.8 g of H₂O. Its Mr is 28. Find its formula.</p><p>C = 4.4 × 12 ÷ 44 = 1.2 g (0.10 mol); H = 1.8 × 2 ÷ 18 = 0.2 g (0.20 mol). Ratio 1 : 2, so CH₂; n = 28 ÷ 14 = 2: <b>C₂H₄</b> (ethene).</p></div>
+    <div class="work"><p><b>Worked example 8.</b> Find the pH when 50 cm³ of 0.10 mol/dm³ HCl is mixed with 25 cm³ of 0.10 mol/dm³ NaOH.</p><p>Excess H⁺ = 0.0050 − 0.0025 = 0.0025 mol in 75 cm³. [H⁺] = 0.0333 mol/dm³. pH = <b>1.48</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> A compound contains 40.0% C, 6.7% H and 53.3% O. Find its empirical formula. (C = 12, H = 1, O = 16)</p><p>C = 3.33, H = 6.7, O = 3.33 (mol per 100 g). Ratio 1 : 2 : 1: <b>CH₂O</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> 5.4 g of aluminium reacts with 10.0 g of chlorine: 2Al + 3Cl₂ → 2AlCl₃. Find the limiting reagent and the mass of AlCl₃. (Al = 27, Cl = 35.5)</p><p>n(Al) = 0.20 mol (needs 0.30 mol Cl₂); n(Cl₂) = 10 ÷ 71 = 0.141 mol. <b>Chlorine is limiting</b>. n(AlCl₃) = 0.141 × 2 ÷ 3 = 0.0939 mol. Mass = 0.0939 × 133.5 = <b>12.5 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 11.</b> A radioactive sample of 80 g has a half-life of 5 days. What mass remains after 15 days?</p><p>15 ÷ 5 = 3 half-lives. 80 × (½)³ = <b>10 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 12.</b> A solution gives a white precipitate with NaOH that dissolves in excess, and a white precipitate with BaCl₂ that does not dissolve in dilute HCl. Name the salt if the cation also gives a precipitate with NH₃(aq) that does not dissolve in excess.</p><p>The cation is <b>Al³⁺</b> (soluble in excess NaOH, insoluble in excess NH₃); the anion is <b>SO₄²⁻</b>. The salt is <b>aluminium sulphate</b>.</p></div>
+
+    <h3 class="part">Part H: The last three weeks</h3>
+    <ul>
+      <li><b>Week 19 D2:</b> Mock 1. <b>Week 20:</b> review of the mock and past-question drills. <b>Week 21:</b> Mock 2 (computer-based) and final exam tips. The UTME begins on 15 March 2027.</li>
+      <li>Each day: one weak topic (30 minutes), 20 past questions in timed conditions, and a note of every wrong answer.</li>
+    </ul>
+
+    <div class="tip"><b>Final reminder.</b> Memorise the tests (ions and gases), the reactivity series, the trends in the periodic table, the industrial processes and their catalysts, and the functional groups. Practise calculations until the mole method is automatic.</div>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= POST-TEST ================= -->
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test: revision</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-t2">–</b><span>Test 5</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-weak">–</b><span>Weeks below 60% in Test 5</span></div>
+    </div>
+    <p id="r-msg"></p>
+    <div class="tip"><b>Teacher guide.</b> Use the weekly breakdown on the Test 5 results page to decide which topics to reteach before Mock 1. Below 60% on the post-test: review the weak areas in the first 10 minutes of the next session.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var TEST_MINUTES = 60;
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var SALT = "oBa+7UKn6yKdvlSUsYP0hg==", IV = "EWYdV2hOgEmZdYbt", DATA = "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";
+  var WA = "2347085102249";
+  var T2 = null;
+
+  var POST = [
+    {q:"Which of the following is an alkene?", o:["C₃H₆","C₃H₈","C₃H₇Cl","C₃H₇OH"], a:0, e:"CₙH₂ₙ is the alkene formula."},
+    {q:"What mass of CO₂ forms when 16 g of methane burns completely? (C = 12, H = 1, O = 16)", o:["22 g","44 g","88 g","16 g"], a:1, e:"1.0 mol of CH₄ gives 1.0 mol of CO₂ = 44 g."},
+    {q:"The law relating the pressure and the temperature of a fixed mass of gas at constant volume is:", o:["Boyle's law","Charles' law","The pressure (Gay-Lussac's) law","Graham's law"], a:2, e:"P ∝ T at constant volume."},
+    {q:"Which anion gives a white precipitate with barium chloride that is insoluble in dilute acid?", o:["CO₃²⁻","Cl⁻","NO₃⁻","SO₄²⁻"], a:3, e:"BaSO₄ does not dissolve in acid."},
+    {q:"In the reaction 2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻, the species oxidised is:", o:["Fe²⁺","Cl₂","Cl⁻","Fe³⁺"], a:0, e:"Fe²⁺ loses an electron."},
+    {q:"Raising the temperature increases the rate of a reaction mainly because:", o:["The activation energy decreases","More molecules have energy equal to or above the activation energy","The concentration increases","A catalyst forms"], a:1, e:"The Maxwell–Boltzmann curve shifts."},
+    {q:"Which of the following metals is extracted by electrolysis of its molten compound?", o:["Iron","Lead","Sodium","Copper"], a:2, e:"Sodium is too reactive to be reduced by carbon."},
+    {q:"Which of the following is a condensation polymer?", o:["Polythene","PVC","PTFE","Terylene"], a:3, e:"Terylene forms by loss of water between a diacid and a diol."},
+    {q:"The reagent used to test for an aldehyde by forming a silver mirror is:", o:["Tollens' reagent","Brady's reagent","Baeyer's reagent","Lucas reagent"], a:0, e:"Ag⁺ in ammonia is reduced to silver."},
+    {q:"The pH of 0.001 mol/dm³ hydrochloric acid is:", o:["1","3","7","11"], a:1, e:"[H⁺] = 10⁻³, so pH = 3."},
+    {q:"Which of the following has the greatest percentage by mass of nitrogen? (H = 1, C = 12, N = 14, O = 16, Na = 23, S = 32)", o:["NH₄NO₃","(NH₄)₂SO₄","Urea, CO(NH₂)₂","NaNO₃"], a:2, e:"Urea is 46.7% N; NH₄NO₃ 35.0%; (NH₄)₂SO₄ 21.2%; NaNO₃ 16.5%."},
+    {q:"Mendeleev arranged the elements in order of:", o:["Atomic number","Electron configuration","Number of neutrons","Increasing atomic mass and similar properties"], a:3, e:"Moseley later showed atomic number to be the true basis."}
+  ];
+
+  var WEEKS = {
+    1:"Week 1: matter, separation, kinetic theory",
+    2:"Week 2: gas laws",
+    3:"Week 3: atomic structure, radioactivity",
+    4:"Week 4: periodic table, ionic and covalent bonds",
+    5:"Week 5: metallic bonding, intermolecular forces, shapes",
+    6:"Week 6: stoichiometry, mole, titration basics",
+    7:"Week 7: air, water, solubility, colloids",
+    8:"Week 8: acids, bases, pH, salts, titration",
+    9:"Week 9: redox reactions and electrolysis",
+    10:"Week 10: cells, corrosion, energy changes",
+    11:"Week 11: rates of reaction and equilibrium",
+    12:"Week 12: hydrogen, nitrogen, sulphur, pollution",
+    13:"Week 13: halogens, noble gases, carbon, fuels",
+    14:"Week 14: metals: reactivity, extraction, alloys",
+    15:"Week 15: qualitative analysis",
+    16:"Week 16: alkanes, alkenes, alkynes",
+    17:"Week 17: alkanols to fats and soaps",
+    18:"Week 18: aromatics, polymers, biomolecules"
+  };
+
+  var KEY = "jamb-chem-w19d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {t2:{ans:[],flags:[],start:null,done:false,name:"",code:""}, lesson:{secs:0,ended:false,done:false}, post:{ans:[],done:false}}; }
+  var state = fresh();
+  var current = "t2", cur = 0, tick = null, onlyWrong = false;
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); if(p && p.t2 && p.lesson && p.post){ state = p; } } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- tabs and gating ---------- */
+  function unlocked(tab){
+    if(tab==="t2") return true;
+    if(tab==="lesson") return state.t2.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: Test 5 is compulsory. Attempt and submit it first.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+    var running = state.t2.start && !state.t2.done;
+    $("tab-t2").classList.toggle("run", !!running && current!=="t2");
+  }
+  function gate(msg){ var g = $("gate"); if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; } }
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate(""); current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs(); window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+  function sub(id){
+    var s = document.querySelectorAll("#t2 .sub");
+    for(var i=0;i<s.length;i++){ s[i].classList.toggle("on", s[i].id===id); }
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- Test 5 ---------- */
+  function t2Answered(){ var n=0; for(var i=0;i<T2.length;i++){ if(typeof state.t2.ans[i]==="number") n++; } return n; }
+  function remaining(){ return Math.max(0, state.t2.start + TEST_MINUTES*60000 - Date.now()); }
+  function fmtT(ms){ var s = Math.ceil(ms/1000), m = Math.floor(s/60), x = s%60; return (m<10?"0":"")+m+":"+(x<10?"0":"")+x; }
+
+  function t2Start(){ state.t2.start = Date.now(); save(); t2Resume(); }
+  function t2Resume(){ cur = 0; sub("t2-exam"); drawQ(); drawNav(); runTimer(); updateTabs(); }
+  function runTimer(){
+    clearInterval(tick);
+    function upd(){
+      var r = remaining(), tt = fmtT(r);
+      $("t2-timer").textContent = tt; $("t2-timer").classList.toggle("low", r <= 300000);
+      $("tab-t2").textContent = (state.t2.start && !state.t2.done) ? "1. Test 5 · "+tt : "1. Test 5";
+      if(r <= 0){ clearInterval(tick); t2Finish(true); }
+    }
+    upd(); tick = setInterval(upd, 1000);
+  }
+  function drawQ(){
+    var q = T2[cur];
+    $("t2-wk").textContent = "Week " + q.t;
+    $("t2-text").textContent = (cur+1) + ". " + q.q;
+    var box = $("t2-opts"); box.innerHTML = "";
+    q.o.forEach(function(t,i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (state.t2.ans[cur]===i ? " sel" : "");
+      b.textContent = L[i] + ". " + t;
+      b.addEventListener("click", function(){ state.t2.ans[cur] = i; save(); drawQ(); drawNav(); });
+      box.appendChild(b);
+    });
+    $("t2-barq").textContent = "Question " + (cur+1) + " of " + T2.length;
+    $("t2-bara").textContent = "Answered: " + t2Answered();
+    $("t2-prev").disabled = (cur===0); $("t2-next").disabled = (cur===T2.length-1);
+    $("t2-flag").textContent = state.t2.flags[cur] ? "Remove flag" : "Flag for review";
+  }
+  function drawNav(){
+    var n = $("t2-nav"); n.innerHTML = "";
+    for(var i=0;i<T2.length;i++){
+      (function(i){
+        var b = document.createElement("button"); b.type = "button"; b.textContent = i+1;
+        var c = [];
+        if(typeof state.t2.ans[i]==="number") c.push("done");
+        if(state.t2.flags[i]) c.push("flag");
+        if(i===cur) c.push("cur");
+        b.className = c.join(" ");
+        b.addEventListener("click", function(){ cur = i; drawQ(); drawNav(); window.scrollTo(0,0); });
+        n.appendChild(b);
+      })(i);
+    }
+  }
+  function t2Finish(auto){
+    if(!auto){
+      var un = T2.length - t2Answered();
+      var m = un>0 ? "You have "+un+" unanswered question(s). Submit Test 5 now?" : "Submit Test 5 now? You cannot change answers after this.";
+      if(!window.confirm(m)) return;
+    }
+    clearInterval(tick);
+    state.t2.done = true; save();
+    $("tab-t2").textContent = "1. Test 5";
+    t2ShowResult(); updateTabs();
+  }
+  function t2Score(){
+    var sc = 0, w = {}, k;
+    for(k=1;k<=18;k++){ w[k] = {n:0,c:0}; }
+    T2.forEach(function(q,i){ w[q.t].n++; if(state.t2.ans[i]===q.a){ sc++; w[q.t].c++; } });
+    return {sc:sc, w:w};
+  }
+  function t2ShowResult(){
+    var r = t2Score(), total = T2.length, p = Math.round(r.sc/total*100);
+    $("t2r-s").textContent = r.sc + "/" + total; $("t2r-p").textContent = p + "%"; $("t2r-u").textContent = p;
+    $("t2r-msg").textContent = p>=80 ? "Excellent. Keep this standard up." :
+      p>=65 ? "Very good. Fix the weak weeks below and you will be in a strong position." :
+      p>=50 ? "Good, but there is room to grow. Revise the weak weeks below." :
+      p>=40 ? "Fair. Re-read the lessons for the weeks marked in red." :
+              "Needs urgent attention. Go through each lesson again and attempt its post-test.";
+    var box = $("t2-weeks"); box.innerHTML = ""; var weak = [];
+    for(var j=1;j<=18;j++){
+      var pc = Math.round(r.w[j].c/r.w[j].n*100);
+      var d = document.createElement("div"); d.className = "wk";
+      var t = document.createElement("div"); t.className = "t";
+      var a = document.createElement("span"); a.textContent = WEEKS[j];
+      var b = document.createElement("b"); b.textContent = r.w[j].c + "/" + r.w[j].n + " (" + pc + "%)";
+      t.appendChild(a); t.appendChild(b);
+      var bar = document.createElement("div"); bar.className = "b";
+      var i2 = document.createElement("i"); i2.style.width = pc + "%"; if(pc<60){ i2.className = "low"; }
+      bar.appendChild(i2); d.appendChild(t); d.appendChild(bar); box.appendChild(d);
+      if(pc<60){ weak.push("Week " + j); }
+    }
+    $("t2-revise").textContent = weak.length ? "Revise: " + weak.join(", ") + ". Re-read these lessons and retake their post-tests." : "No week is below 60%. Well done.";
+    var lines = []; for(var q=1;q<=18;q++){ lines.push("Week " + q + ": " + r.w[q].c + "/" + r.w[q].n); }
+    var msg = "JAMB Chemistry Test 5 (Weeks 1–18)\nName: " + (state.t2.name || "") + "\nScore: " + r.sc + "/" + total + " (" + p + "%)\n" + lines.join("\n");
+    $("t2-share").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    drawReview(); sub("t2-result");
+  }
+  function drawReview(){
+    var box = $("t2-review"); box.innerHTML = "";
+    T2.forEach(function(q,i){
+      var mine = state.t2.ans[i], right = (mine===q.a);
+      if(onlyWrong && right) return;
+      var d = document.createElement("div"); d.className = "rev";
+      var p1 = document.createElement("p"); p1.innerHTML = "<b></b>"; p1.firstChild.textContent = (i+1)+". [Week "+q.t+"] "+q.q;
+      var p2 = document.createElement("p");
+      var s1 = document.createElement("span"); s1.className = right ? "ok" : "no"; s1.textContent = right ? "Correct" : "Wrong";
+      p2.appendChild(s1); p2.appendChild(document.createTextNode(" · Your answer: " + ((typeof mine==="number") ? L[mine]+". "+q.o[mine] : "Not answered")));
+      d.appendChild(p1); d.appendChild(p2);
+      if(!right){ var p3 = document.createElement("p"); p3.textContent = "Correct answer: " + L[q.a] + ". " + q.o[q.a]; d.appendChild(p3); }
+      var p4 = document.createElement("p"); p4.className = "why"; p4.textContent = q.e; d.appendChild(p4);
+      box.appendChild(d);
+    });
+    if(!box.children.length){ box.textContent = "Nothing to show here: all answers are correct."; }
+    $("t2-onlywrong").textContent = onlyWrong ? "Show all questions" : "Show only wrong or unanswered";
+  }
+
+  /* ---------- post-test ---------- */
+  function pAnswered(){ var n=0; for(var i=0;i<POST.length;i++){ if(typeof state.post.ans[i]==="number") n++; } return n; }
+  function pScore(){ var n=0; POST.forEach(function(q,i){ if(state.post.ans[i]===q.a) n++; }); return n; }
+  function renderPost(){
+    var box = $("post-q"), st = state.post; box.innerHTML = "";
+    POST.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); } else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){ if(st.done) return; st.ans[qi] = oi; save(); renderPost(); });
+        d.appendChild(b);
+      });
+      if(st.done){ var w = document.createElement("p"); w.className = "why"; w.textContent = "Answer: "+L[item.a]+". "+item.e; d.appendChild(w); }
+      box.appendChild(d);
+    });
+    var a = pAnswered(), total = POST.length;
+    $("post-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $("post-submit").disabled = st.done || a < total;
+    $("post-next").hidden = !st.done;
+    $("post-score").textContent = st.done ? "Score: "+pScore()+" / "+total : "";
+  }
+
+  /* ---------- lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    $("lesson-status").innerHTML = l.done ? "<b>Lesson completed.</b> The post-test is now unlocked." :
+      "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    $("lesson-done").disabled = l.done || !ready; $("lesson-done").hidden = l.done; $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" : (ready ? "You may now confirm that you have completed the lesson." : "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1; if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- results ---------- */
+  function renderResults(){
+    if(!T2){ return; }
+    var r = t2Score(), p = Math.round(r.sc/T2.length*100), weak = 0;
+    for(var k=1;k<=18;k++){ if(Math.round(r.w[k].c/r.w[k].n*100) < 60){ weak++; } }
+    $("r-t2").textContent = r.sc + "/" + T2.length + " (" + p + "%)";
+    $("r-weak").textContent = weak + " of 18";
+    if(state.post.done){
+      var s = pScore(), t = POST.length, pc = Math.round(s/t*100), m;
+      $("r-post").textContent = s + "/" + t + " (" + pc + "%)";
+      if(pc < 60){ m = "Post-test "+pc+"%: below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+pc+"%: fair. Revise the missed items before moving on."; }
+      else { m = "Post-test "+pc+"%: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else { $("r-post").textContent = "–"; $("r-msg").textContent = "Complete the post-test to finish."; }
+  }
+  function resetAll(){
+    if(!window.confirm("Clear Test 5, the lesson progress and all answers on this device?")) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  }
+
+  /* ---------- payment lock ---------- */
+  function b64(x){ var bin = atob(x), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++){ a[i] = bin.charCodeAt(i); } return a; }
+  async function decryptData(code){
+    var enc = new TextEncoder();
+    var base = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(SALT), iterations:200000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(IV)}, key, b64(DATA));
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+  function lockMsg(text, cls){ var m = $("lockmsg"); m.textContent = text; m.className = "msg " + cls; }
+  function waLink(){
+    var n = $("nm").value.trim() || "(my name)";
+    var t = "Hello, I have paid ₦500 for JAMB Chemistry Test 5 (Weeks 1–18). My name is " + n + ". My receipt is attached. Please send my access code.";
+    $("walink").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+  }
+  async function tryUnlock(code, silent){
+    if(!window.crypto || !crypto.subtle){
+      if(!silent){ lockMsg("This page needs Google Chrome opened directly from your phone or computer files. Please open the file in Chrome and try again.", "err"); }
+      return false;
+    }
+    try{ T2 = await decryptData(code); return true; }
+    catch(e){ if(!silent){ lockMsg("That access code is not correct. Check the code you received on WhatsApp and try again.", "err"); } return false; }
+  }
+  function enterT2(){
+    $("t2-hello").textContent = state.t2.name ? "Test 5: Weeks 1 to 18 (" + state.t2.name + ")" : "Test 5: Weeks 1 to 18";
+    if(state.t2.done){ t2ShowResult(); }
+    else if(state.t2.start){ t2Resume(); }
+    else { sub("t2-intro"); }
+    updateTabs();
+  }
+  async function doUnlock(){
+    var name = $("nm").value.trim();
+    var code = $("cd").value.replace(/\s+/g,"").toUpperCase();
+    if(name.length < 3){ lockMsg("Please type your full name first.", "err"); return; }
+    if(!code){ lockMsg("Please enter your access code.", "err"); return; }
+    $("unlock").disabled = true; lockMsg("Checking code…", "ok");
+    var ok = await tryUnlock(code, false);
+    $("unlock").disabled = false;
+    if(!ok) return;
+    state.t2.name = name; state.t2.code = code; save();
+    lockMsg("", ""); enterT2();
+  }
+
+  /* ---------- wiring ---------- */
+  load();
+  renderPost(); updateTabs();
+  document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); }); });
+  $("t2-start").addEventListener("click", t2Start);
+  $("t2-prev").addEventListener("click", function(){ if(cur>0){ cur--; drawQ(); drawNav(); window.scrollTo(0,0); } });
+  $("t2-next").addEventListener("click", function(){ if(cur<T2.length-1){ cur++; drawQ(); drawNav(); window.scrollTo(0,0); } });
+  $("t2-flag").addEventListener("click", function(){ state.t2.flags[cur] = !state.t2.flags[cur]; save(); drawQ(); drawNav(); });
+  $("t2-submit").addEventListener("click", function(){ t2Finish(false); });
+  $("t2-onlywrong").addEventListener("click", function(){ onlyWrong = !onlyWrong; drawReview(); });
+  $("t2-continue").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-submit").addEventListener("click", function(){ if(pAnswered() < POST.length) return; state.post.done = true; save(); renderPost(); updateTabs(); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", resetAll);
+
+  $("nm").value = state.t2.name || "";
+  waLink();
+  $("nm").addEventListener("input", waLink);
+  $("copyacct").addEventListener("click", function(){
+    var t = $("acct").textContent, b = $("copyacct");
+    function ok(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy account number"; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok, function(){ b.textContent = "Select and copy the number"; }); }
+    else { b.textContent = "Select and copy the number"; }
+  });
+  $("unlock").addEventListener("click", doUnlock);
+  $("cd").addEventListener("keydown", function(e){ if(e.key==="Enter"){ doUnlock(); } });
+
+  if(state.t2.code){
+    tryUnlock(state.t2.code, true).then(function(ok){
+      if(ok){ enterT2(); } else { state.t2.code = ""; save(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

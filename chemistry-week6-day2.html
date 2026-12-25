@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 6, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.8}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.8}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.liq{fill:#f6b8c8;stroke:none}
+.mt{fill:var(--ink)}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 6, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Stoichiometry II: Equations, Reacting Quantities and Solutions</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Chemical equations</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Jeremias Richter (German)</td><td>1792</td><td>Coined the word "stoichiometry" and showed that substances react in fixed proportions by mass</td></tr>
+      <tr><td>Antoine Lavoisier (French)</td><td>1789</td><td>Conservation of mass: the reason every equation must be balanced</td></tr>
+      <tr><td>Joseph Louis Gay-Lussac (French)</td><td>1808, 1820s</td><td>Law of combining volumes; pioneer of volumetric analysis (titration) and improver of the burette and pipette</td></tr>
+      <tr><td>Amedeo Avogadro (Italian)</td><td>1811</td><td>Equal volumes of gases contain equal numbers of molecules, so gas volume ratios equal mole ratios</td></tr>
+      <tr><td>Karl Friedrich Mohr (German)</td><td>1855</td><td>Developed the pinch-cock burette and standard titration methods</td></tr>
+    </table></div>
+
+    <h3>2. Writing and balancing equations</h3>
+    <p>A <b>chemical equation</b> shows the reactants (left) and products (right) of a reaction. <b>State symbols</b>: (s) solid, (l) liquid, (g) gas, (aq) in aqueous solution.</p>
+    <div class="guide">
+      <h3>How to balance an equation</h3>
+      <ol>
+        <li>Write the <b>correct formulae</b> for every substance. Never change a subscript to balance.</li>
+        <li>Count the atoms of each element on both sides.</li>
+        <li>Balance <b>metals</b> first, then non-metals, and <b>hydrogen and oxygen last</b>.</li>
+        <li>Put whole-number <b>coefficients</b> in front of formulae. If you need a fraction, multiply everything by 2.</li>
+        <li>Check that every element balances, then add state symbols.</li>
+      </ol>
+    </div>
+    <div class="work">
+      <p><b>Worked example 1.</b> Balance: Al + O₂ → Al₂O₃</p>
+      <p>Oxygen: 2 on the left and 3 on the right, so use 6 O atoms (3O₂ and 2Al₂O₃). Then aluminium needs 4. <b>4Al + 3O₂ → 2Al₂O₃</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2.</b> Balance the combustion of propane: C₃H₈ + O₂ → CO₂ + H₂O</p>
+      <p>C: 3 CO₂. H: 8 H gives 4 H₂O. O: (3 × 2) + 4 = 10, so 5 O₂. <b>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3.</b> Balance: Ca(OH)₂ + H₃PO₄ → Ca₃(PO₄)₂ + H₂O</p>
+      <p>Ca: 3 Ca(OH)₂. PO₄: 2 H₃PO₄. H: 6 + 6 = 12, giving 6 H₂O. O check: 6 + 8 = 14 = 8 + 6. <b>3Ca(OH)₂ + 2H₃PO₄ → Ca₃(PO₄)₂ + 6H₂O</b></p>
+    </div>
+
+    <h3>3. Types of reaction</h3>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Example</th></tr>
+      <tr><td>Combination (synthesis)</td><td>2Mg + O₂ → 2MgO</td></tr>
+      <tr><td>Decomposition</td><td>CaCO₃ → CaO + CO₂</td></tr>
+      <tr><td>Displacement</td><td>Zn + CuSO₄ → ZnSO₄ + Cu</td></tr>
+      <tr><td>Double decomposition (precipitation)</td><td>AgNO₃ + NaCl → AgCl↓ + NaNO₃</td></tr>
+      <tr><td>Neutralisation</td><td>HCl + NaOH → NaCl + H₂O</td></tr>
+      <tr><td>Combustion</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td></tr>
+    </table></div>
+    <p><b>Ionic equations</b> show only the ions that actually react. The ions left unchanged are <b>spectator ions</b>. For the silver nitrate and sodium chloride reaction: <b>Ag⁺(aq) + Cl⁻(aq) → AgCl(s)</b>. Na⁺ and NO₃⁻ are spectators.</p>
+
+    <h3 class="part">Part B: Reacting masses and volumes</h3>
+    <p>The coefficients in a balanced equation give the <b>mole ratio</b>. For gases at the same temperature and pressure they also give the <b>volume ratio</b> (Gay-Lussac and Avogadro).</p>
+    <figure>
+      <svg viewBox="0 0 340 120" role="img" aria-label="Four steps for reacting quantity calculations: balanced equation, convert the given quantity to moles, apply the mole ratio, convert moles to the wanted quantity">
+        <defs><marker id="ah62" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <text class="bd" x="42" y="22" text-anchor="middle">1</text><text class="bd" x="128" y="22" text-anchor="middle">2</text><text class="bd" x="214" y="22" text-anchor="middle">3</text><text class="bd" x="300" y="22" text-anchor="middle">4</text>
+        <rect class="bx" x="6" y="30" width="72" height="56" rx="6"/><rect class="bx" x="92" y="30" width="72" height="56" rx="6"/><rect class="bx" x="178" y="30" width="72" height="56" rx="6"/><rect class="bxw" x="264" y="30" width="72" height="56" rx="6"/>
+        <text class="sm" x="42" y="56" text-anchor="middle">Write the</text><text class="sm" x="42" y="70" text-anchor="middle">balanced equation</text>
+        <text class="sm" x="128" y="56" text-anchor="middle">Change the given</text><text class="sm" x="128" y="70" text-anchor="middle">amount to moles</text>
+        <text class="sm" x="214" y="56" text-anchor="middle">Use the mole</text><text class="sm" x="214" y="70" text-anchor="middle">ratio</text>
+        <text class="sm" x="300" y="56" text-anchor="middle">Change moles to</text><text class="sm" x="300" y="70" text-anchor="middle">what is wanted</text>
+        <path class="ln" d="M80 58 L90 58" marker-end="url(#ah62)"/><path class="ln" d="M166 58 L176 58" marker-end="url(#ah62)"/><path class="ln" d="M252 58 L262 58" marker-end="url(#ah62)"/>
+        <text class="sm" x="170" y="108" text-anchor="middle">Moles ← mass ÷ M · gas volume ÷ 22.4 · concentration × volume</text>
+      </svg>
+      <figcaption>The four-step method for every reacting-quantity question</figcaption>
+    </figure>
+
+    <div class="work">
+      <p><b>Worked example 4 (mass to mass and volume).</b> 50 g of calcium carbonate is decomposed completely. Find the mass of calcium oxide and the volume of CO₂ at s.t.p. (Ca = 40, C = 12, O = 16)</p>
+      <p>CaCO₃ → CaO + CO₂ (all 1 : 1 : 1). n(CaCO₃) = 50 ÷ 100 = 0.5 mol.</p>
+      <p>CaO = 0.5 × 56 = <b>28 g</b>. CO₂ = 0.5 × 22.4 = <b>11.2 dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (mass to gas volume).</b> What volume of hydrogen at s.t.p. is produced when 6.5 g of zinc reacts with excess dilute hydrochloric acid? (Zn = 65)</p>
+      <p>Zn + 2HCl → ZnCl₂ + H₂. n(Zn) = 6.5 ÷ 65 = 0.1 mol, and the Zn : H₂ ratio is 1 : 1. Volume = 0.1 × 22.4 = <b>2.24 dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6 (gas to gas).</b> 20 cm³ of methane burns completely in oxygen. Find the volume of oxygen used and of CO₂ formed.</p>
+      <p>CH₄ + 2O₂ → CO₂ + 2H₂O(l). Volume ratio CH₄ : O₂ : CO₂ = 1 : 2 : 1. Oxygen = <b>40 cm³</b>; CO₂ = <b>20 cm³</b> (water is liquid, so it takes no gas volume).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7 (volume of oxygen from mass).</b> What volume of oxygen at s.t.p. is needed to burn 11 g of propane completely? (C = 12, H = 1)</p>
+      <p>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. n(C₃H₈) = 11 ÷ 44 = 0.25 mol. n(O₂) = 5 × 0.25 = 1.25 mol. Volume = 1.25 × 22.4 = <b>28 dm³</b>.</p>
+    </div>
+
+    <h3>4. Limiting reagent</h3>
+    <p>The <b>limiting reagent</b> is the reactant that is used up first. It decides how much product forms. The other reactant is <b>in excess</b>. To find it: change both amounts to moles, divide each by its coefficient, and the <b>smaller result</b> is the limiting reagent.</p>
+    <div class="work">
+      <p><b>Worked example 8.</b> 2.4 g of magnesium reacts with 3.65 g of hydrochloric acid. Find the limiting reagent, the volume of hydrogen at s.t.p. and the mass of magnesium left over. (Mg = 24, H = 1, Cl = 35.5)</p>
+      <p>Mg + 2HCl → MgCl₂ + H₂. n(Mg) = 2.4 ÷ 24 = 0.10 mol. n(HCl) = 3.65 ÷ 36.5 = 0.10 mol.</p>
+      <p>Divide by coefficients: Mg = 0.10 ÷ 1 = 0.10; HCl = 0.10 ÷ 2 = 0.05. <b>HCl is limiting.</b></p>
+      <p>n(H₂) = 0.10 ÷ 2 = 0.05 mol, so volume = 0.05 × 22.4 = <b>1.12 dm³</b>. Mg used = 0.05 mol, so Mg left = 0.05 mol = <b>1.2 g</b>.</p>
+    </div>
+
+    <h3>5. Percentage yield and purity</h3>
+    <div class="eq">% yield = (actual yield ÷ theoretical yield) × 100</div>
+    <div class="eq">% purity = (mass of pure substance ÷ mass of sample) × 100</div>
+    <div class="work">
+      <p><b>Worked example 9.</b> Heating 50 g of CaCO₃ gave 25 g of CaO. Find the percentage yield.</p>
+      <p>Theoretical yield (example 4) = 28 g. % yield = (25 ÷ 28) × 100 = <b>89.3%</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10.</b> A 12 g sample of impure CaCO₃ gave 2.24 dm³ of CO₂ at s.t.p. on heating. Find the percentage purity.</p>
+      <p>n(CO₂) = 2.24 ÷ 22.4 = 0.1 mol, so n(CaCO₃) = 0.1 mol = 10 g. Purity = (10 ÷ 12) × 100 = <b>83.3%</b></p>
+    </div>
+
+    <h3 class="part">Part C: Solutions and volumetric analysis</h3>
+
+    <h3>6. Concentration</h3>
+    <div class="scroll"><table>
+      <tr><th>Quantity</th><th>Formula</th><th>Unit</th></tr>
+      <tr><td>Molar concentration (molarity), C</td><td>C = n ÷ V</td><td>mol/dm³ (M)</td></tr>
+      <tr><td>Number of moles</td><td>n = C × V (V in dm³)</td><td>mol</td></tr>
+      <tr><td>Mass concentration</td><td>g/dm³ = C × M</td><td>g/dm³</td></tr>
+      <tr><td>Changing volume units</td><td>cm³ ÷ 1000 = dm³</td><td></td></tr>
+      <tr><td>Dilution</td><td>C₁V₁ = C₂V₂</td><td></td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 11.</b> Find the concentration of a solution containing 4 g of NaOH in 500 cm³. (Na = 23, O = 16, H = 1)</p>
+      <p>n = 4 ÷ 40 = 0.1 mol. V = 0.5 dm³. C = 0.1 ÷ 0.5 = <b>0.2 mol/dm³</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 12.</b> What mass of anhydrous Na₂CO₃ is needed to make 250 cm³ of a 0.1 mol/dm³ solution? (Na = 23, C = 12, O = 16)</p>
+      <p>n = 0.1 × 0.25 = 0.025 mol. M = 106. Mass = 0.025 × 106 = <b>2.65 g</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 13.</b> Express 0.2 mol/dm³ H₂SO₄ in g/dm³. (H = 1, S = 32, O = 16)</p>
+      <p>g/dm³ = 0.2 × 98 = <b>19.6 g/dm³</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 14 (dilution).</b> 25 cm³ of 2 mol/dm³ HCl is diluted to 100 cm³. Find the new concentration.</p>
+      <p>C₂ = (C₁V₁) ÷ V₂ = (2 × 25) ÷ 100 = <b>0.5 mol/dm³</b></p>
+    </div>
+
+    <h3>7. Titration (volumetric analysis)</h3>
+    <p>A <b>titration</b> finds the concentration of one solution by reacting it exactly with a solution of known concentration (a <b>standard solution</b>). The <b>end point</b> is shown by an <b>indicator</b> changing colour.</p>
+    <div class="scroll"><table>
+      <tr><th>Indicator</th><th>In acid</th><th>In alkali</th></tr>
+      <tr><td>Methyl orange</td><td>Red / pink</td><td>Yellow</td></tr>
+      <tr><td>Phenolphthalein</td><td>Colourless</td><td>Pink</td></tr>
+      <tr><td>Litmus</td><td>Red</td><td>Blue</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 300 252" role="img" aria-label="Titration set-up: a burette on a stand above a conical flask containing alkali and indicator">
+        <rect x="60" y="238" width="190" height="8" rx="2" fill="#14292b"/>
+        <rect x="213" y="20" width="5" height="220" fill="#14292b"/>
+        <path class="ln" d="M218 72 L158 72"/>
+        <rect class="gl" x="140" y="20" width="16" height="112"/>
+        <rect x="141" y="60" width="14" height="70" fill="#cfe3ff"/>
+        <rect class="mt" x="136" y="130" width="24" height="6" rx="2"/>
+        <path class="ln" d="M148 136 L148 150"/>
+        <circle cx="148" cy="158" r="3.5" fill="#6aa0ff"/>
+        <polygon class="gl" points="136,168 160,168 192,232 104,232"/>
+        <polygon class="liq" points="118,208 178,208 192,232 104,232"/>
+        <text class="lbl" x="10" y="48">Burette</text><text class="sm" x="10" y="62">(acid; read the titre here)</text>
+        <path class="ln" d="M60 52 L138 52" stroke-width="1"/>
+        <text class="lbl" x="10" y="198">Conical flask</text><text class="sm" x="10" y="212">(25 cm³ alkali from a pipette</text><text class="sm" x="10" y="224">+ 2 drops of indicator)</text>
+        <text class="sm" x="222" y="132">Tap</text>
+        <text class="sm" x="222" y="100">Stand and clamp</text>
+      </svg>
+      <figcaption>Titration apparatus</figcaption>
+    </figure>
+    <p><b>Method:</b> rinse the burette with the acid and the pipette with the alkali; fill the burette and record the start reading; pipette 25.0 cm³ of alkali into the flask with 2 drops of indicator; add acid slowly, swirling, until the colour changes; record the final reading; repeat until two <b>titres</b> agree (within 0.10 cm³).</p>
+    <div class="eq">(C<sub>A</sub> V<sub>A</sub>) ÷ (C<sub>B</sub> V<sub>B</sub>) = n<sub>A</sub> ÷ n<sub>B</sub></div>
+    <p>Here n<sub>A</sub> and n<sub>B</sub> are the coefficients of the acid and the base in the balanced equation, and A and B stand for acid and base.</p>
+    <div class="work">
+      <p><b>Worked example 15.</b> 25.0 cm³ of 0.1 mol/dm³ NaOH is neutralised by 20.0 cm³ of hydrochloric acid. Find the concentration of the acid.</p>
+      <p>HCl + NaOH → NaCl + H₂O (1 : 1). C<sub>A</sub> = (C<sub>B</sub> V<sub>B</sub> × n<sub>A</sub>) ÷ (V<sub>A</sub> × n<sub>B</sub>) = (0.1 × 25) ÷ 20 = <b>0.125 mol/dm³</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 16.</b> 25.0 cm³ of 0.1 mol/dm³ NaOH needs 12.5 cm³ of H₂SO₄ for neutralisation. Find the concentration of the acid.</p>
+      <p>H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O (1 : 2). n(NaOH) = 0.1 × 0.025 = 0.0025 mol, so n(H₂SO₄) = 0.00125 mol. C = 0.00125 ÷ 0.0125 = <b>0.1 mol/dm³</b></p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Balance first. Convert cm³ to dm³ before using C = n ÷ V. The mole ratio comes from the coefficients, not from the masses. To find the limiting reagent divide each mole amount by its coefficient and choose the smaller number.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>In pairs, learners balance five equations on the board, then each picks one and writes a reacting-mass question about it for the partner to solve.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Balance: Fe + O₂ → Fe₂O₃; Na + H₂O → NaOH + H₂; KClO₃ → KCl + O₂.</li>
+      <li>Find the mass of magnesium oxide formed when 4.8 g of magnesium burns in oxygen. (Mg = 24, O = 16)</li>
+      <li>Find the volume of CO₂ at s.t.p. formed when 10 g of CaCO₃ reacts with excess HCl.</li>
+      <li>5.3 g of Na₂CO₃ is dissolved in water and made up to 250 cm³. Calculate the concentration in mol/dm³ and in g/dm³.</li>
+      <li>20.0 cm³ of 0.2 mol/dm³ H₂SO₄ neutralises 25.0 cm³ of NaOH solution. Find the concentration of the NaOH.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: using unbalanced equations, forgetting to convert cm³ to dm³, using masses instead of moles for the ratio, and choosing the limiting reagent without dividing by coefficients.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"A balanced chemical equation is a direct application of the law of:", o:["Multiple proportions","Conservation of mass","Definite proportions","Combining volumes"], a:1, e:"Atoms are neither created nor destroyed, so each element must balance."},
+      {q:"The coefficients in a balanced chemical equation represent:", o:["The masses of reactants in grams","The atomic numbers of the elements","The volumes of liquids only","The mole ratio of reactants and products"], a:3, e:"Coefficients give the number of moles reacting and formed."},
+      {q:"The unit of molar concentration is:", o:["g/mol","dm³/mol","mol/dm³","mol/g"], a:2, e:"Concentration = moles ÷ volume in dm³."},
+      {q:"In a titration, a burette is used to:", o:["Measure one fixed volume of solution","Deliver variable volumes of liquid accurately","Heat the solutions","Store standard solutions"], a:1, e:"The burette delivers any volume and records the titre."},
+      {q:"The word \"stoichiometry\" was introduced by:", o:["Jeremias Richter","John Dalton","Amedeo Avogadro","Antoine Lavoisier"], a:0, e:"Richter coined the term in 1792."}
+    ],
+    post: [
+      {q:"When the equation Al + O₂ → Al₂O₃ is balanced, the coefficients of Al, O₂ and Al₂O₃ are respectively:", o:["2, 3, 1","4, 3, 2","2, 1, 1","4, 2, 2"], a:1, e:"4Al + 3O₂ → 2Al₂O₃: 4 Al and 6 O on each side."},
+      {q:"50 g of CaCO₃ decomposes completely on heating. What mass of CaO is formed? (Ca = 40, C = 12, O = 16)", o:["28 g","14 g","44 g","56 g"], a:0, e:"n(CaCO₃) = 0.5 mol, so CaO = 0.5 × 56 = 28 g."},
+      {q:"What volume of hydrogen at s.t.p. is liberated when 6.5 g of zinc reacts with excess dilute acid? (Zn = 65)", o:["1.12 dm³","4.48 dm³","22.4 dm³","2.24 dm³"], a:3, e:"Zn + 2HCl → ZnCl₂ + H₂: 0.1 mol Zn gives 0.1 mol H₂ = 2.24 dm³."},
+      {q:"What volume of oxygen is needed to burn 20 cm³ of methane completely? (CH₄ + 2O₂ → CO₂ + 2H₂O)", o:["20 cm³","80 cm³","40 cm³","60 cm³"], a:2, e:"Volume ratio CH₄ : O₂ = 1 : 2, so 40 cm³."},
+      {q:"4.8 g of magnesium is added to 7.3 g of hydrogen chloride. What volume of hydrogen at s.t.p. is produced? (Mg = 24, H = 1, Cl = 35.5; Mg + 2HCl → MgCl₂ + H₂)", o:["1.12 dm³","2.24 dm³","4.48 dm³","0.56 dm³"], a:1, e:"n(Mg) = 0.2, n(HCl) = 0.2. HCl is limiting (0.2 ÷ 2 = 0.1 < 0.2), so H₂ = 0.1 mol = 2.24 dm³."},
+      {q:"A reaction should give 25 g of a product, but 20 g is obtained. The percentage yield is:", o:["20%","75%","125%","80%"], a:3, e:"(20 ÷ 25) × 100 = 80%."},
+      {q:"What is the concentration of a solution containing 5.3 g of Na₂CO₃ in 500 cm³? (Na = 23, C = 12, O = 16)", o:["0.01 mol/dm³","0.05 mol/dm³","0.10 mol/dm³","0.20 mol/dm³"], a:2, e:"n = 5.3 ÷ 106 = 0.05 mol; C = 0.05 ÷ 0.5 = 0.10 mol/dm³."},
+      {q:"What mass of NaOH is needed to prepare 250 cm³ of a 0.2 mol/dm³ solution? (Na = 23, O = 16, H = 1)", o:["2.0 g","0.5 g","1.0 g","8.0 g"], a:0, e:"n = 0.2 × 0.25 = 0.05 mol; mass = 0.05 × 40 = 2.0 g."},
+      {q:"50 cm³ of 0.4 mol/dm³ HCl is diluted with water to 200 cm³. The new concentration is:", o:["0.05 mol/dm³","0.20 mol/dm³","1.60 mol/dm³","0.10 mol/dm³"], a:3, e:"C₂ = (0.4 × 50) ÷ 200 = 0.10 mol/dm³."},
+      {q:"25.0 cm³ of 0.2 mol/dm³ NaOH is neutralised by 20.0 cm³ of HCl. The concentration of the acid is:", o:["0.16 mol/dm³","0.25 mol/dm³","0.20 mol/dm³","0.40 mol/dm³"], a:1, e:"HCl + NaOH → NaCl + H₂O (1 : 1): C = (0.2 × 25) ÷ 20 = 0.25 mol/dm³."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w6d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Week 7."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

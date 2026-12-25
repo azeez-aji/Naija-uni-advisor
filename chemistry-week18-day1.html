@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 18, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #14292b;margin-right:5px;vertical-align:-1px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 18, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Aromatic Compounds and Polymers</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Charles Goodyear (American)</td><td>1839</td><td>Vulcanisation of rubber with sulphur</td></tr>
+      <tr><td>Michael Faraday (English)</td><td>1825</td><td>Isolated benzene from oil gas</td></tr>
+      <tr><td>Alexander Parkes (English)</td><td>1862</td><td>Made Parkesine, the first man-made plastic</td></tr>
+      <tr><td>August Kekulé (German)</td><td>1865</td><td>Proposed the six-membered ring structure of benzene</td></tr>
+      <tr><td>Charles Friedel (French) and James Crafts (American)</td><td>1877</td><td>Friedel–Crafts alkylation and acylation of benzene</td></tr>
+      <tr><td>Leo Baekeland (Belgian-American)</td><td>1907</td><td>Bakelite, the first fully synthetic plastic (phenol and methanal)</td></tr>
+      <tr><td>Hermann Staudinger (German)</td><td>1920s</td><td>Showed that polymers are long chains of repeating units (Nobel Prize 1953)</td></tr>
+      <tr><td>Kathleen Lonsdale (Irish)</td><td>1929</td><td>X-ray crystallography proved that the benzene ring is a flat hexagon with six equal bonds</td></tr>
+      <tr><td>Wallace Carothers (American)</td><td>1935</td><td>Invented nylon at DuPont</td></tr>
+      <tr><td>Whinfield and Dickson (British)</td><td>1941</td><td>Invented Terylene (polyethylene terephthalate)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Aromatic hydrocarbons</h3>
+    <p><b>Aromatic compounds</b> contain the <b>benzene ring</b> (so named because many early examples had pleasant smells). <b>Benzene</b> is C₆H₆: a hydrocarbon that is far less saturated than its formula suggests, yet far less reactive than an alkene.</p>
+    <figure>
+      <svg viewBox="0 0 340 168" role="img" aria-label="Two Kekulé structures of benzene joined by a double-headed resonance arrow, and the resonance hybrid drawn as a hexagon with a circle">
+        <text class="xb" x="58" y="18" text-anchor="middle">Kekulé structure 1</text><text class="xb" x="170" y="18" text-anchor="middle">Kekulé structure 2</text><text class="xb" x="284" y="18" text-anchor="middle">Resonance hybrid</text>
+        <polygon points="58.0,42.0 87.4,59.0 87.4,93.0 58.0,110.0 28.6,93.0 28.6,59.0" fill="none" stroke="#14292b" stroke-width="2.4"/><line x1="61.2" y1="51.3" x2="77.8" y2="60.9" stroke="#14292b" stroke-width="2"/><line x1="77.8" y1="91.1" x2="61.2" y2="100.7" stroke="#14292b" stroke-width="2"/><line x1="35.0" y1="85.5" x2="35.0" y2="66.5" stroke="#14292b" stroke-width="2"/>
+        <polygon points="170.0,42.0 199.4,59.0 199.4,93.0 170.0,110.0 140.6,93.0 140.6,59.0" fill="none" stroke="#14292b" stroke-width="2.4"/><line x1="193.0" y1="66.5" x2="193.0" y2="85.5" stroke="#14292b" stroke-width="2"/><line x1="166.8" y1="100.7" x2="150.2" y2="91.1" stroke="#14292b" stroke-width="2"/><line x1="150.2" y1="60.9" x2="166.8" y2="51.3" stroke="#14292b" stroke-width="2"/>
+        <polygon points="284.0,42.0 313.4,59.0 313.4,93.0 284.0,110.0 254.6,93.0 254.6,59.0" fill="none" stroke="#14292b" stroke-width="2.4"/><circle cx="284" cy="76" r="21" fill="none" stroke="#2447b8" stroke-width="2.4"/>
+        <path d="M100 76 L126 76" stroke="#b4532a" stroke-width="2" fill="none" marker-start="url(#ah220)" marker-end="url(#ah220)"/>
+        <defs><marker id="ah220" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker></defs>
+        <text class="xs" x="113" y="70" text-anchor="middle">resonance</text>
+        <text class="xs" x="228" y="80" text-anchor="middle">gives</text>
+        <text class="xs" x="170" y="132" text-anchor="middle">Each corner is a carbon atom with one hydrogen. All six C–C bonds are equal (140 pm).</text>
+        <text class="xs" x="170" y="145" text-anchor="middle">The circle shows six delocalised π electrons above and below the flat ring (120° angles).</text>
+        <text class="xs" x="170" y="158" text-anchor="middle">Resonance energy: about 152 kJ/mol extra stability</text>
+      </svg>
+      <figcaption>The structure of benzene</figcaption>
+    </figure>
+    <h3>Structure of benzene</h3>
+    <ul>
+      <li>A <b>planar hexagon</b> of six carbons; every C–C–C angle is 120°; each carbon is bonded to one hydrogen.</li>
+      <li>Each carbon uses one electron in a p orbital; the six p electrons form a <b>delocalised π cloud</b> above and below the ring. All six C–C bonds are <b>equal (140 pm)</b>, shorter than a C–C single bond (154 pm) but longer than a C=C double bond (134 pm).</li>
+      <li>Kekulé drew two structures with alternating double bonds; the real molecule is a <b>resonance hybrid</b> of them, drawn as a hexagon with a circle.</li>
+      <li><b>Evidence:</b> (1) all the bond lengths are equal; (2) benzene does not decolourise bromine water and resists oxidation by KMnO₄; (3) it undergoes substitution rather than addition; (4) its enthalpy of hydrogenation is −208 kJ/mol, whereas three isolated C=C bonds (3 × −120) would give −360 kJ/mol: benzene is about <b>152 kJ/mol more stable</b> than expected (the resonance or delocalisation energy).</li>
+    </ul>
+    <h3>Sources and properties</h3>
+    <ul>
+      <li><b>Sources:</b> fractional distillation of coal tar; catalytic reforming of petroleum (hexane and cyclohexane over platinum); trimerisation of ethyne: 3C₂H₂ → C₆H₆ in a red-hot tube.</li>
+      <li><b>Properties:</b> colourless, volatile liquid with a characteristic smell; boiling point 80°C, melting point 5.5°C; insoluble in water, less dense than water, a good solvent for fats, resins and iodine. It burns with a <b>very smoky flame</b> because it is 92% carbon: 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O. Benzene is <b>toxic and carcinogenic</b> (it can cause leukaemia), so it must be handled only in a fume cupboard.</li>
+    </ul>
+    <h3>Reactions of benzene</h3>
+    <p>The main reactions are <b>electrophilic substitution</b>: an electrophile (electron-seeking species) attacks the π cloud and replaces a hydrogen atom, so the ring is kept.</p>
+    <div class="scroll"><table>
+      <tr><th>Reaction</th><th>Reagents and conditions</th><th>Product</th></tr>
+      <tr><td><b>Nitration</b></td><td>Conc. HNO₃ + conc. H₂SO₄, 50–60°C. The electrophile is NO₂⁺</td><td>Nitrobenzene C₆H₅NO₂ (pale yellow oil, smell of almonds): C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O</td></tr>
+      <tr><td><b>Halogenation</b></td><td>Cl₂ or Br₂ with a catalyst (FeCl₃, FeBr₃ or iron), dark</td><td>Chlorobenzene or bromobenzene: C₆H₆ + Br₂ → C₆H₅Br + HBr (bromine water does not react)</td></tr>
+      <tr><td><b>Sulphonation</b></td><td>Conc. (fuming) H₂SO₄, reflux</td><td>Benzenesulphonic acid C₆H₅SO₃H (basis of detergents)</td></tr>
+      <tr><td><b>Friedel–Crafts alkylation</b></td><td>CH₃Cl with anhydrous AlCl₃</td><td>Methylbenzene (toluene) C₆H₅CH₃ + HCl</td></tr>
+      <tr><td><b>Friedel–Crafts acylation</b></td><td>CH₃COCl with anhydrous AlCl₃</td><td>Phenylethanone C₆H₅COCH₃</td></tr>
+      <tr><td>Addition (forcing conditions)</td><td>H₂, Ni, 150–200°C; or Cl₂ in ultraviolet light</td><td>Cyclohexane C₆H₁₂; or hexachlorocyclohexane C₆H₆Cl₆ (the insecticide BHC, lindane)</td></tr>
+    </table></div>
+    <div class="scroll"><table>
+      <tr><th>Test</th><th>Alkene</th><th>Benzene</th></tr>
+      <tr><td>Bromine water</td><td>Decolourised at once</td><td>No change</td></tr>
+      <tr><td>Acidified KMnO₄</td><td>Decolourised</td><td>No change</td></tr>
+      <tr><td>Typical reaction</td><td>Addition</td><td>Substitution</td></tr>
+      <tr><td>Flame</td><td>Luminous, smoky</td><td>Very smoky</td></tr>
+    </table></div>
+    <h3>Important aromatic compounds</h3>
+    <ul>
+      <li><b>Methylbenzene (toluene)</b>: solvent; oxidised by hot alkaline KMnO₄ to benzoic acid; nitrated to <b>TNT</b> (2,4,6-trinitromethylbenzene, explosive).</li>
+      <li><b>Phenol</b>, C₆H₅OH (carbolic acid): a weak acid (stronger than water but weaker than carbonic acid); with NaOH gives sodium phenoxide; gives a <b>violet colour with iron(III) chloride</b>; with bromine water a white precipitate of 2,4,6-tribromophenol. Used for Bakelite, antiseptics and disinfectants (Joseph Lister, 1867), dyes and drugs.</li>
+      <li><b>Phenylamine (aniline)</b>, C₆H₅NH₂: from nitrobenzene by reduction with tin and HCl; the starting material for azo dyes.</li>
+      <li><b>Benzoic acid</b>, C₆H₅COOH: food preservative (as sodium benzoate); <b>benzaldehyde</b> (almond flavour); <b>phenylethene (styrene)</b> → polystyrene; <b>aspirin</b> (2-ethanoyloxybenzoic acid); <b>naphthalene</b> (two fused rings; mothballs).</li>
+      <li><b>Naming:</b> benzene derivatives are named by the substituent (chlorobenzene, nitrobenzene, methylbenzene). Two substituents are shown by numbers or by <b>ortho (1,2-)</b>, <b>meta (1,3-)</b> and <b>para (1,4-)</b>: dichlorobenzene has <b>3 isomers</b>. The group C₆H₅– is called <b>phenyl</b>.</li>
+      <li><b>Uses of aromatics:</b> dyes, drugs (aspirin, paracetamol), explosives, plastics, insecticides, detergents (alkylbenzenesulphonates) and solvents.</li>
+    </ul>
+
+    <h3 class="part">Part C: Polymers</h3>
+    <p>A <b>polymer</b> is a very large molecule (macromolecule) made by joining many small molecules, the <b>monomers</b>, in a long chain. The process is <b>polymerisation</b>. The <b>degree of polymerisation</b> is the number of monomer units (n).</p>
+    <figure>
+      <svg viewBox="0 0 340 192" role="img" aria-label="Addition polymerisation of ethene to polyethene with no by-product, and condensation polymerisation of a diacid and a diamine to nylon with loss of water">
+        <defs><marker id="ah221" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <text class="bd" x="170" y="16" text-anchor="middle">1. Addition polymerisation (alkene monomers)</text>
+        <rect class="bx" x="14" y="26" width="104" height="38" rx="6"/><text class="xb" x="66" y="42" text-anchor="middle">n CH₂=CH₂</text><text class="xs" x="66" y="55" text-anchor="middle">ethene (monomer)</text>
+        <path d="M122 45 L206 45" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah221)"/><text class="xs" x="164" y="38" text-anchor="middle">pressure, catalyst</text>
+        <rect class="bxg" x="210" y="26" width="116" height="38" rx="6"/><text class="xb" x="268" y="42" text-anchor="middle">–(CH₂–CH₂)ₙ–</text><text class="xs" x="268" y="55" text-anchor="middle">polyethene only</text>
+        <text class="xs" x="170" y="82" text-anchor="middle">The double bond opens; no small molecule is lost</text>
+        <text class="bd" x="170" y="104" text-anchor="middle">2. Condensation polymerisation (two functional groups)</text>
+        <rect class="bx" x="6" y="114" width="150" height="48" rx="6"/><text class="xb" x="81" y="130" text-anchor="middle">HOOC(CH₂)₄COOH</text><text class="xb" x="81" y="143" text-anchor="middle">+ H₂N(CH₂)₆NH₂</text><text class="xs" x="81" y="156" text-anchor="middle">hexanedioic acid + diamine</text>
+        <path d="M160 138 L180 138" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah221)"/>
+        <rect class="bxg" x="184" y="114" width="150" height="48" rx="6"/><text class="xb" x="259" y="130" text-anchor="middle">Nylon-6,6 (–CONH– link)</text><text class="xb" x="259" y="143" text-anchor="middle">+ 2n H₂O</text><text class="xs" x="259" y="156" text-anchor="middle">water is lost at each link</text>
+        <text class="xs" x="170" y="180" text-anchor="middle">Terylene is made the same way: diacid + diol gives an ester link and water</text>
+      </svg>
+      <figcaption>Addition and condensation polymerisation</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th></th><th>Addition polymerisation</th><th>Condensation polymerisation</th></tr>
+      <tr><td>Monomers</td><td>Unsaturated (C=C), usually one kind</td><td>Two functional groups per molecule (e.g. –COOH and –NH₂, –OH)</td></tr>
+      <tr><td>By-product</td><td>None</td><td>A small molecule (usually water, sometimes HCl)</td></tr>
+      <tr><td>Examples</td><td>Polyethene, PVC, polystyrene, PTFE, polypropene</td><td>Nylon, Terylene, Bakelite, proteins, starch, cellulose</td></tr>
+    </table></div>
+    <div class="scroll"><table>
+      <tr><th>Polymer</th><th>Monomer</th><th>Uses</th></tr>
+      <tr><td>Polyethene (polythene)</td><td>Ethene</td><td>Bags, bottles, buckets, wire insulation, films</td></tr>
+      <tr><td>Polypropene</td><td>Propene, CH₃CH=CH₂</td><td>Ropes, crates, carpets, chairs</td></tr>
+      <tr><td>PVC (polychloroethene)</td><td>Chloroethene, CH₂=CHCl</td><td>Pipes, cable cover, floor tiles, raincoats</td></tr>
+      <tr><td>Polystyrene</td><td>Phenylethene (styrene)</td><td>Packaging, foam cups, insulation</td></tr>
+      <tr><td>PTFE (Teflon)</td><td>Tetrafluoroethene, CF₂=CF₂</td><td>Non-stick pans, seals</td></tr>
+      <tr><td>Perspex (acrylic)</td><td>Methyl 2-methylpropenoate</td><td>Clear windows, signs, lenses</td></tr>
+      <tr><td>Nylon-6,6</td><td>Hexanedioic acid + hexane-1,6-diamine</td><td>Clothes, ropes, parachutes, fishing lines</td></tr>
+      <tr><td>Terylene (PET)</td><td>Benzene-1,4-dicarboxylic acid + ethane-1,2-diol</td><td>Clothing fabric, bottles</td></tr>
+      <tr><td>Bakelite</td><td>Phenol + methanal</td><td>Electrical fittings, handles</td></tr>
+      <tr><td>Natural rubber</td><td>2-methylbuta-1,3-diene (isoprene)</td><td>Tyres, hoses, gloves</td></tr>
+    </table></div>
+    <h3>Types of plastic</h3>
+    <ul>
+      <li><b>Thermoplastics</b> soften on heating and can be remoulded (polyethene, PVC, polystyrene, nylon) because their chains are held together only by weak forces.</li>
+      <li><b>Thermosetting plastics</b> set permanently on the first heating and cannot be remoulded, because their chains are <b>cross-linked</b> by strong covalent bonds (Bakelite, melamine, urea–methanal resins).</li>
+      <li><b>Elastomers</b> (rubbers) stretch and return to shape.</li>
+    </ul>
+    <h3>Natural and synthetic rubber</h3>
+    <ul>
+      <li><b>Natural rubber</b> is a polymer of <b>2-methylbuta-1,3-diene (isoprene)</b>, formed by addition at the double bonds, and is tapped as <b>latex</b> from the rubber tree (<i>Hevea brasiliensis</i>, grown in Edo, Delta, Ondo and other southern states). The latex is <b>coagulated</b> with dilute methanoic or ethanoic acid.</li>
+      <li>Raw rubber is soft and sticky. In <b>vulcanisation</b> it is heated with a small amount of <b>sulphur</b> (about 3%): sulphur atoms form <b>cross-links</b> between chains, so the rubber becomes harder, stronger, more elastic and heat-resistant (tyres use up to 30% sulphur).</li>
+      <li><b>Synthetic rubbers:</b> neoprene (from chloroprene), styrene–butadiene rubber (SBR), used where oil resistance or low cost is needed.</li>
+    </ul>
+    <h3>Plastics and the environment</h3>
+    <ul>
+      <li>Most plastics are <b>non-biodegradable</b>: they last for centuries, block gutters and drains (causing floods), harm animals and fill landfills. Burning PVC gives toxic HCl and dioxins.</li>
+      <li><b>Control:</b> reduce, reuse and recycle (plastic bottles to fibre); use biodegradable plastics (starch-based, polylactic acid); proper waste collection.</li>
+    </ul>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> Find the percentage of chlorine in chlorobenzene, C₆H₅Cl. (C = 12, H = 1, Cl = 35.5)</p><p>M = 72 + 5 + 35.5 = 112.5. % Cl = 35.5 ÷ 112.5 × 100 = <b>31.6%</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> What mass of nitrobenzene forms from 39 g of benzene, and what is the mass at 80% yield? (C = 12, H = 1, N = 14, O = 16)</p><p>n(C₆H₆) = 39 ÷ 78 = 0.50 mol. M(C₆H₅NO₂) = 123. Theoretical = 0.50 × 123 = <b>61.5 g</b>. At 80%: <b>49.2 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What volume of hydrogen at s.t.p. hydrogenates 7.8 g of benzene to cyclohexane?</p><p>C₆H₆ + 3H₂ → C₆H₁₂. n(C₆H₆) = 0.10 mol, so n(H₂) = 0.30 mol. V = 0.30 × 22.4 = <b>6.72 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> 7.8 g of benzene burns completely. Find the volumes of O₂ used and CO₂ formed at s.t.p.</p><p>2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O. n(C₆H₆) = 0.10 mol. O₂ = 0.75 mol = <b>16.8 dm³</b>; CO₂ = 0.60 mol = <b>13.44 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> Compare the percentage of carbon in benzene and methylbenzene. (C = 12, H = 1)</p><p>C₆H₆: 72 ÷ 78 × 100 = <b>92.3%</b>. C₇H₈: 84 ÷ 92 × 100 = <b>91.3%</b>. Both burn with smoky flames.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> A hydrocarbon has the empirical formula CH and a relative molecular mass of 78. Find its molecular formula.</p><p>CH = 13; n = 78 ÷ 13 = 6. The formula is <b>C₆H₆</b> (benzene).</p></div>
+    <div class="work"><p><b>Worked example 7.</b> What mass of bromobenzene forms from 15.6 g of benzene if the yield is 75%? (C = 12, H = 1, Br = 80)</p><p>n(C₆H₆) = 0.20 mol. M(C₆H₅Br) = 157. Theoretical = 31.4 g. Actual = 31.4 × 0.75 = <b>23.6 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> What mass of 2,4,6-tribromophenol forms when 9.4 g of phenol reacts with excess bromine water? (C = 12, H = 1, O = 16, Br = 80)</p><p>C₆H₅OH + 3Br₂ → C₆H₂Br₃OH + 3HBr. n(phenol) = 9.4 ÷ 94 = 0.10 mol. M(product) = 331. Mass = <b>33.1 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> Polystyrene has a relative molecular mass of 104,000, and PVC one of 62,500. Find the degree of polymerisation of each. (C = 12, H = 1, Cl = 35.5)</p><p>Styrene C₈H₈ = 104: n = 104,000 ÷ 104 = <b>1000</b>. Chloroethene C₂H₃Cl = 62.5: n = 62,500 ÷ 62.5 = <b>1000</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> 1.46 kg of hexanedioic acid (M = 146) reacts completely with the diamine (M = 116) to make nylon-6,6. Find the mass of nylon and of water.</p><p>n(acid) = 10 mol and 10 mol of diamine (1.16 kg). Repeat unit = 146 + 116 − 2 × 18 = 226. Nylon = 10 × 226 = <b>2.26 kg</b>; water = 20 × 18 = <b>0.36 kg</b>. (Check: 1.46 + 1.16 = 2.62 = 2.26 + 0.36.)</p></div>
+    <div class="work"><p><b>Worked example 11.</b> How much sulphur is needed to vulcanise 2.0 kg of rubber with 3% sulphur by mass?</p><p>2.0 kg × 0.03 = 0.060 kg = <b>60 g</b> of sulphur.</p></div>
+    <div class="work"><p><b>Worked example 12.</b> Identify the monomer of the polymer with the repeating unit –CH₂–CH(CH₃)–, and say whether it is an addition or condensation polymer.</p><p>The monomer is <b>propene</b>, CH₃CH=CH₂. No small molecule is lost, so it is an <b>addition</b> polymer (polypropene).</p></div>
+    <div class="work"><p><b>Worked example 13.</b> How many isomers does dichlorobenzene have, and how many do the dimethylbenzenes (xylenes) have?</p><p>The two substituents can be ortho, meta or para, so each has <b>3 isomers</b>: 1,2-, 1,3- and 1,4-.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Benzene undergoes substitution, not addition, and does not decolourise bromine water. Nitration uses conc. HNO₃ + conc. H₂SO₄ at about 50°C; bromination needs FeBr₃ or iron. Addition polymers have no by-product; condensation polymers lose water. Bakelite is thermosetting; vulcanisation puts sulphur cross-links in rubber. Phenol turns violet with FeCl₃.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Learners sort samples (a plastic bag, PVC pipe, a Bakelite switch, a nylon string, a rubber band) by whether they soften on gentle warming (teacher demonstration), and write the monomer and polymer type for each.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Describe the structure of benzene and give three pieces of evidence that the six bonds are equal.</li>
+      <li>Write equations for the nitration and bromination of benzene and name the catalysts.</li>
+      <li>Explain, with an example each, the difference between addition and condensation polymers.</li>
+      <li>Distinguish thermoplastics from thermosetting plastics.</li>
+      <li>Describe how natural rubber is tapped, coagulated and vulcanised, and explain why vulcanisation is needed.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: drawing benzene with three fixed double bonds, expecting benzene to decolourise bromine water, mixing up addition and condensation polymers, and forgetting the catalyst for halogenation.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The molecular formula of benzene is:", o:["C₆H₁₂","C₆H₆","C₆H₁₄","C₆H₁₀"], a:1, e:"Benzene is C₆H₆."},
+      {q:"The type of reaction that is characteristic of benzene is:", o:["Addition","Polymerisation","Substitution","Cracking"], a:2, e:"The delocalised ring is kept, so hydrogen atoms are substituted."},
+      {q:"Polythene is made from:", o:["Ethane","Ethyne","Ethanol","Ethene"], a:3, e:"n CH₂=CH₂ → (–CH₂CH₂–)ₙ."},
+      {q:"Which of the following is a natural polymer?", o:["Starch","Nylon","PVC","Polythene"], a:0, e:"Starch is a polymer of glucose."},
+      {q:"Raw rubber is vulcanised by heating with:", o:["Carbon","Sulphur","Chlorine","Nitrogen"], a:1, e:"Sulphur cross-links the chains."}
+    ],
+    post: [
+      {q:"The shape of the benzene molecule is:", o:["Tetrahedral","Planar hexagon","Pyramidal","Linear"], a:1, e:"All six carbons and six hydrogens lie in one plane."},
+      {q:"Benzene reacts with a mixture of concentrated nitric acid and concentrated sulphuric acid to give:", o:["Phenol","Aniline","Benzoic acid","Nitrobenzene"], a:3, e:"The electrophile NO₂⁺ substitutes a hydrogen atom."},
+      {q:"Benzene does not decolourise bromine water because it:", o:["Is polar","Is a solid","Has delocalised electrons that make it stable towards addition","Is acidic"], a:2, e:"The π electrons are delocalised, giving extra stability."},
+      {q:"The catalyst for the bromination of benzene is:", o:["Iron(III) bromide (or iron)","Nickel","Vanadium(V) oxide","Platinum"], a:0, e:"Fe forms FeBr₃, which polarises the bromine."},
+      {q:"Phenol gives a violet colour with:", o:["Bromine water","Iron(III) chloride","Sodium hydroxide","Lime water"], a:1, e:"This is the test for a phenol."},
+      {q:"Which of the following is a condensation polymer?", o:["Polythene","PVC","Nylon-6,6","Polystyrene"], a:2, e:"Nylon forms by loss of water between –COOH and –NH₂."},
+      {q:"The monomer of PVC is:", o:["Ethene","Propene","Tetrafluoroethene","Chloroethene"], a:3, e:"CH₂=CHCl."},
+      {q:"Bakelite is a:", o:["Thermoplastic","Elastomer","Natural fibre","Thermosetting plastic"], a:3, e:"Its cross-linked structure sets permanently."},
+      {q:"Vulcanisation of rubber:", o:["Forms sulphur cross-links that make rubber harder and more elastic","Breaks the polymer chains","Removes all the double bonds","Dissolves the rubber"], a:0, e:"Cross-links between chains improve strength and elasticity."},
+      {q:"The number of isomers of dichlorobenzene is:", o:["2","3","4","5"], a:1, e:"Ortho, meta and para."},
+      {q:"What mass of nitrobenzene forms from 39 g of benzene with 100% yield? (C = 12, H = 1, N = 14, O = 16)", o:["30.8 g","78 g","61.5 g","123 g"], a:2, e:"0.50 mol × 123 g/mol = 61.5 g."},
+      {q:"The ring structure of benzene was proposed by:", o:["August Kekulé","Michael Faraday","Wallace Carothers","Hermann Staudinger"], a:0, e:"Kekulé proposed it in 1865."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w18d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 17, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #14292b;margin-right:5px;vertical-align:-1px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 17, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Petroleum, Alkanols, Alkanals and Alkanones</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Justus von Liebig (German)</td><td>1832</td><td>Named the aldehydes (from "alcohol dehydrogenatus")</td></tr>
+      <tr><td>Hermann von Fehling (German)</td><td>1849</td><td>Fehling's solution to detect reducing sugars and aldehydes</td></tr>
+      <tr><td>Adolphe Wurtz (French)</td><td>1855</td><td>Discovered ethane-1,2-diol (ethylene glycol)</td></tr>
+      <tr><td>Louis Pasteur (French)</td><td>1857</td><td>Showed that fermentation is caused by living yeast</td></tr>
+      <tr><td>Bernhard Tollens (German)</td><td>1882</td><td>Tollens' reagent (silver mirror test) for aldehydes</td></tr>
+      <tr><td>Eduard Buchner (German)</td><td>1897</td><td>Showed that a cell-free yeast extract (zymase) can ferment sugar (Nobel Prize 1907)</td></tr>
+      <tr><td>Leo Baekeland (Belgian-American)</td><td>1907</td><td>Bakelite, the first plastic made from phenol and methanal</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Petroleum in brief</h3>
+    <ul>
+      <li><b>Petroleum (crude oil)</b> formed over millions of years from the remains of marine organisms buried under rock and heated under pressure. It is a mixture of hydrocarbons (mostly alkanes) found with natural gas in the Niger Delta and offshore.</li>
+      <li><b>Fractional distillation</b> separates it into fractions by boiling range (refinery gas, petrol, kerosene, diesel, lubricating oil, fuel oil, bitumen). <b>Cracking</b> breaks long chains into petrol-range alkanes and alkenes; <b>reforming</b> makes branched, higher-octane molecules (Week 13).</li>
+      <li>Petroleum is the raw material for fuels and for <b>petrochemicals</b>: ethene, propene, methanol, plastics, detergents, fertilisers and synthetic fibres.</li>
+    </ul>
+
+    <h3 class="part">Part C: Alkanols (alcohols)</h3>
+    <p><b>Alkanols</b> contain the hydroxyl group <b>–OH</b> on a saturated carbon. General formula <b>CₙH₂ₙ₊₁OH</b> (R–OH). Names end in <b>-ol</b>, with the position of the –OH shown: propan-2-ol.</p>
+    <div class="scroll"><table>
+      <tr><th>Class</th><th>The carbon bearing –OH is bonded to</th><th>Example</th></tr>
+      <tr><td><b>Primary (1°)</b></td><td>one carbon (or none)</td><td>Methanol CH₃OH; ethanol CH₃CH₂OH; propan-1-ol</td></tr>
+      <tr><td><b>Secondary (2°)</b></td><td>two carbons</td><td>Propan-2-ol CH₃CH(OH)CH₃; butan-2-ol</td></tr>
+      <tr><td><b>Tertiary (3°)</b></td><td>three carbons</td><td>2-methylpropan-2-ol (CH₃)₃COH</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Isomers of C₄H₉OH:</b> butan-1-ol, butan-2-ol, 2-methylpropan-1-ol and 2-methylpropan-2-ol. Alcohols are also functional group isomers of ethers (C₂H₅OH and CH₃OCH₃).</li>
+      <li><b>Polyhydric alcohols:</b> ethane-1,2-diol (HOCH₂CH₂OH, antifreeze, polyester) and <b>propane-1,2,3-triol (glycerol)</b>, which are thick, sweet and soluble in water.</li>
+      <li><b>Physical properties:</b> the –OH group forms <b>hydrogen bonds</b>, so alcohols have much higher boiling points than alkanes of similar mass (ethanol 78°C, but ethane −89°C and methoxymethane −24°C). The first members are <b>very soluble in water</b>; solubility falls as the carbon chain grows. They are colourless, volatile liquids with characteristic smells.</li>
+    </ul>
+
+    <h3>Preparation of ethanol</h3>
+    <ol>
+      <li><b>Fermentation of sugar:</b> C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂, catalysed by <b>zymase</b> (enzymes in yeast) at 25–37°C in the absence of air. Sugars come from sugar cane, molasses, palm sap, grains and cassava (starch is first hydrolysed to glucose by amylase). The mixture of up to about 15% ethanol is then purified by <b>fractional distillation</b> (ethanol boils at 78°C). Palm wine and burukutu are fermented; <b>ogogoro</b> is distilled from palm wine.</li>
+      <li><b>Hydration of ethene (industrial):</b> CH₂=CH₂ + H₂O → CH₃CH₂OH (steam, H₃PO₄ catalyst, 300°C, 60–70 atm).</li>
+      <li><b>Hydrolysis of haloalkanes:</b> C₂H₅Br + NaOH(aq) → C₂H₅OH + NaBr.</li>
+      <li><b>Reduction</b> of aldehydes and ketones with hydrogen/nickel.</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 340 196" role="img" aria-label="Fractional distillation of fermented liquid: a flask is heated, vapours rise through a fractionating column with a thermometer reading 78 degrees Celsius, pass into a condenser cooled by water, and ethanol collects in a receiver">
+        <defs><marker id="ah201" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <polygon points="52,86 68,86 68,112 100,164 20,164 52,112" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><polygon points="28,148 92,148 100,164 20,164" fill="#fff0b3"/>
+        <rect x="50" y="34" width="20" height="54" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><g fill="#9aa7ad"><circle cx="56" cy="44" r="2.4"/><circle cx="64" cy="52" r="2.4"/><circle cx="56" cy="60" r="2.4"/><circle cx="64" cy="68" r="2.4"/><circle cx="56" cy="76" r="2.4"/></g>
+        <path d="M60 14 L60 38" stroke="#14292b" stroke-width="2" fill="none"/><circle cx="60" cy="40" r="3.5" fill="#b4532a"/>
+        <path d="M70 44 L120 44" stroke="#14292b" stroke-width="2" fill="none"/>
+        <line x1="120" y1="44" x2="232" y2="102" stroke="#cfe3ff" stroke-width="20"/><line x1="120" y1="44" x2="232" y2="102" stroke="#14292b" stroke-width="2"/>
+        <path d="M152 126 L170 100" stroke="#2447b8" stroke-width="2" fill="none" marker-end="url(#ah201)"/><text class="xs" x="148" y="134" text-anchor="end">cold water in</text>
+        <path d="M196 54 L214 44" stroke="#2447b8" stroke-width="2" fill="none" marker-end="url(#ah201)"/><text class="xs" x="218" y="40">water out</text>
+        <polygon points="248,128 264,128 264,148 288,176 224,176 248,148" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><polygon points="236,164 276,164 288,176 224,176" fill="#e6f4ea"/>
+        <path d="M232 104 L250 126" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah201)"/>
+        <polygon points="36,174 44,160 52,174" fill="#ff9800"/><rect x="32" y="174" width="24" height="16" fill="#6b7b7c"/>
+        <text class="xb" x="76" y="14">Thermometer: 78°C</text><text class="xs" x="76" y="26">(ethanol boils off)</text>
+        <text class="xb" x="76" y="96">Fractionating column</text>
+        <text class="xb" x="4" y="190" text-anchor="start" style="fill:#14292b"> </text>
+        <text class="xb" x="262" y="190" text-anchor="middle">Distillate (ethanol)</text><text class="xs" x="108" y="182" text-anchor="start">fermented liquid</text>
+      </svg>
+      <figcaption>Fractional distillation of ethanol from a fermented liquid</figcaption>
+    </figure>
+
+    <h3>Reactions of alkanols</h3>
+    <div class="scroll"><table>
+      <tr><th>Reaction</th><th>Equation and conditions</th><th>Note</th></tr>
+      <tr><td><b>Combustion</b></td><td>C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O</td><td>Clean blue flame; bioethanol fuel and spirit burners</td></tr>
+      <tr><td><b>With sodium</b></td><td>2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂</td><td>Hydrogen bubbles (less vigorous than with water); sodium ethoxide forms</td></tr>
+      <tr><td><b>Dehydration</b></td><td>C₂H₅OH → C₂H₄ + H₂O (conc. H₂SO₄, 170°C, or Al₂O₃). With excess alcohol at 140°C: 2C₂H₅OH → C₂H₅OC₂H₅ + H₂O</td><td>Ethene or ethoxyethane (ether)</td></tr>
+      <tr><td><b>Esterification</b></td><td>C₂H₅OH + CH₃COOH ⇌ CH₃COOC₂H₅ + H₂O (conc. H₂SO₄, heat)</td><td>Ethyl ethanoate: sweet, fruity smell</td></tr>
+      <tr><td><b>Oxidation</b></td><td>Acidified K₂Cr₂O₇ or KMnO₄, heat</td><td>See below. Orange dichromate turns <b>green</b></td></tr>
+      <tr><td><b>With halogen compounds</b></td><td>C₂H₅OH + HCl (ZnCl₂) or PCl₅ → C₂H₅Cl</td><td>Misty fumes of HCl with PCl₅ test for –OH</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 340 180" role="img" aria-label="Oxidation of alcohols: a primary alcohol is oxidised to an aldehyde and then to a carboxylic acid; a secondary alcohol is oxidised to a ketone; a tertiary alcohol is not oxidised">
+        <defs><marker id="ah202" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker></defs>
+        <rect class="bx" x="4" y="12" width="92" height="38" rx="6"/><text class="xb" x="50" y="28" text-anchor="middle">Primary alcohol</text><text class="xs" x="50" y="41" text-anchor="middle">RCH₂OH</text>
+        <rect class="bxw" x="124" y="12" width="92" height="38" rx="6"/><text class="xb" x="170" y="28" text-anchor="middle">Aldehyde</text><text class="xs" x="170" y="41" text-anchor="middle">RCHO</text>
+        <rect class="bxg" x="244" y="12" width="92" height="38" rx="6"/><text class="xb" x="290" y="28" text-anchor="middle">Carboxylic acid</text><text class="xs" x="290" y="41" text-anchor="middle">RCOOH</text>
+        <path d="M98 31 L122 31" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah202)"/><text class="xs" x="110" y="24" text-anchor="middle">[O]</text>
+        <path d="M218 31 L242 31" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah202)"/><text class="xs" x="230" y="24" text-anchor="middle">[O]</text>
+        <rect class="bx" x="4" y="76" width="92" height="38" rx="6"/><text class="xb" x="50" y="92" text-anchor="middle">Secondary alcohol</text><text class="xs" x="50" y="105" text-anchor="middle">R₂CHOH</text>
+        <rect class="bxw" x="124" y="76" width="92" height="38" rx="6"/><text class="xb" x="170" y="92" text-anchor="middle">Ketone</text><text class="xs" x="170" y="105" text-anchor="middle">R₂C=O</text>
+        <path d="M98 95 L122 95" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah202)"/><text class="xs" x="110" y="88" text-anchor="middle">[O]</text>
+        <text class="xs" x="270" y="92" text-anchor="middle">no further oxidation</text><text class="xs" x="270" y="104" text-anchor="middle">(without breaking C–C)</text>
+        <rect class="bx" x="4" y="138" width="92" height="38" rx="6"/><text class="xb" x="50" y="154" text-anchor="middle">Tertiary alcohol</text><text class="xs" x="50" y="167" text-anchor="middle">R₃COH</text>
+        <text class="xb" x="170" y="161" text-anchor="middle">No reaction: resists oxidation (orange stays orange)</text>
+      </svg>
+      <figcaption>Oxidation of the three classes of alcohol</figcaption>
+    </figure>
+    <ul>
+      <li><b>Test for a primary or secondary alcohol:</b> warm with acidified potassium dichromate(VI): the orange solution turns <b>green</b> (Cr₂O₇²⁻ → Cr³⁺). A tertiary alcohol gives no change. This test is also used in breathalysers.</li>
+      <li><b>Uses of ethanol:</b> alcoholic drinks, solvent (perfumes, paints, medicines), antiseptic and disinfectant, fuel (gasohol, bioethanol), preservative, and a raw material for ethanal, ethanoic acid, esters and ethene. <b>Methylated spirit</b> is ethanol made undrinkable by adding methanol and a dye.</li>
+      <li><b>Methanol</b> is poisonous (it can cause blindness and death). It is used as a solvent, antifreeze and fuel, and to make methanal (formaldehyde).</li>
+      <li><b>Glycerol</b> is used in cosmetics, explosives (nitroglycerine), and is a by-product of soap making.</li>
+    </ul>
+
+    <h3 class="part">Part D: Alkanals (aldehydes) and alkanones (ketones)</h3>
+    <p>Both contain the <b>carbonyl group, C=O</b>. In an <b>alkanal</b> (general formula CₙH₂ₙ₊₁CHO) the C=O is at the end of the chain with an H attached (–CHO); the name ends in <b>-al</b> (methanal, ethanal, propanal). In an <b>alkanone</b> (CₙH₂ₙO) the C=O is between two carbons; the name ends in <b>-one</b> (propanone CH₃COCH₃, butanone CH₃COCH₂CH₃). Alkanals and alkanones with the same number of carbons are <b>functional group isomers</b> (propanal and propanone, C₃H₆O).</p>
+    <ul>
+      <li><b>Preparation:</b> mild oxidation of alcohols. Primary alcohol → aldehyde: CH₃CH₂OH + [O] → CH₃CHO + H₂O (distil off the ethanal as it forms, to prevent more oxidation to the acid). Secondary alcohol → ketone: CH₃CH(OH)CH₃ + [O] → CH₃COCH₃ + H₂O.</li>
+      <li><b>Physical properties:</b> methanal is a gas; ethanal boils at 21°C; propanone at 56°C. Their boiling points are higher than those of alkanes but lower than those of alcohols (no hydrogen bonding between their molecules). The small ones are miscible with water; propanone is an excellent solvent.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Test</th><th>Aldehyde (e.g. ethanal)</th><th>Ketone (e.g. propanone)</th></tr>
+      <tr><td><b>Fehling's solution</b> (blue; warm)</td><td><b>Red-brown precipitate</b> of Cu₂O</td><td>No change (stays blue)</td></tr>
+      <tr><td><b>Tollens' reagent</b> (ammoniacal silver nitrate; warm)</td><td><b>Silver mirror</b></td><td>No change</td></tr>
+      <tr><td>Acidified K₂Cr₂O₇ (warm)</td><td>Orange → green (oxidised to the acid)</td><td>No change</td></tr>
+      <tr><td><b>2,4-dinitrophenylhydrazine</b> (Brady's reagent)</td><td><b>Orange-yellow precipitate</b></td><td><b>Orange-yellow precipitate</b></td></tr>
+      <tr><td>Iodoform test (I₂/NaOH, for CH₃CO– or CH₃CH(OH)–)</td><td>Ethanal: yellow precipitate (CHI₃)</td><td>Propanone: yellow precipitate</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Oxidation:</b> aldehydes are easily oxidised to carboxylic acids (CH₃CHO + [O] → CH₃COOH), which is why they are <b>reducing agents</b>. Ketones resist mild oxidation.</li>
+      <li><b>Reduction:</b> both are reduced to alcohols (H₂/Ni, or NaBH₄): aldehyde → primary alcohol; ketone → secondary alcohol.</li>
+      <li><b>Addition:</b> HCN adds across C=O to give hydroxynitriles.</li>
+      <li><b>Uses:</b> <b>methanal</b> (a 40% solution is <b>formalin</b>, a preservative for biological specimens; Bakelite and urea–formaldehyde resins); <b>ethanal</b> (making ethanoic acid); <b>propanone</b> (solvent in nail-varnish remover, paints and plastics).</li>
+    </ul>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> Name and classify CH₃OH, CH₃CH(OH)CH₃, (CH₃)₃COH, and give the formula of the alcohol of Mr 74. (C = 12, H = 1, O = 16)</p><p><b>Methanol</b> (1°); <b>propan-2-ol</b> (2°); <b>2-methylpropan-2-ol</b> (3°). For Mr 74: 14n + 18 = 74, so n = 4: <b>C₄H₉OH</b> (butanol).</p></div>
+    <div class="work"><p><b>Worked example 2.</b> What mass of ethanol and what volume of CO₂ at s.t.p. form when 90 g of glucose ferments completely? (C = 12, H = 1, O = 16)</p><p>C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. n(glucose) = 90 ÷ 180 = 0.50 mol. n(ethanol) = 1.0 mol = <b>46 g</b>. n(CO₂) = 1.0 mol = <b>22.4 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> 18 g of glucose gives 7.36 g of ethanol. Find the percentage yield.</p><p>Theoretical: n(glucose) = 0.10 mol gives 0.20 mol = 9.2 g. Yield = 7.36 ÷ 9.2 × 100 = <b>80%</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> A bottle of wine (250 cm³) is 12% ethanol by volume. Find the volume and the mass of ethanol in it (density 0.79 g/cm³).</p><p>Volume = 0.12 × 250 = <b>30 cm³</b>. Mass = 30 × 0.79 = <b>23.7 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> 4.6 g of ethanol burns completely. Find the volume of oxygen used and of CO₂ formed at s.t.p., and the mass of water formed.</p><p>C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O. n(ethanol) = 0.10 mol. O₂ = 0.30 × 22.4 = <b>6.72 dm³</b>; CO₂ = 0.20 × 22.4 = <b>4.48 dm³</b>; H₂O = 0.30 × 18 = <b>5.4 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> What volume of hydrogen at s.t.p. and what mass of sodium ethoxide form when 2.3 g of sodium reacts with excess ethanol? (Na = 23, C = 12, H = 1, O = 16)</p><p>2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂. n(Na) = 0.10 mol. H₂ = 0.050 mol = <b>1.12 dm³</b>. Sodium ethoxide = 0.10 mol × 68 = <b>6.8 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> What mass of ethanoic acid can form by complete oxidation of 4.6 g of ethanol?</p><p>CH₃CH₂OH → CH₃COOH (1 : 1). n = 0.10 mol. Mass = 0.10 × 60 = <b>6.0 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> What volume of ethene at s.t.p. is obtained by dehydrating 23 g of ethanol?</p><p>n(ethanol) = 0.50 mol = n(ethene). V = 0.50 × 22.4 = <b>11.2 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> What mass of ethyl ethanoate forms from 6.0 g of ethanoic acid and excess ethanol if the yield is 67%? (C = 12, H = 1, O = 16)</p><p>n(acid) = 0.10 mol. M(ester) = 88. Theoretical = 8.8 g. Actual = 8.8 × 0.67 = <b>5.9 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> A compound X (C₃H₆O) gives an orange precipitate with 2,4-DNPH. It gives no silver mirror but gives a yellow precipitate in the iodoform test. Identify X.</p><p>It is a carbonyl compound (2,4-DNPH), not an aldehyde (no silver mirror), so a ketone: <b>propanone, CH₃COCH₃</b>.</p></div>
+    <div class="work"><p><b>Worked example 11.</b> What mass of silver is deposited when 4.4 g of ethanal is warmed with excess Tollens' reagent? (C = 12, H = 1, O = 16, Ag = 108)</p><p>CH₃CHO gives 2Ag. n(ethanal) = 0.10 mol, so n(Ag) = 0.20 mol = <b>21.6 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 12.</b> What mass of copper(I) oxide forms when 4.4 g of ethanal is heated with excess Fehling's solution? (Cu = 64, O = 16)</p><p>RCHO + 2Cu²⁺ → RCOOH + Cu₂O (1 : 1). n(Cu₂O) = 0.10 mol; M = 144. Mass = <b>14.4 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 13.</b> What mass of propanone forms when 6.0 g of propan-2-ol is oxidised completely? (C = 12, H = 1, O = 16)</p><p>n(propan-2-ol) = 6.0 ÷ 60 = 0.10 mol. Propanone: M = 58. Mass = <b>5.8 g</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Primary alcohol → aldehyde → acid; secondary → ketone; tertiary resists oxidation. Dichromate turns green when it oxidises an alcohol or aldehyde. Fehling's and Tollens' distinguish aldehydes from ketones; 2,4-DNPH shows a carbonyl group in either. Ethanol boils at 78°C (hydrogen bonding). Ethene is made at 170°C; ethoxyethane at 140°C with excess alcohol.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Teacher demonstration: warm 2 cm³ of ethanol with acidified potassium dichromate in a test tube, noting the colour change and the fruity smell of ethanal. Then test separate samples of ethanal and propanone with Fehling's solution and Tollens' reagent, and record the results in a table.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Name and classify the four isomeric butanols.</li>
+      <li>Describe the preparation of ethanol by fermentation and state how it is purified.</li>
+      <li>Write equations for the reactions of ethanol with sodium, with ethanoic acid, with conc. H₂SO₄ (two temperatures) and with acidified dichromate.</li>
+      <li>Describe two tests that distinguish an aldehyde from a ketone.</li>
+      <li>Give two uses each of ethanol, methanal and propanone.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: oxidising a tertiary alcohol, forgetting that ketones give no Fehling's or Tollens' result, mixing up the temperatures for ethene (170°C) and ether (140°C), and mislabelling alcohols as primary, secondary or tertiary.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The functional group of the alkanols is:", o:["–COOH","–OH","–CHO","C=C"], a:1, e:"Alkanols contain the hydroxyl group."},
+      {q:"Ethanol is produced by the fermentation of sugar by:", o:["Rhizobium","Nitrosomonas","Yeast","Algae"], a:2, e:"Zymase in yeast converts glucose to ethanol."},
+      {q:"The first product of the oxidation of ethanol with acidified potassium dichromate(VI) is:", o:["Ethene","Ethane","Ethyne","Ethanal"], a:3, e:"A primary alcohol is oxidised to an aldehyde."},
+      {q:"Propanone is an example of a:", o:["Ketone","Aldehyde","Alcohol","Ester"], a:0, e:"Its C=O group lies between two carbon atoms."},
+      {q:"When ethanol reacts with sodium, the gas evolved is:", o:["Oxygen","Hydrogen","Carbon(IV) oxide","Ethene"], a:1, e:"2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂."}
+    ],
+    post: [
+      {q:"The IUPAC name of CH₃CH(OH)CH₃ is:", o:["Propan-1-ol","Propan-2-ol","Propanone","Propanal"], a:1, e:"The –OH is on carbon 2 of a three-carbon chain."},
+      {q:"Which of the following is a tertiary alcohol?", o:["Butan-1-ol","Butan-2-ol","2-methylpropan-2-ol","Propan-2-ol"], a:2, e:"The carbon with –OH is bonded to three other carbons."},
+      {q:"Which of the following is oxidised to a ketone?", o:["Propan-1-ol","Ethanol","Methanol","Propan-2-ol"], a:3, e:"Secondary alcohols give ketones."},
+      {q:"Aldehydes are distinguished from ketones by:", o:["Fehling's solution","Bromine water","Litmus paper","Lime water"], a:0, e:"Aldehydes give a red precipitate of Cu₂O."},
+      {q:"The fermentation of glucose to ethanol is catalysed by:", o:["Amylase","Pepsin","Zymase","Lipase"], a:2, e:"Zymase is the enzyme complex in yeast."},
+      {q:"Ethanol is dehydrated to ethene by heating with:", o:["Dilute hydrochloric acid","Sodium hydroxide solution","Water","Concentrated H₂SO₄ at 170°C"], a:3, e:"Excess conc. H₂SO₄ at about 170°C."},
+      {q:"Methanol is dangerous to drink because it can cause:", o:["Drowsiness only","Blindness","A change in urine colour","Hair loss"], a:1, e:"Methanol is oxidised in the body to toxic methanal and methanoic acid."},
+      {q:"Ethanol reacts with ethanoic acid in the presence of concentrated H₂SO₄ to form:", o:["Ethanal","Ethane","Ethyl ethanoate","Ethyl chloride"], a:2, e:"Esterification gives ethyl ethanoate and water."},
+      {q:"Ethanol is made industrially from ethene by:", o:["Hydration","Hydrogenation","Polymerisation","Oxidation"], a:0, e:"Ethene and steam over a phosphoric acid catalyst."},
+      {q:"Tollens' reagent gives which result with an aldehyde?", o:["Blue precipitate","Green solution","White precipitate","Silver mirror"], a:3, e:"Ag⁺ is reduced to silver metal."},
+      {q:"What volume of hydrogen at s.t.p. is liberated when 2.3 g of sodium reacts with excess ethanol? (Na = 23)", o:["0.56 dm³","1.12 dm³","2.24 dm³","11.2 dm³"], a:1, e:"n(Na) = 0.10 mol; n(H₂) = 0.050 mol; V = 1.12 dm³."},
+      {q:"Cell-free fermentation by zymase from yeast was demonstrated by:", o:["Eduard Buchner","Louis Pasteur","Leo Baekeland","Adolphe Wurtz"], a:0, e:"Buchner, 1897 (Nobel Prize 1907)."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w17d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

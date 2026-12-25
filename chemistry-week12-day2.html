@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 12, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 12, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Sulphur, Its Compounds and Environmental Pollution</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Antoine Lavoisier (French)</td><td>1777</td><td>Showed that sulphur is an element</td></tr>
+      <tr><td>Joseph Priestley (English)</td><td>1774</td><td>First isolated sulphur(IV) oxide</td></tr>
+      <tr><td>Peregrine Phillips (British)</td><td>1831</td><td>Patented the Contact process for sulphuric acid</td></tr>
+      <tr><td>Charles Goodyear (American)</td><td>1839</td><td>Vulcanisation: heating rubber with sulphur</td></tr>
+      <tr><td>Herman Frasch (American)</td><td>1890s</td><td>Frasch process for mining underground sulphur</td></tr>
+      <tr><td>Rudolf Knietsch (German)</td><td>1901</td><td>Made the Contact process work industrially</td></tr>
+      <tr><td>John Tyndall (Irish) and Svante Arrhenius (Swedish)</td><td>1859, 1896</td><td>Showed that gases such as CO₂ trap heat, and that more CO₂ would warm the Earth</td></tr>
+      <tr><td>Robert Angus Smith (Scottish)</td><td>1872</td><td>Coined the term "acid rain"</td></tr>
+      <tr><td>Mario Molina and Sherwood Rowland (American)</td><td>1974</td><td>Explained how CFCs destroy the ozone layer (Nobel Prize 1995)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Sulphur</h3>
+    <ul>
+      <li><b>Occurrence:</b> free in volcanic regions and underground deposits; as sulphides (iron pyrites FeS₂, galena PbS, zinc blende ZnS); as sulphates (gypsum CaSO₄·2H₂O); and as H₂S in natural gas and crude oil.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 330 232" role="img" aria-label="Frasch process: superheated water goes down the outer pipe, compressed hot air down the inner pipe, and a froth of molten sulphur rises up the middle pipe">
+        <defs><marker id="ah131" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker></defs>
+        <rect x="10" y="60" width="310" height="162" fill="#e8dcc8" stroke="#14292b" stroke-width="1.5"/>
+        <rect x="70" y="150" width="190" height="46" fill="#ffe066" stroke="#14292b" stroke-width="1.2"/>
+        <rect x="140" y="26" width="50" height="132" fill="#cfd8dc" stroke="#14292b" stroke-width="2"/>
+        <rect x="150" y="26" width="30" height="132" fill="#eaf4ff" stroke="#14292b" stroke-width="1.5"/>
+        <rect x="160" y="26" width="10" height="132" fill="#fff" stroke="#14292b" stroke-width="1.2"/>
+        <path d="M144 14 L144 54" stroke="#b4532a" stroke-width="2.4" fill="none" marker-end="url(#ah131)"/>
+        <path d="M165 14 L165 54" stroke="#b4532a" stroke-width="2.4" fill="none" marker-end="url(#ah131)"/>
+        <path d="M176 70 L176 24" stroke="#b4532a" stroke-width="2.4" fill="none" marker-end="url(#ah131)"/>
+        <text class="xb" x="4" y="22">Superheated water (170°C)</text><text class="xs" x="4" y="33">down the outer pipe</text>
+        <text class="xb" x="196" y="22">Hot compressed air</text><text class="xs" x="196" y="33">down the inner pipe</text>
+        <text class="xb" x="196" y="52">Froth of molten sulphur</text><text class="xs" x="196" y="63">rises up the middle pipe</text>
+        <text class="xb" x="165" y="178" text-anchor="middle">Sulphur deposit melts</text><text class="xs" x="165" y="190" text-anchor="middle">(melting point 113°C)</text>
+        <text class="xs" x="20" y="78">Ground</text>
+      </svg>
+      <figcaption>The Frasch process: three concentric pipes sunk into the sulphur deposit</figcaption>
+    </figure>
+    <h3>Allotropes</h3>
+    <div class="scroll"><table>
+      <tr><th>Allotrope</th><th>Form and stability</th></tr>
+      <tr><td><b>Rhombic (α) sulphur</b></td><td>Yellow octahedral crystals of S₈ rings; stable below the transition temperature, 96°C; density 2.07 g/cm³; the stable form at room temperature</td></tr>
+      <tr><td><b>Monoclinic (β) sulphur</b></td><td>Pale-yellow needle-shaped crystals; stable between 96°C and its melting point (119°C); changes slowly to rhombic sulphur on standing</td></tr>
+      <tr><td><b>Plastic (amorphous) sulphur</b></td><td>Brown rubber-like solid, made by pouring boiling sulphur into cold water; slowly turns into rhombic sulphur</td></tr>
+    </table></div>
+    <p><b>Effect of heat:</b> sulphur melts to a pale-yellow runny liquid; at about 160°C it darkens and becomes thick and dark-brown (the S₈ rings break and join into long chains); it is most viscous near 200°C, then becomes runny again and boils at 445°C. Sulphur is <b>insoluble in water</b> but dissolves in carbon disulphide (CS₂) and methylbenzene.</p>
+    <ul>
+      <li><b>Reactions:</b> burns with a blue flame: S + O₂ → SO₂. With metals when heated: Fe + S → FeS; Zn + S → ZnS; 2Cu + S → Cu₂S. With hydrogen: H₂ + S → H₂S. With conc. nitric acid: S + 6HNO₃ → H₂SO₄ + 6NO₂ + 2H₂O. With conc. sulphuric acid: S + 2H₂SO₄ → 3SO₂ + 2H₂O.</li>
+      <li>A <b>mixture</b> of iron filings and sulphur can be separated with a magnet; the <b>compound</b> FeS (formed on heating) is not magnetic and gives H₂S with dilute acid.</li>
+      <li><b>Uses:</b> making sulphuric acid, vulcanising rubber, matches, gunpowder, fungicides and insecticides, sulpha drugs, bleaching and fumigation, ointments.</li>
+    </ul>
+
+    <h3 class="part">Part C: Compounds of sulphur</h3>
+    <h3>1. Hydrogen sulphide, H₂S</h3>
+    <ul>
+      <li><b>Preparation:</b> FeS + 2HCl → FeCl₂ + H₂S (in a fume cupboard). Collected by upward delivery (heavier than air, M = 34). Dry it with P₄O₁₀ or CaCl₂, <b>not</b> conc. H₂SO₄ (which oxidises it).</li>
+      <li><b>Properties:</b> colourless, <b>rotten-egg smell</b>, very poisonous, fairly soluble in water giving a weak acid.</li>
+      <li><b>Burns:</b> 2H₂S + 3O₂ → 2SO₂ + 2H₂O (excess oxygen); 2H₂S + O₂ → 2S + 2H₂O (limited oxygen).</li>
+      <li><b>Reducing agent:</b> decolourises acidified KMnO₄ (purple to colourless) and turns acidified K₂Cr₂O₇ from orange to green; H₂S + Cl₂ → 2HCl + S; reduces Fe³⁺ to Fe²⁺ (yellow-brown to pale green) with a yellow deposit of sulphur.</li>
+      <li><b>Test:</b> it turns <b>lead(II) ethanoate paper black</b> (PbS). Metal sulphides precipitate: Pb²⁺ black, Cu²⁺ black, Zn²⁺ white, Cd²⁺ yellow.</li>
+    </ul>
+    <h3>2. Sulphur(IV) oxide, SO₂</h3>
+    <ul>
+      <li><b>Preparation:</b> heat copper with conc. H₂SO₄: Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O; or add dilute HCl to a sulphite: Na₂SO₃ + 2HCl → 2NaCl + SO₂ + H₂O; or burn sulphur or roast sulphide ores: 4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂. Dry with conc. H₂SO₄ and collect by upward delivery (heavier than air, M = 64); it is very soluble in water.</li>
+      <li><b>Properties:</b> colourless, <b>choking smell</b>, poisonous, an <b>acidic oxide</b>: SO₂ + H₂O ⇌ H₂SO₃ (trioxosulphate(IV) acid); SO₂ + 2NaOH → Na₂SO₃ + H₂O.</li>
+      <li><b>Reducing agent</b> (the bleaching action, which is temporary): it decolourises acidified KMnO₄ and turns K₂Cr₂O₇ orange to green; Cl₂ + SO₂ + 2H₂O → H₂SO₄ + 2HCl. It is an <b>oxidising agent</b> towards H₂S: SO₂ + 2H₂S → 3S + 2H₂O.</li>
+      <li><b>Catalytic oxidation:</b> 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, 450°C) in the Contact process.</li>
+      <li><b>Uses:</b> making sulphuric acid; bleaching paper, wool and straw; food preservative; fumigant and disinfectant.</li>
+    </ul>
+    <h3>3. Tetraoxosulphate(VI) acid, H₂SO₄ (sulphuric acid)</h3>
+    <ul>
+      <li><b>Manufacture:</b> the Contact process (Week 11): S + O₂ → SO₂; 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅, about 450°C, 1–2 atm); SO₃ + H₂SO₄ → H₂S₂O₇ (oleum); H₂S₂O₇ + H₂O → 2H₂SO₄.</li>
+      <li><b>Dilute acid:</b> a typical strong acid: reacts with metals (H₂), bases and carbonates; turns blue litmus red.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Property of conc. H₂SO₄</th><th>Example</th></tr>
+      <tr><td><b>Dehydrating agent</b></td><td>Blue CuSO₄·5H₂O turns white; sugar turns to black carbon: C₁₂H₂₂O₁₁ → 12C + 11H₂O; ethanol gives ethene at 170°C</td></tr>
+      <tr><td><b>Oxidising agent</b></td><td>Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O; C + 2H₂SO₄ → CO₂ + 2SO₂ + 2H₂O; oxidises HBr and HI to Br₂ and I₂</td></tr>
+      <tr><td><b>Hygroscopic (drying agent)</b></td><td>Dries O₂, Cl₂, SO₂, CO₂, HCl. Not used for NH₃, H₂S, HBr or HI</td></tr>
+      <tr><td><b>Non-volatile acid</b></td><td>Makes volatile acids from their salts: NaCl + H₂SO₄ → NaHSO₄ + HCl; NaNO₃ + H₂SO₄ → NaHSO₄ + HNO₃</td></tr>
+      <tr><td>Dilution</td><td>Very exothermic: always add <b>acid to water</b>, slowly, with stirring</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Tests:</b> sulphate ions: add dilute HCl, then BaCl₂ solution; a <b>white precipitate of BaSO₄</b> that does not dissolve in acid. Sulphite ions: dilute HCl releases SO₂ (turns acidified K₂Cr₂O₇ green); BaCl₂ gives a white precipitate that dissolves in dilute HCl.</li>
+      <li><b>Uses:</b> fertilisers (superphosphate, ammonium sulphate), lead–acid batteries, detergents, paints and pigments, plastics, explosives, petroleum refining, pickling of metals, drying agent.</li>
+    </ul>
+
+    <h3 class="part">Part D: Environmental pollution</h3>
+    <p><b>Pollution</b> is the addition to the environment of substances, called <b>pollutants</b>, in amounts that harm living things or the surroundings.</p>
+    <div class="scroll"><table>
+      <tr><th>Pollutant</th><th>Sources</th><th>Effects</th></tr>
+      <tr><td>Carbon(II) oxide, CO</td><td>Incomplete combustion: vehicle and generator exhaust, charcoal fires, bush burning</td><td>Combines with haemoglobin to form carboxyhaemoglobin, so blood cannot carry oxygen: headache, unconsciousness, death. Colourless and odourless</td></tr>
+      <tr><td>Carbon(IV) oxide, CO₂</td><td>Burning fossil fuels, gas flaring, deforestation, respiration</td><td>Main greenhouse gas</td></tr>
+      <tr><td>Sulphur(IV) oxide, SO₂</td><td>Burning fuels containing sulphur, smelting sulphide ores, volcanoes</td><td>Acid rain; respiratory disease</td></tr>
+      <tr><td>Oxides of nitrogen, NOₓ</td><td>Hot engines (N₂ + O₂ → 2NO), lightning</td><td>Acid rain; photochemical smog; breathing problems</td></tr>
+      <tr><td>Methane, CH₄</td><td>Refuse dumps, cattle, swamps, rice fields, gas flaring</td><td>Greenhouse gas</td></tr>
+      <tr><td>Lead compounds</td><td>Leaded petrol, battery recycling, artisanal mining</td><td>Poison the nervous system (children are most at risk)</td></tr>
+      <tr><td>Chlorofluorocarbons (CFCs)</td><td>Old refrigerators, air conditioners, aerosol sprays</td><td>Destroy the ozone layer</td></tr>
+      <tr><td>Particulates (soot, dust, smoke)</td><td>Combustion, gas flaring, quarries</td><td>Smog, lung disease</td></tr>
+      <tr><td>Oil, sewage, detergents, fertilisers, pesticides, heavy metals (Hg, Pb, Cd)</td><td>Oil spills, industrial effluents, domestic waste, farm run-off</td><td>Water pollution: dead fish, eutrophication, cholera and typhoid, metal poisoning</td></tr>
+    </table></div>
+
+    <h3>1. Acid rain</h3>
+    <figure>
+      <svg viewBox="0 0 340 120" role="img" aria-label="Acid rain: burning fossil fuels releases sulphur dioxide and nitrogen oxides, which are oxidised and dissolve in rain to form sulphuric and nitric acids, which fall as acid rain">
+        <defs><marker id="ah132" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="4" y="12" width="96" height="62" rx="6"/><text class="xb" x="52" y="30" text-anchor="middle">Burning fossil fuels</text><text class="xs" x="52" y="44" text-anchor="middle">and smelting release</text><text class="xs" x="52" y="56" text-anchor="middle">SO₂ and NO₂</text>
+        <rect class="bxw" x="122" y="12" width="96" height="62" rx="6"/><text class="xb" x="170" y="30" text-anchor="middle">In the air</text><text class="xs" x="170" y="44" text-anchor="middle">2SO₂ + O₂ → 2SO₃</text><text class="xs" x="170" y="56" text-anchor="middle">SO₃ + H₂O → H₂SO₄</text><text class="xs" x="170" y="68" text-anchor="middle">2NO₂ + H₂O → HNO₃ + HNO₂</text>
+        <rect class="bxg" x="240" y="12" width="96" height="62" rx="6"/><text class="xb" x="288" y="30" text-anchor="middle">Acid rain (pH below 5.6)</text><text class="xs" x="288" y="44" text-anchor="middle">corrodes buildings,</text><text class="xs" x="288" y="56" text-anchor="middle">kills fish, harms crops</text>
+        <path d="M102 43 L120 43" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah132)"/><path d="M220 43 L238 43" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah132)"/>
+        <text class="xs" x="170" y="100" text-anchor="middle">Natural rain is slightly acidic (pH about 5.6) because it contains dissolved CO₂</text>
+        <text class="xs" x="170" y="112" text-anchor="middle">Limestone and marble: CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂</text>
+      </svg>
+      <figcaption>How acid rain forms</figcaption>
+    </figure>
+    <ul>
+      <li><b>Effects:</b> corrodes metals (zinc roofs, iron) and limestone or marble buildings; acidifies lakes and kills fish; damages crops and forests and washes nutrients out of soil.</li>
+      <li><b>Control:</b> use low-sulphur fuels; <b>flue-gas desulphurisation</b> with limestone (CaCO₃ + SO₂ → CaSO₃ + CO₂); catalytic converters; use of renewable energy; liming of acidified lakes and soils.</li>
+    </ul>
+
+    <h3>2. Greenhouse effect and global warming</h3>
+    <figure>
+      <svg viewBox="0 0 330 206" role="img" aria-label="Greenhouse effect: sunlight passes through the atmosphere and warms the Earth; the Earth gives out infrared heat, some of which is trapped by greenhouse gases and sent back to the Earth">
+        <defs><marker id="ah133" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker><marker id="ah134" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2447b8"/></marker></defs>
+        <circle cx="40" cy="30" r="20" fill="#ffd54a" stroke="#14292b" stroke-width="1.5"/>
+        <rect x="0" y="82" width="330" height="26" fill="#d6f1dc" opacity=".8"/><text class="xb" x="165" y="99" text-anchor="middle">Greenhouse gases: CO₂, CH₄, N₂O, CFCs, water vapour</text>
+        <rect x="0" y="176" width="330" height="30" fill="#a98f6a"/><text class="xb" x="165" y="196" text-anchor="middle" style="fill:#fff">Earth's surface</text>
+        <path d="M62 44 L120 172" stroke="#b4532a" stroke-width="2.6" fill="none" marker-end="url(#ah133)"/><text class="xs" x="96" y="70">Sunlight</text>
+        <path d="M190 172 L190 112" stroke="#2447b8" stroke-width="2.6" fill="none" marker-end="url(#ah134)"/><text class="xs" x="196" y="140">Infrared heat</text>
+        <path d="M250 172 L250 24" stroke="#2447b8" stroke-width="2.4" fill="none" stroke-dasharray="5 4" marker-end="url(#ah134)"/><text class="xs" x="254" y="40">Some escapes</text><text class="xs" x="254" y="50">to space</text>
+        <path d="M150 112 L150 164" stroke="#2447b8" stroke-width="2.6" fill="none" marker-end="url(#ah134)"/><text class="xs" x="106" y="134" text-anchor="end">Heat trapped and</text><text class="xs" x="106" y="144" text-anchor="end">sent back down</text>
+      </svg>
+      <figcaption>The greenhouse effect</figcaption>
+    </figure>
+    <ul>
+      <li>Greenhouse gases absorb the infrared radiation given out by the Earth and send some back, keeping the planet warm. <b>Extra</b> CO₂, CH₄, N₂O and CFCs from human activity strengthen the effect: <b>global warming</b>.</li>
+      <li><b>Consequences:</b> rising sea level and coastal flooding (e.g. Lagos), melting ice, desertification and drought in the north, changing rainfall, loss of crops.</li>
+      <li><b>Control:</b> burn less fossil fuel, stop gas flaring, plant trees (afforestation), use solar, hydro and wind power, capture methane from waste.</li>
+    </ul>
+
+    <h3>3. Depletion of the ozone layer</h3>
+    <ul>
+      <li>The ozone layer (O₃) in the stratosphere absorbs harmful ultraviolet (UV) radiation. O₃ + UV → O₂ + O.</li>
+      <li><b>CFCs</b> (e.g. CCl₂F₂) release chlorine atoms in the stratosphere: CCl₂F₂ + UV → CClF₂ + Cl. Then <b>Cl + O₃ → ClO + O₂</b> and <b>ClO + O → Cl + O₂</b>. The chlorine atom is regenerated, so one atom destroys thousands of ozone molecules (a chain reaction).</li>
+      <li><b>Effects:</b> skin cancer, cataracts, damage to crops and plankton. The <b>Montreal Protocol (1987)</b> phased out CFCs.</li>
+    </ul>
+
+    <h3>4. Other forms of pollution</h3>
+    <ul>
+      <li><b>Photochemical smog:</b> NOₓ and hydrocarbons react in sunlight to form ozone and other irritants in city air.</li>
+      <li><b>Water pollution:</b> sewage, oil spills, industrial effluent, farm run-off (nitrates and phosphates cause <b>eutrophication</b>: algal bloom, then oxygen depletion), non-biodegradable detergents (foam), heavy metals and plastics. A high <b>biochemical oxygen demand (BOD)</b> means the water is heavily polluted. <b>Control:</b> sewage treatment, chlorination, oil booms and bioremediation, biodegradable detergents.</li>
+      <li><b>Land pollution:</b> refuse, plastics, e-waste, pesticides and mining waste. <b>Control:</b> reduce, reuse, recycle; proper landfills; composting.</li>
+      <li><b>Radioactive pollution:</b> leaks from nuclear plants and waste.</li>
+    </ul>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> What mass of sulphur(IV) oxide forms when 64 g of sulphur burns completely? (S = 32, O = 16)</p><p>S + O₂ → SO₂. n(S) = 2.0 mol, so n(SO₂) = 2.0 mol. Mass = 2.0 × 64 = <b>128 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> What volume of SO₂ at s.t.p. is obtained by roasting 6.0 g of iron pyrites, FeS₂? (Fe = 56, S = 32)</p><p>4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂ (1 : 2). n(FeS₂) = 6.0 ÷ 120 = 0.050 mol, so n(SO₂) = 0.10 mol. V = 0.10 × 22.4 = <b>2.24 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What volume of H₂S at s.t.p. forms from 8.8 g of iron(II) sulphide and excess dilute acid? (Fe = 56, S = 32)</p><p>FeS + 2HCl → FeCl₂ + H₂S. n(FeS) = 8.8 ÷ 88 = 0.10 mol. V = 0.10 × 22.4 = <b>2.24 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> What mass of sulphuric acid can be made from 1.0 tonne of sulphur? (H = 1, S = 32, O = 16)</p><p>Overall S → H₂SO₄ (1 : 1). 32 g of sulphur gives 98 g of acid, so 1.0 tonne gives 98 ÷ 32 = <b>3.06 tonnes</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> 100 dm³ of SO₂ is completely oxidised to SO₃ at constant temperature and pressure. Find the volume of oxygen used and of SO₃ formed.</p><p>2SO₂ + O₂ → 2SO₃. O₂ = 100 ÷ 2 = <b>50 dm³</b>; SO₃ = <b>100 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> A power station must remove 6.4 kg of SO₂ using limestone. What mass of CaCO₃ is needed? (Ca = 40, C = 12, O = 16, S = 32)</p><p>CaCO₃ + SO₂ → CaSO₃ + CO₂ (1 : 1). n(SO₂) = 6400 ÷ 64 = 100 mol. Mass of CaCO₃ = 100 × 100 = 10,000 g = <b>10 kg</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> A sample of rain has [H⁺] = 2.5 × 10⁻⁵ mol/dm³. Find its pH and say whether it is acid rain. (log 2.5 = 0.40)</p><p>pH = −log(2.5 × 10⁻⁵) = 5 − 0.40 = <b>4.6</b>. This is below 5.6, so it is <b>acid rain</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> Concentrated sulphuric acid has a density of 1.84 g/cm³ and is 98% H₂SO₄ by mass. Find its concentration and the volume needed to make 1.0 dm³ of 1.0 mol/dm³ acid. (H₂SO₄ = 98)</p><p>Mass of acid in 1 dm³ = 1840 × 0.98 = 1803 g. C = 1803 ÷ 98 = <b>18.4 mol/dm³</b>. Volume = 1.0 ÷ 18.4 = 0.0543 dm³ = <b>54 cm³</b>, added slowly to water.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> What mass of carbon(IV) oxide forms when 1.0 kg of carbon burns completely? (C = 12, O = 16)</p><p>C + O₂ → CO₂. 12 g gives 44 g, so 1.0 kg gives 44 ÷ 12 = <b>3.67 kg</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Dilute the acid by adding acid to water. H₂S cannot be dried with conc. H₂SO₄ and NH₃ cannot be dried with it either. SO₂ bleaches by reduction, so the colour slowly returns. CO is poisonous because of carboxyhaemoglobin; CO₂ is the main greenhouse gas; CFCs destroy ozone; SO₂ and NOₓ cause acid rain.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Hold a damp blue litmus paper, a piece of coloured flower and acidified KMnO₄ near burning sulphur in a gas jar (teacher demonstration in a fume cupboard). Learners record the changes and name the property of SO₂ shown by each.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Describe the Frasch process with a diagram and name the allotropes of sulphur.</li>
+      <li>Write equations for the preparation of H₂S and SO₂ and state how each is tested.</li>
+      <li>Give four properties of concentrated sulphuric acid, with one reaction for each.</li>
+      <li>Explain the formation and effects of acid rain, and how it can be controlled.</li>
+      <li>Explain how CFCs destroy the ozone layer, using equations.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: drying H₂S or NH₃ with conc. H₂SO₄, saying SO₂ bleaches by oxidation, confusing the ozone layer with the greenhouse effect, and adding water to concentrated acid instead of acid to water.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"Sulphur is extracted from underground deposits by the:", o:["Contact process","Haber process","Frasch process","Solvay process"], a:2, e:"The Frasch process melts the sulphur with superheated water."},
+      {q:"Which of the following is an allotrope of sulphur?", o:["Red phosphorus","Rhombic sulphur","Graphite","Ozone"], a:1, e:"Rhombic, monoclinic and plastic sulphur are allotropes."},
+      {q:"Which of the following gases causes acid rain?", o:["Sulphur(IV) oxide","Hydrogen","Nitrogen","Argon"], a:0, e:"SO₂ forms sulphuric acid in rain water."},
+      {q:"Hydrogen sulphide has the smell of:", o:["Vinegar","Ammonia","Burning sulphur","Rotten eggs"], a:3, e:"H₂S smells of rotten eggs."},
+      {q:"The layer of the atmosphere that absorbs harmful ultraviolet radiation is the:", o:["Troposphere","Ionosphere","Ozone layer","Exosphere"], a:2, e:"Ozone absorbs UV radiation."}
+    ],
+    post: [
+      {q:"Sulphur(IV) oxide acts as a bleaching agent because it is a:", o:["Reducing agent","Oxidising agent","Dehydrating agent","Catalyst"], a:0, e:"It bleaches by reduction, so the colour returns slowly in air."},
+      {q:"Which gas turns lead(II) ethanoate paper black?", o:["SO₂","CO₂","H₂S","NH₃"], a:2, e:"Black lead(II) sulphide forms."},
+      {q:"Concentrated tetraoxosulphate(VI) acid turns sugar black because it acts as a:", o:["Reducing agent","Dehydrating agent","Catalyst","Bleach"], a:1, e:"It removes the elements of water, leaving carbon."},
+      {q:"Which of the following gases cannot be dried with concentrated sulphuric acid?", o:["O₂","SO₂","Cl₂","H₂S"], a:3, e:"H₂S is oxidised by the acid."},
+      {q:"Which of the following is mainly responsible for the destruction of the ozone layer?", o:["Carbon(IV) oxide","Chlorofluorocarbons","Sulphur(IV) oxide","Methane"], a:1, e:"CFCs release chlorine atoms that destroy ozone."},
+      {q:"Acid rain has a pH below about:", o:["7.0","6.5","5.6","3.0"], a:2, e:"Natural rain is about pH 5.6 because of dissolved CO₂."},
+      {q:"The gas produced when copper reacts with hot concentrated sulphuric acid is:", o:["H₂","SO₂","SO₃","H₂S"], a:1, e:"Cu + 2H₂SO₄ → CuSO₄ + SO₂ + 2H₂O."},
+      {q:"In the Frasch process, underground sulphur is melted by:", o:["Burning coal","Electric heaters","Hot concentrated acid","Superheated water"], a:3, e:"Water at about 170°C melts sulphur (melting point 113°C)."},
+      {q:"The gas mainly responsible for global warming is:", o:["Oxygen","Nitrogen","Argon","Carbon(IV) oxide"], a:3, e:"CO₂ is the main greenhouse gas."},
+      {q:"Carbon(II) oxide is poisonous because it:", o:["Reacts with water in the lungs","Forms an acid in the blood","Combines with haemoglobin to form carboxyhaemoglobin","Lowers the pH of blood"], a:2, e:"Haemoglobin can no longer carry oxygen."},
+      {q:"What mass of sulphur(IV) oxide forms when 16 g of sulphur burns completely? (S = 32, O = 16)", o:["32 g","16 g","48 g","64 g"], a:0, e:"n(S) = 0.50 mol; n(SO₂) = 0.50 mol; mass = 0.50 × 64 = 32 g."},
+      {q:"The depletion of the ozone layer by CFCs was explained by Sherwood Rowland and:", o:["Mario Molina","Herman Frasch","Svante Arrhenius","John Tyndall"], a:0, e:"Molina and Rowland (1974) shared the 1995 Nobel Prize in Chemistry."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w12d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 13."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

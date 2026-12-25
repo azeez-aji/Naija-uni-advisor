@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 14, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 14, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Metals I: The Reactivity Series, Sodium, Calcium and Magnesium</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Joseph Black (Scottish)</td><td>1755</td><td>Showed that magnesia (magnesium compounds) is different from lime (calcium compounds)</td></tr>
+      <tr><td>Humphry Davy (English)</td><td>1807–1808</td><td>Isolated potassium and sodium, then calcium, magnesium, strontium and barium, by electrolysis</td></tr>
+      <tr><td>Robert Bunsen and Gustav Kirchhoff (German)</td><td>1859–1861</td><td>Used flame colours and spectra to identify elements; discovered rubidium and caesium</td></tr>
+      <tr><td>Hans Goldschmidt (German)</td><td>1893</td><td>Thermite reaction (aluminium reduces iron(III) oxide)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: General properties and the reactivity series</h3>
+    <p><b>Typical metals</b> are shiny (lustrous), good conductors of heat and electricity, malleable and ductile, usually dense, with high melting points, and form <b>positive ions</b> by losing electrons. Their oxides are basic (or amphoteric).</p>
+    <p>The <b>reactivity (activity) series</b> arranges metals by how easily they lose electrons.</p>
+    <figure>
+      <svg viewBox="0 0 330 262" role="img" aria-label="Reactivity series from potassium at the top to gold at the bottom, with the extraction method for each group of metals">
+        <defs><marker id="ah151" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <g stroke="#14292b" stroke-width="1">
+        <rect x="20" y="14" width="86" height="17" fill="#f6b8b0"/><rect x="20" y="31" width="86" height="17" fill="#f8c7a8"/><rect x="20" y="48" width="86" height="17" fill="#fad7a0"/><rect x="20" y="65" width="86" height="17" fill="#fce5a0"/><rect x="20" y="82" width="86" height="17" fill="#f3ecb0"/>
+        <rect x="20" y="99" width="86" height="17" fill="#d9ecb8"/><rect x="20" y="116" width="86" height="17" fill="#c8e6c9"/><rect x="20" y="133" width="86" height="17" fill="#b9e3d6"/><rect x="20" y="150" width="86" height="17" fill="#b9dff0"/>
+        <rect x="20" y="167" width="86" height="17" fill="#e0e0e0"/>
+        <rect x="20" y="184" width="86" height="17" fill="#d7c1a4"/><rect x="20" y="201" width="86" height="17" fill="#d9d9d9"/><rect x="20" y="218" width="86" height="17" fill="#f1e08a"/></g>
+        <g class="xb" text-anchor="middle"><text x="63" y="26">Potassium (K)</text><text x="63" y="43">Sodium (Na)</text><text x="63" y="60">Calcium (Ca)</text><text x="63" y="77">Magnesium (Mg)</text><text x="63" y="94">Aluminium (Al)</text><text x="63" y="111">Zinc (Zn)</text><text x="63" y="128">Iron (Fe)</text><text x="63" y="145">Tin (Sn)</text><text x="63" y="162">Lead (Pb)</text><text x="63" y="179">Hydrogen (H)</text><text x="63" y="196">Copper (Cu)</text><text x="63" y="213">Silver (Ag)</text><text x="63" y="230">Gold (Au)</text></g>
+        <path d="M12 232 L12 18" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah151)"/><text class="xs" transform="translate(7 130) rotate(-90)" text-anchor="middle">more reactive</text>
+        <path d="M112 14 L116 14 L116 82 L112 82" stroke="#14292b" stroke-width="1.6" fill="none"/><text class="xb" x="122" y="42">Extracted by electrolysis</text><text class="xs" x="122" y="54">of the molten compound</text>
+        <path d="M112 99 L116 99 L116 167 L112 167" stroke="#14292b" stroke-width="1.6" fill="none"/><text class="xb" x="122" y="126">Reduced by carbon or CO</text><text class="xs" x="122" y="138">(Zn, Fe, Sn, Pb)</text>
+        <path d="M112 184 L116 184 L116 235 L112 235" stroke="#14292b" stroke-width="1.6" fill="none"/><text class="xb" x="122" y="206">Heated alone, or found</text><text class="xs" x="122" y="218">native (Ag, Au); Cu by</text><text class="xs" x="122" y="229">carbon then refining</text>
+        <text class="xs" x="165" y="254" text-anchor="middle">Metals above hydrogen displace H₂ from dilute acids</text>
+      </svg>
+      <figcaption>The reactivity series and how each group of metals is extracted</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Metal</th><th>With air or oxygen</th><th>With water or steam</th><th>With dilute HCl</th></tr>
+      <tr><td>K</td><td>Burns at once with a lilac flame</td><td>Violent with cold water; hydrogen ignites</td><td>Explosive</td></tr>
+      <tr><td>Na</td><td>Tarnishes fast; burns with a golden-yellow flame</td><td>Vigorous with cold water</td><td>Violent</td></tr>
+      <tr><td>Ca</td><td>Burns with a brick-red flame</td><td>Steady reaction with cold water (milky Ca(OH)₂)</td><td>Vigorous</td></tr>
+      <tr><td>Mg</td><td>Burns with a brilliant white flame</td><td>Very slow with cold water; reacts with steam: Mg + H₂O → MgO + H₂</td><td>Vigorous</td></tr>
+      <tr><td>Al</td><td>Protected by a thin oxide layer; burns as powder</td><td>Reacts with steam when the oxide layer is removed</td><td>Slow at first, then steady</td></tr>
+      <tr><td>Zn</td><td>Burns when strongly heated (bluish-green flame)</td><td>Reacts with steam: Zn + H₂O → ZnO + H₂</td><td>Steady</td></tr>
+      <tr><td>Fe</td><td>Iron wool glows and forms Fe₃O₄</td><td>Reacts with steam (reversible): 3Fe + 4H₂O ⇌ Fe₃O₄ + 4H₂</td><td>Slow</td></tr>
+      <tr><td>Pb</td><td>Forms PbO slowly on heating</td><td>No reaction</td><td>Very slow (insoluble PbCl₂ coats it)</td></tr>
+      <tr><td>Cu</td><td>Forms black CuO on heating</td><td>No reaction</td><td>No reaction</td></tr>
+      <tr><td>Ag, Au</td><td>No reaction</td><td>No reaction</td><td>No reaction</td></tr>
+    </table></div>
+    <h3>What the series tells us</h3>
+    <ul>
+      <li><b>Displacement:</b> a more reactive metal displaces a less reactive metal from a solution of its salt: Zn + CuSO₄ → ZnSO₄ + Cu; Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag (silver crystals form on the copper).</li>
+      <li><b>Metal oxides:</b> a more reactive metal reduces the oxide of a less reactive one: <b>thermite</b>: 2Al + Fe₂O₃ → Al₂O₃ + 2Fe (very exothermic; used to weld railway lines). Hydrogen reduces the oxides of metals below zinc (CuO + H₂ → Cu + H₂O), carbon reduces those of zinc and below.</li>
+      <li><b>Stability of compounds to heat:</b> the more reactive the metal, the more stable its compounds. Carbonates of K and Na do not decompose; the others give the oxide and CO₂. Nitrates of K and Na give a nitrite and oxygen; others give the oxide, NO₂ and O₂; silver nitrate gives silver.</li>
+      <li><b>Extraction:</b> the more reactive the metal, the harder it is to extract (see the diagram).</li>
+    </ul>
+
+    <h3 class="part">Part C: Group 1 metals (sodium and potassium)</h3>
+    <ul>
+      <li><b>Properties:</b> soft (cut with a knife, silvery when freshly cut), low density (Na 0.97, K 0.86 g/cm³; they float on water), low melting points (Na 98°C), good conductors. These come from the large atoms with <b>one delocalised electron</b> each, which gives a weak metallic bond. Atomic radius, reactivity and <b>flame test intensity increase down the group</b>; ionisation energy falls.</li>
+      <li><b>Storage:</b> under paraffin oil, because they react with air and moisture.</li>
+      <li><b>With water:</b> 2Na + 2H₂O → 2NaOH + H₂. Sodium floats, melts into a silvery ball, darts about and fizzes; the solution is alkaline (phenolphthalein turns pink). Potassium reacts faster, and the hydrogen burns with a lilac flame.</li>
+      <li><b>With oxygen:</b> 4Na + O₂ → 2Na₂O (limited air); 2Na + O₂ → Na₂O₂ (excess, sodium peroxide). Also 2Na + Cl₂ → 2NaCl and 2Na + H₂ → 2NaH.</li>
+      <li><b>Compounds:</b> all are ionic, colourless (unless the anion is coloured) and soluble in water. Hydroxides are strong alkalis.</li>
+      <li><b>Extraction:</b> sodium by electrolysis of molten NaCl with CaCl₂ in the Downs cell; potassium by electrolysis of molten KOH or KCl (Davy, 1807).</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 120" role="img" aria-label="Flame test colours: lithium crimson, sodium golden yellow, potassium lilac, calcium brick red, barium apple green, copper blue-green">
+        <g stroke="#14292b" stroke-width="1">
+          <path d="M30 40 C44 54 42 72 30 74 C18 72 16 54 30 40 Z" fill="#c62828"/><path d="M85 40 C99 54 97 72 85 74 C73 72 71 54 85 40 Z" fill="#ffb300"/><path d="M140 40 C154 54 152 72 140 74 C128 72 126 54 140 40 Z" fill="#b39ddb"/>
+          <path d="M195 40 C209 54 207 72 195 74 C183 72 181 54 195 40 Z" fill="#d84315"/><path d="M250 40 C264 54 262 72 250 74 C238 72 236 54 250 40 Z" fill="#9ccc65"/><path d="M305 40 C319 54 317 72 305 74 C293 72 291 54 305 40 Z" fill="#26a69a"/>
+        </g>
+        <g class="xb" text-anchor="middle"><text x="30" y="92">Lithium</text><text x="85" y="92">Sodium</text><text x="140" y="92">Potassium</text><text x="195" y="92">Calcium</text><text x="250" y="92">Barium</text><text x="305" y="92">Copper</text></g>
+        <g class="xs" text-anchor="middle"><text x="30" y="104">crimson</text><text x="85" y="104">golden yellow</text><text x="140" y="104">lilac</text><text x="195" y="104">brick red</text><text x="250" y="104">apple green</text><text x="305" y="104">blue-green</text></g>
+        <text class="xs" x="170" y="18" text-anchor="middle">Flame test: dip a clean wire in the salt (moistened with conc. HCl) and hold it in a Bunsen flame</text>
+      </svg>
+      <figcaption>Flame test colours</figcaption>
+    </figure>
+    <h3>Important compounds of sodium and potassium</h3>
+    <ul>
+      <li><b>Sodium hydroxide (caustic soda):</b> made by electrolysis of brine (Week 9). A white, deliquescent solid and a strong alkali; it absorbs CO₂ from the air. <b>Uses:</b> soap making (saponification of fats and oils), paper, textiles, purifying bauxite for aluminium, drain cleaners, making soaps and detergents. Potassium hydroxide makes soft soap.</li>
+      <li><b>Sodium chloride:</b> from sea water (evaporation in salt pans), salt lakes and rock salt (mining). <b>Uses:</b> food and preservation, making NaOH, Cl₂, Na₂CO₃, tanning leather, melting ice.</li>
+      <li><b>Sodium carbonate</b> (washing soda, Solvay process) and <b>sodium hydrogencarbonate</b> (baking soda): Week 13.</li>
+      <li><b>Potassium nitrate (saltpetre):</b> gunpowder, fertiliser, curing meat.</li>
+    </ul>
+
+    <h3 class="part">Part D: Group 2 metals (magnesium and calcium)</h3>
+    <ul>
+      <li><b>Properties:</b> harder, denser and with higher melting points than Group 1 (two delocalised electrons per atom); they form M²⁺ ions. Reactivity increases down the group (Be &lt; Mg &lt; Ca &lt; Sr &lt; Ba).</li>
+      <li><b>Magnesium:</b> burns in air with a brilliant white flame: 2Mg + O₂ → 2MgO (some Mg₃N₂ forms too); reacts with steam (Mg + H₂O → MgO + H₂) and vigorously with dilute acids: Mg + 2HCl → MgCl₂ + H₂.</li>
+      <li><b>Calcium:</b> reacts with cold water: Ca + 2H₂O → Ca(OH)₂ + H₂ (the milky suspension is lime water when filtered); burns with a brick-red flame to give CaO.</li>
+      <li><b>Compounds:</b> oxides and hydroxides are basic. The <b>solubility of the hydroxides increases down the group</b> (Mg(OH)₂ sparingly, Ca(OH)₂ slightly, Ba(OH)₂ readily); the <b>solubility of the sulphates decreases</b> (MgSO₄ soluble, CaSO₄ slightly, BaSO₄ insoluble); the carbonates decompose more slowly (are more stable) down the group.</li>
+      <li><b>Extraction:</b> magnesium from sea water: Mg²⁺ is precipitated with Ca(OH)₂ as Mg(OH)₂, which is dissolved in HCl to give MgCl₂; the molten MgCl₂ is electrolysed. Calcium: electrolysis of molten CaCl₂.</li>
+      <li><b>Uses of magnesium:</b> light alloys (with Al), flares, fireworks, sacrificial anodes, chlorophyll; Mg(OH)₂ (milk of magnesia, an antacid), MgSO₄·7H₂O (Epsom salt). <b>Uses of calcium compounds:</b> CaO and Ca(OH)₂ (lime, mortar, neutralising soil), CaCO₃ (cement, glass), <b>plaster of Paris</b> CaSO₄·½H₂O (casts for broken bones; it sets by taking up water: 2CaSO₄·½H₂O + 3H₂O → 2CaSO₄·2H₂O, gypsum), calcium carbide CaC₂ (CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂, ethyne for welding), calcium phosphate in bones and teeth.</li>
+    </ul>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> What volume of hydrogen at s.t.p. is liberated when 2.3 g of sodium reacts with water? (Na = 23)</p><p>2Na + 2H₂O → 2NaOH + H₂. n(Na) = 0.10 mol, so n(H₂) = 0.050 mol. V = 0.050 × 22.4 = <b>1.12 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> The sodium hydroxide formed in example 1 is made up to 500 cm³. Find its mass, concentration and pH. (Na = 23, O = 16, H = 1)</p><p>n(NaOH) = 0.10 mol, mass = 0.10 × 40 = <b>4.0 g</b>. C = 0.10 ÷ 0.500 = <b>0.20 mol/dm³</b>. pOH = −log 0.20 = 0.70, so pH = 14 − 0.70 = <b>13.3</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What mass of magnesium gives 2.24 dm³ of hydrogen at s.t.p. with excess dilute HCl? (Mg = 24)</p><p>Mg + 2HCl → MgCl₂ + H₂. n(H₂) = 0.10 mol = n(Mg). Mass = 0.10 × 24 = <b>2.4 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> What mass of magnesium oxide forms when 4.8 g of magnesium burns, and what percentage of the oxide is magnesium? (O = 16)</p><p>2Mg + O₂ → 2MgO. n(Mg) = 0.20 mol, so MgO = 0.20 × 40 = <b>8.0 g</b>. % Mg = 24 ÷ 40 × 100 = <b>60%</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> 2.0 g of calcium reacts with excess water. Find the mass of calcium hydroxide and the volume of hydrogen at s.t.p. (Ca = 40, O = 16, H = 1)</p><p>n(Ca) = 0.050 mol. Ca(OH)₂ = 0.050 × 74 = <b>3.7 g</b>. H₂ = 0.050 × 22.4 = <b>1.12 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> Find the mass of gypsum formed when 14.5 g of plaster of Paris sets. (CaSO₄·½H₂O = 145; CaSO₄·2H₂O = 172)</p><p>2CaSO₄·½H₂O + 3H₂O → 2CaSO₄·2H₂O. n(plaster) = 14.5 ÷ 145 = 0.100 mol, so n(gypsum) = 0.100 mol. Mass = 0.100 × 172 = <b>17.2 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 7 (thermite).</b> What mass of iron forms when 27 g of aluminium reduces excess iron(III) oxide? (Al = 27, Fe = 56)</p><p>2Al + Fe₂O₃ → Al₂O₃ + 2Fe. n(Al) = 1.0 mol, so n(Fe) = 1.0 mol. Mass = <b>56 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 8 (displacement).</b> What mass of copper is deposited when 6.5 g of zinc is added to excess copper(II) sulphate solution? (Zn = 65, Cu = 64)</p><p>Zn + CuSO₄ → ZnSO₄ + Cu. n(Zn) = 0.10 mol, so n(Cu) = 0.10 mol. Mass = <b>6.4 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> What mass of silver is deposited when 3.2 g of copper reacts with excess silver nitrate solution? (Cu = 64, Ag = 108)</p><p>Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag. n(Cu) = 0.050 mol, so n(Ag) = 0.10 mol. Mass = 0.10 × 108 = <b>10.8 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> What volume of hydrogen at s.t.p. forms when 0.78 g of potassium reacts with water? (K = 39)</p><p>2K + 2H₂O → 2KOH + H₂. n(K) = 0.020 mol, so n(H₂) = 0.010 mol. V = <b>0.224 dm³</b> (224 cm³).</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Alkali metals are stored under oil, float on water and give coloured flames (Na golden yellow, K lilac, Ca brick red). More reactive metals have more stable compounds and are extracted by electrolysis. Down Group 2 the hydroxides become more soluble and the sulphates less soluble. A metal above another in the series displaces it from solution.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Teacher demonstration: drop small pieces of sodium and calcium into water (with a phenolphthalein indicator, behind a screen). Learners record the observations, write the equations and rank the metals by reactivity. Then do flame tests with sodium chloride, potassium chloride and calcium chloride.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Arrange K, Na, Ca, Mg, Al, Zn, Fe, Pb, Cu, Ag in order of reactivity and state the method of extracting each group.</li>
+      <li>Describe what you would see when sodium is placed on water, and explain why sodium is stored under oil.</li>
+      <li>State three trends down Group 2 and give one use each of Mg(OH)₂ and plaster of Paris.</li>
+      <li>Write equations for: Mg with steam, Ca with water, and the thermite reaction.</li>
+      <li>Give the flame colour of Na, K, Ca, Ba and Cu compounds.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: mixing up flame colours, saying the Group 2 sulphates become more soluble down the group, forgetting that thermite needs a more reactive metal, and forgetting why alkali metals are stored under oil.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"Which of the following metals is stored under oil?", o:["Copper","Sodium","Iron","Zinc"], a:1, e:"Sodium reacts with air and water."},
+      {q:"Which of the following is the most reactive metal?", o:["Zinc","Magnesium","Copper","Sodium"], a:3, e:"Sodium is highest in the reactivity series of the four."},
+      {q:"The flame colour of sodium compounds is:", o:["Lilac","Brick red","Golden yellow","Green"], a:2, e:"Sodium gives an intense golden-yellow flame."},
+      {q:"Which metal burns in air with a brilliant white flame?", o:["Magnesium","Copper","Iron","Lead"], a:0, e:"2Mg + O₂ → 2MgO."},
+      {q:"The gas given off when sodium reacts with water is:", o:["Oxygen","Carbon(IV) oxide","Hydrogen","Nitrogen"], a:2, e:"2Na + 2H₂O → 2NaOH + H₂."}
+    ],
+    post: [
+      {q:"Sodium is stored under oil because it:", o:["Reacts vigorously with air and water","Is heavy","Is a gas","Is radioactive"], a:0, e:"Oil keeps out air and moisture."},
+      {q:"Which of the following metals reacts with cold water to give a milky suspension of its hydroxide and hydrogen?", o:["Copper","Calcium","Iron","Zinc"], a:1, e:"Ca + 2H₂O → Ca(OH)₂ + H₂."},
+      {q:"Which of the following metals will displace copper from copper(II) tetraoxosulphate(VI) solution?", o:["Silver","Mercury","Gold","Zinc"], a:3, e:"Zinc is above copper in the reactivity series."},
+      {q:"The flame colour of potassium salts is:", o:["Golden yellow","Brick red","Lilac","Apple green"], a:2, e:"Potassium gives a lilac flame."},
+      {q:"Which of the following hydroxides is the most soluble in water?", o:["Mg(OH)₂","Ca(OH)₂","Ba(OH)₂","Al(OH)₃"], a:2, e:"Solubility of Group 2 hydroxides increases down the group."},
+      {q:"Calcium carbide reacts with water to give:", o:["Ethene","Ethyne","Methane","Hydrogen"], a:1, e:"CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂."},
+      {q:"Sodium hydroxide is manufactured by the electrolysis of:", o:["Molten NaCl","Dilute H₂SO₄","Sodium carbonate solution","Brine"], a:3, e:"Brine gives Cl₂, H₂ and NaOH solution."},
+      {q:"Reactive metals such as sodium and potassium are extracted by:", o:["Reduction with carbon","Heating the ore alone","Electrolysis of their molten compounds","Displacement by iron"], a:2, e:"They are too reactive to be reduced by carbon."},
+      {q:"Plaster of Paris is:", o:["CaSO₄·2H₂O","CaSO₄·½H₂O","CaCO₃","Ca(OH)₂"], a:1, e:"It sets to gypsum, CaSO₄·2H₂O, on adding water."},
+      {q:"The reaction Fe₂O₃ + 2Al → Al₂O₃ + 2Fe is used in:", o:["Making steel in a furnace","Electroplating","Making glass","Welding railway lines (thermite)"], a:3, e:"It is the thermite reaction."},
+      {q:"What volume of hydrogen at s.t.p. is liberated when 2.3 g of sodium reacts with water? (Na = 23)", o:["1.12 dm³","0.56 dm³","2.24 dm³","11.2 dm³"], a:0, e:"n(Na) = 0.10 mol, n(H₂) = 0.050 mol, V = 1.12 dm³."},
+      {q:"Sodium and potassium were first isolated by electrolysis by:", o:["Humphry Davy","Joseph Black","Robert Bunsen","Hans Goldschmidt"], a:0, e:"Davy isolated them in 1807."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w14d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

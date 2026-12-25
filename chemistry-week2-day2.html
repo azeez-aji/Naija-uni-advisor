@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 2, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.tube{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.ring{fill:#fff;stroke:var(--accent);stroke-width:3}
+.arr{stroke:var(--warm);stroke-width:2.2;fill:none}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 2, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Gas Laws II: Avogadro, Graham, Dalton and the Ideal Gas Equation</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">Results</button>
+</div></nav>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer before the lesson starts. It shows what learners already know.</p>
+    <div id="pre-q"></div>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Go to lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+
+    <h3>Scientists behind the gas laws</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Nationality</th><th>Contribution</th></tr>
+      <tr><td>Robert Boyle</td><td>Irish</td><td>Boyle's law, P and V at constant T (1662)</td></tr>
+      <tr><td>Jacques Charles</td><td>French</td><td>Charles' law, V and T at constant P (c. 1787)</td></tr>
+      <tr><td>Joseph Louis Gay-Lussac</td><td>French</td><td>Published Charles' work (1802); law of combining volumes (1808)</td></tr>
+      <tr><td>Guillaume Amontons</td><td>French</td><td>Early work on pressure and temperature (1702)</td></tr>
+      <tr><td>John Dalton</td><td>English</td><td>Law of partial pressures (1801); atomic theory</td></tr>
+      <tr><td>Amedeo Avogadro</td><td>Italian</td><td>Avogadro's hypothesis (1811)</td></tr>
+      <tr><td>Thomas Graham</td><td>Scottish</td><td>Law of diffusion and effusion of gases (1829, 1848)</td></tr>
+      <tr><td>Émile Clapeyron</td><td>French</td><td>Combined the laws into the ideal gas equation (1834)</td></tr>
+      <tr><td>Johannes van der Waals</td><td>Dutch</td><td>Equation for real gases and intermolecular forces (1873)</td></tr>
+    </table></div>
+
+    <h3>1. Avogadro's law and molar volume</h3>
+    <p><b>Amedeo Avogadro</b> proposed that equal volumes of all gases, at the same temperature and pressure, contain the same number of molecules.</p>
+    <ul>
+      <li>One mole of any gas occupies <b>22.4 dm³ at s.t.p.</b> (molar volume).</li>
+      <li>One mole contains <b>6.02 × 10²³</b> particles (Avogadro's number).</li>
+    </ul>
+    <div class="eq">n = mass ÷ molar mass = volume at s.t.p. ÷ 22.4 = N ÷ 6.02 × 10²³</div>
+
+    <div class="work">
+      <p><b>Worked example 1.</b> What volume does 8 g of oxygen occupy at s.t.p.? (O = 16)</p>
+      <p>Moles = 8 ÷ 32 = 0.25 mol</p>
+      <p>Volume = 0.25 × 22.4 = <b>5.6 dm³</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2.</b> 1.6 g of a gas occupies 1.12 dm³ at s.t.p. Find its molar mass.</p>
+      <p>Moles = 1.12 ÷ 22.4 = 0.05 mol</p>
+      <p>Molar mass = 1.6 ÷ 0.05 = <b>32 g/mol</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3.</b> The density of a gas at s.t.p. is 1.25 g/dm³. Find its molar mass.</p>
+      <p>Molar mass = density × 22.4 = 1.25 × 22.4 = <b>28 g/mol</b></p>
+    </div>
+
+    <h3>2. Graham's law of diffusion</h3>
+    <p><b>Thomas Graham</b> found that at constant temperature and pressure, the rate of diffusion (or effusion) of a gas is <b>inversely proportional to the square root of its density</b> (or of its molar mass).</p>
+    <div class="eq">R₁ / R₂ = √(M₂ / M₁) &nbsp;&nbsp;&nbsp; t₁ / t₂ = √(M₁ / M₂)</div>
+    <p>Lighter gases diffuse faster. For equal volumes, rate = volume ÷ time, so a faster gas takes less time. The ratio of densities equals the ratio of molar masses, so either can be used.</p>
+
+    <figure>
+      <svg viewBox="0 0 300 150" role="img" aria-label="Glass tube with ammonia on the left and hydrogen chloride on the right; a white ring of ammonium chloride forms nearer the hydrogen chloride end">
+        <rect class="tube" x="20" y="55" width="260" height="36" rx="4"/>
+        <ellipse cx="26" cy="73" rx="8" ry="14" fill="#e3e9fb" stroke="#14292b" stroke-width="1.5"/>
+        <ellipse cx="274" cy="73" rx="8" ry="14" fill="#e3e9fb" stroke="#14292b" stroke-width="1.5"/>
+        <rect class="ring" x="158" y="57" width="10" height="32" rx="3"/>
+        <path class="arr" d="M42 73 L150 73"/><path class="arr" d="M258 73 L176 73"/>
+        <text class="lbl" x="26" y="42" text-anchor="middle">NH₃ (M = 17)</text>
+        <text class="lbl" x="274" y="42" text-anchor="middle">HCl (M = 36.5)</text>
+        <text class="lbl" x="163" y="116" text-anchor="middle">White ring of NH₄Cl</text>
+        <text class="lbl" x="163" y="132" text-anchor="middle">forms nearer the HCl end</text>
+      </svg>
+      <figcaption>Lighter NH₃ travels farther than HCl in the same time</figcaption>
+    </figure>
+
+    <div class="work">
+      <p><b>Worked example 4.</b> Compare the rates of diffusion of hydrogen and oxygen. (H = 1, O = 16)</p>
+      <p>R(H₂) ÷ R(O₂) = √(32 ÷ 2) = √16 = <b>4</b>. Hydrogen diffuses 4 times faster than oxygen.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5.</b> A gas Y diffuses at half the rate of oxygen. Find its molar mass.</p>
+      <p>R(Y) ÷ R(O₂) = √(32 ÷ M) = 1/2</p>
+      <p>32 ÷ M = 1/4, so M = <b>128 g/mol</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6.</b> The same volume of gas X takes 40 s to diffuse and of methane (CH₄, M = 16) takes 20 s. Find the molar mass of X.</p>
+      <p>t(X) ÷ t(CH₄) = √(M ÷ 16) = 40 ÷ 20 = 2</p>
+      <p>M ÷ 16 = 4, so M = <b>64 g/mol</b></p>
+    </div>
+
+    <h3>3. Dalton's law of partial pressures</h3>
+    <p><b>John Dalton</b> stated that the total pressure of a mixture of gases that do not react is the <b>sum of the partial pressures</b> of the individual gases.</p>
+    <div class="eq">P(total) = P₁ + P₂ + P₃ + ... &nbsp;&nbsp;&nbsp; P(gas) = mole fraction × P(total)</div>
+
+    <div class="work">
+      <p><b>Worked example 7.</b> A mixture of 2 mol N₂ and 3 mol O₂ has a total pressure of 1000 mmHg. Find the partial pressure of each gas.</p>
+      <p>Total moles = 5. Mole fraction N₂ = 2/5; O₂ = 3/5</p>
+      <p>P(N₂) = 2/5 × 1000 = <b>400 mmHg</b>; P(O₂) = 3/5 × 1000 = <b>600 mmHg</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8 (gas collected over water).</b> 150 cm³ of hydrogen is collected over water at 27°C and 787 mmHg. The vapour pressure of water at 27°C is 27 mmHg. Find the volume of dry gas at s.t.p.</p>
+      <p>Pressure of dry gas = 787 − 27 = 760 mmHg</p>
+      <p>V(s.t.p.) = (760 × 150 × 273) ÷ (300 × 760) = <b>136.5 cm³</b></p>
+    </div>
+
+    <h3>4. The ideal gas equation</h3>
+    <p><b>Émile Clapeyron</b> combined the laws of Boyle, Charles and Avogadro into one equation.</p>
+    <div class="eq">PV = nRT</div>
+    <div class="scroll"><table>
+      <tr><th>Symbol</th><th>Meaning and units</th></tr>
+      <tr><td>P</td><td>Pressure (atm, or kPa)</td></tr>
+      <tr><td>V</td><td>Volume (dm³)</td></tr>
+      <tr><td>n</td><td>Number of moles</td></tr>
+      <tr><td>T</td><td>Temperature in kelvin</td></tr>
+      <tr><td>R</td><td>Gas constant: 0.0821 atm dm³ K⁻¹ mol⁻¹, or 8.314 kPa dm³ K⁻¹ mol⁻¹, or 8.314 J K⁻¹ mol⁻¹</td></tr>
+    </table></div>
+
+    <div class="work">
+      <p><b>Worked example 9.</b> How many moles of gas are in 2.0 dm³ at 2 atm and 27°C? (R = 0.0821)</p>
+      <p>n = PV ÷ RT = (2 × 2.0) ÷ (0.0821 × 300) = 4 ÷ 24.63 = <b>0.162 mol</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10.</b> Find the volume of 0.5 mol of gas at 127°C and 2 atm. (R = 0.0821)</p>
+      <p>T = 400 K. V = nRT ÷ P = (0.5 × 0.0821 × 400) ÷ 2 = <b>8.21 dm³</b></p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 11.</b> 4.4 g of CO₂ occupies 2.46 dm³ at 1 atm. Find its temperature. (C = 12, O = 16, R = 0.0821)</p>
+      <p>n = 4.4 ÷ 44 = 0.1 mol. T = PV ÷ nR = (1 × 2.46) ÷ (0.1 × 0.0821) = 299.6 K ≈ 300 K, which is <b>27°C</b></p>
+    </div>
+
+    <h3>5. Real gases</h3>
+    <p>A real gas behaves ideally at <b>high temperature and low pressure</b>. It deviates at <b>low temperature and high pressure</b>, because the particles have volume and attract each other. <b>Van der Waals</b> modified the ideal gas equation to correct for this.</p>
+
+    <div class="tip"><b>Exam tips.</b> In Graham's law the <i>lighter</i> gas is faster, and the molar mass sits under the square root. Convert °C to K in PV = nRT. Subtract the vapour pressure of water when a gas is collected over water.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Work example 4 again with NH₃ and HCl, and show that NH₃ is about 1.46 times faster. This explains why the ring in the diagram forms closer to the HCl end.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Compare the rates of diffusion of methane (CH₄) and sulphur(IV) oxide (SO₂). (S = 32, O = 16, C = 12, H = 1)</li>
+      <li>Calculate the volume of 11 g of carbon(IV) oxide at s.t.p.</li>
+      <li>A mixture of 4 mol H₂ and 1 mol He has a total pressure of 5 atm. Find the partial pressure of H₂.</li>
+      <li>Find the number of moles in 5.6 dm³ of gas at 1.5 atm and 27°C. (R = 0.0821)</li>
+      <li>Name the scientist for each law: partial pressures, diffusion, equal volumes of gases, V and T.</li>
+    </ul>
+
+    <div class="row"><button class="btn" id="to-post">Go to post-test</button></div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer after the lesson. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: inverting the molar masses in Graham's law, forgetting the square root, using °C in PV = nRT, and forgetting to subtract water vapour pressure.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var DATA = {
+    pre: [
+      {q:"The law stating that equal volumes of all gases at the same temperature and pressure contain the same number of molecules is associated with:", o:["Avogadro","Graham","Dalton","Charles"], a:0, e:"This is Avogadro's hypothesis (law)."},
+      {q:"The volume occupied by one mole of any gas at s.t.p. is:", o:["11.2 dm³","22.4 dm³","24.0 dm³","44.8 dm³"], a:1, e:"Molar volume at s.t.p. is 22.4 dm³."},
+      {q:"The law of partial pressures was proposed by:", o:["Boyle","Graham","Dalton","Avogadro"], a:2, e:"John Dalton proposed the law of partial pressures."},
+      {q:"Which of these gases diffuses fastest under the same conditions?", o:["CO₂","O₂","N₂","H₂"], a:3, e:"H₂ is the lightest, so it diffuses fastest."},
+      {q:"The ideal gas equation is:", o:["P/V = nRT","PV = nRT","PT = nRV","V/P = nRT"], a:1, e:"PV = nRT."}
+    ],
+    post: [
+      {q:"What is the ratio of the rate of diffusion of hydrogen to that of oxygen? (H = 1, O = 16)", o:["1 : 4","4 : 1","16 : 1","1 : 16"], a:1, e:"Rate ratio = √(32 ÷ 2) = 4, so 4 : 1."},
+      {q:"A gas X diffuses at half the rate of oxygen. What is the molar mass of X? (O = 16)", o:["8","16","64","128"], a:3, e:"√(32 ÷ M) = 1/2, so 32 ÷ M = 1/4 and M = 128."},
+      {q:"The rate of diffusion of a gas is inversely proportional to the square root of its density. This law was stated by:", o:["Dalton","Graham","Avogadro","Boyle"], a:1, e:"This is Graham's law of diffusion."},
+      {q:"A mixture contains 2 mol of N₂ and 3 mol of O₂ at a total pressure of 1000 mmHg. What is the partial pressure of O₂?", o:["400 mmHg","500 mmHg","600 mmHg","750 mmHg"], a:2, e:"P(O₂) = 3/5 × 1000 = 600 mmHg."},
+      {q:"A gas is collected over water at 27°C and a total pressure of 787 mmHg. If the vapour pressure of water at 27°C is 27 mmHg, the pressure of the dry gas is:", o:["787 mmHg","760 mmHg","733 mmHg","27 mmHg"], a:1, e:"Dry gas pressure = 787 − 27 = 760 mmHg."},
+      {q:"What volume does 8 g of oxygen occupy at s.t.p.? (O = 16, molar volume = 22.4 dm³)", o:["5.6 dm³","11.2 dm³","22.4 dm³","2.8 dm³"], a:0, e:"8 ÷ 32 = 0.25 mol, and 0.25 × 22.4 = 5.6 dm³."},
+      {q:"How many moles of gas are in 4.1 dm³ at 2 atm and 127°C? (R = 0.082 atm dm³ K⁻¹ mol⁻¹)", o:["0.025 mol","0.25 mol","2.5 mol","0.50 mol"], a:1, e:"n = PV ÷ RT = (2 × 4.1) ÷ (0.082 × 400) = 0.25 mol."},
+      {q:"1.6 g of a gas occupies 1.12 dm³ at s.t.p. What is its molar mass?", o:["16 g/mol","32 g/mol","44 g/mol","64 g/mol"], a:1, e:"Moles = 1.12 ÷ 22.4 = 0.05, so M = 1.6 ÷ 0.05 = 32 g/mol."},
+      {q:"A real gas deviates most from ideal behaviour at:", o:["High temperature and low pressure","Low temperature and high pressure","High temperature and high pressure","Low temperature and low pressure"], a:1, e:"At low T and high P, particle volume and attractions matter."},
+      {q:"The density of a gas at s.t.p. is 1.25 g/dm³. What is its molar mass?", o:["14 g/mol","28 g/mol","32 g/mol","44 g/mol"], a:1, e:"M = density × 22.4 = 1.25 × 22.4 = 28 g/mol."}
+    ]
+  };
+  var KEY = "jamb-chem-w2d2";
+  var L = ["A","B","C","D"];
+  var state = {pre:{ans:[],done:false}, post:{ans:[],done:false}};
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ state = JSON.parse(s); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  function $(id){ return document.getElementById(id); }
+
+  function show(tab){
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    var btns = document.querySelectorAll(".tabs button");
+    for(var j=0;j<btns.length;j++){ btns[j].setAttribute("aria-selected", btns[j].getAttribute("data-tab")===tab ? "true":"false"); }
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+  }
+
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    $(name+"-submit").disabled = st.done;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+list.length : "";
+  }
+
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+
+  function submit(name){
+    var st = state[name], list = DATA[name], unanswered = 0;
+    for(var i=0;i<list.length;i++){ if(typeof st.ans[i] !== "number") unanswered++; }
+    if(unanswered > 0 && !window.confirm(unanswered+" question(s) unanswered. Submit anyway?")) return;
+    st.done = true; save(); renderQuiz(name);
+  }
+
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Week 3."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and start over?")) return;
+    state = {pre:{ans:[],done:false}, post:{ans:[],done:false}};
+    save(); renderQuiz("pre"); renderQuiz("post"); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

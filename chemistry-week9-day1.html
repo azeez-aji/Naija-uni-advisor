@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 9, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status,.wk{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.tabs button.run{background:#fff4e5;border-color:#f0c27a;color:#6b4200;font-weight:700}
+.tabs button.run[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.sub{display:none}
+.sub.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ar1{stroke:#1f7a4d;stroke-width:3;fill:none}
+.ar2{stroke:#b3261e;stroke-width:3;fill:none}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.q p.qt{font-size:18px}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible,.nav button:focus-visible,summary:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm2{padding:8px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:700;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 0;font-size:14px;cursor:pointer}
+.nav button.done{background:var(--soft);border-color:var(--accent)}
+.nav button.flag{border-color:var(--warm);box-shadow:inset 0 -3px 0 var(--warm)}
+.nav button.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wk{margin:10px 0;font-size:15px}
+.wk .t{display:flex;justify-content:space-between;gap:8px}
+.wk .b{height:12px;background:#e6ecea;border-radius:6px;overflow:hidden;margin-top:4px}
+.wk .b i{display:block;height:100%;background:var(--accent)}
+.wk .b i.low{background:var(--bad)}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin-bottom:6px}
+.rev .ok{color:var(--good);font-weight:700}
+.rev .no{color:var(--bad);font-weight:700}
+.rev .why{color:var(--muted);font-size:15px}
+.tbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:15px;margin-bottom:6px}
+.tbar b.t{color:var(--accent);font-size:18px}
+.tbar b.low{color:var(--bad)}
+.pay{border:2px solid var(--accent);border-radius:10px;background:#f4f7ff;padding:14px 16px;margin:12px 0}
+.pay dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.pay dt{color:var(--muted);font-size:14px}
+.pay dd{margin:0;font-weight:700;word-break:break-word}
+.pay .acct{font-size:22px;letter-spacing:.04em}
+a.btn{text-decoration:none;display:inline-block;text-align:center}
+.btn.wa{background:#128c4a}
+label.fl{display:block;font-weight:700;margin:12px 0 4px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:15px}
+input.tx{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:17px;font-family:inherit}
+input.tx:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.msg{margin:10px 0 0;padding:10px 14px;border-radius:8px;font-size:15px;display:none;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.msg.err{display:block;background:var(--bad-bg);color:var(--bad);border:1px solid #e6aaa5}
+.msg.ok{display:block;background:var(--good-bg);color:var(--good);border:1px solid #9fd3b8}
+.lockbox{border:1px dashed var(--muted);border-radius:10px;padding:14px;text-align:center;color:var(--muted);margin:14px 0;background:#f5f8f7}
+@media print{header,.tabs,.row,.btn,.gate,.status,details{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 9, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Test 2 and Redox Reactions</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="t2" aria-selected="true" id="tab-t2">1. Test 2</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<!-- ================= TEST 2 ================= -->
+<section id="t2" class="active">
+
+  <div class="sub on" id="t2-lock">
+    <div class="card">
+      <span class="tag">Test 2 locked</span>
+      <h2>Unlock Test 2</h2>
+      <p>Test 2 has <b>80 UTME-standard questions</b> on Weeks 1 to 8. It is <b>compulsory</b> before today's lesson, and the questions are locked until your payment is confirmed.</p>
+      <h3>Step 1: Pay ₦500</h3>
+      <div class="pay">
+        <dl>
+          <dt>Bank</dt><dd>PalmPay</dd>
+          <dt>Account number</dt><dd class="acct" id="acct">8030618883</dd>
+          <dt>Account name</dt><dd>AZEEZ Kabiru Olalekan</dd>
+          <dt>Amount</dt><dd>₦500</dd>
+        </dl>
+        <div class="row"><button class="btn ghost sm2" id="copyacct" type="button">Copy account number</button></div>
+      </div>
+      <h3>Step 2: Send your receipt on WhatsApp</h3>
+      <p>Send a screenshot of your payment receipt, together with your full name, to <b>07085102249</b> on WhatsApp. You will receive your access code after your payment is confirmed.</p>
+      <label class="fl" for="nm">Your full name</label>
+      <input class="tx" type="text" id="nm" autocomplete="name" placeholder="e.g. Ayo Adebayo">
+      <div class="row"><a class="btn wa" id="walink" href="#" target="_blank" rel="noopener">Open WhatsApp and send receipt</a></div>
+      <h3>Step 3: Enter your access code</h3>
+      <label class="fl" for="cd">Access code</label>
+      <input class="tx" type="text" id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter the code you received">
+      <div class="row"><button class="btn" id="unlock" type="button">Unlock Test 2</button></div>
+      <div class="msg" id="lockmsg" role="alert"></div>
+      <div class="lockbox" aria-hidden="true">🔒 The 80 questions are encrypted until you enter a valid access code.</div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-intro">
+    <div class="card">
+      <span class="tag">Compulsory · 80 questions</span>
+      <h2 id="t2-hello">Test 2: Weeks 1 to 8</h2>
+      <p>You must attempt and submit this test before you can open today's lesson on redox reactions.</p>
+      <ul>
+        <li><b>80 UTME-standard questions</b>, options A to D: 30 on Weeks 1 to 5 (revision) and 50 on Weeks 6 to 8 (new since Test 1).</li>
+        <li><b>60 minutes.</b> The clock starts when you press Start and keeps running if you close the page. The test is submitted automatically when time ends.</li>
+        <li>You can move between questions, change answers and flag questions to review.</li>
+        <li>After submission you will see your score, a breakdown by week, and every answer with an explanation. Then the lesson unlocks.</li>
+      </ul>
+      <div class="row"><button class="btn" id="t2-start" type="button">Start Test 2</button></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-exam">
+    <div class="card q">
+      <div class="tbar"><span id="t2-barq">Question 1 of 80</span><span id="t2-bara">Answered: 0</span><b class="t" id="t2-timer">60:00</b></div>
+      <span class="tag" id="t2-wk">Week 1</span>
+      <p class="qt" id="t2-text" style="margin-top:10px"></p>
+      <div id="t2-opts"></div>
+      <div class="row">
+        <button class="btn ghost" id="t2-prev" type="button">Previous</button>
+        <button class="btn ghost" id="t2-flag" type="button">Flag for review</button>
+        <button class="btn" id="t2-next" type="button">Next</button>
+      </div>
+    </div>
+    <details class="card">
+      <summary>All questions (tap a number)</summary>
+      <div class="nav" id="t2-nav"></div>
+      <p class="note" style="margin-top:10px">Blue = answered · orange line = flagged</p>
+    </details>
+    <div class="row"><button class="btn" id="t2-submit" type="button" style="width:100%">Submit Test 2</button></div>
+  </div>
+
+  <div class="sub" id="t2-result">
+    <div class="card">
+      <span class="tag">Test 2 completed</span>
+      <h2>Your Test 2 result</h2>
+      <div class="stats">
+        <div class="stat"><b id="t2r-s">–</b><span>Score (out of 80)</span></div>
+        <div class="stat"><b id="t2r-p">–</b><span>Percentage</span></div>
+        <div class="stat"><b id="t2r-u">–</b><span>UTME scale (out of 100)</span></div>
+      </div>
+      <p id="t2r-msg"></p>
+      <h3>Performance by week</h3>
+      <div id="t2-weeks"></div>
+      <div class="tip" id="t2-revise"></div>
+      <div class="row"><button class="btn" id="t2-continue" type="button">Continue to today's lesson</button><a class="btn wa" id="t2-share" href="#" target="_blank" rel="noopener">Send my result on WhatsApp</a></div>
+    </div>
+    <div class="card">
+      <h2>Review answers</h2>
+      <div class="row" style="margin-top:0"><button class="btn ghost sm2" id="t2-onlywrong" type="button">Show only wrong or unanswered</button></div>
+      <div id="t2-review"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LESSON ================= -->
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes: Redox reactions and oxidation numbers</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Ideas behind redox</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Antoine Lavoisier (French)</td><td>1770s</td><td>Defined oxidation as combination with oxygen (burning, rusting)</td></tr>
+      <tr><td>Humphry Davy (English)</td><td>1807</td><td>Used electrolysis to isolate sodium and potassium, the first clear examples of reduction of metal ions</td></tr>
+      <tr><td>Jöns Berzelius (Swedish)</td><td>1810s</td><td>Electrochemical theory: elements combine because of opposite electrical charges</td></tr>
+      <tr><td>Walther Kossel (German) and Gilbert N. Lewis (American)</td><td>1916</td><td>Explained bonding in terms of electron transfer or sharing, which gave redox its electron meaning</td></tr>
+      <tr><td>Alfred Stock (German)</td><td>1919</td><td>Introduced the Stock system: Roman numerals to show oxidation state, e.g. iron(III) chloride</td></tr>
+      <tr><td>Wendell Latimer (American)</td><td>1938</td><td>Developed oxidation-state (Latimer) diagrams and popularised oxidation numbers</td></tr>
+    </table></div>
+
+    <h3>2. Three ways to describe oxidation and reduction</h3>
+    <div class="scroll"><table>
+      <tr><th>Viewpoint</th><th>Oxidation</th><th>Reduction</th></tr>
+      <tr><td>Oxygen</td><td>Gain of oxygen</td><td>Loss of oxygen</td></tr>
+      <tr><td>Hydrogen</td><td>Loss of hydrogen</td><td>Gain of hydrogen</td></tr>
+      <tr><td><b>Electrons</b></td><td><b>Loss of electrons</b></td><td><b>Gain of electrons</b></td></tr>
+      <tr><td><b>Oxidation number</b></td><td><b>Increase</b></td><td><b>Decrease</b></td></tr>
+    </table></div>
+    <div class="tip"><b>OIL RIG:</b> <b>O</b>xidation <b>I</b>s <b>L</b>oss of electrons; <b>R</b>eduction <b>I</b>s <b>G</b>ain of electrons.</div>
+    <p>Oxidation and reduction always happen <b>together</b>, so the reaction is called a <b>redox reaction</b>.</p>
+    <ul>
+      <li>An <b>oxidising agent</b> (oxidant) takes electrons from another substance. It is itself <b>reduced</b>.</li>
+      <li>A <b>reducing agent</b> (reductant) gives electrons to another substance. It is itself <b>oxidised</b>.</li>
+    </ul>
+    <div class="eq">Zn → Zn²⁺ + 2e⁻ (oxidation) &nbsp;|&nbsp; Cu²⁺ + 2e⁻ → Cu (reduction)</div>
+    <div class="eq">Zn + Cu²⁺ → Zn²⁺ + Cu &nbsp;(overall redox)</div>
+
+    <h3 class="part">Part B: Oxidation numbers</h3>
+
+    <h3>3. Rules for assigning oxidation numbers</h3>
+    <div class="scroll"><table>
+      <tr><th>Rule</th><th>Examples</th></tr>
+      <tr><td>An uncombined element is <b>0</b></td><td>Na, O₂, Cl₂, S₈, Fe</td></tr>
+      <tr><td>A simple ion has the oxidation number equal to its charge</td><td>Na⁺ = +1; Fe³⁺ = +3; Cl⁻ = −1; O²⁻ = −2</td></tr>
+      <tr><td>Group 1 metals are <b>+1</b>; Group 2 metals are <b>+2</b>; Al is <b>+3</b></td><td>NaCl, MgO, Al₂O₃</td></tr>
+      <tr><td>Hydrogen is <b>+1</b> (−1 in metal hydrides)</td><td>HCl (+1); NaH (−1)</td></tr>
+      <tr><td>Oxygen is <b>−2</b> (−1 in peroxides; +2 in OF₂)</td><td>H₂O (−2); H₂O₂ (−1)</td></tr>
+      <tr><td>Fluorine is always <b>−1</b>. Cl, Br, I are −1 except when combined with O or F</td><td>HF, NaCl; Cl in ClO₃⁻ is +5</td></tr>
+      <tr><td>The sum of oxidation numbers in a <b>neutral compound is 0</b></td><td>H₂SO₄: 2(+1) + S + 4(−2) = 0</td></tr>
+      <tr><td>The sum in a <b>polyatomic ion equals its charge</b></td><td>SO₄²⁻: S + 4(−2) = −2</td></tr>
+    </table></div>
+
+    <figure>
+      <svg viewBox="0 0 340 150" role="img" aria-label="Oxidation number scale from minus 3 to plus 7 with chlorine species above and manganese species below; moving right is oxidation and moving left is reduction">
+        <defs>
+          <marker id="ah9g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f7a4d"/></marker>
+          <marker id="ah9r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker>
+        </defs>
+        <line class="ln" x1="14" y1="72" x2="326" y2="72"/>
+        <g class="xs" text-anchor="middle"><text x="20" y="86">−3</text><text x="47" y="86">−2</text><text x="74" y="86">−1</text><text x="101" y="86">0</text><text x="128" y="86">+1</text><text x="155" y="86">+2</text><text x="182" y="86">+3</text><text x="209" y="86">+4</text><text x="236" y="86">+5</text><text x="263" y="86">+6</text><text x="290" y="86">+7</text></g>
+        <g stroke="#14292b" stroke-width="1.4"><line x1="20" y1="68" x2="20" y2="76"/><line x1="47" y1="68" x2="47" y2="76"/><line x1="74" y1="68" x2="74" y2="76"/><line x1="101" y1="68" x2="101" y2="76"/><line x1="128" y1="68" x2="128" y2="76"/><line x1="155" y1="68" x2="155" y2="76"/><line x1="182" y1="68" x2="182" y2="76"/><line x1="209" y1="68" x2="209" y2="76"/><line x1="236" y1="68" x2="236" y2="76"/><line x1="263" y1="68" x2="263" y2="76"/><line x1="290" y1="68" x2="290" y2="76"/></g>
+        <g class="xb" text-anchor="middle"><text x="74" y="56">Cl⁻</text><text x="101" y="44">Cl₂</text><text x="128" y="56">ClO⁻</text><text x="236" y="56">ClO₃⁻</text><text x="290" y="44">ClO₄⁻</text></g>
+        <g class="xb" text-anchor="middle"><text x="101" y="102">Mn</text><text x="155" y="102">Mn²⁺</text><text x="209" y="102">MnO₂</text><text x="263" y="118">MnO₄²⁻</text><text x="290" y="102">MnO₄⁻</text></g>
+        <path class="ar2" d="M150 136 L40 136" marker-end="url(#ah9r)"/><text class="sm" x="95" y="130" text-anchor="middle">reduction</text>
+        <path class="ar1" d="M190 136 L300 136" marker-end="url(#ah9g)"/><text class="sm" x="245" y="130" text-anchor="middle">oxidation</text>
+        <text class="sm" x="170" y="16" text-anchor="middle">Oxidation number: moving right = oxidation, left = reduction</text>
+      </svg>
+      <figcaption>Oxidation numbers of chlorine and manganese species</figcaption>
+    </figure>
+
+    <div class="work">
+      <p><b>Worked example 1 (calculating oxidation numbers).</b> Find the oxidation number of (a) S in H₂SO₄, (b) S in SO₃²⁻, (c) Mn in KMnO₄, (d) Cr in Cr₂O₇²⁻, (e) N in NH₄⁺, (f) N in HNO₃, (g) Cl in ClO₃⁻.</p>
+      <p>(a) 2(+1) + S + 4(−2) = 0 → S = <b>+6</b>. (b) S + 3(−2) = −2 → S = <b>+4</b>. (c) (+1) + Mn + 4(−2) = 0 → Mn = <b>+7</b>.</p>
+      <p>(d) 2Cr + 7(−2) = −2 → 2Cr = +12 → Cr = <b>+6</b>. (e) N + 4(+1) = +1 → N = <b>−3</b>. (f) (+1) + N + 3(−2) = 0 → N = <b>+5</b>. (g) Cl + 3(−2) = −1 → Cl = <b>+5</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2 (unusual cases).</b> Find the oxidation number of oxygen in H₂O₂ and of iron in Fe₃O₄.</p>
+      <p>H₂O₂: 2(+1) + 2(O) = 0 → O = <b>−1</b> (a peroxide). Fe₃O₄: 3Fe + 4(−2) = 0 → Fe = <b>+8/3</b> (average; it is a mix of Fe²⁺ and Fe³⁺).</p>
+    </div>
+
+    <h3>4. Naming with oxidation numbers (Stock system)</h3>
+    <div class="scroll"><table>
+      <tr><th>Formula</th><th>Name</th></tr>
+      <tr><td>FeCl₂ and FeCl₃</td><td>Iron(II) chloride and iron(III) chloride</td></tr>
+      <tr><td>Cu₂O and CuO</td><td>Copper(I) oxide and copper(II) oxide</td></tr>
+      <tr><td>MnO₂</td><td>Manganese(IV) oxide</td></tr>
+      <tr><td>KMnO₄ (MnO₄⁻)</td><td>Potassium manganate(VII) (permanganate)</td></tr>
+      <tr><td>K₂Cr₂O₇ (Cr₂O₇²⁻)</td><td>Potassium dichromate(VI)</td></tr>
+      <tr><td>SO₄²⁻ and SO₃²⁻</td><td>Tetraoxosulphate(VI) and trioxosulphate(IV)</td></tr>
+      <tr><td>NO₃⁻ and NO₂⁻</td><td>Trioxonitrate(V) and dioxonitrate(III)</td></tr>
+      <tr><td>ClO⁻, ClO₃⁻, ClO₄⁻</td><td>Chlorate(I), chlorate(V), chlorate(VII)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part C: Oxidising and reducing agents</h3>
+
+    <h3>5. Common agents and their tests</h3>
+    <div class="scroll"><table>
+      <tr><th>Oxidising agent</th><th>Change</th><th>Observation</th></tr>
+      <tr><td>Acidified KMnO₄</td><td>MnO₄⁻ → Mn²⁺ (+7 to +2)</td><td>Purple to colourless</td></tr>
+      <tr><td>Acidified K₂Cr₂O₇</td><td>Cr₂O₇²⁻ → Cr³⁺ (+6 to +3)</td><td>Orange to green</td></tr>
+      <tr><td>Chlorine, bromine</td><td>Cl₂ → 2Cl⁻ (0 to −1)</td><td>Greenish-yellow gas disappears; displaces I₂ from KI</td></tr>
+      <tr><td>Hydrogen peroxide, oxygen, ozone</td><td>O (−1 or 0) → −2</td><td>Oxidises Fe²⁺ to Fe³⁺, I⁻ to I₂</td></tr>
+      <tr><td>Iron(III) ions</td><td>Fe³⁺ → Fe²⁺</td><td>Yellow-brown to pale green</td></tr>
+      <tr><td>Concentrated H₂SO₄, HNO₃</td><td>Reduced to SO₂ or NO₂</td><td>Oxidise metals and carbon</td></tr>
+    </table></div>
+    <div class="scroll"><table>
+      <tr><th>Reducing agent</th><th>Change</th><th>Observation</th></tr>
+      <tr><td>Reactive metals (Na, Mg, Zn, Fe)</td><td>M → Mn⁺</td><td>Metal dissolves</td></tr>
+      <tr><td>Hydrogen, carbon, carbon(II) oxide</td><td>H₂ → H⁺; C → C(+4); CO → CO₂</td><td>Reduce metal oxides to the metal</td></tr>
+      <tr><td>Iron(II) ions</td><td>Fe²⁺ → Fe³⁺</td><td>Pale green to yellow-brown</td></tr>
+      <tr><td>Sulphur(IV) oxide, sulphites, H₂S</td><td>S(+4) → S(+6); S(−2) → S(0)</td><td>Decolourise acidified KMnO₄ and K₂Cr₂O₇ (orange to green)</td></tr>
+      <tr><td>Iodide ions</td><td>2I⁻ → I₂ + 2e⁻</td><td>Brown iodine; blue-black with starch</td></tr>
+    </table></div>
+    <p><b>Test for an oxidising agent:</b> add KI solution and starch. A brown colour, or a blue-black colour with starch, shows iodine has formed. <b>Test for a reducing agent:</b> warm with acidified KMnO₄ or K₂Cr₂O₇ and watch for purple to colourless or orange to green.</p>
+
+    <div class="work">
+      <p><b>Worked example 3 (oxidised and reduced).</b> For Zn + CuSO₄ → ZnSO₄ + Cu, state what is oxidised, reduced, and the oxidising and reducing agents.</p>
+      <p>Zn: 0 → +2 (<b>oxidised</b>, reducing agent). Cu²⁺: +2 → 0 (<b>reduced</b>, oxidising agent). SO₄²⁻ is a spectator.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4.</b> In Fe₂O₃ + 3CO → 2Fe + 3CO₂, identify the oxidising and reducing agents.</p>
+      <p>Fe: +3 → 0 (reduced), so Fe₂O₃ is the <b>oxidising agent</b>. C: +2 → +4 (oxidised), so CO is the <b>reducing agent</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (halogen displacement).</b> Explain Cl₂ + 2KBr → 2KCl + Br₂.</p>
+      <p>Cl: 0 → −1 (reduced; Cl₂ is the oxidising agent). Br: −1 → 0 (oxidised). Chlorine is a stronger oxidising agent than bromine, so it displaces it. Order: Cl₂ &gt; Br₂ &gt; I₂.</p>
+    </div>
+
+    <h3>6. Half-equations and balancing redox equations</h3>
+    <figure>
+      <svg viewBox="0 0 340 168" role="img" aria-label="Six steps to balance a half-equation in acid: write the species, balance atoms other than H and O, add water for oxygen, add hydrogen ions for hydrogen, add electrons for charge, then multiply and add the half-equations">
+        <defs><marker id="ah9k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="6" y="14" width="92" height="52" rx="6"/><text class="xs" x="52" y="33" text-anchor="middle">1 Write the species</text><text class="xs" x="52" y="45" text-anchor="middle">that change, e.g.</text><text class="xs" x="52" y="57" text-anchor="middle">MnO₄⁻ → Mn²⁺</text>
+        <rect class="bx" x="124" y="14" width="92" height="52" rx="6"/><text class="xs" x="170" y="33" text-anchor="middle">2 Balance atoms</text><text class="xs" x="170" y="45" text-anchor="middle">other than H</text><text class="xs" x="170" y="57" text-anchor="middle">and O</text>
+        <rect class="bx" x="242" y="14" width="92" height="52" rx="6"/><text class="xs" x="288" y="33" text-anchor="middle">3 Add H₂O to</text><text class="xs" x="288" y="45" text-anchor="middle">balance oxygen</text><text class="xs" x="288" y="57" text-anchor="middle">(4H₂O here)</text>
+        <path class="ln" d="M100 40 L122 40" marker-end="url(#ah9k)"/><path class="ln" d="M218 40 L240 40" marker-end="url(#ah9k)"/><path class="ln" d="M288 68 L288 90" marker-end="url(#ah9k)"/>
+        <rect class="bxw" x="242" y="92" width="92" height="52" rx="6"/><text class="xs" x="288" y="111" text-anchor="middle">4 Add H⁺ to</text><text class="xs" x="288" y="123" text-anchor="middle">balance hydrogen</text><text class="xs" x="288" y="135" text-anchor="middle">(8H⁺ here)</text>
+        <rect class="bxw" x="124" y="92" width="92" height="52" rx="6"/><text class="xs" x="170" y="111" text-anchor="middle">5 Add e⁻ to</text><text class="xs" x="170" y="123" text-anchor="middle">balance charge</text><text class="xs" x="170" y="135" text-anchor="middle">(5e⁻ here)</text>
+        <rect class="bxw" x="6" y="92" width="92" height="52" rx="6"/><text class="xs" x="52" y="111" text-anchor="middle">6 Multiply so e⁻</text><text class="xs" x="52" y="123" text-anchor="middle">are equal, add the</text><text class="xs" x="52" y="135" text-anchor="middle">halves, cancel e⁻</text>
+        <path class="ln" d="M240 118 L218 118" marker-end="url(#ah9k)"/><path class="ln" d="M122 118 L100 118" marker-end="url(#ah9k)"/>
+        <text class="xs" x="170" y="162" text-anchor="middle">Check: atoms and total charge are equal on both sides</text>
+      </svg>
+      <figcaption>Balancing a half-equation in acidic solution</figcaption>
+    </figure>
+    <div class="eq">MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</div>
+    <div class="eq">Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O</div>
+    <div class="eq">Fe²⁺ → Fe³⁺ + e⁻ &nbsp;|&nbsp; 2I⁻ → I₂ + 2e⁻ &nbsp;|&nbsp; C₂O₄²⁻ → 2CO₂ + 2e⁻</div>
+    <div class="work">
+      <p><b>Worked example 6.</b> Combine the half-equations to balance the reaction of MnO₄⁻ with Fe²⁺ in acid.</p>
+      <p>Reduction: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Oxidation: Fe²⁺ → Fe³⁺ + e⁻ (× 5 so that 5e⁻ cancel).</p>
+      <p>Overall: <b>MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O</b>. Charge check: −1 + 10 + 8 = +17 on the left; +2 + 15 = +17 on the right. ✓</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7.</b> Combine the half-equations for Cr₂O₇²⁻ and Fe²⁺ in acid.</p>
+      <p>Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O, and 6 × (Fe²⁺ → Fe³⁺ + e⁻).</p>
+      <p>Overall: <b>Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O</b>. Charge: −2 + 14 + 12 = +24 on each side. ✓</p>
+    </div>
+
+    <h3>7. Types of redox reaction</h3>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Example</th></tr>
+      <tr><td>Combination</td><td>2Mg + O₂ → 2MgO</td></tr>
+      <tr><td>Displacement (metals)</td><td>Zn + CuSO₄ → ZnSO₄ + Cu (a more reactive metal displaces a less reactive one)</td></tr>
+      <tr><td>Displacement (halogens)</td><td>Cl₂ + 2KI → 2KCl + I₂</td></tr>
+      <tr><td>Combustion and respiration</td><td>CH₄ + 2O₂ → CO₂ + 2H₂O</td></tr>
+      <tr><td>Reduction of an oxide</td><td>CuO + H₂ → Cu + H₂O</td></tr>
+      <tr><td><b>Disproportionation</b> (one element is both oxidised and reduced)</td><td>Cl₂ + 2NaOH → NaCl + NaClO + H₂O<br>2H₂O₂ → 2H₂O + O₂</td></tr>
+    </table></div>
+    <p><b>Not redox</b> (no oxidation number changes): neutralisation (HCl + NaOH → NaCl + H₂O), precipitation (AgNO₃ + NaCl → AgCl + NaNO₃) and thermal decomposition of carbonates (CaCO₃ → CaO + CO₂).</p>
+    <div class="work">
+      <p><b>Worked example 8 (disproportionation).</b> Show that Cl₂ + 2NaOH → NaCl + NaClO + H₂O is a disproportionation.</p>
+      <p>Cl in Cl₂ is 0. In NaCl it is −1 (<b>reduced</b>). In NaClO it is +1 (<b>oxidised</b>). The same element is oxidised and reduced, so it is a disproportionation.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9 (is it redox?).</b> Decide for (a) CaCO₃ → CaO + CO₂, (b) 2Na + 2H₂O → 2NaOH + H₂.</p>
+      <p>(a) Ca stays +2, C stays +4, O stays −2: <b>not redox</b>. (b) Na: 0 → +1 (oxidised); H: +1 → 0 (reduced): <b>redox</b>.</p>
+    </div>
+
+    <h3 class="part">Part D: Redox titrations</h3>
+    <h3>8. Potassium manganate(VII) titrations</h3>
+    <ul>
+      <li>Potassium manganate(VII) is a strong oxidising agent that is <b>self-indicating</b>: the purple MnO₄⁻ is decolourised as it reacts, and the <b>first permanent pale pink</b> shows the end point.</li>
+      <li>Acidify with <b>dilute H₂SO₄</b>, not HCl (MnO₄⁻ oxidises Cl⁻) and not HNO₃ (an oxidising acid). Read the burette at the top of the meniscus.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Reducing agent</th><th>Equation</th><th>Mole ratio</th></tr>
+      <tr><td>Iron(II) ions</td><td>MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O</td><td>MnO₄⁻ : Fe²⁺ = 1 : 5</td></tr>
+      <tr><td>Ethanedioate (oxalate)</td><td>2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O</td><td>MnO₄⁻ : C₂O₄²⁻ = 2 : 5</td></tr>
+      <tr><td>Hydrogen peroxide</td><td>2MnO₄⁻ + 5H₂O₂ + 6H⁺ → 2Mn²⁺ + 5O₂ + 8H₂O</td><td>MnO₄⁻ : H₂O₂ = 2 : 5</td></tr>
+      <tr><td>(Dichromate(VI) with Fe²⁺)</td><td>Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O</td><td>Cr₂O₇²⁻ : Fe²⁺ = 1 : 6</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 10 (iron(II)).</b> 25.0 cm³ of iron(II) tetraoxosulphate(VI) solution needs 20.0 cm³ of 0.0200 mol/dm³ KMnO₄. Find its concentration in mol/dm³ and g/dm³. (Fe = 56, S = 32, O = 16)</p>
+      <p>n(MnO₄⁻) = 0.0200 × 0.0200 = 0.000400 mol. n(Fe²⁺) = 5 × 0.000400 = 0.00200 mol.</p>
+      <p>C = 0.00200 ÷ 0.0250 = <b>0.0800 mol/dm³</b>. M(FeSO₄) = 152, so g/dm³ = 0.0800 × 152 = <b>12.2 g/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 11 (percentage of iron).</b> 1.00 g of an iron tablet is dissolved in dilute H₂SO₄ and made up to 250 cm³. 25.0 cm³ of this needs 9.00 cm³ of 0.0200 mol/dm³ KMnO₄. Find the percentage of iron in the tablet. (Fe = 56)</p>
+      <p>n(MnO₄⁻) = 0.0200 × 0.00900 = 0.000180 mol, so n(Fe²⁺) in 25.0 cm³ = 5 × 0.000180 = 0.000900 mol.</p>
+      <p>In 250 cm³: 0.000900 × 10 = 0.00900 mol. Mass = 0.00900 × 56 = 0.504 g. % iron = (0.504 ÷ 1.00) × 100 = <b>50.4%</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 12 (standardising KMnO₄ with ethanedioate).</b> 25.0 cm³ of 0.0500 mol/dm³ sodium ethanedioate needs 25.0 cm³ of acidified KMnO₄. Find the concentration of the KMnO₄.</p>
+      <p>n(C₂O₄²⁻) = 0.0500 × 0.0250 = 0.00125 mol. Ratio MnO₄⁻ : C₂O₄²⁻ = 2 : 5, so n(MnO₄⁻) = 0.00125 × 2/5 = 0.000500 mol.</p>
+      <p>C = 0.000500 ÷ 0.0250 = <b>0.0200 mol/dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 13 (hydrogen peroxide and dichromate).</b> (a) 25.0 cm³ of diluted H₂O₂ needs 20.0 cm³ of 0.0200 mol/dm³ KMnO₄. Find [H₂O₂]. (b) 25.0 cm³ of Fe²⁺ needs 20.0 cm³ of 0.0100 mol/dm³ K₂Cr₂O₇. Find [Fe²⁺].</p>
+      <p>(a) n(MnO₄⁻) = 0.000400 mol; n(H₂O₂) = 0.000400 × 5/2 = 0.00100 mol. C = 0.00100 ÷ 0.0250 = <b>0.0400 mol/dm³</b>.</p>
+      <p>(b) n(Cr₂O₇²⁻) = 0.0100 × 0.0200 = 0.000200 mol; n(Fe²⁺) = 6 × 0.000200 = 0.00120 mol. C = 0.00120 ÷ 0.0250 = <b>0.0480 mol/dm³</b>.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Write the oxidation number above each atom and look for a change. A reducing agent is oxidised; an oxidising agent is reduced. In redox titrations the mole ratio comes from the electrons, not from 1 : 1: MnO₄⁻ takes 5 electrons, Cr₂O₇²⁻ takes 6, and Fe²⁺ gives 1.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Add acidified KMnO₄ drop by drop to an iron(II) solution, and add KI and starch to a few drops of chlorine water. Learners record the colour changes, write the half-equations and name the oxidising and reducing agents.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Find the oxidation number of Cl in HClO₄, of C in CO₃²⁻, of N in NO₂, and of Cr in CrO₄²⁻.</li>
+      <li>Identify the oxidising and reducing agents: CuO + H₂ → Cu + H₂O; 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂.</li>
+      <li>Balance in acid: MnO₄⁻ with C₂O₄²⁻ giving Mn²⁺ and CO₂, using half-equations.</li>
+      <li>25.0 cm³ of FeSO₄ needs 15.0 cm³ of 0.0200 mol/dm³ KMnO₄. Find the concentration of the FeSO₄.</li>
+      <li>State two differences between a redox reaction and a neutralisation reaction.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POST-TEST ================= -->
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test: redox</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-t2">–</b><span>Test 2</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Redox post-test</span></div>
+      <div class="stat"><b id="r-weak">–</b><span>Weeks below 60% in Test 2</span></div>
+    </div>
+    <p id="r-msg"></p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: forgetting that oxygen is −1 in peroxides, mixing up the oxidising agent with the substance oxidised, using 1 : 1 mole ratios in permanganate titrations, and using HCl to acidify permanganate.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var TEST_MINUTES = 60;
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var SALT = "6IVDlqUcmqrLachx23JdTw==", IV = "eH7rM2J/NIakzqt8", DATA = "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";
+  var WA = "2347085102249";
+  var T2 = null;
+
+  var POST = [
+    {q:"What is the oxidation number of sulphur in H₂SO₄?", o:["+2","+4","+6","−2"], a:2, e:"2(+1) + S + 4(−2) = 0, so S = +6."},
+    {q:"What is the oxidation number of manganese in KMnO₄?", o:["+2","+4","+6","+7"], a:3, e:"(+1) + Mn + 4(−2) = 0, so Mn = +7."},
+    {q:"In the reaction Zn + Cu²⁺ → Zn²⁺ + Cu, the species that is oxidised is:", o:["Zn","Cu²⁺","Zn²⁺","Cu"], a:0, e:"Zinc loses electrons (0 to +2), so it is oxidised."},
+    {q:"In the reaction Cl₂ + 2KI → 2KCl + I₂, the oxidising agent is:", o:["KI","Cl₂","KCl","I₂"], a:1, e:"Chlorine gains electrons (0 to −1) and is reduced, so it is the oxidising agent."},
+    {q:"The Stock system of naming compounds with Roman numerals was introduced by:", o:["Humphry Davy","Antoine Lavoisier","Svante Arrhenius","Alfred Stock"], a:3, e:"Alfred Stock introduced it in 1919."},
+    {q:"Which of the following is a redox reaction?", o:["NaOH + HCl → NaCl + H₂O","2Mg + O₂ → 2MgO","AgNO₃ + NaCl → AgCl + NaNO₃","CaCO₃ → CaO + CO₂"], a:1, e:"Mg goes from 0 to +2 and O from 0 to −2. The others have no change in oxidation numbers."},
+    {q:"Acidified potassium dichromate(VI) changes from orange to green when it reacts with a:", o:["Reducing agent","Oxidising agent","Base only","Catalyst"], a:0, e:"Cr(VI) is reduced to green Cr³⁺ by a reducing agent."},
+    {q:"Reduction is defined as:", o:["Loss of electrons","Gain of oxygen","Increase in oxidation number","Gain of electrons"], a:3, e:"OIL RIG: Reduction Is Gain of electrons."},
+    {q:"In the reaction MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O, the mole ratio MnO₄⁻ : Fe²⁺ is:", o:["1 : 1","5 : 1","1 : 5","2 : 5"], a:2, e:"One MnO₄⁻ reacts with five Fe²⁺."},
+    {q:"25.0 cm³ of iron(II) solution needs 15.0 cm³ of 0.0200 mol/dm³ KMnO₄. The concentration of Fe²⁺ is:", o:["0.0600 mol/dm³","0.0300 mol/dm³","0.0120 mol/dm³","0.300 mol/dm³"], a:0, e:"n(MnO₄⁻) = 0.000300 mol; n(Fe²⁺) = 0.00150 mol; C = 0.00150 ÷ 0.0250 = 0.0600 mol/dm³."},
+    {q:"What is the oxidation number of oxygen in hydrogen peroxide, H₂O₂?", o:["−2","−1","0","+1"], a:1, e:"2(+1) + 2(O) = 0, so O = −1."},
+    {q:"Which of the following is a disproportionation reaction?", o:["Zn + CuSO₄ → ZnSO₄ + Cu","2H₂ + O₂ → 2H₂O","Cl₂ + 2NaOH → NaCl + NaClO + H₂O","HCl + NaOH → NaCl + H₂O"], a:2, e:"Chlorine goes from 0 to −1 and to +1: it is both reduced and oxidised."}
+  ];
+
+  var WEEKS = {
+    1:"Week 1: matter, separation, kinetic theory",
+    2:"Week 2: gas laws",
+    3:"Week 3: atomic structure, radioactivity",
+    4:"Week 4: periodic table, ionic and covalent bonds",
+    5:"Week 5: metallic bonding, intermolecular forces, shapes",
+    6:"Week 6: stoichiometry, mole, titration basics",
+    7:"Week 7: air, water, solubility, colloids",
+    8:"Week 8: acids, bases, pH, salts, titration"
+  };
+
+  var KEY = "jamb-chem-w9d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {t2:{ans:[],flags:[],start:null,done:false,name:"",code:""}, lesson:{secs:0,ended:false,done:false}, post:{ans:[],done:false}}; }
+  var state = fresh();
+  var current = "t2", cur = 0, tick = null, onlyWrong = false;
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); if(p && p.t2 && p.lesson && p.post){ state = p; } } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- tabs and gating ---------- */
+  function unlocked(tab){
+    if(tab==="t2") return true;
+    if(tab==="lesson") return state.t2.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: Test 2 is compulsory. Attempt and submit it first.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+    var running = state.t2.start && !state.t2.done;
+    $("tab-t2").classList.toggle("run", !!running && current!=="t2");
+  }
+  function gate(msg){ var g = $("gate"); if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; } }
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate(""); current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs(); window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+  function sub(id){
+    var s = document.querySelectorAll("#t2 .sub");
+    for(var i=0;i<s.length;i++){ s[i].classList.toggle("on", s[i].id===id); }
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- Test 2 ---------- */
+  function t2Answered(){ var n=0; for(var i=0;i<T2.length;i++){ if(typeof state.t2.ans[i]==="number") n++; } return n; }
+  function remaining(){ return Math.max(0, state.t2.start + TEST_MINUTES*60000 - Date.now()); }
+  function fmtT(ms){ var s = Math.ceil(ms/1000), m = Math.floor(s/60), x = s%60; return (m<10?"0":"")+m+":"+(x<10?"0":"")+x; }
+
+  function t2Start(){ state.t2.start = Date.now(); save(); t2Resume(); }
+  function t2Resume(){ cur = 0; sub("t2-exam"); drawQ(); drawNav(); runTimer(); updateTabs(); }
+  function runTimer(){
+    clearInterval(tick);
+    function upd(){
+      var r = remaining(), tt = fmtT(r);
+      $("t2-timer").textContent = tt; $("t2-timer").classList.toggle("low", r <= 300000);
+      $("tab-t2").textContent = (state.t2.start && !state.t2.done) ? "1. Test 2 · "+tt : "1. Test 2";
+      if(r <= 0){ clearInterval(tick); t2Finish(true); }
+    }
+    upd(); tick = setInterval(upd, 1000);
+  }
+  function drawQ(){
+    var q = T2[cur];
+    $("t2-wk").textContent = "Week " + q.t;
+    $("t2-text").textContent = (cur+1) + ". " + q.q;
+    var box = $("t2-opts"); box.innerHTML = "";
+    q.o.forEach(function(t,i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (state.t2.ans[cur]===i ? " sel" : "");
+      b.textContent = L[i] + ". " + t;
+      b.addEventListener("click", function(){ state.t2.ans[cur] = i; save(); drawQ(); drawNav(); });
+      box.appendChild(b);
+    });
+    $("t2-barq").textContent = "Question " + (cur+1) + " of " + T2.length;
+    $("t2-bara").textContent = "Answered: " + t2Answered();
+    $("t2-prev").disabled = (cur===0); $("t2-next").disabled = (cur===T2.length-1);
+    $("t2-flag").textContent = state.t2.flags[cur] ? "Remove flag" : "Flag for review";
+  }
+  function drawNav(){
+    var n = $("t2-nav"); n.innerHTML = "";
+    for(var i=0;i<T2.length;i++){
+      (function(i){
+        var b = document.createElement("button"); b.type = "button"; b.textContent = i+1;
+        var c = [];
+        if(typeof state.t2.ans[i]==="number") c.push("done");
+        if(state.t2.flags[i]) c.push("flag");
+        if(i===cur) c.push("cur");
+        b.className = c.join(" ");
+        b.addEventListener("click", function(){ cur = i; drawQ(); drawNav(); window.scrollTo(0,0); });
+        n.appendChild(b);
+      })(i);
+    }
+  }
+  function t2Finish(auto){
+    if(!auto){
+      var un = T2.length - t2Answered();
+      var m = un>0 ? "You have "+un+" unanswered question(s). Submit Test 2 now?" : "Submit Test 2 now? You cannot change answers after this.";
+      if(!window.confirm(m)) return;
+    }
+    clearInterval(tick);
+    state.t2.done = true; save();
+    $("tab-t2").textContent = "1. Test 2";
+    t2ShowResult(); updateTabs();
+  }
+  function t2Score(){
+    var sc = 0, w = {}, k;
+    for(k=1;k<=8;k++){ w[k] = {n:0,c:0}; }
+    T2.forEach(function(q,i){ w[q.t].n++; if(state.t2.ans[i]===q.a){ sc++; w[q.t].c++; } });
+    return {sc:sc, w:w};
+  }
+  function t2ShowResult(){
+    var r = t2Score(), total = T2.length, p = Math.round(r.sc/total*100);
+    $("t2r-s").textContent = r.sc + "/" + total; $("t2r-p").textContent = p + "%"; $("t2r-u").textContent = p;
+    $("t2r-msg").textContent = p>=80 ? "Excellent. Keep this standard up." :
+      p>=65 ? "Very good. Fix the weak weeks below and you will be in a strong position." :
+      p>=50 ? "Good, but there is room to grow. Revise the weak weeks below." :
+      p>=40 ? "Fair. Re-read the lessons for the weeks marked in red." :
+              "Needs urgent attention. Go through each lesson again and attempt its post-test.";
+    var box = $("t2-weeks"); box.innerHTML = ""; var weak = [];
+    for(var j=1;j<=8;j++){
+      var pc = Math.round(r.w[j].c/r.w[j].n*100);
+      var d = document.createElement("div"); d.className = "wk";
+      var t = document.createElement("div"); t.className = "t";
+      var a = document.createElement("span"); a.textContent = WEEKS[j];
+      var b = document.createElement("b"); b.textContent = r.w[j].c + "/" + r.w[j].n + " (" + pc + "%)";
+      t.appendChild(a); t.appendChild(b);
+      var bar = document.createElement("div"); bar.className = "b";
+      var i2 = document.createElement("i"); i2.style.width = pc + "%"; if(pc<60){ i2.className = "low"; }
+      bar.appendChild(i2); d.appendChild(t); d.appendChild(bar); box.appendChild(d);
+      if(pc<60){ weak.push("Week " + j); }
+    }
+    $("t2-revise").textContent = weak.length ? "Revise: " + weak.join(", ") + ". Re-read these lessons and retake their post-tests." : "No week is below 60%. Well done.";
+    var lines = []; for(var q=1;q<=8;q++){ lines.push("Week " + q + ": " + r.w[q].c + "/" + r.w[q].n); }
+    var msg = "JAMB Chemistry Test 2 (Weeks 1–8)\nName: " + (state.t2.name || "") + "\nScore: " + r.sc + "/" + total + " (" + p + "%)\n" + lines.join("\n");
+    $("t2-share").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    drawReview(); sub("t2-result");
+  }
+  function drawReview(){
+    var box = $("t2-review"); box.innerHTML = "";
+    T2.forEach(function(q,i){
+      var mine = state.t2.ans[i], right = (mine===q.a);
+      if(onlyWrong && right) return;
+      var d = document.createElement("div"); d.className = "rev";
+      var p1 = document.createElement("p"); p1.innerHTML = "<b></b>"; p1.firstChild.textContent = (i+1)+". [Week "+q.t+"] "+q.q;
+      var p2 = document.createElement("p");
+      var s1 = document.createElement("span"); s1.className = right ? "ok" : "no"; s1.textContent = right ? "Correct" : "Wrong";
+      p2.appendChild(s1); p2.appendChild(document.createTextNode(" · Your answer: " + ((typeof mine==="number") ? L[mine]+". "+q.o[mine] : "Not answered")));
+      d.appendChild(p1); d.appendChild(p2);
+      if(!right){ var p3 = document.createElement("p"); p3.textContent = "Correct answer: " + L[q.a] + ". " + q.o[q.a]; d.appendChild(p3); }
+      var p4 = document.createElement("p"); p4.className = "why"; p4.textContent = q.e; d.appendChild(p4);
+      box.appendChild(d);
+    });
+    if(!box.children.length){ box.textContent = "Nothing to show here: all answers are correct."; }
+    $("t2-onlywrong").textContent = onlyWrong ? "Show all questions" : "Show only wrong or unanswered";
+  }
+
+  /* ---------- post-test ---------- */
+  function pAnswered(){ var n=0; for(var i=0;i<POST.length;i++){ if(typeof state.post.ans[i]==="number") n++; } return n; }
+  function pScore(){ var n=0; POST.forEach(function(q,i){ if(state.post.ans[i]===q.a) n++; }); return n; }
+  function renderPost(){
+    var box = $("post-q"), st = state.post; box.innerHTML = "";
+    POST.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); } else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){ if(st.done) return; st.ans[qi] = oi; save(); renderPost(); });
+        d.appendChild(b);
+      });
+      if(st.done){ var w = document.createElement("p"); w.className = "why"; w.textContent = "Answer: "+L[item.a]+". "+item.e; d.appendChild(w); }
+      box.appendChild(d);
+    });
+    var a = pAnswered(), total = POST.length;
+    $("post-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $("post-submit").disabled = st.done || a < total;
+    $("post-next").hidden = !st.done;
+    $("post-score").textContent = st.done ? "Score: "+pScore()+" / "+total : "";
+  }
+
+  /* ---------- lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    $("lesson-status").innerHTML = l.done ? "<b>Lesson completed.</b> The post-test is now unlocked." :
+      "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    $("lesson-done").disabled = l.done || !ready; $("lesson-done").hidden = l.done; $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" : (ready ? "You may now confirm that you have completed the lesson." : "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1; if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- results ---------- */
+  function renderResults(){
+    if(!T2){ return; }
+    var r = t2Score(), p = Math.round(r.sc/T2.length*100), weak = 0;
+    for(var k=1;k<=8;k++){ if(Math.round(r.w[k].c/r.w[k].n*100) < 60){ weak++; } }
+    $("r-t2").textContent = r.sc + "/" + T2.length + " (" + p + "%)";
+    $("r-weak").textContent = weak + " of 8";
+    if(state.post.done){
+      var s = pScore(), t = POST.length, pc = Math.round(s/t*100), m;
+      $("r-post").textContent = s + "/" + t + " (" + pc + "%)";
+      if(pc < 60){ m = "Redox post-test "+pc+"%: below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Redox post-test "+pc+"%: fair. Revise the missed items before moving on."; }
+      else { m = "Redox post-test "+pc+"%: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else { $("r-post").textContent = "–"; $("r-msg").textContent = "Complete the post-test to finish."; }
+  }
+  function resetAll(){
+    if(!window.confirm("Clear Test 2, the lesson progress and all answers on this device?")) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  }
+
+  /* ---------- payment lock ---------- */
+  function b64(x){ var bin = atob(x), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++){ a[i] = bin.charCodeAt(i); } return a; }
+  async function decryptData(code){
+    var enc = new TextEncoder();
+    var base = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(SALT), iterations:200000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(IV)}, key, b64(DATA));
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+  function lockMsg(text, cls){ var m = $("lockmsg"); m.textContent = text; m.className = "msg " + cls; }
+  function waLink(){
+    var n = $("nm").value.trim() || "(my name)";
+    var t = "Hello, I have paid ₦500 for JAMB Chemistry Test 2 (Weeks 1–8). My name is " + n + ". My receipt is attached. Please send my access code.";
+    $("walink").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+  }
+  async function tryUnlock(code, silent){
+    if(!window.crypto || !crypto.subtle){
+      if(!silent){ lockMsg("This page needs Google Chrome opened directly from your phone or computer files. Please open the file in Chrome and try again.", "err"); }
+      return false;
+    }
+    try{ T2 = await decryptData(code); return true; }
+    catch(e){ if(!silent){ lockMsg("That access code is not correct. Check the code you received on WhatsApp and try again.", "err"); } return false; }
+  }
+  function enterT2(){
+    $("t2-hello").textContent = state.t2.name ? "Test 2: Weeks 1 to 8 (" + state.t2.name + ")" : "Test 2: Weeks 1 to 8";
+    if(state.t2.done){ t2ShowResult(); }
+    else if(state.t2.start){ t2Resume(); }
+    else { sub("t2-intro"); }
+    updateTabs();
+  }
+  async function doUnlock(){
+    var name = $("nm").value.trim();
+    var code = $("cd").value.replace(/\s+/g,"").toUpperCase();
+    if(name.length < 3){ lockMsg("Please type your full name first.", "err"); return; }
+    if(!code){ lockMsg("Please enter your access code.", "err"); return; }
+    $("unlock").disabled = true; lockMsg("Checking code…", "ok");
+    var ok = await tryUnlock(code, false);
+    $("unlock").disabled = false;
+    if(!ok) return;
+    state.t2.name = name; state.t2.code = code; save();
+    lockMsg("", ""); enterT2();
+  }
+
+  /* ---------- wiring ---------- */
+  load();
+  renderPost(); updateTabs();
+  document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); }); });
+  $("t2-start").addEventListener("click", t2Start);
+  $("t2-prev").addEventListener("click", function(){ if(cur>0){ cur--; drawQ(); drawNav(); window.scrollTo(0,0); } });
+  $("t2-next").addEventListener("click", function(){ if(cur<T2.length-1){ cur++; drawQ(); drawNav(); window.scrollTo(0,0); } });
+  $("t2-flag").addEventListener("click", function(){ state.t2.flags[cur] = !state.t2.flags[cur]; save(); drawQ(); drawNav(); });
+  $("t2-submit").addEventListener("click", function(){ t2Finish(false); });
+  $("t2-onlywrong").addEventListener("click", function(){ onlyWrong = !onlyWrong; drawReview(); });
+  $("t2-continue").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-submit").addEventListener("click", function(){ if(pAnswered() < POST.length) return; state.post.done = true; save(); renderPost(); updateTabs(); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", resetAll);
+
+  $("nm").value = state.t2.name || "";
+  waLink();
+  $("nm").addEventListener("input", waLink);
+  $("copyacct").addEventListener("click", function(){
+    var t = $("acct").textContent, b = $("copyacct");
+    function ok(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy account number"; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok, function(){ b.textContent = "Select and copy the number"; }); }
+    else { b.textContent = "Select and copy the number"; }
+  });
+  $("unlock").addEventListener("click", doUnlock);
+  $("cd").addEventListener("keydown", function(e){ if(e.key==="Enter"){ doUnlock(); } });
+
+  if(state.t2.code){
+    tryUnlock(state.t2.code, true).then(function(ok){
+      if(ok){ enterT2(); } else { state.t2.code = ""; save(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

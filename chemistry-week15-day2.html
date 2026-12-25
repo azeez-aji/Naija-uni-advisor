@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 15, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status,.wk{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.tabs button.run{background:#fff4e5;border-color:#f0c27a;color:#6b4200;font-weight:700}
+.tabs button.run[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.sub{display:none}
+.sub.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ar1{stroke:#1f7a4d;stroke-width:3;fill:none}
+.ar2{stroke:#b3261e;stroke-width:3;fill:none}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.q p.qt{font-size:18px}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible,.nav button:focus-visible,summary:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm2{padding:8px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:700;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 0;font-size:14px;cursor:pointer}
+.nav button.done{background:var(--soft);border-color:var(--accent)}
+.nav button.flag{border-color:var(--warm);box-shadow:inset 0 -3px 0 var(--warm)}
+.nav button.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wk{margin:10px 0;font-size:15px}
+.wk .t{display:flex;justify-content:space-between;gap:8px}
+.wk .b{height:12px;background:#e6ecea;border-radius:6px;overflow:hidden;margin-top:4px}
+.wk .b i{display:block;height:100%;background:var(--accent)}
+.wk .b i.low{background:var(--bad)}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin-bottom:6px}
+.rev .ok{color:var(--good);font-weight:700}
+.rev .no{color:var(--bad);font-weight:700}
+.rev .why{color:var(--muted);font-size:15px}
+.tbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:15px;margin-bottom:6px}
+.tbar b.t{color:var(--accent);font-size:18px}
+.tbar b.low{color:var(--bad)}
+.pay{border:2px solid var(--accent);border-radius:10px;background:#f4f7ff;padding:14px 16px;margin:12px 0}
+.pay dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.pay dt{color:var(--muted);font-size:14px}
+.pay dd{margin:0;font-weight:700;word-break:break-word}
+.pay .acct{font-size:22px;letter-spacing:.04em}
+a.btn{text-decoration:none;display:inline-block;text-align:center}
+.btn.wa{background:#128c4a}
+label.fl{display:block;font-weight:700;margin:12px 0 4px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:15px}
+input.tx{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:17px;font-family:inherit}
+input.tx:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.msg{margin:10px 0 0;padding:10px 14px;border-radius:8px;font-size:15px;display:none;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.msg.err{display:block;background:var(--bad-bg);color:var(--bad);border:1px solid #e6aaa5}
+.msg.ok{display:block;background:var(--good-bg);color:var(--good);border:1px solid #9fd3b8}
+.lockbox{border:1px dashed var(--muted);border-radius:10px;padding:14px;text-align:center;color:var(--muted);margin:14px 0;background:#f5f8f7}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.liq{fill:#cfe3ff;stroke:none}.wat{fill:#b9d7ff;stroke:none}.sol{fill:#8a8f94}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.arw{stroke:var(--warm);stroke-width:2.2;fill:none}
+@media print{header,.tabs,.row,.btn,.gate,.status,details{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 15, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Test 4 and Introduction to Organic Chemistry</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="t2" aria-selected="true" id="tab-t2">1. Test 4</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<!-- ================= TEST 2 ================= -->
+<section id="t2" class="active">
+
+  <div class="sub on" id="t2-lock">
+    <div class="card">
+      <span class="tag">Test 4 locked</span>
+      <h2>Unlock Test 4</h2>
+      <p>Test 4 has <b>80 UTME-standard questions</b> on Weeks 1 to 15. It is <b>compulsory</b> before today's lesson, and the questions are locked until your payment is confirmed.</p>
+      <h3>Step 1: Pay ₦500</h3>
+      <div class="pay">
+        <dl>
+          <dt>Bank</dt><dd>PalmPay</dd>
+          <dt>Account number</dt><dd class="acct" id="acct">8030618883</dd>
+          <dt>Account name</dt><dd>AZEEZ Kabiru Olalekan</dd>
+          <dt>Amount</dt><dd>₦500</dd>
+        </dl>
+        <div class="row"><button class="btn ghost sm2" id="copyacct" type="button">Copy account number</button></div>
+      </div>
+      <h3>Step 2: Send your receipt on WhatsApp</h3>
+      <p>Send a screenshot of your payment receipt, together with your full name, to <b>07085102249</b> on WhatsApp. You will receive your access code after your payment is confirmed.</p>
+      <label class="fl" for="nm">Your full name</label>
+      <input class="tx" type="text" id="nm" autocomplete="name" placeholder="e.g. Ayo Adebayo">
+      <div class="row"><a class="btn wa" id="walink" href="#" target="_blank" rel="noopener">Open WhatsApp and send receipt</a></div>
+      <h3>Step 3: Enter your access code</h3>
+      <label class="fl" for="cd">Access code</label>
+      <input class="tx" type="text" id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter the code you received">
+      <div class="row"><button class="btn" id="unlock" type="button">Unlock Test 4</button></div>
+      <div class="msg" id="lockmsg" role="alert"></div>
+      <div class="lockbox" aria-hidden="true">🔒 The 80 questions are encrypted until you enter a valid access code.</div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-intro">
+    <div class="card">
+      <span class="tag">Compulsory · 80 questions</span>
+      <h2 id="t2-hello">Test 4: Weeks 1 to 15</h2>
+      <p>You must attempt and submit this test before you can open today's lesson on introductory organic chemistry.</p>
+      <ul>
+        <li><b>80 UTME-standard questions</b>, options A to D: 39 on Weeks 1 to 11 (revision) and 41 on Weeks 12 to 15 (new since Test 3).</li>
+        <li><b>60 minutes.</b> The clock starts when you press Start and keeps running if you close the page. The test is submitted automatically when time ends.</li>
+        <li>You can move between questions, change answers and flag questions to review.</li>
+        <li>After submission you will see your score, a breakdown by week, and every answer with an explanation. Then the lesson unlocks.</li>
+      </ul>
+      <div class="row"><button class="btn" id="t2-start" type="button">Start Test 4</button></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-exam">
+    <div class="card q">
+      <div class="tbar"><span id="t2-barq">Question 1 of 80</span><span id="t2-bara">Answered: 0</span><b class="t" id="t2-timer">60:00</b></div>
+      <span class="tag" id="t2-wk">Week 1</span>
+      <p class="qt" id="t2-text" style="margin-top:10px"></p>
+      <div id="t2-opts"></div>
+      <div class="row">
+        <button class="btn ghost" id="t2-prev" type="button">Previous</button>
+        <button class="btn ghost" id="t2-flag" type="button">Flag for review</button>
+        <button class="btn" id="t2-next" type="button">Next</button>
+      </div>
+    </div>
+    <details class="card">
+      <summary>All questions (tap a number)</summary>
+      <div class="nav" id="t2-nav"></div>
+      <p class="note" style="margin-top:10px">Blue = answered · orange line = flagged</p>
+    </details>
+    <div class="row"><button class="btn" id="t2-submit" type="button" style="width:100%">Submit Test 4</button></div>
+  </div>
+
+  <div class="sub" id="t2-result">
+    <div class="card">
+      <span class="tag">Test 4 completed</span>
+      <h2>Your Test 4 result</h2>
+      <div class="stats">
+        <div class="stat"><b id="t2r-s">–</b><span>Score (out of 80)</span></div>
+        <div class="stat"><b id="t2r-p">–</b><span>Percentage</span></div>
+        <div class="stat"><b id="t2r-u">–</b><span>UTME scale (out of 100)</span></div>
+      </div>
+      <p id="t2r-msg"></p>
+      <h3>Performance by week</h3>
+      <div id="t2-weeks"></div>
+      <div class="tip" id="t2-revise"></div>
+      <div class="row"><button class="btn" id="t2-continue" type="button">Continue to today's lesson</button><a class="btn wa" id="t2-share" href="#" target="_blank" rel="noopener">Send my result on WhatsApp</a></div>
+    </div>
+    <div class="card">
+      <h2>Review answers</h2>
+      <div class="row" style="margin-top:0"><button class="btn ghost sm2" id="t2-onlywrong" type="button">Show only wrong or unanswered</button></div>
+      <div id="t2-review"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LESSON ================= -->
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes: Introduction to Organic Chemistry</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Jöns Berzelius (Swedish)</td><td>1807</td><td>Introduced the terms "organic" and "inorganic" chemistry</td></tr>
+      <tr><td>Friedrich Wöhler (German)</td><td>1828</td><td>Made urea from ammonium cyanate, showing that organic compounds can be made from inorganic substances</td></tr>
+      <tr><td>Justus von Liebig (German)</td><td>1830s</td><td>Developed the analysis of organic compounds for carbon and hydrogen by combustion</td></tr>
+      <tr><td>August Kekulé (German) and Archibald Couper (Scottish)</td><td>1858</td><td>Carbon has a valency of four and its atoms join in chains</td></tr>
+      <tr><td>August Kekulé</td><td>1865</td><td>Proposed the ring structure of benzene</td></tr>
+      <tr><td>Jacobus van 't Hoff (Dutch) and Joseph Le Bel (French)</td><td>1874</td><td>The carbon atom is tetrahedral (basis of stereoisomerism)</td></tr>
+      <tr><td>IUPAC</td><td>1892 and 1919</td><td>Geneva rules for naming organic compounds; the International Union of Pure and Applied Chemistry was formed in 1919</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: What is organic chemistry?</h3>
+    <ul>
+      <li><b>Organic chemistry</b> is the study of carbon compounds, except the oxides of carbon, carbonates, hydrogencarbonates, cyanides and carbides, which are treated as inorganic.</li>
+      <li><b>Sources:</b> petroleum and natural gas, coal, and living things (plants and animals give fats, oils, carbohydrates, proteins, vitamins).</li>
+      <li><b>Why there are millions of organic compounds:</b> carbon is tetravalent; carbon atoms join to each other in long chains and rings (<b>catenation</b>); carbon forms single, double and triple bonds; and the same atoms can be arranged in different ways (<b>isomerism</b>).</li>
+      <li><b>General properties:</b> they contain covalent bonds, so most are non-electrolytes with low melting and boiling points; many are soluble in organic solvents but not in water; they burn; reactions are usually slow and need heat or a catalyst.</li>
+      <li><b>Elements present:</b> always C and usually H, often O, N, halogens, S and P.</li>
+    </ul>
+    <h3>Detecting carbon and hydrogen</h3>
+    <p>Heat the compound with dry copper(II) oxide. The carbon forms <b>CO₂</b> (turns lime water milky) and the hydrogen forms <b>water</b> (turns anhydrous CuSO₄ blue and cobalt chloride paper pink). Nitrogen, sulphur and halogens are detected by the sodium-fusion (Lassaigne) test.</p>
+
+    <h3 class="part">Part C: Bonding and shapes</h3>
+    <figure>
+      <svg viewBox="0 0 340 136" role="img" aria-label="Shapes of ethane with tetrahedral bond angles of 109.5 degrees, ethene which is planar with 120 degree angles and a double bond, and ethyne which is linear with a triple bond">
+        <g stroke="#14292b" stroke-width="2.4"><line x1="40" y1="60" x2="70" y2="60"/></g>
+        <g stroke="#14292b" stroke-width="1.6"><line x1="40" y1="60" x2="26" y2="38"/><line x1="40" y1="60" x2="26" y2="82"/><line x1="40" y1="60" x2="18" y2="60"/><line x1="70" y1="60" x2="84" y2="38"/><line x1="70" y1="60" x2="84" y2="82"/><line x1="70" y1="60" x2="92" y2="60"/></g>
+        <g fill="#e3e9fb" stroke="#14292b" stroke-width="1.4"><circle cx="40" cy="60" r="6"/><circle cx="70" cy="60" r="6"/></g>
+        <text class="xb" x="55" y="16" text-anchor="middle">Ethane, C₂H₆</text><text class="xs" x="55" y="100" text-anchor="middle">all single bonds</text><text class="xs" x="55" y="111" text-anchor="middle">tetrahedral, 109.5°</text>
+        <g stroke="#14292b" stroke-width="2.4"><line x1="155" y1="57" x2="185" y2="57"/><line x1="155" y1="63" x2="185" y2="63"/></g>
+        <g stroke="#14292b" stroke-width="1.6"><line x1="155" y1="60" x2="140" y2="40"/><line x1="155" y1="60" x2="140" y2="80"/><line x1="185" y1="60" x2="200" y2="40"/><line x1="185" y1="60" x2="200" y2="80"/></g>
+        <g fill="#e3e9fb" stroke="#14292b" stroke-width="1.4"><circle cx="155" cy="60" r="6"/><circle cx="185" cy="60" r="6"/></g>
+        <text class="xb" x="170" y="16" text-anchor="middle">Ethene, C₂H₄</text><text class="xs" x="170" y="100" text-anchor="middle">C=C double bond</text><text class="xs" x="170" y="111" text-anchor="middle">flat, 120°</text>
+        <g stroke="#14292b" stroke-width="2.2"><line x1="248" y1="60" x2="268" y2="60"/><line x1="268" y1="56" x2="298" y2="56"/><line x1="268" y1="60" x2="298" y2="60"/><line x1="268" y1="64" x2="298" y2="64"/><line x1="298" y1="60" x2="318" y2="60"/></g>
+        <g fill="#e3e9fb" stroke="#14292b" stroke-width="1.4"><circle cx="268" cy="60" r="6"/><circle cx="298" cy="60" r="6"/></g>
+        <text class="xb" x="283" y="16" text-anchor="middle">Ethyne, C₂H₂</text><text class="xs" x="283" y="100" text-anchor="middle">C≡C triple bond</text><text class="xs" x="283" y="111" text-anchor="middle">straight line, 180°</text>
+        <text class="xs" x="170" y="130" text-anchor="middle">H atoms are at the ends of the short lines</text>
+      </svg>
+      <figcaption>Shapes of ethane, ethene and ethyne</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Bonding in carbon</th><th>Shape</th><th>Bond angle</th><th>Example</th></tr>
+      <tr><td>Four single bonds (sp³)</td><td>Tetrahedral</td><td>109.5°</td><td>CH₄, C₂H₆</td></tr>
+      <tr><td>One double bond (sp²)</td><td>Trigonal planar</td><td>120°</td><td>C₂H₄</td></tr>
+      <tr><td>One triple bond (sp)</td><td>Linear</td><td>180°</td><td>C₂H₂</td></tr>
+    </table></div>
+
+    <h3 class="part">Part D: Classification and homologous series</h3>
+    <ul>
+      <li><b>Hydrocarbons</b> contain only C and H. <b>Aliphatic</b> compounds have open chains (alkanes, alkenes, alkynes) or rings without the benzene ring (<b>alicyclic</b>, e.g. cyclohexane); <b>aromatic</b> compounds contain the benzene ring; <b>saturated</b> compounds have only single bonds; <b>unsaturated</b> compounds have C=C or C≡C.</li>
+      <li>A <b>homologous series</b> is a family of compounds with the <b>same general formula</b> and <b>same functional group</b>, with <b>similar chemical properties</b>, a <b>gradual change in physical properties</b> (boiling point rises with chain length), and <b>successive members differing by CH₂</b> (14 mass units).</li>
+      <li>A <b>functional group</b> is the atom or group of atoms that determines the characteristic reactions of a compound.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Series</th><th>General formula</th><th>Functional group</th><th>Suffix / prefix</th><th>Example</th></tr>
+      <tr><td>Alkanes</td><td>CₙH₂ₙ₊₂</td><td>C–C (single)</td><td>-ane</td><td>CH₄ methane</td></tr>
+      <tr><td>Alkenes</td><td>CₙH₂ₙ</td><td>C=C</td><td>-ene</td><td>C₂H₄ ethene</td></tr>
+      <tr><td>Alkynes</td><td>CₙH₂ₙ₋₂</td><td>C≡C</td><td>-yne</td><td>C₂H₂ ethyne</td></tr>
+      <tr><td>Haloalkanes</td><td>CₙH₂ₙ₊₁X</td><td>–F, –Cl, –Br, –I</td><td>fluoro-, chloro-, bromo-, iodo-</td><td>CH₃Cl chloromethane</td></tr>
+      <tr><td>Alkanols (alcohols)</td><td>CₙH₂ₙ₊₁OH</td><td>–OH</td><td>-ol</td><td>C₂H₅OH ethanol</td></tr>
+      <tr><td>Alkanals (aldehydes)</td><td>CₙH₂ₙ₊₁CHO</td><td>–CHO</td><td>-al</td><td>CH₃CHO ethanal</td></tr>
+      <tr><td>Alkanones (ketones)</td><td>CₙH₂ₙ₊₁COCₘH₂ₘ₊₁</td><td>C=O between carbons</td><td>-one</td><td>CH₃COCH₃ propanone</td></tr>
+      <tr><td>Alkanoic acids</td><td>CₙH₂ₙ₊₁COOH</td><td>–COOH</td><td>-oic acid</td><td>CH₃COOH ethanoic acid</td></tr>
+      <tr><td>Alkanoates (esters)</td><td>RCOOR'</td><td>–COO–</td><td>-oate</td><td>CH₃COOC₂H₅ ethyl ethanoate</td></tr>
+      <tr><td>Amines</td><td>CₙH₂ₙ₊₁NH₂</td><td>–NH₂</td><td>-amine</td><td>CH₃NH₂ methylamine</td></tr>
+      <tr><td>Alkoxyalkanes (ethers)</td><td>R–O–R'</td><td>–O–</td><td>alkoxy-</td><td>CH₃OCH₃ methoxymethane</td></tr>
+    </table></div>
+
+    <h3 class="part">Part E: IUPAC nomenclature</h3>
+    <div class="scroll"><table>
+      <tr><th>Carbons</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+      <tr><td>Stem</td><td>meth</td><td>eth</td><td>prop</td><td>but</td><td>pent</td><td>hex</td><td>hept</td><td>oct</td><td>non</td><td>dec</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 340 146" role="img" aria-label="Four steps for naming an organic compound: find the longest chain, number it from the end nearest the functional group, name and locate side chains, add the suffix">
+        <defs><marker id="ah181" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="4" y="14" width="74" height="96" rx="6"/><text class="xb" x="41" y="30" text-anchor="middle">1. Longest</text><text class="xb" x="41" y="42" text-anchor="middle">chain</text><text class="xs" x="41" y="58" text-anchor="middle">Choose the longest</text><text class="xs" x="41" y="68" text-anchor="middle">carbon chain that</text><text class="xs" x="41" y="78" text-anchor="middle">has the functional</text><text class="xs" x="41" y="88" text-anchor="middle">group: this gives</text><text class="xs" x="41" y="98" text-anchor="middle">the stem</text>
+        <rect class="bxw" x="92" y="14" width="74" height="96" rx="6"/><text class="xb" x="129" y="30" text-anchor="middle">2. Number</text><text class="xb" x="129" y="42" text-anchor="middle">the chain</text><text class="xs" x="129" y="58" text-anchor="middle">Start at the end</text><text class="xs" x="129" y="68" text-anchor="middle">nearest the</text><text class="xs" x="129" y="78" text-anchor="middle">functional group</text><text class="xs" x="129" y="88" text-anchor="middle">(lowest numbers)</text>
+        <rect class="bxg" x="180" y="14" width="74" height="96" rx="6"/><text class="xb" x="217" y="30" text-anchor="middle">3. Branches</text><text class="xs" x="217" y="48" text-anchor="middle">Name each side</text><text class="xs" x="217" y="58" text-anchor="middle">group and give its</text><text class="xs" x="217" y="68" text-anchor="middle">position; use di-,</text><text class="xs" x="217" y="78" text-anchor="middle">tri-; list them in</text><text class="xs" x="217" y="88" text-anchor="middle">alphabetical order</text>
+        <rect class="bx" x="268" y="14" width="68" height="96" rx="6"/><text class="xb" x="302" y="30" text-anchor="middle">4. Suffix</text><text class="xs" x="302" y="48" text-anchor="middle">Add -ane, -ene,</text><text class="xs" x="302" y="58" text-anchor="middle">-yne, -ol, -al,</text><text class="xs" x="302" y="68" text-anchor="middle">-one, -oic acid</text><text class="xs" x="302" y="78" text-anchor="middle">with the position</text><text class="xs" x="302" y="88" text-anchor="middle">of the group</text>
+        <path d="M80 62 L90 62" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah181)"/><path d="M168 62 L178 62" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah181)"/><path d="M256 62 L266 62" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah181)"/>
+        <text class="xs" x="170" y="132" text-anchor="middle">Name = branches (with numbers) + stem + suffix, e.g. 2-methylbutane, propan-2-ol</text>
+      </svg>
+      <figcaption>Four steps in naming an organic compound</figcaption>
+    </figure>
+    <ul>
+      <li><b>Alkyl groups</b> (alkane minus one H): methyl CH₃–, ethyl C₂H₅–, propyl CH₃CH₂CH₂–, isopropyl (CH₃)₂CH–. Numbers are separated from names by hyphens and from each other by commas (2,3-dimethylbutane).</li>
+      <li>The functional group gets the <b>lowest possible number</b>; then the branches get the lowest numbers.</li>
+      <li>For alcohols, ketones and alkenes give the position of the group: propan-2-ol, pent-2-ene. For aldehydes and acids the C=O or COOH carbon is carbon 1, so no number is needed: propanal, butanoic acid.</li>
+      <li>Esters are named from the alcohol and acid: CH₃COOC₂H₅ is <b>ethyl ethanoate</b> (ethyl from the alcohol, ethanoate from the acid).</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Condensed formula</th><th>IUPAC name</th></tr>
+      <tr><td>CH₃CH₂CH₂CH₃</td><td>Butane</td></tr>
+      <tr><td>(CH₃)₂CHCH₃ (CH₃CH(CH₃)CH₃)</td><td>2-methylpropane</td></tr>
+      <tr><td>CH₃CH₂CH=CH₂</td><td>But-1-ene</td></tr>
+      <tr><td>CH₃CH₂CH₂OH</td><td>Propan-1-ol</td></tr>
+      <tr><td>CH₃CH(OH)CH₃</td><td>Propan-2-ol</td></tr>
+      <tr><td>CH₃CH₂CHO</td><td>Propanal</td></tr>
+      <tr><td>CH₃COCH₂CH₃</td><td>Butanone</td></tr>
+      <tr><td>CH₃CH₂CH₂COOH</td><td>Butanoic acid</td></tr>
+      <tr><td>CH₃CH₂CH₂Cl</td><td>1-chloropropane</td></tr>
+      <tr><td>HC≡CCH₃</td><td>Propyne</td></tr>
+    </table></div>
+
+    <h3 class="part">Part F: Isomerism</h3>
+    <p><b>Isomers</b> are compounds with the <b>same molecular formula</b> but <b>different structures</b>.</p>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><b>Chain isomerism</b></td><td>Different carbon skeletons</td><td>Butane and 2-methylpropane (C₄H₁₀)</td></tr>
+      <tr><td><b>Position isomerism</b></td><td>Same skeleton, group in a different position</td><td>But-1-ene and but-2-ene; propan-1-ol and propan-2-ol</td></tr>
+      <tr><td><b>Functional group isomerism</b></td><td>Different functional groups</td><td>Ethanol (C₂H₅OH) and methoxymethane (CH₃OCH₃); propanal and propanone (C₃H₆O)</td></tr>
+      <tr><td><b>Geometric (cis–trans) isomerism</b></td><td>Different arrangement about a C=C that cannot rotate; each carbon has two different groups</td><td>cis-but-2-ene and trans-but-2-ene</td></tr>
+      <tr><td><b>Optical isomerism</b></td><td>Mirror-image forms of a molecule with a carbon bonded to four different groups</td><td>The two forms of lactic acid</td></tr>
+    </table></div>
+    <ul>
+      <li><b>C₄H₁₀</b> has 2 isomers; <b>C₅H₁₂</b> has 3 (pentane, 2-methylbutane, 2,2-dimethylpropane); <b>C₆H₁₄</b> has 5. The alkenes of formula <b>C₄H₈</b> are but-1-ene, cis-but-2-ene, trans-but-2-ene and 2-methylpropene.</li>
+    </ul>
+
+    <h3 class="part">Part G: Finding formulas of organic compounds</h3>
+    <ol>
+      <li>Find the masses of C and H from the CO₂ and H₂O formed on complete combustion (mass of C = mass of CO₂ × 12 ÷ 44; mass of H = mass of H₂O × 2 ÷ 18).</li>
+      <li>Divide by the atomic masses and find the simplest ratio: the <b>empirical formula</b>.</li>
+      <li>Use the relative molecular mass: molecular formula = n × empirical formula.</li>
+    </ol>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> Name (a) CH₃CH₂CH₂CH₂CH₃, (b) (CH₃)₂CHCH₂CH₃, (c) C(CH₃)₄.</p><p>(a) <b>pentane</b>. (b) the longest chain has four carbons with a methyl on carbon 2: <b>2-methylbutane</b>. (c) three carbons with two methyls on carbon 2: <b>2,2-dimethylpropane</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> Name CH₃CH(CH₃)CH₂CH(CH₃)CH₃.</p><p>The longest chain has five carbons (pentane) with methyl groups on carbons 2 and 4: <b>2,4-dimethylpentane</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> Name CH₃CH=CHCH₃, CH₂=CHCH₂CH₃ and CH₃C(CH₃)=CH₂.</p><p><b>But-2-ene</b>; <b>but-1-ene</b>; <b>2-methylpropene</b> (three-carbon chain, methyl on carbon 2).</p></div>
+    <div class="work"><p><b>Worked example 4.</b> Name CH₃CH₂CH₂OH, CH₃CH(OH)CH₃ and (CH₃)₃COH.</p><p><b>Propan-1-ol</b>; <b>propan-2-ol</b>; <b>2-methylpropan-2-ol</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> Name CH₃CH₂CHO, CH₃CH₂COOH, CH₃COOCH₂CH₃, CH₃CHBrCH₃.</p><p><b>Propanal</b>; <b>propanoic acid</b>; <b>ethyl ethanoate</b>; <b>2-bromopropane</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> Write the condensed structural formula of 2,3-dimethylbutane.</p><p>Four-carbon chain with a methyl on carbons 2 and 3: <b>CH₃CH(CH₃)CH(CH₃)CH₃</b>, i.e. (CH₃)₂CHCH(CH₃)₂.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> Draw (write) the three isomers of C₅H₁₂.</p><p>CH₃CH₂CH₂CH₂CH₃ (<b>pentane</b>); CH₃CH(CH₃)CH₂CH₃ (<b>2-methylbutane</b>); C(CH₃)₄ (<b>2,2-dimethylpropane</b>).</p></div>
+    <div class="work"><p><b>Worked example 8.</b> What type of isomerism exists between (a) C₂H₅OH and CH₃OCH₃, (b) CH₃CH₂CHO and CH₃COCH₃?</p><p>Both are <b>functional group isomerism</b>: alcohol and ether (C₂H₆O); aldehyde and ketone (C₃H₆O).</p></div>
+    <div class="work"><p><b>Worked example 9.</b> On complete combustion, 0.30 g of a hydrocarbon gives 0.88 g of CO₂ and 0.54 g of H₂O. Its relative molecular mass is 30. Find its molecular formula. (C = 12, H = 1, O = 16)</p><p>C = 0.88 × 12 ÷ 44 = 0.24 g; H = 0.54 × 2 ÷ 18 = 0.06 g. Moles: C = 0.24 ÷ 12 = 0.020; H = 0.06 ÷ 1 = 0.060. Ratio C : H = 1 : 3, so the empirical formula is CH₃ (mass 15). n = 30 ÷ 15 = 2, so the molecular formula is <b>C₂H₆</b> (ethane).</p></div>
+    <div class="work"><p><b>Worked example 10.</b> 10 cm³ of a gaseous hydrocarbon burns completely in excess oxygen to give 30 cm³ of CO₂, and 45 cm³ of oxygen is used. Find its formula.</p><p>CₓHᵧ + (x + y/4)O₂ → xCO₂ + (y/2)H₂O. For 1 volume: x = 3 (30 ÷ 10). O₂ = 4.5 (45 ÷ 10) = 3 + y/4, so y/4 = 1.5 and y = 6. The formula is <b>C₃H₆</b> (propene).</p></div>
+    <div class="work"><p><b>Worked example 11.</b> Find the percentage of carbon and hydrogen in butane, C₄H₁₀. (C = 12, H = 1)</p><p>M = 58. % C = 48 ÷ 58 × 100 = <b>82.8%</b>; % H = 10 ÷ 58 × 100 = <b>17.2%</b>.</p></div>
+    <div class="work"><p><b>Worked example 12.</b> A hydrocarbon has the empirical formula CH₂ and a relative molecular mass of 56. Find the molecular formula and say which series it could belong to.</p><p>CH₂ = 14; n = 56 ÷ 14 = 4. The formula is <b>C₄H₈</b>, which fits CₙH₂ₙ: an <b>alkene</b> (or a cycloalkane).</p></div>
+    <div class="work"><p><b>Worked example 13.</b> An alkane has 12 hydrogen atoms. How many carbon atoms does it have? An alkene has a relative molecular mass of 70. Find its formula.</p><p>2n + 2 = 12, so n = 5: <b>C₅H₁₂</b> (pentane). For the alkene, 14n = 70, so n = 5: <b>C₅H₁₀</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Count the longest chain, not the longest line drawn. Give the functional group the lowest number. Isomers share a molecular formula; homologues differ by CH₂. Alkanes CₙH₂ₙ₊₂, alkenes CₙH₂ₙ, alkynes CₙH₂ₙ₋₂. Cis–trans isomerism needs a C=C with two different groups on each carbon.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Learners use molecular model kits (or sweets and sticks) to build the isomers of C₄H₁₀ and C₅H₁₂, name each one by the IUPAC rules, and swap models to check each other's names.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Define a homologous series and give four of its characteristics, with the alkanes as the example.</li>
+      <li>Name: CH₃CH₂CH(CH₃)CH₂CH₃, CH₃CH₂CH₂CH₂OH, CH₃CH₂COCH₃, CH₃CH₂CH₂COOCH₃.</li>
+      <li>Write the structural formulae of all the alkenes of formula C₄H₈ and name them.</li>
+      <li>A hydrocarbon (0.58 g) gives 1.76 g of CO₂ and 0.90 g of H₂O. Find its empirical formula.</li>
+      <li>Explain why carbon forms so many compounds.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= POST-TEST ================= -->
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test: organic chemistry</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-t2">–</b><span>Test 4</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-weak">–</b><span>Weeks below 60% in Test 4</span></div>
+    </div>
+    <p id="r-msg"></p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: naming from the longest drawn line instead of the longest carbon chain, giving the methyl group the wrong number, confusing isomers with homologues, and mixing up the general formulae of alkenes and alkynes.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var TEST_MINUTES = 60;
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var SALT = "1XVpKmhlwPq81x9kW5BACw==", IV = "3UPX/qRvFkpYR9Kh", DATA = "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";
+  var WA = "2347085102249";
+  var T2 = null;
+
+  var POST = [
+    {q:"The general formula of the alkenes is:", o:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"], a:1, e:"Alkenes have one C=C bond: CₙH₂ₙ."},
+    {q:"The IUPAC name of CH₃CH₂CH₂CH₃ is:", o:["Propane","Ethane","Pentane","Butane"], a:3, e:"Four carbons in a chain: butane."},
+    {q:"The IUPAC name of (CH₃)₂CHCH₃ is:", o:["Butane","Propane","2-methylpropane","2-methylbutane"], a:2, e:"A three-carbon chain with a methyl on carbon 2."},
+    {q:"The functional group of the alkanols is:", o:["–OH","–COOH","–CHO","C=C"], a:0, e:"Alkanols contain the hydroxyl group."},
+    {q:"Which of the following belongs to the homologous series of the alkynes?", o:["C₂H₄","C₂H₂","C₂H₆","C₂H₅OH"], a:1, e:"Alkynes have the formula CₙH₂ₙ₋₂, so C₂H₂ (ethyne)."},
+    {q:"Compounds with the same molecular formula but different structural formulae are called:", o:["Isotopes","Allotropes","Isomers","Homologues"], a:2, e:"Isomers share a molecular formula."},
+    {q:"The number of structural isomers of pentane, C₅H₁₂, is:", o:["2","3","4","5"], a:1, e:"Pentane, 2-methylbutane and 2,2-dimethylpropane."},
+    {q:"Successive members of a homologous series differ by:", o:["CH₂","CH₃","C₂H₄ only","H₂O"], a:0, e:"Each member has one more CH₂ than the one before."},
+    {q:"The IUPAC name of CH₃CH₂COOH is:", o:["Ethanoic acid","Butanoic acid","Propanoic acid","Propanal"], a:2, e:"Three carbons including the carboxyl carbon."},
+    {q:"Ethanol, C₂H₅OH, and methoxymethane, CH₃OCH₃, are examples of:", o:["Position isomers","Chain isomers","Geometric isomers","Functional group isomers"], a:3, e:"One is an alcohol and the other an ether."},
+    {q:"A hydrocarbon has the empirical formula CH₂ and a relative molecular mass of 42. Its molecular formula is: (C = 12, H = 1)", o:["C₃H₆","C₂H₄","C₄H₈","C₅H₁₀"], a:0, e:"42 ÷ 14 = 3, so C₃H₆."},
+    {q:"Urea, the first organic compound made from inorganic substances, was synthesised by:", o:["August Kekulé","Marcellin Berthelot","Justus von Liebig","Friedrich Wöhler"], a:3, e:"Wöhler made urea from ammonium cyanate in 1828."}
+  ];
+
+  var WEEKS = {
+    1:"Week 1: matter, separation, kinetic theory",
+    2:"Week 2: gas laws",
+    3:"Week 3: atomic structure, radioactivity",
+    4:"Week 4: periodic table, ionic and covalent bonds",
+    5:"Week 5: metallic bonding, intermolecular forces, shapes",
+    6:"Week 6: stoichiometry, mole, titration basics",
+    7:"Week 7: air, water, solubility, colloids",
+    8:"Week 8: acids, bases, pH, salts, titration",
+    9:"Week 9: redox reactions and electrolysis",
+    10:"Week 10: cells, corrosion, energy changes",
+    11:"Week 11: rates of reaction and equilibrium",
+    12:"Week 12: hydrogen, nitrogen, sulphur, pollution",
+    13:"Week 13: halogens, noble gases, carbon, fuels",
+    14:"Week 14: metals: reactivity, extraction, alloys",
+    15:"Week 15: qualitative analysis"
+  };
+
+  var KEY = "jamb-chem-w15d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {t2:{ans:[],flags:[],start:null,done:false,name:"",code:""}, lesson:{secs:0,ended:false,done:false}, post:{ans:[],done:false}}; }
+  var state = fresh();
+  var current = "t2", cur = 0, tick = null, onlyWrong = false;
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); if(p && p.t2 && p.lesson && p.post){ state = p; } } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- tabs and gating ---------- */
+  function unlocked(tab){
+    if(tab==="t2") return true;
+    if(tab==="lesson") return state.t2.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: Test 4 is compulsory. Attempt and submit it first.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+    var running = state.t2.start && !state.t2.done;
+    $("tab-t2").classList.toggle("run", !!running && current!=="t2");
+  }
+  function gate(msg){ var g = $("gate"); if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; } }
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate(""); current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs(); window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+  function sub(id){
+    var s = document.querySelectorAll("#t2 .sub");
+    for(var i=0;i<s.length;i++){ s[i].classList.toggle("on", s[i].id===id); }
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- Test 4 ---------- */
+  function t2Answered(){ var n=0; for(var i=0;i<T2.length;i++){ if(typeof state.t2.ans[i]==="number") n++; } return n; }
+  function remaining(){ return Math.max(0, state.t2.start + TEST_MINUTES*60000 - Date.now()); }
+  function fmtT(ms){ var s = Math.ceil(ms/1000), m = Math.floor(s/60), x = s%60; return (m<10?"0":"")+m+":"+(x<10?"0":"")+x; }
+
+  function t2Start(){ state.t2.start = Date.now(); save(); t2Resume(); }
+  function t2Resume(){ cur = 0; sub("t2-exam"); drawQ(); drawNav(); runTimer(); updateTabs(); }
+  function runTimer(){
+    clearInterval(tick);
+    function upd(){
+      var r = remaining(), tt = fmtT(r);
+      $("t2-timer").textContent = tt; $("t2-timer").classList.toggle("low", r <= 300000);
+      $("tab-t2").textContent = (state.t2.start && !state.t2.done) ? "1. Test 4 · "+tt : "1. Test 4";
+      if(r <= 0){ clearInterval(tick); t2Finish(true); }
+    }
+    upd(); tick = setInterval(upd, 1000);
+  }
+  function drawQ(){
+    var q = T2[cur];
+    $("t2-wk").textContent = "Week " + q.t;
+    $("t2-text").textContent = (cur+1) + ". " + q.q;
+    var box = $("t2-opts"); box.innerHTML = "";
+    q.o.forEach(function(t,i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (state.t2.ans[cur]===i ? " sel" : "");
+      b.textContent = L[i] + ". " + t;
+      b.addEventListener("click", function(){ state.t2.ans[cur] = i; save(); drawQ(); drawNav(); });
+      box.appendChild(b);
+    });
+    $("t2-barq").textContent = "Question " + (cur+1) + " of " + T2.length;
+    $("t2-bara").textContent = "Answered: " + t2Answered();
+    $("t2-prev").disabled = (cur===0); $("t2-next").disabled = (cur===T2.length-1);
+    $("t2-flag").textContent = state.t2.flags[cur] ? "Remove flag" : "Flag for review";
+  }
+  function drawNav(){
+    var n = $("t2-nav"); n.innerHTML = "";
+    for(var i=0;i<T2.length;i++){
+      (function(i){
+        var b = document.createElement("button"); b.type = "button"; b.textContent = i+1;
+        var c = [];
+        if(typeof state.t2.ans[i]==="number") c.push("done");
+        if(state.t2.flags[i]) c.push("flag");
+        if(i===cur) c.push("cur");
+        b.className = c.join(" ");
+        b.addEventListener("click", function(){ cur = i; drawQ(); drawNav(); window.scrollTo(0,0); });
+        n.appendChild(b);
+      })(i);
+    }
+  }
+  function t2Finish(auto){
+    if(!auto){
+      var un = T2.length - t2Answered();
+      var m = un>0 ? "You have "+un+" unanswered question(s). Submit Test 4 now?" : "Submit Test 4 now? You cannot change answers after this.";
+      if(!window.confirm(m)) return;
+    }
+    clearInterval(tick);
+    state.t2.done = true; save();
+    $("tab-t2").textContent = "1. Test 4";
+    t2ShowResult(); updateTabs();
+  }
+  function t2Score(){
+    var sc = 0, w = {}, k;
+    for(k=1;k<=15;k++){ w[k] = {n:0,c:0}; }
+    T2.forEach(function(q,i){ w[q.t].n++; if(state.t2.ans[i]===q.a){ sc++; w[q.t].c++; } });
+    return {sc:sc, w:w};
+  }
+  function t2ShowResult(){
+    var r = t2Score(), total = T2.length, p = Math.round(r.sc/total*100);
+    $("t2r-s").textContent = r.sc + "/" + total; $("t2r-p").textContent = p + "%"; $("t2r-u").textContent = p;
+    $("t2r-msg").textContent = p>=80 ? "Excellent. Keep this standard up." :
+      p>=65 ? "Very good. Fix the weak weeks below and you will be in a strong position." :
+      p>=50 ? "Good, but there is room to grow. Revise the weak weeks below." :
+      p>=40 ? "Fair. Re-read the lessons for the weeks marked in red." :
+              "Needs urgent attention. Go through each lesson again and attempt its post-test.";
+    var box = $("t2-weeks"); box.innerHTML = ""; var weak = [];
+    for(var j=1;j<=15;j++){
+      var pc = Math.round(r.w[j].c/r.w[j].n*100);
+      var d = document.createElement("div"); d.className = "wk";
+      var t = document.createElement("div"); t.className = "t";
+      var a = document.createElement("span"); a.textContent = WEEKS[j];
+      var b = document.createElement("b"); b.textContent = r.w[j].c + "/" + r.w[j].n + " (" + pc + "%)";
+      t.appendChild(a); t.appendChild(b);
+      var bar = document.createElement("div"); bar.className = "b";
+      var i2 = document.createElement("i"); i2.style.width = pc + "%"; if(pc<60){ i2.className = "low"; }
+      bar.appendChild(i2); d.appendChild(t); d.appendChild(bar); box.appendChild(d);
+      if(pc<60){ weak.push("Week " + j); }
+    }
+    $("t2-revise").textContent = weak.length ? "Revise: " + weak.join(", ") + ". Re-read these lessons and retake their post-tests." : "No week is below 60%. Well done.";
+    var lines = []; for(var q=1;q<=15;q++){ lines.push("Week " + q + ": " + r.w[q].c + "/" + r.w[q].n); }
+    var msg = "JAMB Chemistry Test 4 (Weeks 1–15)\nName: " + (state.t2.name || "") + "\nScore: " + r.sc + "/" + total + " (" + p + "%)\n" + lines.join("\n");
+    $("t2-share").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    drawReview(); sub("t2-result");
+  }
+  function drawReview(){
+    var box = $("t2-review"); box.innerHTML = "";
+    T2.forEach(function(q,i){
+      var mine = state.t2.ans[i], right = (mine===q.a);
+      if(onlyWrong && right) return;
+      var d = document.createElement("div"); d.className = "rev";
+      var p1 = document.createElement("p"); p1.innerHTML = "<b></b>"; p1.firstChild.textContent = (i+1)+". [Week "+q.t+"] "+q.q;
+      var p2 = document.createElement("p");
+      var s1 = document.createElement("span"); s1.className = right ? "ok" : "no"; s1.textContent = right ? "Correct" : "Wrong";
+      p2.appendChild(s1); p2.appendChild(document.createTextNode(" · Your answer: " + ((typeof mine==="number") ? L[mine]+". "+q.o[mine] : "Not answered")));
+      d.appendChild(p1); d.appendChild(p2);
+      if(!right){ var p3 = document.createElement("p"); p3.textContent = "Correct answer: " + L[q.a] + ". " + q.o[q.a]; d.appendChild(p3); }
+      var p4 = document.createElement("p"); p4.className = "why"; p4.textContent = q.e; d.appendChild(p4);
+      box.appendChild(d);
+    });
+    if(!box.children.length){ box.textContent = "Nothing to show here: all answers are correct."; }
+    $("t2-onlywrong").textContent = onlyWrong ? "Show all questions" : "Show only wrong or unanswered";
+  }
+
+  /* ---------- post-test ---------- */
+  function pAnswered(){ var n=0; for(var i=0;i<POST.length;i++){ if(typeof state.post.ans[i]==="number") n++; } return n; }
+  function pScore(){ var n=0; POST.forEach(function(q,i){ if(state.post.ans[i]===q.a) n++; }); return n; }
+  function renderPost(){
+    var box = $("post-q"), st = state.post; box.innerHTML = "";
+    POST.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); } else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){ if(st.done) return; st.ans[qi] = oi; save(); renderPost(); });
+        d.appendChild(b);
+      });
+      if(st.done){ var w = document.createElement("p"); w.className = "why"; w.textContent = "Answer: "+L[item.a]+". "+item.e; d.appendChild(w); }
+      box.appendChild(d);
+    });
+    var a = pAnswered(), total = POST.length;
+    $("post-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $("post-submit").disabled = st.done || a < total;
+    $("post-next").hidden = !st.done;
+    $("post-score").textContent = st.done ? "Score: "+pScore()+" / "+total : "";
+  }
+
+  /* ---------- lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    $("lesson-status").innerHTML = l.done ? "<b>Lesson completed.</b> The post-test is now unlocked." :
+      "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    $("lesson-done").disabled = l.done || !ready; $("lesson-done").hidden = l.done; $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" : (ready ? "You may now confirm that you have completed the lesson." : "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1; if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- results ---------- */
+  function renderResults(){
+    if(!T2){ return; }
+    var r = t2Score(), p = Math.round(r.sc/T2.length*100), weak = 0;
+    for(var k=1;k<=15;k++){ if(Math.round(r.w[k].c/r.w[k].n*100) < 60){ weak++; } }
+    $("r-t2").textContent = r.sc + "/" + T2.length + " (" + p + "%)";
+    $("r-weak").textContent = weak + " of 15";
+    if(state.post.done){
+      var s = pScore(), t = POST.length, pc = Math.round(s/t*100), m;
+      $("r-post").textContent = s + "/" + t + " (" + pc + "%)";
+      if(pc < 60){ m = "Post-test "+pc+"%: below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+pc+"%: fair. Revise the missed items before moving on."; }
+      else { m = "Post-test "+pc+"%: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else { $("r-post").textContent = "–"; $("r-msg").textContent = "Complete the post-test to finish."; }
+  }
+  function resetAll(){
+    if(!window.confirm("Clear Test 4, the lesson progress and all answers on this device?")) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  }
+
+  /* ---------- payment lock ---------- */
+  function b64(x){ var bin = atob(x), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++){ a[i] = bin.charCodeAt(i); } return a; }
+  async function decryptData(code){
+    var enc = new TextEncoder();
+    var base = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(SALT), iterations:200000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(IV)}, key, b64(DATA));
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+  function lockMsg(text, cls){ var m = $("lockmsg"); m.textContent = text; m.className = "msg " + cls; }
+  function waLink(){
+    var n = $("nm").value.trim() || "(my name)";
+    var t = "Hello, I have paid ₦500 for JAMB Chemistry Test 4 (Weeks 1–15). My name is " + n + ". My receipt is attached. Please send my access code.";
+    $("walink").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+  }
+  async function tryUnlock(code, silent){
+    if(!window.crypto || !crypto.subtle){
+      if(!silent){ lockMsg("This page needs Google Chrome opened directly from your phone or computer files. Please open the file in Chrome and try again.", "err"); }
+      return false;
+    }
+    try{ T2 = await decryptData(code); return true; }
+    catch(e){ if(!silent){ lockMsg("That access code is not correct. Check the code you received on WhatsApp and try again.", "err"); } return false; }
+  }
+  function enterT2(){
+    $("t2-hello").textContent = state.t2.name ? "Test 4: Weeks 1 to 15 (" + state.t2.name + ")" : "Test 4: Weeks 1 to 15";
+    if(state.t2.done){ t2ShowResult(); }
+    else if(state.t2.start){ t2Resume(); }
+    else { sub("t2-intro"); }
+    updateTabs();
+  }
+  async function doUnlock(){
+    var name = $("nm").value.trim();
+    var code = $("cd").value.replace(/\s+/g,"").toUpperCase();
+    if(name.length < 3){ lockMsg("Please type your full name first.", "err"); return; }
+    if(!code){ lockMsg("Please enter your access code.", "err"); return; }
+    $("unlock").disabled = true; lockMsg("Checking code…", "ok");
+    var ok = await tryUnlock(code, false);
+    $("unlock").disabled = false;
+    if(!ok) return;
+    state.t2.name = name; state.t2.code = code; save();
+    lockMsg("", ""); enterT2();
+  }
+
+  /* ---------- wiring ---------- */
+  load();
+  renderPost(); updateTabs();
+  document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); }); });
+  $("t2-start").addEventListener("click", t2Start);
+  $("t2-prev").addEventListener("click", function(){ if(cur>0){ cur--; drawQ(); drawNav(); window.scrollTo(0,0); } });
+  $("t2-next").addEventListener("click", function(){ if(cur<T2.length-1){ cur++; drawQ(); drawNav(); window.scrollTo(0,0); } });
+  $("t2-flag").addEventListener("click", function(){ state.t2.flags[cur] = !state.t2.flags[cur]; save(); drawQ(); drawNav(); });
+  $("t2-submit").addEventListener("click", function(){ t2Finish(false); });
+  $("t2-onlywrong").addEventListener("click", function(){ onlyWrong = !onlyWrong; drawReview(); });
+  $("t2-continue").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-submit").addEventListener("click", function(){ if(pAnswered() < POST.length) return; state.post.done = true; save(); renderPost(); updateTabs(); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", resetAll);
+
+  $("nm").value = state.t2.name || "";
+  waLink();
+  $("nm").addEventListener("input", waLink);
+  $("copyacct").addEventListener("click", function(){
+    var t = $("acct").textContent, b = $("copyacct");
+    function ok(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy account number"; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok, function(){ b.textContent = "Select and copy the number"; }); }
+    else { b.textContent = "Select and copy the number"; }
+  });
+  $("unlock").addEventListener("click", doUnlock);
+  $("cd").addEventListener("keydown", function(e){ if(e.key==="Enter"){ doUnlock(); } });
+
+  if(state.t2.code){
+    tryUnlock(state.t2.code, true).then(function(ok){
+      if(ok){ enterT2(); } else { state.t2.code = ""; save(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

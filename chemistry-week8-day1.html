@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 8, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ar{stroke:var(--warm);stroke-width:2.4;fill:none}
+.pn{fill:#fffaf6;stroke:var(--warm);stroke-width:1.5}
+.pb{fill:#f4f7ff;stroke:var(--accent);stroke-width:1.5}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.f{fill:var(--ink);font-size:17px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.dt{fill:var(--warm)}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 8, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Acids, Bases, pH and Indicators</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Theories of acids and bases</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Robert Boyle (Irish)</td><td>1660s</td><td>Listed the properties of acids and alkalis and used plant extracts (litmus) as indicators</td></tr>
+      <tr><td>Antoine Lavoisier (French)</td><td>1777</td><td>Believed that all acids contain oxygen (later shown to be wrong)</td></tr>
+      <tr><td>Humphry Davy (English)</td><td>1810</td><td>Showed that hydrochloric acid has no oxygen, so hydrogen is the key element in acids</td></tr>
+      <tr><td>Justus von Liebig (German)</td><td>1838</td><td>Defined an acid as a compound containing hydrogen that can be replaced by a metal</td></tr>
+      <tr><td>Svante Arrhenius (Swedish)</td><td>1884–1887</td><td>Arrhenius theory: acids produce H⁺ and bases produce OH⁻ in water</td></tr>
+      <tr><td>Søren Sørensen (Danish)</td><td>1909</td><td>Introduced the pH scale</td></tr>
+      <tr><td>Johannes Brønsted (Danish) and Thomas Lowry (English)</td><td>1923</td><td>Independently proposed the proton-transfer theory (Brønsted–Lowry)</td></tr>
+      <tr><td>Gilbert N. Lewis (American)</td><td>1923</td><td>Lewis theory: acids accept and bases donate an electron pair</td></tr>
+    </table></div>
+
+    <h3>2. Arrhenius theory (1884)</h3>
+    <ul>
+      <li>An <b>Arrhenius acid</b> is a substance that produces <b>hydrogen ions, H⁺ (really H₃O⁺, the hydroxonium ion)</b> when dissolved in water.<br>HCl(g) + H₂O(l) → H₃O⁺(aq) + Cl⁻(aq)</li>
+      <li>An <b>Arrhenius base</b> is a substance that produces <b>hydroxide ions, OH⁻</b> in water.<br>NaOH(s) → Na⁺(aq) + OH⁻(aq)</li>
+      <li>An <b>alkali</b> is a base that is soluble in water (NaOH, KOH, Ca(OH)₂, NH₃ solution). All alkalis are bases, but not all bases are alkalis (CuO, Fe(OH)₃ and MgO are insoluble).</li>
+      <li><b>Neutralisation</b> is the reaction of H⁺ and OH⁻ to form water: <b>H⁺(aq) + OH⁻(aq) → H₂O(l)</b>.</li>
+    </ul>
+    <p><b>Limits:</b> it applies only to <b>aqueous</b> solutions, and it cannot explain why ammonia (NH₃, which has no OH⁻ in its formula) is a base.</p>
+
+    <h3>3. Brønsted–Lowry theory (1923)</h3>
+    <ul>
+      <li>A <b>Brønsted–Lowry acid</b> is a <b>proton (H⁺) donor</b>.</li>
+      <li>A <b>Brønsted–Lowry base</b> is a <b>proton (H⁺) acceptor</b>.</li>
+      <li>It works in any solvent, and even without a solvent (NH₃(g) + HCl(g) → NH₄Cl(s)).</li>
+    </ul>
+    <div class="eq">HCl + H₂O → H₃O⁺ + Cl⁻ &nbsp;&nbsp;(HCl donates H⁺, H₂O accepts it)</div>
+    <div class="eq">NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ &nbsp;&nbsp;(NH₃ accepts H⁺, H₂O donates it)</div>
+    <p><b>Conjugate pairs.</b> When an acid donates a proton, what remains is its <b>conjugate base</b>. When a base accepts a proton, it becomes its <b>conjugate acid</b>. A conjugate pair differs by one H⁺.</p>
+    <div class="scroll"><table>
+      <tr><th>Acid</th><th>Conjugate base</th></tr>
+      <tr><td>HCl</td><td>Cl⁻</td></tr>
+      <tr><td>H₃O⁺</td><td>H₂O</td></tr>
+      <tr><td>H₂O</td><td>OH⁻</td></tr>
+      <tr><td>NH₄⁺</td><td>NH₃</td></tr>
+      <tr><td>CH₃COOH</td><td>CH₃COO⁻</td></tr>
+      <tr><td>H₂SO₄</td><td>HSO₄⁻</td></tr>
+      <tr><td>HSO₄⁻</td><td>SO₄²⁻</td></tr>
+      <tr><td>H₂CO₃</td><td>HCO₃⁻</td></tr>
+    </table></div>
+    <p><b>Amphiprotic (amphoteric) species</b> can act as both an acid and a base: H₂O, HCO₃⁻, HSO₄⁻, H₂PO₄⁻. <b>Rule:</b> a strong acid has a very weak conjugate base, and a weak acid has a stronger conjugate base.</p>
+
+    <h3>4. Lewis theory (1923)</h3>
+    <ul>
+      <li>A <b>Lewis acid</b> is an <b>electron-pair acceptor</b> (it has an empty orbital): H⁺, BF₃, AlCl₃, Fe³⁺, Cu²⁺, SO₃, CO₂.</li>
+      <li>A <b>Lewis base</b> is an <b>electron-pair donor</b> (it has a lone pair): NH₃, H₂O, OH⁻, Cl⁻, CN⁻, F⁻.</li>
+      <li>A Lewis acid and base react to form a <b>dative (coordinate) covalent bond</b> (Week 4).</li>
+    </ul>
+    <div class="eq">NH₃ + BF₃ → H₃N→BF₃ &nbsp;&nbsp; | &nbsp;&nbsp; NH₃ + H⁺ → NH₄⁺ &nbsp;&nbsp; | &nbsp;&nbsp; Cu²⁺ + 4NH₃ → [Cu(NH₃)₄]²⁺</div>
+    <p>The Lewis theory is the widest: every Brønsted–Lowry acid or base is also a Lewis acid or base (H⁺ accepts an electron pair), but BF₃ is a Lewis acid even though it has no proton.</p>
+    <figure>
+      <svg viewBox="0 0 340 212" role="img" aria-label="Brønsted–Lowry: HCl donates a proton to water to form H3O plus and Cl minus. Lewis: ammonia donates a lone pair to boron trifluoride to form a dative bond">
+        <defs><marker id="ah81" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker><marker id="ah81b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="pb" x="4" y="4" width="332" height="96" rx="8"/>
+        <text class="bd" x="170" y="22" text-anchor="middle">Brønsted–Lowry: a proton moves</text>
+        <text class="f" x="38" y="68" text-anchor="middle">HCl</text><text class="f" x="78" y="68" text-anchor="middle">+</text><text class="f" x="115" y="68" text-anchor="middle">H₂O</text>
+        <path class="ln" d="M152 62 L186 62" marker-end="url(#ah81b)"/>
+        <text class="f" x="226" y="68" text-anchor="middle">H₃O⁺</text><text class="f" x="262" y="68" text-anchor="middle">+</text><text class="f" x="300" y="68" text-anchor="middle">Cl⁻</text>
+        <path class="ar" d="M52 48 Q84 26 108 48" marker-end="url(#ah81)"/><text class="xs" x="80" y="35" text-anchor="middle">H⁺ passes over</text>
+        <text class="sm" x="38" y="88" text-anchor="middle">acid (donor)</text><text class="sm" x="115" y="88" text-anchor="middle">base (acceptor)</text>
+        <rect class="pn" x="4" y="108" width="332" height="98" rx="8"/>
+        <text class="bd" x="170" y="126" text-anchor="middle">Lewis: an electron pair moves</text>
+        <text class="f" x="50" y="172" text-anchor="middle">NH₃</text><text class="f" x="100" y="172" text-anchor="middle">+</text><text class="f" x="140" y="172" text-anchor="middle">BF₃</text>
+        <path class="ln" d="M176 166 L208 166" marker-end="url(#ah81b)"/>
+        <text class="f" x="268" y="172" text-anchor="middle">H₃N→BF₃</text>
+        <circle class="dt" cx="43" cy="150" r="2.6"/><circle class="dt" cx="50" cy="150" r="2.6"/>
+        <path class="ar" d="M60 146 Q96 124 130 148" marker-end="url(#ah81)"/><text class="xs" x="96" y="138" text-anchor="middle">lone pair donated</text>
+        <text class="sm" x="50" y="192" text-anchor="middle">base (donor)</text><text class="sm" x="140" y="192" text-anchor="middle">acid (acceptor)</text>
+      </svg>
+      <figcaption>Brønsted–Lowry (proton transfer) and Lewis (electron-pair donation)</figcaption>
+    </figure>
+
+    <h3>5. The three theories compared</h3>
+    <div class="scroll"><table>
+      <tr><th>Theory</th><th>Acid</th><th>Base</th><th>Main limitation</th></tr>
+      <tr><td><b>Arrhenius</b></td><td>Produces H⁺ in water</td><td>Produces OH⁻ in water</td><td>Only aqueous solutions; cannot explain NH₃</td></tr>
+      <tr><td><b>Brønsted–Lowry</b></td><td>Proton donor</td><td>Proton acceptor</td><td>Needs a transferable H⁺, so it excludes BF₃ and AlCl₃</td></tr>
+      <tr><td><b>Lewis</b></td><td>Electron-pair acceptor</td><td>Electron-pair donor</td><td>Very general; hard to rank acid strength</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 1 (conjugate pairs).</b> In NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, name the acids, bases and conjugate pairs.</p>
+      <p>H₂O gives up H⁺ → acid; its conjugate base is <b>OH⁻</b>. NH₃ accepts H⁺ → base; its conjugate acid is <b>NH₄⁺</b>. Pairs: (H₂O, OH⁻) and (NH₃, NH₄⁺).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2 (which theory).</b> Is BF₃ an acid according to Arrhenius, Brønsted–Lowry and Lewis?</p>
+      <p>BF₃ has no H⁺ to donate or produce, so it is <b>not</b> an Arrhenius or Brønsted–Lowry acid. It accepts an electron pair (empty orbital on B), so it is a <b>Lewis acid</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3 (amphiprotic).</b> Show that HCO₃⁻ is amphiprotic.</p>
+      <p>As an acid: HCO₃⁻ → H⁺ + CO₃²⁻. As a base: HCO₃⁻ + H⁺ → H₂CO₃. It can do both, so <b>it is amphiprotic</b>.</p>
+    </div>
+
+    <h3 class="part">Part B: Properties and strength of acids and bases</h3>
+
+    <h3>6. Common acids, bases and naming</h3>
+    <div class="scroll"><table>
+      <tr><th>Acid</th><th>Formula</th><th>Basicity</th><th>Strength</th></tr>
+      <tr><td>Hydrochloric acid</td><td>HCl</td><td>Monobasic</td><td>Strong</td></tr>
+      <tr><td>Trioxonitrate(V) acid (nitric acid)</td><td>HNO₃</td><td>Monobasic</td><td>Strong</td></tr>
+      <tr><td>Tetraoxosulphate(VI) acid (sulphuric acid)</td><td>H₂SO₄</td><td>Dibasic</td><td>Strong</td></tr>
+      <tr><td>Ethanoic acid (acetic acid)</td><td>CH₃COOH</td><td>Monobasic (only the –COOH hydrogen ionises)</td><td>Weak</td></tr>
+      <tr><td>Trioxocarbonate(IV) acid (carbonic acid)</td><td>H₂CO₃</td><td>Dibasic</td><td>Weak</td></tr>
+      <tr><td>Tetraoxophosphate(V) acid (phosphoric acid)</td><td>H₃PO₄</td><td>Tribasic</td><td>Weak (moderate)</td></tr>
+    </table></div>
+    <div class="scroll"><table>
+      <tr><th>Base</th><th>Formula</th><th>Acidity</th><th>Strength</th></tr>
+      <tr><td>Sodium hydroxide, potassium hydroxide</td><td>NaOH, KOH</td><td>Monoacidic</td><td>Strong</td></tr>
+      <tr><td>Calcium hydroxide (slaked lime)</td><td>Ca(OH)₂</td><td>Diacidic</td><td>Strong (sparingly soluble)</td></tr>
+      <tr><td>Aluminium hydroxide</td><td>Al(OH)₃</td><td>Triacidic</td><td>Weak, amphoteric</td></tr>
+      <tr><td>Ammonia solution</td><td>NH₃(aq)</td><td>Monoacidic</td><td>Weak</td></tr>
+      <tr><td>Magnesium hydroxide (milk of magnesia)</td><td>Mg(OH)₂</td><td>Diacidic</td><td>Weak (poorly soluble)</td></tr>
+    </table></div>
+    <p><b>Basicity of an acid</b> = the number of replaceable (ionisable) hydrogen atoms per molecule. <b>Acidity of a base</b> = the number of hydroxide ions it can supply.</p>
+
+    <h3>7. Properties</h3>
+    <div class="scroll"><table>
+      <tr><th>Acids</th><th>Bases (alkalis)</th></tr>
+      <tr><td>Sour taste (do not taste in the laboratory)</td><td>Bitter taste, soapy feel</td></tr>
+      <tr><td>Turn blue litmus red; pH below 7</td><td>Turn red litmus blue; pH above 7</td></tr>
+      <tr><td>React with reactive metals to give hydrogen: Mg + 2HCl → MgCl₂ + H₂</td><td>React with ammonium salts to release ammonia: NH₄Cl + NaOH → NaCl + NH₃ + H₂O</td></tr>
+      <tr><td>React with carbonates to give CO₂: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</td><td>Give precipitates with solutions of many metal salts (e.g. Cu²⁺ gives blue Cu(OH)₂)</td></tr>
+      <tr><td>Neutralise bases to give salt and water</td><td>Neutralise acids to give salt and water</td></tr>
+      <tr><td>Conduct electricity in solution (they form ions)</td><td>Conduct electricity in solution</td></tr>
+    </table></div>
+    <p><b>Neutralisation equations:</b></p>
+    <div class="eq">HCl + NaOH → NaCl + H₂O</div>
+    <div class="eq">H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</div>
+    <div class="eq">CH₃COOH + NaOH → CH₃COONa + H₂O</div>
+
+    <h3>8. Strong and weak: not the same as concentrated and dilute</h3>
+    <ul>
+      <li>A <b>strong acid or base</b> ionises <b>completely</b> in water: HCl → H⁺ + Cl⁻. It is a strong electrolyte.</li>
+      <li>A <b>weak acid or base</b> ionises only <b>partially</b>, so an equilibrium is set up: CH₃COOH ⇌ H⁺ + CH₃COO⁻.</li>
+      <li><b>Strength</b> depends on how much it ionises. <b>Concentration</b> is how much solute is in the solution. A dilute solution of a strong acid can have a higher pH than a concentrated solution of a weak acid? No: at the same concentration, a strong acid always has the lower pH.</li>
+    </ul>
+    <p>For a weak acid HA the equilibrium constant is the <b>acid dissociation constant</b>: Ka = [H⁺][A⁻] ÷ [HA]. A larger Ka means a stronger acid. For ethanoic acid Ka = 1.8 × 10⁻⁵.</p>
+
+    <h3 class="part">Part C: pH and pOH</h3>
+
+    <h3>9. Self-ionisation of water</h3>
+    <p>Pure water ionises very slightly: H₂O ⇌ H⁺ + OH⁻. At 25°C the ion product of water is constant:</p>
+    <div class="eq">Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ mol²/dm⁶</div>
+    <p>In pure water [H⁺] = [OH⁻] = 1.0 × 10⁻⁷ mol/dm³, so the water is <b>neutral</b>. An acid raises [H⁺] and lowers [OH⁻]; an alkali does the reverse, but Kw stays constant.</p>
+
+    <h3>10. The pH scale (Sørensen)</h3>
+    <div class="eq">pH = −log₁₀[H⁺] &nbsp;&nbsp;|&nbsp;&nbsp; pOH = −log₁₀[OH⁻] &nbsp;&nbsp;|&nbsp;&nbsp; pH + pOH = 14</div>
+    <ul>
+      <li>pH below 7: acidic. pH = 7: neutral. pH above 7: alkaline.</li>
+      <li>Each unit on the scale is a <b>tenfold</b> change in [H⁺]. pH 3 is 10 times more acidic than pH 4.</li>
+      <li>[H⁺] = 10<sup>−pH</sup> and [OH⁻] = 10<sup>−pOH</sup>.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 118" role="img" aria-label="The pH scale from 1 to 14 shown as a colour bar from red for strong acids through green at 7 to violet for strong alkalis">
+        <text class="bd" x="82" y="16" text-anchor="middle">ACIDIC</text><text class="bd" x="159" y="16" text-anchor="middle">NEUTRAL</text><text class="bd" x="248" y="16" text-anchor="middle">ALKALINE</text>
+        <rect x="16" y="26" width="22" height="30" fill="#c62828"/><rect x="38" y="26" width="22" height="30" fill="#e53935"/><rect x="60" y="26" width="22" height="30" fill="#f4511e"/><rect x="82" y="26" width="22" height="30" fill="#fb8c00"/><rect x="104" y="26" width="22" height="30" fill="#ffb300"/><rect x="126" y="26" width="22" height="30" fill="#fdd835"/>
+        <rect x="148" y="26" width="22" height="30" fill="#66bb6a"/>
+        <rect x="170" y="26" width="22" height="30" fill="#26a69a"/><rect x="192" y="26" width="22" height="30" fill="#29b6f6"/><rect x="214" y="26" width="22" height="30" fill="#1e88e5"/><rect x="236" y="26" width="22" height="30" fill="#3949ab"/><rect x="258" y="26" width="22" height="30" fill="#5e35b1"/><rect x="280" y="26" width="22" height="30" fill="#7b1fa2"/><rect x="302" y="26" width="22" height="30" fill="#4a148c"/>
+        <g class="sm" text-anchor="middle"><text x="27" y="72">1</text><text x="49" y="72">2</text><text x="71" y="72">3</text><text x="93" y="72">4</text><text x="115" y="72">5</text><text x="137" y="72">6</text><text x="159" y="72">7</text><text x="181" y="72">8</text><text x="203" y="72">9</text><text x="225" y="72">10</text><text x="247" y="72">11</text><text x="269" y="72">12</text><text x="291" y="72">13</text><text x="313" y="72">14</text></g>
+        <path class="ln" d="M150 96 L22 96" marker-end="url(#ah82)"/><path class="ln" d="M168 96 L318 96" marker-end="url(#ah82)"/>
+        <defs><marker id="ah82" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <text class="xs" x="86" y="110" text-anchor="middle">[H⁺] increases (more acidic)</text><text class="xs" x="243" y="110" text-anchor="middle">[OH⁻] increases (more alkaline)</text>
+      </svg>
+      <figcaption>The pH scale with universal-indicator colours</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Substance</th><th>Approximate pH</th><th>Substance</th><th>Approximate pH</th></tr>
+      <tr><td>Stomach acid</td><td>1 to 2</td><td>Pure water</td><td>7</td></tr>
+      <tr><td>Lemon juice</td><td>2</td><td>Blood</td><td>7.4</td></tr>
+      <tr><td>Vinegar</td><td>3</td><td>Baking soda solution</td><td>8.3</td></tr>
+      <tr><td>Orange juice</td><td>3.5</td><td>Soap solution</td><td>9 to 10</td></tr>
+      <tr><td>Rain water</td><td>5.6</td><td>Milk of magnesia</td><td>10.5</td></tr>
+      <tr><td>Milk</td><td>6.5</td><td>Household ammonia</td><td>11</td></tr>
+    </table></div>
+
+    <div class="guide">
+      <h3>Simple steps for pH questions</h3>
+      <ol>
+        <li><b>Strong acid:</b> [H⁺] = concentration × basicity. <b>Strong base:</b> [OH⁻] = concentration × acidity.</li>
+        <li><b>Weak acid:</b> [H⁺] = √(Ka × C). <b>Weak base:</b> [OH⁻] = √(Kb × C).</li>
+        <li>pH = −log[H⁺] (or pOH = −log[OH⁻]).</li>
+        <li>Use <b>pH + pOH = 14</b> to get the other one.</li>
+      </ol>
+      <p>Handy: when [H⁺] = 1 × 10⁻ⁿ, then <b>pH = n</b>. If it is a × 10⁻ⁿ, pH = n − log a (log 2 = 0.30, log 3 = 0.48, log 5 = 0.70).</p>
+    </div>
+
+    <h3>11. Simplified worked examples</h3>
+    <div class="work">
+      <p><b>Worked example 4 (HCl, a strong monobasic acid).</b> Find the pH and pOH of 0.1 mol/dm³ HCl.</p>
+      <p>HCl → H⁺ + Cl⁻ (complete), so [H⁺] = 0.1 = 1 × 10⁻¹ mol/dm³.</p>
+      <p>pH = −log(10⁻¹) = <b>1</b>. pOH = 14 − 1 = <b>13</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (HCl, other concentrations).</b> Find the pH of (a) 0.01 mol/dm³ and (b) 0.001 mol/dm³ HCl.</p>
+      <p>(a) [H⁺] = 10⁻² → <b>pH 2</b>. (b) [H⁺] = 10⁻³ → <b>pH 3</b>. Each tenfold dilution raises the pH by 1.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6 (H₂SO₄, a strong dibasic acid).</b> Find the pH and pOH of 0.05 mol/dm³ H₂SO₄. (Treat both hydrogens as fully ionised.)</p>
+      <p>H₂SO₄ → 2H⁺ + SO₄²⁻, so [H⁺] = 2 × 0.05 = 0.1 = 10⁻¹ mol/dm³.</p>
+      <p>pH = <b>1</b>; pOH = 14 − 1 = <b>13</b>. (If you forget the factor of 2 you would wrongly get pH 1.3.)</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7 (acid given in g/dm³).</b> A solution contains 4.9 g of H₂SO₄ per dm³. Find its pH. (H = 1, S = 32, O = 16)</p>
+      <p>M = 98 g/mol. C = 4.9 ÷ 98 = 0.05 mol/dm³. [H⁺] = 2 × 0.05 = 0.1 → <b>pH = 1</b>.</p>
+      <p>Check with HCl: 3.65 g/dm³ is 0.1 mol/dm³ (M = 36.5), so pH = 1 as well.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8 (CH₃COOH, a weak acid).</b> Find the pH of 0.1 mol/dm³ ethanoic acid. (Ka = 1.0 × 10⁻⁵)</p>
+      <p>[H⁺] = √(Ka × C) = √(1.0 × 10⁻⁵ × 0.1) = √(10⁻⁶) = 10⁻³ mol/dm³.</p>
+      <p>pH = <b>3</b>; pOH = <b>11</b>. Percentage ionised = (10⁻³ ÷ 0.1) × 100 = <b>1%</b>.</p>
+      <p>Compare: 0.1 mol/dm³ HCl has pH 1, but 0.1 mol/dm³ CH₃COOH has pH 3. Same concentration, but the weak acid gives far fewer H⁺ ions. (With the exact Ka = 1.8 × 10⁻⁵ the pH is 2.87.)</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9 (strong base, pOH first).</b> Find the pOH and pH of (a) 0.01 mol/dm³ NaOH and (b) 0.005 mol/dm³ Ca(OH)₂.</p>
+      <p>(a) [OH⁻] = 10⁻² → <b>pOH 2</b>, pH = 14 − 2 = <b>12</b>.</p>
+      <p>(b) Ca(OH)₂ → Ca²⁺ + 2OH⁻, so [OH⁻] = 2 × 0.005 = 0.01 → <b>pOH 2</b>, pH = <b>12</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10 (weak base).</b> Find the pH of 0.1 mol/dm³ NH₃ solution. (Kb = 1.0 × 10⁻⁵)</p>
+      <p>[OH⁻] = √(Kb × C) = √(10⁻⁶) = 10⁻³ → pOH = 3, so pH = 14 − 3 = <b>11</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 11 (pH and [H⁺]).</b> (a) Find [H⁺] when pH = 4. (b) Find the pH when [H⁺] = 2 × 10⁻³ mol/dm³. (log 2 = 0.30)</p>
+      <p>(a) [H⁺] = 10⁻⁴ = <b>1 × 10⁻⁴ mol/dm³</b>. (b) pH = 3 − log 2 = 3 − 0.30 = <b>2.7</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 12 (dilution).</b> 10 cm³ of 0.1 mol/dm³ HCl is diluted with water to 1000 cm³. Find the new pH.</p>
+      <p>C₂ = (0.1 × 10) ÷ 1000 = 0.001 = 10⁻³ mol/dm³ → <b>pH 3</b> (up from 1: the volume was increased 100 times, so the pH rose by 2).</p>
+    </div>
+
+    <h3 class="part">Part D: Indicators</h3>
+    <h3>12. Indicators</h3>
+    <p>An <b>indicator</b> is a weak acid or base whose ionised and unionised forms have <b>different colours</b>. The colour change happens over a short pH range, so it shows whether a solution is acidic or alkaline and when neutralisation is complete.</p>
+    <div class="scroll"><table>
+      <tr><th>Indicator</th><th>In acid</th><th>In alkali</th><th>pH range of change</th></tr>
+      <tr><td>Litmus</td><td>Red</td><td>Blue</td><td>5 to 8</td></tr>
+      <tr><td>Methyl orange</td><td>Red (pink)</td><td>Yellow</td><td>3.1 to 4.4</td></tr>
+      <tr><td>Methyl red</td><td>Red</td><td>Yellow</td><td>4.4 to 6.2</td></tr>
+      <tr><td>Bromothymol blue</td><td>Yellow</td><td>Blue (green at pH 7)</td><td>6.0 to 7.6</td></tr>
+      <tr><td>Phenolphthalein</td><td>Colourless</td><td>Pink</td><td>8.3 to 10</td></tr>
+      <tr><td>Universal indicator</td><td>Red, orange, yellow</td><td>Blue, violet (green at 7)</td><td>Whole scale (1 to 14)</td></tr>
+    </table></div>
+    <p><b>Choosing an indicator for titration:</b></p>
+    <ul>
+      <li>Strong acid and strong base: any suitable indicator (methyl orange or phenolphthalein).</li>
+      <li>Weak acid (e.g. CH₃COOH) and strong base: <b>phenolphthalein</b>.</li>
+      <li>Strong acid and weak base (e.g. NH₃): <b>methyl orange</b>.</li>
+      <li>Weak acid and weak base: no sharp end point; no indicator works well.</li>
+    </ul>
+    <p>Natural indicators from red cabbage, hibiscus (zobo) flowers and turmeric also change colour with pH. <b>pH meters</b> and universal indicator paper give the actual pH value.</p>
+
+    <div class="tip"><b>Exam tips.</b> Count the H⁺ per molecule before taking the log: H₂SO₄ gives 2, HCl gives 1 and CH₃COOH gives only 1 (and only a little of it ionises). pH + pOH = 14 always at 25°C. A base need not contain OH⁻ (NH₃), and an acid need not contain H (BF₃ is a Lewis acid). Strong does not mean concentrated.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Use red cabbage or hibiscus (zobo) extract with lemon juice, soap solution, vinegar and baking soda solution. Learners record the colours, rank the solutions from most acidic to most alkaline, and estimate each pH from the table.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Define an acid and a base according to Arrhenius, Brønsted–Lowry and Lewis, with one example each.</li>
+      <li>Identify the conjugate acid–base pairs in CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺.</li>
+      <li>Find the pH and pOH of 0.002 mol/dm³ H₂SO₄ and of 0.1 mol/dm³ HNO₃.</li>
+      <li>Find the pH of 0.01 mol/dm³ CH₃COOH if Ka = 1.0 × 10⁻⁵.</li>
+      <li>Find the pH of 0.004 mol/dm³ KOH and of 0.0005 mol/dm³ Ca(OH)₂.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: forgetting the factor of 2 for H₂SO₄ and Ca(OH)₂, treating CH₃COOH as a strong acid, using pH = log[H⁺] without the minus sign, and mixing up the Brønsted–Lowry and Lewis definitions.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"According to Arrhenius, an acid is a substance that produces which ion in water?", o:["Hydroxide ions, OH⁻","Hydrogen ions, H⁺","Chloride ions, Cl⁻","Sodium ions, Na⁺"], a:1, e:"Arrhenius acids produce H⁺ (H₃O⁺) in aqueous solution."},
+      {q:"The pH of pure water at 25°C is:", o:["0","14","7","10"], a:2, e:"Pure water is neutral: [H⁺] = 10⁻⁷, pH = 7."},
+      {q:"In an acid, blue litmus turns:", o:["Blue","Green","Yellow","Red"], a:3, e:"Acids turn blue litmus red."},
+      {q:"A solution with a pH of 12 is:", o:["Strongly alkaline","Weakly acidic","Neutral","Strongly acidic"], a:0, e:"pH well above 7 is alkaline."},
+      {q:"The pH scale was introduced by:", o:["Johannes Brønsted","Svante Arrhenius","Gilbert Lewis","Søren Sørensen"], a:3, e:"Søren Sørensen introduced pH in 1909."}
+    ],
+    post: [
+      {q:"Which of the following is a Lewis acid?", o:["NH₃","BF₃","OH⁻","H₂O"], a:1, e:"BF₃ has an empty orbital and accepts an electron pair."},
+      {q:"In the reaction NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, water acts as a:", o:["Brønsted–Lowry acid (proton donor)","Brønsted–Lowry base","Oxidising agent","Catalyst"], a:0, e:"Water donates a proton to NH₃."},
+      {q:"The conjugate acid of ammonia, NH₃, is:", o:["NH₂⁻","NH₄OH","N₂H₄","NH₄⁺"], a:3, e:"NH₃ accepts H⁺ to form NH₄⁺."},
+      {q:"According to the Arrhenius theory, a base is a substance that:", o:["Donates protons","Accepts an electron pair","Produces hydroxide ions in water","Donates an electron pair"], a:2, e:"Arrhenius bases produce OH⁻ in aqueous solution."},
+      {q:"What is the pH of 0.01 mol/dm³ hydrochloric acid?", o:["1","2","3","12"], a:1, e:"[H⁺] = 10⁻² mol/dm³, so pH = 2."},
+      {q:"What is the pH of 0.05 mol/dm³ H₂SO₄, assuming complete ionisation?", o:["1.3","2.0","1.0","13.0"], a:2, e:"[H⁺] = 2 × 0.05 = 0.1 mol/dm³, so pH = 1."},
+      {q:"What is the pH of 0.01 mol/dm³ NaOH solution?", o:["12","2","10","14"], a:0, e:"[OH⁻] = 10⁻², pOH = 2, so pH = 14 − 2 = 12."},
+      {q:"A 0.1 mol/dm³ solution of ethanoic acid has Ka = 1.0 × 10⁻⁵. Its pH is:", o:["1","3","5","13"], a:1, e:"[H⁺] = √(10⁻⁵ × 0.1) = 10⁻³, so pH = 3."},
+      {q:"Which of the following acids is dibasic?", o:["HCl","CH₃COOH","HNO₃","H₂SO₄"], a:3, e:"H₂SO₄ has two replaceable hydrogens per molecule."},
+      {q:"Which indicator is colourless in acid and pink in alkali?", o:["Methyl orange","Litmus","Phenolphthalein","Methyl red"], a:2, e:"Phenolphthalein is colourless below pH 8.3 and pink above."},
+      {q:"10 cm³ of 0.1 mol/dm³ HCl is diluted with water to 1000 cm³. The pH of the diluted solution is:", o:["3","1","2","4"], a:0, e:"C = (0.1 × 10) ÷ 1000 = 10⁻³ mol/dm³, so pH = 3."},
+      {q:"Which of the following species can act as both a Brønsted–Lowry acid and a base?", o:["Cl⁻","Na⁺","NO₃⁻","HCO₃⁻"], a:3, e:"HCO₃⁻ can donate H⁺ (to give CO₃²⁻) or accept H⁺ (to give H₂CO₃)."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w8d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

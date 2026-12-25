@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 7, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.8}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.8}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ln1{stroke:var(--ink);stroke-width:1.2;fill:none}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.wat{fill:#b9d7ff;stroke:none}
+.liq{fill:#cfe3ff;stroke:none}
+.sol{fill:#8a8f94}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 7, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Air, Oxygen, Water and Hardness of Water</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Air and oxygen</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Joseph Black (Scottish)</td><td>1754</td><td>Discovered carbon(IV) oxide ("fixed air")</td></tr>
+      <tr><td>Henry Cavendish (English)</td><td>1766, 1781</td><td>Discovered hydrogen; showed that water is formed when hydrogen burns in air</td></tr>
+      <tr><td>Daniel Rutherford (Scottish)</td><td>1772</td><td>Discovered nitrogen</td></tr>
+      <tr><td>Carl Scheele (Swedish) and Joseph Priestley (English)</td><td>1771–1774</td><td>Each prepared oxygen (Priestley by heating mercury(II) oxide)</td></tr>
+      <tr><td>Antoine Lavoisier (French)</td><td>1777</td><td>Named oxygen and showed that combustion is combination with oxygen, and that air is mainly oxygen and nitrogen</td></tr>
+      <tr><td>Anthony Carlisle and William Nicholson (English)</td><td>1800</td><td>Decomposed water into hydrogen and oxygen by electrolysis</td></tr>
+      <tr><td>Thomas Clark (Scottish)</td><td>1841</td><td>Clark's process for softening temporary hard water with slaked lime</td></tr>
+      <tr><td>William Henry (English)</td><td>1803</td><td>Henry's law: the mass of a gas that dissolves in a liquid is directly proportional to the pressure of the gas</td></tr>
+      <tr><td>Lord Rayleigh (English) and William Ramsay (Scottish)</td><td>1894–1898</td><td>Discovered argon, then the other noble gases</td></tr>
+      <tr><td>Carl von Linde (German) and Georges Claude (French)</td><td>1895, 1902</td><td>Developed the liquefaction of air on an industrial scale</td></tr>
+    </table></div>
+
+    <h3>2. Composition of air</h3>
+    <p>Air is a <b>mixture</b> of gases. Its composition varies slightly from place to place, and the components keep their own properties and can be separated by physical means.</p>
+    <div class="scroll"><table>
+      <tr><th>Gas</th><th>Percentage by volume (dry air)</th></tr>
+      <tr><td>Nitrogen</td><td>78%</td></tr>
+      <tr><td>Oxygen</td><td>21%</td></tr>
+      <tr><td>Argon (and other noble gases)</td><td>about 0.9%</td></tr>
+      <tr><td>Carbon(IV) oxide</td><td>about 0.04%</td></tr>
+      <tr><td>Water vapour</td><td>variable (0 to 4%)</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 330 190" role="img" aria-label="Pie chart of air: nitrogen 78 percent, oxygen 21 percent, argon and other gases about 1 percent">
+        <path d="M100 100 L100 20 A80 80 0 1 1 21.5 84.4 Z" fill="#2447b8"/>
+        <path d="M100 100 L21.5 84.4 A80 80 0 0 1 95 20.2 Z" fill="#b4532a"/>
+        <path d="M100 100 L95 20.2 A80 80 0 0 1 100 20 Z" fill="#1f7a4d"/>
+        <rect x="205" y="50" width="14" height="14" fill="#2447b8"/><text class="lbl" x="226" y="62">Nitrogen 78%</text>
+        <rect x="205" y="78" width="14" height="14" fill="#b4532a"/><text class="lbl" x="226" y="90">Oxygen 21%</text>
+        <rect x="205" y="106" width="14" height="14" fill="#1f7a4d"/><text class="lbl" x="226" y="118">Argon, CO₂</text><text class="sm" x="226" y="131">and others, about 1%</text>
+      </svg>
+      <figcaption>Composition of dry air by volume</figcaption>
+    </figure>
+
+    <p><b>Experiments to show the oxygen content:</b></p>
+    <ul>
+      <li>Pass 100 cm³ of air over heated copper turnings in a syringe. The copper turns black (CuO) and the volume falls to about 79 cm³, so oxygen is about <b>21%</b>.</li>
+      <li>Iron wool moistened and left in a tube inverted over water: it rusts and the water rises by about one-fifth of the tube.</li>
+    </ul>
+    <h3>Reagents that absorb oxygen from air</h3>
+    <div class="scroll"><table>
+      <tr><th>Reagent</th><th>How it works</th><th>What you observe</th></tr>
+      <tr><td><b>Alkaline pyrogallol</b> (pyrogallol dissolved in potassium or sodium hydroxide solution)</td><td>Absorbs oxygen at room temperature</td><td>The solution turns dark brown and the volume of gas falls</td></tr>
+      <tr><td><b>Yellow (white) phosphorus</b></td><td>Slowly oxidised by oxygen: P₄ + 5O₂ → P₄O₁₀, and the oxide dissolves in water</td><td>Faint glow in the dark; the volume falls and water rises</td></tr>
+      <tr><td><b>Heated copper</b></td><td>2Cu + O₂ → 2CuO</td><td>Red-brown copper turns black</td></tr>
+    </table></div>
+    <p>In each case the <b>fall in volume</b> equals the volume of oxygen in the air sample. <b>Care:</b> alkaline pyrogallol also absorbs carbon(IV) oxide, so CO₂ is removed first with potassium or sodium hydroxide solution. Yellow phosphorus catches fire in air and is stored under water; it is for teacher demonstration only.</p>
+    <p><b>Tests for components:</b> CO₂ turns lime water milky; water vapour turns anhydrous copper(II) tetraoxosulphate(VI), CuSO₄ (also called copper(II) sulphate), from white to blue (or blue cobalt(II) chloride paper pink).</p>
+    <div class="work">
+      <p><b>Worked example 1.</b> 100 cm³ of air is passed repeatedly over heated copper until the volume is constant at 79 cm³. Find the percentage of oxygen.</p>
+      <p>Oxygen used = 100 − 79 = 21 cm³. % oxygen = (21 ÷ 100) × 100 = <b>21%</b>.</p>
+      <p>The same fall in volume is obtained when alkaline pyrogallol or yellow phosphorus absorbs the oxygen instead of heated copper.</p>
+    </div>
+
+    <h3>3. Fractional distillation of liquid air</h3>
+    <p>Air is filtered, then CO₂ and water vapour are removed (otherwise they freeze and block the pipes). It is <b>compressed, cooled and allowed to expand</b> until it becomes liquid. The liquid air is warmed slowly in a fractionating column and the gases boil off in order of boiling point.</p>
+    <figure>
+      <svg viewBox="0 0 330 220" role="img" aria-label="Fractionating column for liquid air: nitrogen leaves at the top, argon in the middle and oxygen at the bottom">
+        <defs><marker id="ah71" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="gl" x="125" y="20" width="60" height="170" rx="6"/>
+        <line class="ln1" x1="125" y1="62" x2="185" y2="62"/><line class="ln1" x1="125" y1="104" x2="185" y2="104"/><line class="ln1" x1="125" y1="146" x2="185" y2="146"/>
+        <path class="ln" d="M20 120 L120 120" marker-end="url(#ah71)"/>
+        <text class="lbl" x="20" y="108">Liquid air</text><text class="sm" x="20" y="140">warmed slowly</text>
+        <path class="ln" d="M185 34 L240 34" marker-end="url(#ah71)"/><text class="lbl" x="244" y="38">Nitrogen</text><text class="sm" x="244" y="51">bp −196°C (lowest)</text>
+        <path class="ln" d="M185 90 L240 90" marker-end="url(#ah71)"/><text class="lbl" x="244" y="94">Argon</text><text class="sm" x="244" y="107">bp −186°C</text>
+        <path class="ln" d="M185 172 L240 172" marker-end="url(#ah71)"/><text class="lbl" x="244" y="176">Oxygen</text><text class="sm" x="244" y="189">bp −183°C (highest)</text>
+        <text class="sm" x="155" y="210" text-anchor="middle">Cooler at the top, warmer at the bottom</text>
+      </svg>
+      <figcaption>Industrial separation of air</figcaption>
+    </figure>
+
+    <h3>4. Oxygen</h3>
+    <p><b>Laboratory preparation:</b></p>
+    <div class="eq">2H₂O₂(aq) → 2H₂O(l) + O₂(g) &nbsp;&nbsp; (MnO₂ as catalyst)</div>
+    <div class="eq">2KClO₃(s) → 2KCl(s) + 3O₂(g) &nbsp;&nbsp; (heat, MnO₂ catalyst)</div>
+    <figure>
+      <svg viewBox="0 0 320 200" role="img" aria-label="Apparatus for preparing oxygen: hydrogen peroxide added through a thistle funnel to manganese(IV) oxide in a flask, with oxygen collected over water in a gas jar">
+        <rect x="165" y="140" width="140" height="48" rx="4" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/>
+        <rect class="wat" x="166" y="152" width="138" height="35"/>
+        <polygon class="gl" points="78,92 92,92 92,114 126,170 44,170 78,114"/>
+        <polygon class="liq" points="57,150 113,150 126,170 44,170"/>
+        <circle class="sol" cx="70" cy="165" r="3"/><circle class="sol" cx="82" cy="166" r="3"/><circle class="sol" cx="94" cy="165" r="3"/>
+        <rect x="74" y="84" width="22" height="9" rx="2" fill="#14292b"/>
+        <path class="ln" d="M85 84 L85 54"/><polygon points="66,28 104,28 92,54 78,54" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/>
+        <path class="ln" d="M85 54 L85 160"/>
+        <path class="ln" d="M96 88 L186 88 L186 170 L240 170 L240 128"/>
+        <rect class="gl" x="215" y="70" width="52" height="96" fill="#ffffff"/>
+        <rect class="wat" x="216" y="128" width="50" height="37"/>
+        <circle cx="240" cy="150" r="2.6" fill="#ffffff" stroke="#14292b"/><circle cx="244" cy="138" r="2.2" fill="#ffffff" stroke="#14292b"/>
+        <text class="lbl" x="1" y="40">H₂O₂ solution</text><text class="sm" x="1" y="53">(added from funnel)</text>
+        <text class="sm" x="2" y="186">MnO₂ (catalyst)</text>
+        <text class="lbl" x="241" y="104" text-anchor="middle">Oxygen</text>
+        <text class="sm" x="236" y="198" text-anchor="middle">Water trough (collection over water)</text>
+      </svg>
+      <figcaption>Laboratory preparation of oxygen, collected over water</figcaption>
+    </figure>
+    <p><b>Test:</b> oxygen relights a glowing splint. <b>Industrial source:</b> fractional distillation of liquid air.</p>
+    <h3>Collecting oxygen</h3>
+    <div class="scroll"><table>
+      <tr><th>Method</th><th>Suitable?</th><th>Reason</th></tr>
+      <tr><td>Over water (as in the diagram)</td><td>Yes</td><td>Oxygen is only <b>slightly soluble</b> in water, so very little is lost. The sample is pure but contains water vapour.</td></tr>
+      <tr><td>Over mercury (for a <b>dry</b> sample)</td><td>Yes</td><td>Mercury does not dissolve oxygen and adds no water vapour, so the oxygen collected is dry. Mercury vapour is poisonous, so this is done only with great care.</td></tr>
+      <tr><td>By displacement of air (downward delivery)</td><td>Not suitable</td><td>Oxygen is only slightly denser than air (relative density about 1.1: 32 compared with about 29 for air). It mixes with the air, so the sample is not pure.</td></tr>
+    </table></div>
+    <div class="tip"><b>Note.</b> Collecting over water works <i>because</i> oxygen is only slightly soluble. A gas that is very soluble in water, such as hydrogen chloride or ammonia, cannot be collected over water. A dry sample of oxygen can also be obtained by passing it through concentrated tetraoxosulphate(VI) acid, a drying agent, and collecting it in a gas syringe.</div>
+
+    <h3>Solubility of oxygen and nitrogen in water</h3>
+    <p>Both gases are non-polar and only <b>slightly soluble</b> in water, but <b>oxygen is about twice as soluble as nitrogen</b>.</p>
+    <div class="scroll"><table>
+      <tr><th>Gas</th><th>Volume dissolving in 1 dm³ of water (20°C, pure gas at 1 atm)</th><th>Comparison</th></tr>
+      <tr><td>Oxygen</td><td>about 31 cm³</td><td>About 2 times as soluble</td></tr>
+      <tr><td>Nitrogen</td><td>about 16 cm³</td><td>Less soluble</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Henry's law:</b> the solubility of a gas rises with its pressure. The solubility of gases in water <b>falls as the temperature rises</b>, so cold water holds more oxygen than warm water.</li>
+      <li>Because oxygen dissolves better, the air dissolved in water is richer in oxygen (about 34%) than the atmosphere (21%). This supports fish and other aquatic life.</li>
+    </ul>
+    <div class="work">
+      <p><b>Worked example 2.</b> Air contains 21% oxygen and 78% nitrogen by volume. At 20°C, 1 dm³ of water dissolves 31 cm³ of pure oxygen and 16 cm³ of pure nitrogen at 1 atm. Find the percentage of oxygen in the gas dissolved from air.</p>
+      <p>Solubility is proportional to partial pressure. Oxygen = 31 × 0.21 = 6.5 cm³. Nitrogen = 16 × 0.78 = 12.5 cm³. Total = 19.0 cm³.</p>
+      <p>% oxygen = (6.5 ÷ 19.0) × 100 = <b>about 34%</b>.</p>
+    </div>
+
+    <p><b>Properties:</b> colourless, odourless, slightly soluble in water, slightly denser than air, and it <b>supports combustion</b> but does not burn.</p>
+    <div class="scroll"><table>
+      <tr><th>Burning in oxygen</th><th>Observation</th><th>Product (type)</th></tr>
+      <tr><td>Magnesium</td><td>Bright white flame</td><td>MgO (basic)</td></tr>
+      <tr><td>Sulphur</td><td>Blue flame, choking gas</td><td>SO₂ (acidic)</td></tr>
+      <tr><td>Carbon</td><td>Glows red; gas turns lime water milky</td><td>CO₂ (acidic)</td></tr>
+      <tr><td>Sodium</td><td>Bright yellow flame</td><td>Na₂O (basic)</td></tr>
+      <tr><td>Iron wire</td><td>Sparks (Fe₃O₄ forms)</td><td>Fe₃O₄ (basic)</td></tr>
+    </table></div>
+    <p><b>Uses:</b> breathing (hospitals, divers, climbers), oxy-acetylene welding and cutting, steel making, rocket fuel oxidiser.</p>
+
+    <h3>5. Types of oxides</h3>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Description</th><th>Examples</th></tr>
+      <tr><td>Basic</td><td>Metal oxides; react with acids to form salt and water</td><td>Na₂O, MgO, CaO, CuO</td></tr>
+      <tr><td>Acidic</td><td>Non-metal oxides; react with bases and form acids in water</td><td>CO₂, SO₂, SO₃, P₄O₁₀, NO₂, SiO₂</td></tr>
+      <tr><td>Amphoteric</td><td>React with both acids and bases</td><td>ZnO, Al₂O₃, PbO</td></tr>
+      <tr><td>Neutral</td><td>No reaction with acids or bases</td><td>CO, H₂O, N₂O, NO</td></tr>
+    </table></div>
+
+    <h3>6. Combustion and rusting</h3>
+    <ul>
+      <li><b>Combustion</b> needs fuel, oxygen and heat (the fire triangle). A fire is put out by removing any one of them (water, sand, CO₂ or foam extinguishers).</li>
+      <li><b>Rusting</b> of iron needs <b>both oxygen and water</b>: 4Fe + 3O₂ + 2xH₂O → 2Fe₂O₃·xH₂O. Salt and acids speed it up.</li>
+      <li><b>Prevention:</b> painting, oiling, galvanising (zinc coating), tin plating, sacrificial protection with magnesium or zinc blocks, and alloying (stainless steel).</li>
+    </ul>
+
+    <div class="work">
+      <p><b>Worked example 3.</b> What volume of oxygen at s.t.p. is produced by heating 12.25 g of potassium chlorate? (K = 39, Cl = 35.5, O = 16)</p>
+      <p>2KClO₃ → 2KCl + 3O₂. n(KClO₃) = 12.25 ÷ 122.5 = 0.1 mol. n(O₂) = 0.1 × 3/2 = 0.15 mol. Volume = 0.15 × 22.4 = <b>3.36 dm³</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4.</b> What mass of hydrogen peroxide gives 1.12 dm³ of oxygen at s.t.p.? (H = 1, O = 16)</p>
+      <p>2H₂O₂ → 2H₂O + O₂. n(O₂) = 1.12 ÷ 22.4 = 0.05 mol, so n(H₂O₂) = 0.10 mol. Mass = 0.10 × 34 = <b>3.4 g</b>.</p>
+    </div>
+
+    <h3 class="part">Part B: Water</h3>
+
+    <h3>7. Composition and tests</h3>
+    <ul>
+      <li>Water is a compound of hydrogen and oxygen (H₂O), in the ratio 2 : 1 by volume (shown by electrolysis, Carlisle and Nicholson).</li>
+      <li>Pure water boils at 100°C, freezes at 0°C, and has maximum density at 4°C.</li>
+      <li><b>Chemical tests for water:</b> anhydrous copper(II) tetraoxosulphate(VI), CuSO₄, changes from white to blue; anhydrous cobalt(II) chloride paper changes from blue to pink.</li>
+      <li><b>Test for purity:</b> sharp boiling point (100°C) and freezing point (0°C).</li>
+    </ul>
+    <div class="tip"><b>Naming note.</b> In JAMB the sulphate ion, SO₄²⁻, is named <b>tetraoxosulphate(VI)</b>. So CuSO₄ is copper(II) tetraoxosulphate(VI), CaSO₄ is calcium tetraoxosulphate(VI), Na₂SO₄ is sodium tetraoxosulphate(VI), and H₂SO₄ is tetraoxosulphate(VI) acid. The same system names CO₃²⁻ as trioxocarbonate(IV) and NO₃⁻ as trioxonitrate(V).</div>
+
+    <h3>8. Purification of water for towns (municipal supply)</h3>
+    <figure>
+      <svg viewBox="0 0 340 228" role="img" aria-label="Stages of water treatment: intake, screening, aeration, coagulation with alum, sedimentation, sand filtration, chlorination, addition of fluoride and iodine, storage and supply to homes">
+        <defs><marker id="ah72" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="6" y="14" width="72" height="44" rx="6"/><text class="sm" x="42" y="33" text-anchor="middle">1 River or</text><text class="sm" x="42" y="47" text-anchor="middle">reservoir</text>
+        <rect class="bx" x="92" y="14" width="72" height="44" rx="6"/><text class="sm" x="128" y="33" text-anchor="middle">2 Screening</text><text class="sm" x="128" y="47" text-anchor="middle">(removes debris)</text>
+        <rect class="bx" x="178" y="14" width="72" height="44" rx="6"/><text class="sm" x="214" y="33" text-anchor="middle">3 Aeration</text><text class="sm" x="214" y="47" text-anchor="middle">(spray into air)</text>
+        <rect class="bx" x="264" y="14" width="72" height="44" rx="6"/><text class="sm" x="300" y="33" text-anchor="middle">4 Alum added</text><text class="sm" x="300" y="47" text-anchor="middle">(coagulation)</text>
+        <path class="ln" d="M80 36 L90 36" marker-end="url(#ah72)"/><path class="ln" d="M166 36 L176 36" marker-end="url(#ah72)"/><path class="ln" d="M252 36 L262 36" marker-end="url(#ah72)"/>
+        <path class="ln" d="M300 60 L300 76" marker-end="url(#ah72)"/>
+        <rect class="bx" x="264" y="78" width="72" height="44" rx="6"/><text class="sm" x="300" y="97" text-anchor="middle">5 Settling tank</text><text class="sm" x="300" y="111" text-anchor="middle">(sedimentation)</text>
+        <rect class="bx" x="178" y="78" width="72" height="44" rx="6"/><text class="sm" x="214" y="97" text-anchor="middle">6 Sand filter</text><text class="sm" x="214" y="111" text-anchor="middle">(removes solids)</text>
+        <rect class="bxw" x="92" y="78" width="72" height="44" rx="6"/><text class="sm" x="128" y="97" text-anchor="middle">7 Chlorination</text><text class="sm" x="128" y="111" text-anchor="middle">(kills germs)</text>
+        <rect class="bxw" x="6" y="78" width="72" height="44" rx="6"/><text class="sm" x="42" y="97" text-anchor="middle">8 Fluoride and</text><text class="sm" x="42" y="111" text-anchor="middle">iodine added</text>
+        <path class="ln" d="M262 100 L252 100" marker-end="url(#ah72)"/><path class="ln" d="M176 100 L166 100" marker-end="url(#ah72)"/><path class="ln" d="M90 100 L80 100" marker-end="url(#ah72)"/>
+        <path class="ln" d="M42 124 L42 140" marker-end="url(#ah72)"/>
+        <rect class="bxw" x="6" y="142" width="72" height="44" rx="6"/><text class="sm" x="42" y="161" text-anchor="middle">9 Storage</text><text class="sm" x="42" y="175" text-anchor="middle">tank</text>
+        <rect class="bxw" x="92" y="142" width="72" height="44" rx="6"/><text class="sm" x="128" y="161" text-anchor="middle">10 Pipes to</text><text class="sm" x="128" y="175" text-anchor="middle">homes</text>
+        <path class="ln" d="M80 164 L90 164" marker-end="url(#ah72)"/>
+        <text class="sm" x="170" y="212" text-anchor="middle">Alum (aluminium tetraoxosulphate(VI)) makes suspended particles stick together and settle</text>
+      </svg>
+      <figcaption>Stages in treating water for a town supply</figcaption>
+    </figure>
+    <ul>
+      <li><b>Aeration:</b> spraying the water into the air (or letting it cascade) dissolves oxygen into it, drives off dissolved gases such as hydrogen sulphide and CO₂ that cause bad taste and smell, and oxidises dissolved iron(II) to iron(III) so that it can settle and be filtered out.</li>
+      <li><b>Coagulation, settling and filtration:</b> alum makes tiny suspended particles clump together; they settle in the tank and sand filters remove what remains.</li>
+      <li><b>Chlorination:</b> kills disease-causing germs.</li>
+      <li><b>Food supplements:</b> <b>fluoride</b> (e.g. sodium fluoride) is added in very small amounts to prevent <b>tooth decay</b>, and <b>iodine</b> (as iodide) is added to prevent <b>goitre</b>, the swelling of the thyroid gland caused by lack of iodine.</li>
+    </ul>
+
+    <h3>9. Water of crystallisation and moisture</h3>
+    <ul>
+      <li><b>Hydrated salt:</b> contains water of crystallisation, e.g. CuSO₄·5H₂O (blue), Na₂CO₃·10H₂O, MgSO₄·7H₂O. Heating drives the water off to give the white <b>anhydrous</b> salt.</li>
+      <li><b>Efflorescent</b> substances lose water of crystallisation to the air and turn to powder (Na₂CO₃·10H₂O, Na₂SO₄·10H₂O).</li>
+      <li><b>Deliquescent</b> substances absorb so much moisture from the air that they dissolve in it (NaOH, KOH, anhydrous CaCl₂, FeCl₃).</li>
+      <li><b>Hygroscopic</b> substances absorb moisture without dissolving (conc. H₂SO₄, CaO, silica gel); they are used as <b>drying agents</b>.</li>
+    </ul>
+    <div class="work">
+      <p><b>Worked example 5.</b> 2.5 g of hydrated copper(II) tetraoxosulphate(VI), CuSO₄·xH₂O, loses 0.9 g on heating. Find x. (Cu = 64, S = 32, O = 16, H = 1)</p>
+      <p>Water = 0.9 g, so n = 0.9 ÷ 18 = 0.05 mol. Anhydrous CuSO₄ = 2.5 − 0.9 = 1.6 g, so n = 1.6 ÷ 160 = 0.01 mol. Ratio = 0.05 : 0.01 = 5 : 1, so <b>x = 5</b> (CuSO₄·5H₂O).</p>
+    </div>
+
+    <h3 class="part">Part C: Hardness of water</h3>
+
+    <h3>10. What is hard water?</h3>
+    <p><b>Hard water</b> does not form a lather easily with soap; it forms a <b>scum</b> instead. It contains dissolved <b>calcium and magnesium</b> salts. <b>Soft water</b> forms a lather easily (rainwater, distilled water).</p>
+    <div class="scroll"><table>
+      <tr><th></th><th>Temporary hardness</th><th>Permanent hardness</th></tr>
+      <tr><td>Caused by</td><td>Hydrogencarbonates: Ca(HCO₃)₂ and Mg(HCO₃)₂</td><td>Tetraoxosulphate(VI) salts (sulphates) and chlorides: CaSO₄, MgSO₄, CaCl₂, MgCl₂</td></tr>
+      <tr><td>Source</td><td>Rain water with CO₂ dissolves limestone: CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂</td><td>Water flowing over rocks containing these salts (e.g. gypsum)</td></tr>
+      <tr><td>Removed by boiling?</td><td>Yes</td><td>No</td></tr>
+    </table></div>
+    <p><b>Soap and hard water:</b> soap (sodium stearate) reacts with Ca²⁺ or Mg²⁺ to form an insoluble scum (calcium stearate), which wastes soap: 2C₁₇H₃₅COO⁻ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca↓.</p>
+    <p><b>Disadvantages:</b> wastes soap, forms scum, and forms scale (fur) of CaCO₃ in kettles, boilers and pipes, which wastes fuel and can cause blockages and explosions. <b>Advantages:</b> good taste, calcium for bones and teeth, and it helps brewing.</p>
+
+    <h3>11. Softening hard water</h3>
+    <div class="scroll"><table>
+      <tr><th>Method</th><th>Removes</th><th>Equation or principle</th></tr>
+      <tr><td>Boiling</td><td>Temporary only</td><td>Ca(HCO₃)₂ → CaCO₃↓ + H₂O + CO₂</td></tr>
+      <tr><td>Adding slaked lime, Ca(OH)₂ (Clark's process)</td><td>Temporary only</td><td>Ca(HCO₃)₂ + Ca(OH)₂ → 2CaCO₃↓ + 2H₂O</td></tr>
+      <tr><td>Adding washing soda, Na₂CO₃</td><td>Both</td><td>Ca²⁺ + CO₃²⁻ → CaCO₃↓ (also Mg²⁺ → MgCO₃↓)</td></tr>
+      <tr><td>Ion exchange (permutit or resin)</td><td>Both</td><td>Ca²⁺ + 2NaR → CaR₂ + 2Na⁺</td></tr>
+      <tr><td>Distillation</td><td>Both (gives pure water)</td><td>Boil the water and condense the steam</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 330 190" role="img" aria-label="Ion exchange column: hard water containing calcium ions enters, the resin swaps calcium for sodium ions, and soft water leaves">
+        <defs><marker id="ah73" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="gl" x="125" y="30" width="80" height="120" rx="6"/>
+        <g fill="#ffe3c2" stroke="#b4532a" stroke-width="1.2"><circle cx="145" cy="60" r="8"/><circle cx="170" cy="62" r="8"/><circle cx="190" cy="60" r="8"/><circle cx="150" cy="88" r="8"/><circle cx="178" cy="90" r="8"/><circle cx="145" cy="116" r="8"/><circle cx="172" cy="118" r="8"/><circle cx="192" cy="114" r="8"/></g>
+        <text class="sm" x="165" y="143" text-anchor="middle">Resin beads (R–Na)</text>
+        <path class="ln" d="M20 50 L120 50" marker-end="url(#ah73)"/><text class="lbl" x="18" y="34">Hard water in</text><text class="sm" x="18" y="68">Ca²⁺ and Mg²⁺ ions</text>
+        <path class="ln" d="M210 130 L310 130" marker-end="url(#ah73)"/><text class="lbl" x="214" y="114">Soft water out</text><text class="sm" x="214" y="148">Na⁺ ions only</text>
+        <text class="sm" x="165" y="172" text-anchor="middle">Resin holds Ca²⁺ and Mg²⁺ and releases Na⁺; regenerate with brine (NaCl)</text>
+      </svg>
+      <figcaption>Ion-exchange water softener</figcaption>
+    </figure>
+    <h3>12. Measuring hardness: the soap titration</h3>
+    <p>The hardness of a water sample is quantified by <b>titrating it against a standard soap solution</b>. Calcium and magnesium ions use up soap as an insoluble scum, so no lather forms until all of them have been removed. The more soap solution needed to give a lasting lather, the harder the water.</p>
+    <ol>
+      <li>Measure a fixed volume of the water sample (e.g. 50 cm³) into a conical flask.</li>
+      <li>Run in the standard soap solution from a burette a little at a time, shaking vigorously after each addition.</li>
+      <li>The end point is a <b>permanent lather</b> that lasts for about one minute. Record the titre.</li>
+      <li>Boil a second sample of the same water for a few minutes, cool it and make it up to the original volume with distilled water, then repeat the titration.</li>
+    </ol>
+    <div class="scroll"><table>
+      <tr><th>Titre with</th><th>Measures</th></tr>
+      <tr><td>Unboiled sample</td><td>Total hardness</td></tr>
+      <tr><td>Boiled sample</td><td>Permanent hardness</td></tr>
+      <tr><td>Difference between the two</td><td>Temporary hardness</td></tr>
+      <tr><td>Distilled water</td><td>Almost no soap needed: lathers at once (soft)</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 6.</b> 50 cm³ of a water sample needs 12.0 cm³ of standard soap solution. A boiled 50 cm³ sample of the same water needs 4.8 cm³. Find the share of the hardness that is temporary.</p>
+      <p>Total hardness ∝ 12.0 cm³. Permanent hardness ∝ 4.8 cm³. Temporary = 12.0 − 4.8 = 7.2 cm³.</p>
+      <p>% temporary = (7.2 ÷ 12.0) × 100 = <b>60%</b>; the remaining 40% is permanent.</p>
+    </div>
+
+    <div class="work">
+      <p><b>Worked example 7.</b> Find the mass of scale (CaCO₃) deposited when 16.2 g of calcium hydrogencarbonate is boiled. (Ca = 40, C = 12, O = 16, H = 1)</p>
+      <p>Ca(HCO₃)₂ → CaCO₃ + H₂O + CO₂. M[Ca(HCO₃)₂] = 162, so n = 0.1 mol. CaCO₃ = 0.1 × 100 = <b>10 g</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8.</b> Balance and name the type: Ca(HCO₃)₂ + Ca(OH)₂ → CaCO₃ + H₂O</p>
+      <p>Balanced: <b>Ca(HCO₃)₂ + Ca(OH)₂ → 2CaCO₃ + 2H₂O</b> (Ca 2, C 2, H 4, O 8 on each side). This is Clark's softening of temporary hardness.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9.</b> Classify as acidic, basic, amphoteric or neutral: CaO, SO₂, ZnO, CO.</p>
+      <p>CaO (metal oxide) is <b>basic</b>; SO₂ (non-metal) is <b>acidic</b>; ZnO is <b>amphoteric</b>; CO is <b>neutral</b>.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Air is a mixture, not a compound. Oxygen only <i>supports</i> burning; it does not burn. Boiling softens only temporary hardness; washing soda and ion exchange soften both types. Do not confuse deliquescent (dissolves) with hygroscopic (absorbs only) and efflorescent (loses water).</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Test a sample of tap water and a sample of rain water with soap solution. Learners record which makes a lather and which makes a scum, then say which kind of hardness it might be and how they would remove it.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>State the contributions of Priestley, Lavoisier, Rutherford and Ramsay to the study of air.</li>
+      <li>Explain why the CO₂ and water vapour in air must be removed before air is liquefied.</li>
+      <li>Write equations for the laboratory preparation of oxygen and state how oxygen is tested.</li>
+      <li>Calculate the volume of oxygen at s.t.p. obtained from 6.8 g of hydrogen peroxide.</li>
+      <li>Explain, with equations, how temporary and permanent hardness are removed.</li>
+      <li>Describe how the hardness of a water sample is measured with soap solution.</li>
+      <li>Explain why oxygen is collected over water, and how a dry sample is obtained. Compare the solubility of oxygen and nitrogen in water.</li>
+      <li>Name three reagents or methods used to remove oxygen from a sample of air.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">15 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: saying oxygen burns, thinking boiling removes permanent hardness, confusing deliquescent, hygroscopic and efflorescent substances, forgetting that rusting needs both oxygen and water, and giving the wrong reason for collecting oxygen over water (it is slightly, not highly, soluble).</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The most abundant gas in the air is:", o:["Oxygen","Carbon(IV) oxide","Nitrogen","Argon"], a:2, e:"Nitrogen makes up about 78% of dry air."},
+      {q:"Which gas relights a glowing splint?", o:["Hydrogen","Carbon(IV) oxide","Nitrogen","Oxygen"], a:3, e:"Oxygen supports combustion and relights a glowing splint."},
+      {q:"The hardness of water is caused by dissolved salts of:", o:["Sodium and potassium","Calcium and magnesium","Iron and zinc","Lithium and caesium"], a:1, e:"Ca²⁺ and Mg²⁺ ions react with soap to form scum."},
+      {q:"Anhydrous copper(II) tetraoxosulphate(VI) changes colour in the presence of water from:", o:["Blue to white","Green to blue","White to blue","Pink to blue"], a:2, e:"White anhydrous CuSO₄ turns blue as CuSO₄·5H₂O forms."},
+      {q:"Oxygen was first prepared by:", o:["Joseph Priestley and Carl Scheele","John Dalton","Amedeo Avogadro","Henry Moseley"], a:0, e:"Priestley and Scheele prepared oxygen independently in the 1770s."}
+    ],
+    post: [
+      {q:"The approximate percentage by volume of oxygen in dry air is:", o:["78%","21%","1%","0.04%"], a:1, e:"Dry air is about 78% nitrogen and 21% oxygen."},
+      {q:"In the fractional distillation of liquid air, the first gas to boil off is:", o:["Oxygen","Argon","Carbon(IV) oxide","Nitrogen"], a:3, e:"Nitrogen has the lowest boiling point (−196°C)."},
+      {q:"In the laboratory preparation of oxygen from hydrogen peroxide, manganese(IV) oxide acts as:", o:["A reactant","An oxidising agent","A catalyst","A drying agent"], a:2, e:"MnO₂ speeds up the decomposition and is not used up."},
+      {q:"What volume of oxygen at s.t.p. is obtained by heating 12.25 g of potassium chlorate? (K = 39, Cl = 35.5, O = 16)", o:["3.36 dm³","1.12 dm³","2.24 dm³","4.48 dm³"], a:0, e:"2KClO₃ → 2KCl + 3O₂. n = 0.1 mol, so O₂ = 0.15 mol = 3.36 dm³."},
+      {q:"Temporary hardness of water is due to the presence of:", o:["Calcium tetraoxosulphate(VI)","Magnesium chloride","Sodium chloride","Calcium hydrogencarbonate"], a:3, e:"Ca(HCO₃)₂ and Mg(HCO₃)₂ cause temporary hardness."},
+      {q:"Which of the following removes both temporary and permanent hardness?", o:["Boiling","Adding washing soda","Adding slaked lime","Filtration"], a:1, e:"Na₂CO₃ precipitates Ca²⁺ and Mg²⁺ as carbonates."},
+      {q:"The white solid formed on boiling temporary hard water is:", o:["CaCO₃","CaSO₄","CaCl₂","Ca(OH)₂"], a:0, e:"Ca(HCO₃)₂ → CaCO₃ + H₂O + CO₂."},
+      {q:"Which of the following oxides is amphoteric?", o:["CO₂","CaO","ZnO","CO"], a:2, e:"ZnO reacts with both acids and bases."},
+      {q:"Anhydrous cobalt(II) chloride paper is used to test for water. The colour change is from:", o:["Pink to blue","White to blue","Blue to pink","Green to white"], a:2, e:"Blue anhydrous CoCl₂ turns pink in water."},
+      {q:"A substance that absorbs moisture from the air and eventually dissolves in it is said to be:", o:["Efflorescent","Deliquescent","Anhydrous","Amorphous"], a:1, e:"Deliquescent substances (e.g. NaOH) dissolve in the water they absorb."},
+      {q:"Which of the following reagents is used to absorb oxygen from a sample of air?", o:["Concentrated tetraoxosulphate(VI) acid","Alkaline pyrogallol","Lime water","Anhydrous calcium chloride"], a:1, e:"Alkaline pyrogallol absorbs oxygen and turns dark brown. Yellow phosphorus and heated copper also remove oxygen."},
+      {q:"The hardness of a water sample can be quantified by titrating the sample with a standard solution of:", o:["Hydrochloric acid","Sodium hydroxide","Soap","Sodium chloride"], a:2, e:"The volume of soap solution needed to give a permanent lather measures the hardness."},
+      {q:"Which of the following is added to town water supplies to prevent tooth decay?", o:["Chlorine","Alum","Iodine","Fluoride"], a:3, e:"Fluoride strengthens tooth enamel. Iodine is added to prevent goitre."},
+      {q:"Compared with nitrogen, the solubility of oxygen in water is:", o:["About twice as great","Much less","About the same","Zero"], a:0, e:"Oxygen is about twice as soluble as nitrogen, but both are only slightly soluble."},
+      {q:"Oxygen is not collected by displacement of air because:", o:["Its density is close to that of air, so it mixes with the air","It is much lighter than air","It is very soluble in air","It reacts with nitrogen"], a:0, e:"Oxygen (relative density about 1.1) is only slightly denser than air, so the sample would not be pure."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w7d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

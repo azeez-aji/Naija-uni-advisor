@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 13, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 13, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Carbon, Its Compounds and Fuels</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Joseph Black (Scottish)</td><td>1754</td><td>Discovered carbon(IV) oxide ("fixed air") and showed that limestone gives it off when heated</td></tr>
+      <tr><td>Joseph Priestley (English)</td><td>1767</td><td>Made the first soda water (CO₂ dissolved in water)</td></tr>
+      <tr><td>Smithson Tennant (English)</td><td>1797</td><td>Proved that diamond is pure carbon by burning it to CO₂</td></tr>
+      <tr><td>Edwin Drake (American)</td><td>1859</td><td>Drilled the first commercial oil well</td></tr>
+      <tr><td>Ernest Solvay (Belgian)</td><td>1860s</td><td>The ammonia–soda (Solvay) process for sodium carbonate</td></tr>
+      <tr><td>William Burton (American)</td><td>1913</td><td>Thermal cracking of petroleum to make more petrol</td></tr>
+      <tr><td>Harold Kroto, Robert Curl and Richard Smalley</td><td>1985</td><td>Discovered fullerenes (C₆₀)</td></tr>
+      <tr><td>Andre Geim and Konstantin Novoselov</td><td>2004</td><td>Isolated graphene (Nobel Prize in Physics 2010)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Carbon and its allotropes</h3>
+    <p>Carbon (1s² 2s² 2p²) is in Group 14. It forms four bonds, joins to itself in chains and rings (catenation), and is the basis of organic chemistry. It exists in several <b>allotropes</b>.</p>
+    <figure>
+      <svg viewBox="0 0 340 200" role="img" aria-label="Diamond: each carbon atom is bonded to four others in a tetrahedral network. Graphite: flat layers of hexagonal rings held together by weak forces">
+        <text class="bd" x="80" y="16" text-anchor="middle">Diamond</text><text class="bd" x="250" y="16" text-anchor="middle">Graphite</text>
+        <g stroke="#14292b" stroke-width="2.4"><line x1="80" y1="90" x2="80" y2="42"/><line x1="80" y1="90" x2="38" y2="118"/><line x1="80" y1="90" x2="122" y2="118"/><line x1="80" y1="90" x2="98" y2="62" stroke-dasharray="4 3"/></g>
+        <g stroke="#14292b" stroke-width="1.4"><line x1="80" y1="42" x2="62" y2="30"/><line x1="80" y1="42" x2="98" y2="30"/><line x1="38" y1="118" x2="20" y2="108"/><line x1="38" y1="118" x2="34" y2="140"/><line x1="122" y1="118" x2="140" y2="108"/><line x1="122" y1="118" x2="126" y2="140"/></g>
+        <g fill="#e3e9fb" stroke="#14292b" stroke-width="1.4"><circle cx="80" cy="90" r="8"/><circle cx="80" cy="42" r="7"/><circle cx="38" cy="118" r="7"/><circle cx="122" cy="118" r="7"/><circle cx="98" cy="62" r="6"/></g>
+        <text class="xs" x="80" y="160" text-anchor="middle">Each C bonded to 4 others</text><text class="xs" x="80" y="171" text-anchor="middle">(tetrahedral, 109.5°)</text>
+        <g fill="none" stroke="#14292b" stroke-width="2"><polygon points="218,50 209,65.6 191,65.6 182,50 191,34.4 209,34.4"/><polygon points="245,65.6 236,81.2 218,81.2 209,65.6 218,50 236,50"/><polygon points="272,50 263,65.6 245,65.6 236,50 245,34.4 263,34.4"/></g>
+        <g fill="none" stroke="#9aa7ad" stroke-width="2"><polygon points="218,110 209,125.6 191,125.6 182,110 191,94.4 209,94.4"/><polygon points="245,125.6 236,141.2 218,141.2 209,125.6 218,110 236,110"/><polygon points="272,110 263,125.6 245,125.6 236,110 245,94.4 263,94.4"/></g>
+        <g stroke="#b4532a" stroke-width="1.4" stroke-dasharray="3 3"><line x1="200" y1="65.6" x2="200" y2="94.4"/><line x1="227" y1="81.2" x2="227" y2="110"/><line x1="254" y1="65.6" x2="254" y2="94.4"/></g>
+        <text class="xs" x="250" y="158" text-anchor="middle">Layers of hexagons: each C bonded to 3 others,</text><text class="xs" x="250" y="169" text-anchor="middle">one delocalised electron per atom;</text><text class="xs" x="250" y="180" text-anchor="middle">weak forces between layers (dashed)</text>
+      </svg>
+      <figcaption>Structures of diamond and graphite</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th></th><th>Diamond</th><th>Graphite</th></tr>
+      <tr><td>Structure</td><td>Giant tetrahedral covalent lattice</td><td>Layers of hexagonal rings, weak forces between layers</td></tr>
+      <tr><td>Hardness</td><td>Hardest natural substance</td><td>Soft and slippery</td></tr>
+      <tr><td>Electrical conductivity</td><td>None (no free electrons)</td><td>Good (delocalised electrons along the layers)</td></tr>
+      <tr><td>Melting point</td><td>Very high (about 3550°C)</td><td>Very high (sublimes at about 3650°C)</td></tr>
+      <tr><td>Density</td><td>3.5 g/cm³</td><td>2.2 g/cm³</td></tr>
+      <tr><td>Uses</td><td>Jewellery, cutting and drilling tools, glass cutters</td><td>Lubricant, electrodes, pencil "lead" (graphite and clay), brushes in motors</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Fullerenes</b> (C₆₀ "buckyballs", nanotubes) and <b>graphene</b> (a single graphite layer) are other crystalline allotropes.</li>
+      <li><b>Amorphous carbon:</b> <b>charcoal</b> (heating wood without air; fuel; adsorbs gases and colours, so used in gas masks, water filters and sugar refining; <b>activated charcoal</b> adsorbs best), <b>coke</b> (from heating coal without air; fuel and reducing agent in metal extraction), <b>lampblack/carbon black</b> (soot; ink, paint, shoe polish, car tyres).</li>
+      <li>All allotropes burn in excess oxygen to give only CO₂ (Tennant), which shows they are the same element.</li>
+    </ul>
+
+    <h3 class="part">Part C: Oxides of carbon</h3>
+    <h3>Carbon(IV) oxide, CO₂</h3>
+    <ul>
+      <li><b>Laboratory preparation:</b> CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂ (marble chips and dilute HCl). Do not use dilute H₂SO₄ because insoluble CaSO₄ coats the marble. Wash with water, dry with conc. H₂SO₄ and collect by <b>upward delivery</b> (heavier than air, M = 44).</li>
+      <li><b>Other sources:</b> burning carbon and hydrocarbons; respiration; fermentation: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂; thermal decomposition of carbonates (CaCO₃ → CaO + CO₂); acids on carbonates.</li>
+      <li><b>Test:</b> it turns <b>lime water milky</b>: CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O. In excess, the milkiness disappears: CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂ (soluble; the cause of temporary hardness and of stalactites in limestone caves).</li>
+      <li><b>Properties:</b> colourless, faint smell, denser than air, slightly soluble in water giving a weak acid (CO₂ + H₂O ⇌ H₂CO₃); an <b>acidic oxide</b>: CO₂ + 2NaOH → Na₂CO₃ + H₂O (then NaHCO₃ with excess CO₂). It does not support combustion, but burning magnesium continues in it: 2Mg + CO₂ → 2MgO + C. Solid CO₂ ("dry ice") sublimes at −78°C.</li>
+      <li><b>Uses:</b> fire extinguishers; fizzy drinks; dry ice for cooling; photosynthesis; urea manufacture; baking powder (NaHCO₃).</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 210" role="img" aria-label="The carbon cycle: carbon dioxide in the air is taken in by plants during photosynthesis, passed to animals, and returned by respiration, decay and combustion; the oceans dissolve some carbon dioxide">
+        <defs><marker id="ah141" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker></defs>
+        <rect class="bx" x="112" y="8" width="116" height="34" rx="6"/><text class="xb" x="170" y="22" text-anchor="middle">Carbon(IV) oxide</text><text class="xb" x="170" y="34" text-anchor="middle">in the air</text>
+        <rect class="bxg" x="6" y="88" width="90" height="34" rx="6"/><text class="xb" x="51" y="102" text-anchor="middle">Plants</text><text class="xs" x="51" y="114" text-anchor="middle">(carbohydrates)</text>
+        <rect class="bxg" x="244" y="88" width="90" height="34" rx="6"/><text class="xb" x="289" y="102" text-anchor="middle">Animals</text><text class="xs" x="289" y="114" text-anchor="middle">(and people)</text>
+        <rect class="bxw" x="112" y="160" width="116" height="34" rx="6"/><text class="xb" x="170" y="174" text-anchor="middle">Dead matter, coal,</text><text class="xb" x="170" y="186" text-anchor="middle">oil and gas</text>
+        <path class="arw" d="M130 44 L60 86" marker-end="url(#ah141)" stroke="#b4532a" stroke-width="2.2" fill="none"/><text class="xs" x="82" y="58" text-anchor="end">photosynthesis</text>
+        <path d="M98 100 L242 100" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah141)"/><text class="xs" x="170" y="94" text-anchor="middle">feeding</text>
+        <path d="M280 86 L214 44" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah141)"/><text class="xs" x="262" y="58">respiration</text>
+        <path d="M60 124 L120 162" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah141)"/><text class="xs" x="78" y="150" text-anchor="end">death</text>
+        <path d="M280 124 L220 162" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah141)"/><text class="xs" x="262" y="150">death</text>
+        <path d="M170 158 L170 46" stroke="#b4532a" stroke-width="2.2" fill="none" marker-end="url(#ah141)" stroke-dasharray="5 4"/><text class="xs" x="176" y="112">decay and</text><text class="xs" x="176" y="123">combustion</text>
+        <text class="xs" x="170" y="205" text-anchor="middle">The oceans also dissolve and release CO₂ (CO₂ + H₂O ⇌ H₂CO₃)</text>
+      </svg>
+      <figcaption>The carbon cycle</figcaption>
+    </figure>
+    <h3>Carbon(II) oxide, CO</h3>
+    <ul>
+      <li><b>Preparation:</b> dehydrating methanoic acid with warm conc. H₂SO₄: HCOOH → CO + H₂O. Industrially: <b>producer gas</b> (2C + O₂ → 2CO; C + CO₂ → 2CO, mixed with nitrogen) and <b>water gas</b> (C + H₂O → CO + H₂).</li>
+      <li><b>Properties:</b> colourless, odourless, insoluble in water, a <b>neutral oxide</b>, <b>very poisonous</b> (it forms carboxyhaemoglobin and starves the body of oxygen). It burns with a blue flame: 2CO + O₂ → 2CO₂.</li>
+      <li><b>Reducing agent:</b> CuO + CO → Cu + CO₂ (black to brown); Fe₂O₃ + 3CO → 2Fe + 3CO₂ (blast furnace).</li>
+      <li><b>Uses:</b> fuel gases (producer gas, water gas), reduction of ores, making methanol.</li>
+      <li><b>Sources of CO:</b> incomplete combustion of fuels in car and generator engines, charcoal fires and bush burning. Never run a generator in a closed room.</li>
+    </ul>
+
+    <h3 class="part">Part D: Carbonates and the lime cycle</h3>
+    <ul>
+      <li><b>Properties:</b> carbonates give CO₂ with dilute acids (effervescence that turns lime water milky). Only the carbonates of Na, K and NH₄ dissolve in water. On heating, most carbonates give the oxide and CO₂ (CaCO₃ → CaO + CO₂); Na₂CO₃ and K₂CO₃ do not decompose; hydrogencarbonates give the carbonate: 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂.</li>
+      <li><b>Lime cycle:</b> limestone CaCO₃ → (heat) quicklime CaO → (add water, very exothermic) slaked lime Ca(OH)₂ → (lime water, CO₂) CaCO₃ again.</li>
+      <li><b>Uses of calcium compounds:</b> CaCO₃ (limestone, marble, chalk: cement, flux in iron extraction, glass); CaO (steel making, drying agent); Ca(OH)₂ (neutralises acid soil and acid waste, mortar). <b>Cement</b> is made by heating limestone with clay.</li>
+      <li><b>Solvay (ammonia–soda) process for sodium carbonate:</b> brine saturated with ammonia is treated with CO₂ from limestone: NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl. The sparingly soluble NaHCO₃ is filtered and heated: 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂. Ammonia is recovered: 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2H₂O + 2NH₃. The only waste product is CaCl₂.</li>
+      <li><b>Uses:</b> Na₂CO₃ (washing soda: glass, soap, paper, softening hard water); NaHCO₃ (baking soda, antacid, fire extinguisher).</li>
+    </ul>
+
+    <h3 class="part">Part E: Fuels and petroleum</h3>
+    <ul>
+      <li><b>Solid fuels:</b> wood, charcoal, coal (peat, lignite, bituminous coal, anthracite), coke. <b>Liquid fuels:</b> petrol, kerosene, diesel, ethanol. <b>Gaseous fuels:</b> natural gas (mainly methane), LPG, biogas, producer gas, water gas, hydrogen.</li>
+      <li><b>Combustion:</b> complete: CH₄ + 2O₂ → CO₂ + 2H₂O (blue, non-luminous Bunsen flame, hotter). Incomplete (limited oxygen): CH₄ + 1½O₂ → CO + 2H₂O or soot (C) (yellow, luminous, smoky flame).</li>
+      <li><b>Coal products:</b> heating coal without air gives coke, coal gas, coal tar and ammonia liquor.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 340 226" role="img" aria-label="Fractional distillation of crude oil: refinery gas at the top, then petrol, kerosene, diesel, lubricating oil and bitumen at the bottom">
+        <defs><marker id="ah142" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect x="116" y="8" width="64" height="206" rx="8" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/>
+        <g stroke="#14292b" stroke-width="1.2"><line x1="116" y1="44" x2="180" y2="44"/><line x1="116" y1="80" x2="180" y2="80"/><line x1="116" y1="116" x2="180" y2="116"/><line x1="116" y1="152" x2="180" y2="152"/><line x1="116" y1="184" x2="180" y2="184"/></g>
+        <path d="M24 170 L114 170" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah142)"/><text class="xb" x="4" y="158">Crude oil</text><text class="xs" x="4" y="190">heated (about 400°C)</text>
+        <g stroke="#14292b" stroke-width="2" fill="none"><path d="M182 26 L214 26" marker-end="url(#ah142)"/><path d="M182 62 L214 62" marker-end="url(#ah142)"/><path d="M182 98 L214 98" marker-end="url(#ah142)"/><path d="M182 134 L214 134" marker-end="url(#ah142)"/><path d="M182 168 L214 168" marker-end="url(#ah142)"/><path d="M182 202 L214 202" marker-end="url(#ah142)"/></g>
+        <text class="xb" x="218" y="24">Refinery gas (LPG)</text><text class="xs" x="218" y="34">below 40°C</text>
+        <text class="xb" x="218" y="60">Petrol (gasoline)</text><text class="xs" x="218" y="70">40–180°C</text>
+        <text class="xb" x="218" y="96">Kerosene (jet fuel)</text><text class="xs" x="218" y="106">180–250°C</text>
+        <text class="xb" x="218" y="132">Diesel (gas oil)</text><text class="xs" x="218" y="142">250–350°C</text>
+        <text class="xb" x="218" y="166">Lubricating oil, fuel oil</text><text class="xs" x="218" y="176">350–400°C</text>
+        <text class="xb" x="218" y="200">Bitumen (tar)</text><text class="xs" x="218" y="210">above 400°C</text>
+        <text class="xs" x="148" y="222" text-anchor="middle">cooler at the top</text>
+      </svg>
+      <figcaption>Fractional distillation of petroleum</figcaption>
+    </figure>
+    <ul>
+      <li><b>Trends from top to bottom:</b> the carbon chain length, boiling point, viscosity and (dark) colour <b>increase</b>; volatility and flammability <b>decrease</b>. Each fraction is a mixture of hydrocarbons with similar boiling points.</li>
+      <li><b>Uses:</b> LPG (cooking gas); petrol (cars); kerosene (aircraft, stoves, lamps); diesel (lorries, trains, generators); lubricating oil and wax; fuel oil (ships, furnaces); <b>bitumen</b> (road surfacing, roofing).</li>
+      <li><b>Cracking:</b> long hydrocarbon chains are broken into shorter, more useful alkanes and alkenes by heat or by a catalyst (aluminosilicate, 500°C): C₁₂H₂₆ → C₈H₁₈ + C₄H₈. It supplies more petrol and alkenes for making plastics.</li>
+      <li><b>Octane number:</b> a measure of how smoothly petrol burns without "knocking". Iso-octane is given 100 and heptane 0. Tetraethyl lead was once added to raise it but is now banned (lead poisoning). Today unleaded petrol, ethanol blends and branched hydrocarbons (reforming) are used.</li>
+      <li><b>Biofuels:</b> bioethanol (from fermented sugar cane or cassava), biodiesel (from vegetable oils) and biogas.</li>
+      <li><b>Nigerian refineries</b> include Port Harcourt, Warri and Kaduna, and the Dangote refinery at Lekki. Natural gas that is flared instead of used wastes energy and pollutes.</li>
+    </ul>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> What volume of CO₂ at s.t.p. is liberated when 25 g of calcium carbonate reacts with excess dilute HCl? (Ca = 40, C = 12, O = 16)</p><p>n(CaCO₃) = 25 ÷ 100 = 0.25 mol. V = 0.25 × 22.4 = <b>5.6 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> What mass of marble that is 90% CaCO₃ gives 4.48 dm³ of CO₂ at s.t.p.?</p><p>n(CO₂) = 0.20 mol, so n(CaCO₃) = 0.20 mol = 20 g. Mass of marble = 20 ÷ 0.90 = <b>22.2 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What mass of CaCO₃ precipitates when 0.56 dm³ of CO₂ at s.t.p. is passed into excess lime water?</p><p>n(CO₂) = 0.025 mol = n(CaCO₃). Mass = 0.025 × 100 = <b>2.5 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 4 (Solvay).</b> What masses of NaHCO₃ and Na₂CO₃ can be obtained from 58.5 g of NaCl? (Na = 23, H = 1, C = 12, O = 16, Cl = 35.5)</p><p>n(NaCl) = 1.0 mol gives 1.0 mol of NaHCO₃ = <b>84 g</b>. 2NaHCO₃ → Na₂CO₃, so n(Na₂CO₃) = 0.50 mol = <b>53 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> 8.4 g of sodium hydrogencarbonate is heated. Find the volume of CO₂ at s.t.p. and the mass of the residue.</p><p>2NaHCO₃ → Na₂CO₃ + H₂O + CO₂. n(NaHCO₃) = 8.4 ÷ 84 = 0.10 mol. n(CO₂) = 0.050 mol, V = <b>1.12 dm³</b>. n(Na₂CO₃) = 0.050 mol, mass = <b>5.3 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 6 (fermentation).</b> What volume of CO₂ at s.t.p. forms when 18 g of glucose ferments completely? (C = 12, H = 1, O = 16)</p><p>C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. n(glucose) = 18 ÷ 180 = 0.10 mol, so n(CO₂) = 0.20 mol. V = <b>4.48 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 7 (CO as a reducing agent).</b> What mass of iron and what volume of CO at s.t.p. are involved when 160 g of Fe₂O₃ is reduced? (Fe = 56, O = 16)</p><p>Fe₂O₃ + 3CO → 2Fe + 3CO₂. n(Fe₂O₃) = 160 ÷ 160 = 1.0 mol. Iron: 2.0 mol × 56 = <b>112 g</b>. CO: 3.0 mol × 22.4 = <b>67.2 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> 10 dm³ of CO burns in excess oxygen at constant temperature and pressure. Find the volume of O₂ used and of CO₂ formed.</p><p>2CO + O₂ → 2CO₂. O₂ = <b>5 dm³</b>; CO₂ = <b>10 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> Find the mass of carbon oxide formed when 16 g of methane burns (a) completely to CO₂ and (b) incompletely to CO. (C = 12, H = 1, O = 16)</p><p>n(CH₄) = 1.0 mol. (a) CO₂: 1.0 × 44 = <b>44 g</b>. (b) CO: 1.0 × 28 = <b>28 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 10 (cracking).</b> What mass of butene, C₄H₈, forms when 170 g of dodecane, C₁₂H₂₆, is cracked by C₁₂H₂₆ → C₈H₁₈ + C₄H₈? (C = 12, H = 1)</p><p>n(C₁₂H₂₆) = 170 ÷ 170 = 1.0 mol. Mass of C₄H₈ = 1.0 × 56 = <b>56 g</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Diamond does not conduct; graphite does. CO is neutral and poisonous; CO₂ is acidic. Prepare CO₂ with dilute HCl (not H₂SO₄). In the Solvay process CO₂ comes from limestone and ammonia is recycled. Down a petroleum column the boiling point and viscosity increase and flammability decreases. Cracking gives alkanes and alkenes.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Add dilute HCl to marble chips and pass the gas into lime water until the milkiness first appears and then clears. Learners write the three equations and explain why a kettle in a hard-water area gets scale.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Compare the structure, hardness and conductivity of diamond and graphite.</li>
+      <li>Write equations for the laboratory preparation of CO₂ and CO and state how each is collected and tested.</li>
+      <li>Describe the Solvay process with equations and state its uses.</li>
+      <li>Name the fractions of petroleum with their uses and explain what cracking is.</li>
+      <li>Explain why incomplete combustion is dangerous, with equations.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: saying diamond conducts electricity, preparing CO₂ with dilute H₂SO₄, calling CO an acidic oxide, and mixing up the order of petroleum fractions.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"Which of the following is an allotrope of carbon?", o:["Sulphur","Silica","Diamond","Quartz"], a:2, e:"Diamond, graphite and fullerenes are allotropes of carbon."},
+      {q:"The gas that turns lime water milky is:", o:["CO","H₂","N₂","CO₂"], a:3, e:"CO₂ forms insoluble calcium carbonate."},
+      {q:"The fraction of petroleum used as aircraft fuel is:", o:["Bitumen","Kerosene","Lubricating oil","Diesel"], a:1, e:"Kerosene is the jet fuel."},
+      {q:"Carbon(II) oxide is poisonous because it combines with:", o:["Haemoglobin","Water","Plasma","Glucose"], a:0, e:"It forms carboxyhaemoglobin."},
+      {q:"Graphite conducts electricity because it has:", o:["Free ions","Delocalised electrons","Ionic bonds","Hydrogen bonds"], a:1, e:"One electron per carbon atom is delocalised along each layer."}
+    ],
+    post: [
+      {q:"In diamond, each carbon atom is bonded to how many other carbon atoms?", o:["2","3","4","6"], a:2, e:"Diamond has a tetrahedral network."},
+      {q:"Graphite is used as a lubricant because:", o:["Its layers slide over each other easily","It is very hard","It has ionic bonds","It melts easily"], a:0, e:"The layers are held together by weak forces."},
+      {q:"Which acid should NOT be used with marble chips to prepare carbon(IV) oxide?", o:["Dilute hydrochloric acid","Dilute trioxonitrate(V) acid","Dilute ethanoic acid","Dilute tetraoxosulphate(VI) acid"], a:3, e:"Insoluble CaSO₄ coats the marble and stops the reaction."},
+      {q:"Carbon(IV) oxide is collected by upward delivery because it is:", o:["Lighter than air","Heavier than air","Insoluble in water","Poisonous"], a:1, e:"Its molar mass (44) is greater than that of air."},
+      {q:"When CO₂ is passed through lime water for a long time, the milky colour disappears because:", o:["Calcium oxide forms","The CO₂ is used up","Soluble calcium hydrogencarbonate forms","Calcium carbonate decomposes"], a:2, e:"CaCO₃ + H₂O + CO₂ → Ca(HCO₃)₂."},
+      {q:"The Solvay process is used to manufacture:", o:["Ammonia","Sodium carbonate","Sulphuric acid","Nitric acid"], a:1, e:"It is the ammonia–soda process for Na₂CO₃."},
+      {q:"Which of the following is a reducing agent used in the blast furnace?", o:["Carbon(IV) oxide","Oxygen","Nitrogen","Carbon(II) oxide"], a:3, e:"Fe₂O₃ + 3CO → 2Fe + 3CO₂."},
+      {q:"The breaking down of long-chain hydrocarbons into shorter, more useful molecules is called:", o:["Polymerisation","Fermentation","Cracking","Hydrogenation"], a:2, e:"Cracking gives alkanes and alkenes of lower molar mass."},
+      {q:"Which petroleum fraction has the highest boiling range?", o:["Petrol","Kerosene","Diesel","Bitumen"], a:3, e:"Bitumen has the longest chains."},
+      {q:"Incomplete combustion of carbon-containing fuels produces:", o:["Carbon(II) oxide","Carbon(IV) oxide only","Oxygen","Hydrogen"], a:0, e:"Limited oxygen gives CO and soot."},
+      {q:"What volume of CO₂ at s.t.p. is liberated when 25 g of CaCO₃ reacts with excess dilute HCl? (Ca = 40, C = 12, O = 16)", o:["2.8 dm³","5.6 dm³","11.2 dm³","22.4 dm³"], a:1, e:"n(CaCO₃) = 0.25 mol; V = 0.25 × 22.4 = 5.6 dm³."},
+      {q:"The fullerene C₆₀ was discovered by Harold Kroto, Robert Curl and:", o:["Richard Smalley","Ernest Solvay","Edwin Drake","Joseph Black"], a:0, e:"The three shared the 1996 Nobel Prize in Chemistry."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w13d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 14."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

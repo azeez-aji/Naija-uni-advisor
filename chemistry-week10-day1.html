@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 10, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ew{stroke:#b4532a;stroke-width:2.2;fill:none}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.znl{fill:#eaf3ff;stroke:none}
+.cul{fill:#8cc4ff;stroke:none}
+.zn{fill:#9aa7ad;stroke:#14292b;stroke-width:1.5}
+.cu{fill:#c9733a;stroke:#14292b;stroke-width:1.5}
+.cb{fill:#14292b}
+.pst{fill:#f1e9d2;stroke:#14292b;stroke-width:1.2}
+.mno{fill:#4a4f52;stroke:#14292b;stroke-width:1.2}
+.brs{fill:#c9a227;stroke:#14292b;stroke-width:1.2}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.wh{fill:#fff;font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 10, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Electrochemical Cells, Batteries and Corrosion</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Galvanic (voltaic) cells</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Luigi Galvani (Italian)</td><td>1780s</td><td>Observed "animal electricity" in a frog's leg touched by two metals</td></tr>
+      <tr><td>Alessandro Volta (Italian)</td><td>1800</td><td>Voltaic pile: the first battery, made of zinc and copper discs separated by brine-soaked cloth</td></tr>
+      <tr><td>Humphry Davy (English)</td><td>1824</td><td>Showed that zinc or iron blocks can protect copper-sheathed ships from corrosion (sacrificial protection)</td></tr>
+      <tr><td>John Daniell (English)</td><td>1836</td><td>Daniell cell: a zinc–copper cell giving a steady current</td></tr>
+      <tr><td>William Grove (Welsh)</td><td>1839</td><td>Demonstrated the first fuel cell (hydrogen and oxygen)</td></tr>
+      <tr><td>Gaston Planté (French)</td><td>1859</td><td>Invented the lead–acid accumulator, the first rechargeable battery</td></tr>
+      <tr><td>Georges Leclanché (French)</td><td>1866</td><td>Leclanché cell, the ancestor of the dry cell</td></tr>
+      <tr><td>Walther Nernst (German)</td><td>1889</td><td>Explained how electrode potential depends on concentration; Nobel Prize 1920</td></tr>
+      <tr><td>Waldemar Jungner (Swedish)</td><td>1899</td><td>Nickel–cadmium rechargeable battery</td></tr>
+      <tr><td>Francis Bacon (English engineer)</td><td>1930s–1950s</td><td>Built the first practical hydrogen–oxygen fuel cell</td></tr>
+    </table></div>
+
+    <h3>2. What is a galvanic cell?</h3>
+    <p>A <b>galvanic (electrochemical) cell</b> converts <b>chemical energy into electrical energy</b> using a spontaneous redox reaction. The oxidation and reduction half-reactions take place in separate half-cells joined by a wire and a salt bridge.</p>
+    <div class="scroll"><table>
+      <tr><th></th><th>Galvanic cell</th><th>Electrolytic cell</th></tr>
+      <tr><td>Energy change</td><td>Chemical → electrical</td><td>Electrical → chemical</td></tr>
+      <tr><td>Reaction</td><td>Spontaneous</td><td>Forced by an external source</td></tr>
+      <tr><td>Anode</td><td><b>Negative</b> (oxidation)</td><td><b>Positive</b> (oxidation)</td></tr>
+      <tr><td>Cathode</td><td><b>Positive</b> (reduction)</td><td><b>Negative</b> (reduction)</td></tr>
+      <tr><td>Electrolyte</td><td>Two half-cells with a salt bridge</td><td>Usually one container</td></tr>
+      <tr><td>Example</td><td>Daniell cell, dry cell, car battery</td><td>Electroplating, extraction of Al</td></tr>
+    </table></div>
+    <div class="tip"><b>In both types:</b> oxidation takes place at the <b>anode</b> and reduction at the <b>cathode</b> (AN OX, RED CAT). Electrons always flow through the wire from the anode to the cathode.</div>
+
+    <h3>3. The Daniell cell</h3>
+    <figure>
+      <svg viewBox="0 0 340 250" role="img" aria-label="Daniell cell: a zinc rod in zinc sulphate solution and a copper rod in copper sulphate solution joined by a salt bridge and a wire through a voltmeter reading 1.10 volts">
+        <defs><marker id="ah101" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker></defs>
+        <circle cx="170" cy="36" r="20" fill="#fffaf6" stroke="#14292b" stroke-width="2"/><text class="bd" x="170" y="41" text-anchor="middle">V</text>
+        <text class="xs" x="170" y="68" text-anchor="middle">1.10 V</text>
+        <path class="ln" d="M87 76 L87 36 L150 36"/><path class="ln" d="M253 76 L253 36 L190 36"/>
+        <path class="ew" d="M100 36 L128 36" marker-end="url(#ah101)"/><text class="xs" x="114" y="28" text-anchor="middle">e⁻</text>
+        <path class="ew" d="M212 36 L240 36" marker-end="url(#ah101)"/><text class="xs" x="226" y="28" text-anchor="middle">e⁻</text>
+        <path class="gl" d="M36 118 L36 212 Q36 220 44 220 L136 220 Q144 220 144 212 L144 118"/><rect class="znl" x="37" y="140" width="106" height="79"/>
+        <path class="gl" d="M196 118 L196 212 Q196 220 204 220 L296 220 Q304 220 304 212 L304 118"/><rect class="cul" x="197" y="140" width="106" height="79"/>
+        <rect class="zn" x="82" y="76" width="10" height="122"/><rect class="cu" x="248" y="76" width="10" height="122"/>
+        <path d="M122 150 L122 100 L218 100 L218 150" fill="none" stroke="#14292b" stroke-width="14" stroke-linejoin="round"/>
+        <path d="M122 150 L122 100 L218 100 L218 150" fill="none" stroke="#d6f1dc" stroke-width="9" stroke-linejoin="round"/>
+        <text class="xs" x="170" y="94" text-anchor="middle">Salt bridge (KNO₃ in agar)</text>
+        <text class="xb" x="64" y="134" text-anchor="middle">Zn anode (−)</text><text class="xb" x="276" y="134" text-anchor="middle">Cu cathode (+)</text>
+        <text class="xs" x="90" y="212" text-anchor="middle">ZnSO₄(aq)</text><text class="xs" x="250" y="212" text-anchor="middle">CuSO₄(aq)</text>
+        <text class="xs" x="90" y="240" text-anchor="middle">Zn → Zn²⁺ + 2e⁻</text><text class="xs" x="250" y="240" text-anchor="middle">Cu²⁺ + 2e⁻ → Cu</text>
+      </svg>
+      <figcaption>The Daniell cell: zinc is oxidised, copper ions are reduced</figcaption>
+    </figure>
+    <ul>
+      <li><b>Anode (negative), oxidation:</b> Zn(s) → Zn²⁺(aq) + 2e⁻. The zinc rod dissolves.</li>
+      <li><b>Cathode (positive), reduction:</b> Cu²⁺(aq) + 2e⁻ → Cu(s). Copper is deposited and the blue colour fades.</li>
+      <li><b>Overall:</b> Zn + Cu²⁺ → Zn²⁺ + Cu. The cell emf is about <b>1.10 V</b>.</li>
+      <li><b>Salt bridge</b> (KNO₃ or KCl in agar): completes the circuit by letting ions move, and keeps both solutions electrically neutral (anions move towards the zinc half-cell, cations towards the copper half-cell). It does not carry electrons. A <b>porous pot</b> does the same job in one-container versions.</li>
+    </ul>
+    <p><b>Cell notation:</b> the anode (oxidation) is written on the left and the cathode (reduction) on the right. A single line | is a phase boundary and a double line || is the salt bridge.</p>
+    <div class="eq">Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s)</div>
+
+    <h3 class="part">Part B: Electrode potentials and the electrochemical series</h3>
+
+    <h3>4. Standard electrode potential</h3>
+    <ul>
+      <li>The tendency of a half-cell to gain electrons is measured as its <b>electrode potential</b>. It cannot be measured alone, so each half-cell is compared with the <b>standard hydrogen electrode (SHE)</b>: platinum coated with platinum black, in 1 mol/dm³ H⁺, with hydrogen gas at 1 atm and 25°C. By definition <b>E° = 0.00 V</b>.</li>
+      <li>The <b>standard electrode potential, E°</b>, is the potential of a half-cell under standard conditions (1 mol/dm³, 1 atm, 25°C) relative to the SHE. Values are given as <b>reduction potentials</b>: M<sup>n+</sup> + ne⁻ → M.</li>
+      <li>A <b>more negative E°</b> means a stronger <b>reducing agent</b> (the metal loses electrons easily). A <b>more positive E°</b> means a stronger <b>oxidising agent</b> (the ion gains electrons easily).</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Half-reaction (reduction)</th><th>E° (volts)</th><th></th></tr>
+      <tr><td>K⁺ + e⁻ → K</td><td>−2.92</td><td rowspan="9">Strongest reducing agents (top). Metals above hydrogen displace H₂ from dilute acids.</td></tr>
+      <tr><td>Ca²⁺ + 2e⁻ → Ca</td><td>−2.87</td></tr>
+      <tr><td>Na⁺ + e⁻ → Na</td><td>−2.71</td></tr>
+      <tr><td>Mg²⁺ + 2e⁻ → Mg</td><td>−2.37</td></tr>
+      <tr><td>Al³⁺ + 3e⁻ → Al</td><td>−1.66</td></tr>
+      <tr><td>Zn²⁺ + 2e⁻ → Zn</td><td>−0.76</td></tr>
+      <tr><td>Fe²⁺ + 2e⁻ → Fe</td><td>−0.44</td></tr>
+      <tr><td>Sn²⁺ + 2e⁻ → Sn</td><td>−0.14</td></tr>
+      <tr><td>Pb²⁺ + 2e⁻ → Pb</td><td>−0.13</td></tr>
+      <tr><td><b>2H⁺ + 2e⁻ → H₂</b></td><td><b>0.00</b></td><td>Reference (SHE)</td></tr>
+      <tr><td>Cu²⁺ + 2e⁻ → Cu</td><td>+0.34</td><td rowspan="6">Strongest oxidising agents (bottom). Metals below hydrogen do not react with dilute acids.</td></tr>
+      <tr><td>I₂ + 2e⁻ → 2I⁻</td><td>+0.54</td></tr>
+      <tr><td>Fe³⁺ + e⁻ → Fe²⁺</td><td>+0.77</td></tr>
+      <tr><td>Ag⁺ + e⁻ → Ag</td><td>+0.80</td></tr>
+      <tr><td>Br₂ + 2e⁻ → 2Br⁻</td><td>+1.07</td></tr>
+      <tr><td>Cl₂ + 2e⁻ → 2Cl⁻</td><td>+1.36</td></tr>
+    </table></div>
+
+    <h3>5. Using E° values</h3>
+    <div class="eq">E°cell = E°(cathode) − E°(anode) = E°(right) − E°(left)</div>
+    <ul>
+      <li>In a cell, the half-cell with the <b>more negative E°</b> is the <b>anode</b>; the one with the <b>more positive E°</b> is the <b>cathode</b>.</li>
+      <li>A reaction is <b>spontaneous</b> if its E°cell is <b>positive</b>. A negative E°cell means the reverse reaction occurs.</li>
+      <li>A metal with a more negative E° <b>displaces</b> the ions of a metal with a more positive E° from solution (Zn displaces Cu²⁺; Cu displaces Ag⁺).</li>
+      <li>Do <b>not</b> multiply E° by the number of electrons: it does not change when a half-equation is multiplied.</li>
+      <li><b>Concentration (Nernst):</b> a higher concentration of the oxidising ion (e.g. Cu²⁺) raises the emf; a higher concentration of the product ion in the anode half-cell (Zn²⁺) lowers it. Temperature also changes the emf.</li>
+    </ul>
+
+    <div class="work">
+      <p><b>Worked example 1 (the Daniell cell).</b> Calculate the standard emf of the Zn–Cu cell and state the anode and cathode. (E° Zn²⁺/Zn = −0.76 V, E° Cu²⁺/Cu = +0.34 V)</p>
+      <p>Zn has the more negative E°, so <b>Zn is the anode</b> and <b>Cu is the cathode</b>.</p>
+      <p>E°cell = 0.34 − (−0.76) = <b>+1.10 V</b> (spontaneous).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2 (writing cell notation).</b> Write the cell notation and emf for a cell made of magnesium and silver half-cells. (E° Mg²⁺/Mg = −2.37 V, E° Ag⁺/Ag = +0.80 V)</p>
+      <p>Mg is the anode: <b>Mg(s) | Mg²⁺(aq) || Ag⁺(aq) | Ag(s)</b>. E°cell = 0.80 − (−2.37) = <b>+3.17 V</b>.</p>
+      <p>Overall: Mg + 2Ag⁺ → Mg²⁺ + 2Ag (the silver half-equation is doubled, but E° stays +0.80 V).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3 (comparing cells).</b> Find the emf of the Zn–Ag cell and of the Fe–Zn cell. (E°: Zn −0.76 V, Ag +0.80 V, Fe −0.44 V)</p>
+      <p>Zn–Ag: 0.80 − (−0.76) = <b>1.56 V</b>. Fe–Zn: Zn is more negative, so Zn is the anode: −0.44 − (−0.76) = <b>0.32 V</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4 (is it spontaneous?).</b> Will copper metal displace zinc ions from zinc sulphate solution?</p>
+      <p>Cu + Zn²⁺ → Cu²⁺ + Zn: E°cell = E°(Zn²⁺/Zn) − E°(Cu²⁺/Cu) = −0.76 − 0.34 = <b>−1.10 V</b>. Negative, so <b>no reaction</b>. (The reverse, Zn + Cu²⁺, is spontaneous.)</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (reaction with dilute acid).</b> Which of Mg, Zn, Fe, Cu and Ag liberate hydrogen from dilute hydrochloric acid, and rank them as reducing agents?</p>
+      <p>Metals with E° below 0.00 V react: <b>Mg, Zn and Fe</b>. Cu (+0.34 V) and Ag (+0.80 V) do not. Reducing power: <b>Mg &gt; Zn &gt; Fe &gt; Cu &gt; Ag</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6 (displacement).</b> An iron nail is placed in copper(II) tetraoxosulphate(VI) solution. Explain what happens and find E°cell. (Fe −0.44 V, Cu +0.34 V)</p>
+      <p>Fe + Cu²⁺ → Fe²⁺ + Cu. E°cell = 0.34 − (−0.44) = <b>+0.78 V</b>: spontaneous. Copper deposits on the nail (a pink-brown coating) and the blue colour fades.</p>
+    </div>
+
+    <h3 class="part">Part C: Commercial cells and batteries</h3>
+    <p><b>Primary cells</b> cannot be recharged (the reaction is not easily reversed). <b>Secondary cells</b> (accumulators) can be recharged by passing current backwards. A <b>battery</b> is cells joined together.</p>
+
+    <h3>6. The Leclanché (dry) cell: a primary cell</h3>
+    <figure>
+      <svg viewBox="0 0 320 244" role="img" aria-label="Dry cell: zinc case as the negative anode, a carbon rod as the positive terminal surrounded by manganese(IV) oxide and carbon, in ammonium chloride paste">
+        <rect class="brs" x="136" y="22" width="28" height="12"/>
+        <rect class="cb" x="142" y="34" width="16" height="148"/>
+        <rect x="78" y="62" width="144" height="150" rx="6" fill="#cfd8dc" stroke="#14292b" stroke-width="2.5"/>
+        <rect class="pst" x="86" y="72" width="128" height="134"/>
+        <rect class="mno" x="114" y="88" width="72" height="112"/>
+        <rect x="86" y="62" width="128" height="10" fill="#8d6e63" stroke="#14292b" stroke-width="1.2"/>
+        <rect class="cb" x="142" y="62" width="16" height="130"/>
+        <text class="wh" x="130" y="108" text-anchor="middle">MnO₂ +</text><text class="wh" x="130" y="120" text-anchor="middle">carbon</text>
+        <text class="bd" x="172" y="18">+</text><text class="bd" x="150" y="236" text-anchor="middle">−</text>
+        <path class="ln" d="M164 28 L246 28"/><text class="xs" x="250" y="26">Brass cap (+)</text>
+        <path class="ln" d="M158 52 L246 52"/><text class="xs" x="250" y="50">Carbon rod</text><text class="xs" x="250" y="60">(cathode, +)</text>
+        <path class="ln" d="M214 66 L246 80"/><text class="xs" x="250" y="82">Wax seal</text>
+        <path class="ln" d="M186 112 L246 112"/><text class="xs" x="250" y="110">MnO₂ + carbon:</text><text class="xs" x="250" y="120">depolariser</text>
+        <path class="ln" d="M208 150 L246 150"/><text class="xs" x="250" y="148">NH₄Cl paste</text><text class="xs" x="250" y="158">(electrolyte)</text>
+        <path class="ln" d="M222 190 L246 190"/><text class="xs" x="250" y="188">Zinc case</text><text class="xs" x="250" y="198">(anode, −)</text>
+      </svg>
+      <figcaption>Cross-section of a Leclanché (dry) cell</figcaption>
+    </figure>
+    <ul>
+      <li><b>Anode (−):</b> the zinc case. Zn → Zn²⁺ + 2e⁻.</li>
+      <li><b>Cathode (+):</b> the carbon (graphite) rod, which only conducts, surrounded by manganese(IV) oxide and carbon powder. At the carbon, NH₄⁺ ions are reduced: 2NH₄⁺ + 2e⁻ → 2NH₃ + H₂, and the MnO₂ removes the hydrogen: 2MnO₂ + H₂ → Mn₂O₃ + H₂O.</li>
+      <li><b>Electrolyte:</b> a paste of ammonium chloride (with some zinc chloride).</li>
+      <li><b>Manganese(IV) oxide is the depolariser:</b> it oxidises the hydrogen that would otherwise coat the carbon rod and reduce the cell's output (polarisation).</li>
+      <li><b>Emf:</b> about 1.5 V. Uses: torches, radios, remote controls. Alkaline cells (KOH electrolyte) last longer; silver-oxide and mercury button cells power watches and hearing aids.</li>
+    </ul>
+
+    <h3>7. The lead–acid accumulator: a secondary cell</h3>
+    <ul>
+      <li><b>Anode (−):</b> lead. <b>Cathode (+):</b> lead(IV) oxide, PbO₂. <b>Electrolyte:</b> dilute tetraoxosulphate(VI) acid (about 30 to 35%).</li>
+      <li><b>Discharging (the cell supplies current):</b>
+        <br>Anode: Pb + SO₄²⁻ → PbSO₄ + 2e⁻
+        <br>Cathode: PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ → PbSO₄ + 2H₂O
+        <br>Overall: <b>Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O</b></li>
+      <li><b>Charging</b> reverses the reaction, restoring Pb, PbO₂ and H₂SO₄.</li>
+      <li>On discharge the acid is used up and water forms, so the <b>density of the electrolyte falls</b> (a hydrometer shows the state of charge).</li>
+      <li>Each cell gives about <b>2 V</b>; six cells in series give a 12 V car battery. Uses: vehicles, inverters and UPS units, standby power.</li>
+    </ul>
+    <p><b>Other rechargeable cells:</b> nickel–cadmium (Ni–Cd, Jungner), nickel–metal hydride, and lithium-ion batteries (phones, laptops).</p>
+
+    <h3>8. Fuel cells</h3>
+    <p>A <b>fuel cell</b> converts the chemical energy of a fuel (usually hydrogen) and oxygen directly into electricity. It works <b>continuously</b> as long as fuel and oxygen are supplied, so it never needs recharging.</p>
+    <figure>
+      <svg viewBox="0 0 340 228" role="img" aria-label="Hydrogen–oxygen fuel cell with alkaline electrolyte: hydrogen enters at the anode, oxygen at the cathode, hydroxide ions move through the electrolyte and electrons flow through the external circuit">
+        <defs><marker id="ah102" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker><marker id="ah103" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="gl" x="96" y="70" width="148" height="116" fill="#cfe3ff"/>
+        <rect x="96" y="70" width="14" height="116" fill="#6b7b7c" stroke="#14292b" stroke-width="1.5"/><rect x="230" y="70" width="14" height="116" fill="#6b7b7c" stroke="#14292b" stroke-width="1.5"/>
+        <path class="ln" d="M103 70 L103 40 L145 40"/><path class="ln" d="M237 70 L237 40 L195 40"/>
+        <circle cx="170" cy="40" r="20" fill="#fffaf6" stroke="#14292b" stroke-width="2"/><text class="xb" x="170" y="43" text-anchor="middle">Load</text>
+        <path class="ew" d="M112 40 L132 40" marker-end="url(#ah102)"/><text class="xs" x="122" y="32" text-anchor="middle">e⁻</text>
+        <path class="ew" d="M208 40 L226 40" marker-end="url(#ah102)"/><text class="xs" x="217" y="32" text-anchor="middle">e⁻</text>
+        <path class="ln" d="M30 120 L90 120" marker-end="url(#ah103)"/><text class="bd" x="30" y="108">H₂ in</text>
+        <path class="ln" d="M310 120 L250 120" marker-end="url(#ah103)"/><text class="bd" x="278" y="108" text-anchor="middle">O₂ in</text>
+        <path class="ln" d="M230 154 L112 154" marker-end="url(#ah103)"/><text class="xs" x="170" y="148" text-anchor="middle">OH⁻ ions</text>
+        <text class="xb" x="170" y="104" text-anchor="middle">KOH(aq)</text><text class="xs" x="170" y="116" text-anchor="middle">electrolyte</text>
+        <text class="xb" x="60" y="68" text-anchor="middle">Anode (−)</text><text class="xb" x="282" y="68" text-anchor="middle">Cathode (+)</text>
+        <text class="xs" x="170" y="204" text-anchor="middle">Anode: 2H₂ + 4OH⁻ → 4H₂O + 4e⁻</text>
+        <text class="xs" x="170" y="216" text-anchor="middle">Cathode: O₂ + 2H₂O + 4e⁻ → 4OH⁻  ·  Overall: 2H₂ + O₂ → 2H₂O</text>
+      </svg>
+      <figcaption>A hydrogen–oxygen fuel cell (alkaline electrolyte)</figcaption>
+    </figure>
+    <ul>
+      <li>The only product is <b>water</b>, so the cell is clean and quiet. Emf is about 1.2 V per cell.</li>
+      <li>It is more efficient than burning the fuel in an engine. Uses: spacecraft (water is also drunk), buses and cars, back-up power.</li>
+      <li>Hydrogen is hard to store and produce cheaply, and the cells are expensive.</li>
+    </ul>
+
+    <h3 class="part">Part D: Corrosion</h3>
+
+    <h3>9. Rusting is an electrochemical process</h3>
+    <p><b>Corrosion</b> is the gradual wearing away of a metal by chemical attack from its surroundings. Rusting of iron needs <b>oxygen and water</b>. Tiny galvanic cells form on the iron surface under a film of water.</p>
+    <figure>
+      <svg viewBox="0 0 330 196" role="img" aria-label="Rusting under a drop of water: iron dissolves at the centre where there is little oxygen, electrons flow through the iron to the edge where oxygen is reduced, and rust forms in between">
+        <defs><marker id="ah104" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker></defs>
+        <rect x="20" y="128" width="290" height="42" fill="#9aa7ad" stroke="#14292b" stroke-width="2"/>
+        <path d="M150 128 L165 146 L180 128 Z" fill="#6b7b7c"/>
+        <path d="M60 128 Q165 10 270 128 Z" fill="#cfe3ff" stroke="#14292b" stroke-width="2"/>
+        <text class="xb" x="165" y="78" text-anchor="middle">Anode (centre)</text><text class="xs" x="165" y="90" text-anchor="middle">Fe → Fe²⁺ + 2e⁻</text>
+        <text class="xb" x="92" y="116" text-anchor="middle">Cathode</text><text class="xs" x="92" y="106" text-anchor="middle">(edge, more O₂)</text>
+        <text class="xb" x="240" y="116" text-anchor="middle">Cathode</text>
+        <path class="ew" d="M160 156 L100 156" marker-end="url(#ah104)"/><path class="ew" d="M170 156 L230 156" marker-end="url(#ah104)"/><text class="xs" x="165" y="165" text-anchor="middle">e⁻ flow through the iron</text>
+        <text class="xs" x="165" y="124" text-anchor="middle">Rust: Fe₂O₃·xH₂O forms in between</text>
+        <text class="xs" x="165" y="186" text-anchor="middle">Cathode: O₂ + 2H₂O + 4e⁻ → 4OH⁻ · Fe²⁺ + 2OH⁻ → Fe(OH)₂ → rust</text>
+      </svg>
+      <figcaption>Rusting under a water drop</figcaption>
+    </figure>
+    <ul>
+      <li><b>Anode (oxidation):</b> Fe → Fe²⁺ + 2e⁻ (where oxygen is scarce, the iron dissolves and pits form).</li>
+      <li><b>Cathode (reduction):</b> O₂ + 2H₂O + 4e⁻ → 4OH⁻ (where oxygen is plentiful).</li>
+      <li>The Fe²⁺ and OH⁻ combine to form Fe(OH)₂, which air oxidises to hydrated iron(III) oxide, <b>rust (Fe₂O₃·xH₂O)</b>.</li>
+      <li><b>Rusting is faster</b> with dissolved salts (sea water, coastal air), acid rain, contact with a less reactive metal (iron in contact with copper), and where the metal is stressed or scratched.</li>
+    </ul>
+    <p><b>Other metals:</b> copper turns green in damp air (basic copper(II) carbonate, verdigris); silver tarnishes black (Ag₂S) with sulphur compounds; aluminium forms a thin, tough, self-sealing oxide layer, so it resists further corrosion despite being reactive.</p>
+
+    <h3>10. Prevention of corrosion</h3>
+    <div class="scroll"><table>
+      <tr><th>Method</th><th>How it works</th><th>Examples</th></tr>
+      <tr><td><b>Barrier coating</b></td><td>Keeps out oxygen and water; fails when scratched</td><td>Painting, oiling or greasing, plastic coating, enamel</td></tr>
+      <tr><td><b>Galvanising</b></td><td>A zinc coating. Zinc is more reactive than iron, so even if scratched, zinc corrodes first (<b>sacrificial protection</b>)</td><td>Roofing sheets, buckets, fences</td></tr>
+      <tr><td><b>Tin plating</b></td><td>A barrier only. Iron is more reactive than tin, so if the coating is scratched the iron corrodes <b>faster</b></td><td>Food cans</td></tr>
+      <tr><td><b>Chromium or nickel plating</b></td><td>Hard, shiny barrier layer</td><td>Car bumpers, taps</td></tr>
+      <tr><td><b>Sacrificial (cathodic) protection</b></td><td>A more reactive metal (Mg or Zn blocks) is attached to the iron and corrodes in its place; the blocks are replaced when used up</td><td>Ship hulls, buried pipelines, oil rigs, underground tanks</td></tr>
+      <tr><td><b>Impressed current</b></td><td>The iron is connected to the negative terminal of a DC supply so it is always the cathode</td><td>Pipelines</td></tr>
+      <tr><td><b>Alloying</b></td><td>Chromium and nickel in steel form a protective oxide layer</td><td>Stainless steel</td></tr>
+      <tr><td><b>Keeping dry</b></td><td>Removes water</td><td>Drying agents, heated storage</td></tr>
+    </table></div>
+
+    <h3>11. Worked examples with batteries and corrosion</h3>
+    <div class="work">
+      <p><b>Worked example 7 (lead–acid battery).</b> A car battery delivers 5.0 A for 2.0 hours. What mass of lead is used at the anode? (Pb = 207, F = 96,500 C/mol)</p>
+      <p>Q = 5.0 × (2.0 × 3600) = 36,000 C. n(e⁻) = 36,000 ÷ 96,500 = 0.373 mol. Pb → PbSO₄ + 2e⁻ uses 2e⁻ per Pb, so n(Pb) = 0.1865 mol.</p>
+      <p>Mass = 0.1865 × 207 = <b>38.6 g</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8 (acid used).</b> How much tetraoxosulphate(VI) acid is used when 1.0 mol of lead reacts in a lead–acid cell? (H = 1, S = 32, O = 16)</p>
+      <p>Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O, so 1 mol of Pb uses <b>2 mol of H₂SO₄</b> = 2 × 98 = <b>196 g</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9 (dry cell).</b> A torch bulb draws 0.50 A for 2.0 hours from a dry cell. What mass of zinc is used up? (Zn = 65)</p>
+      <p>Q = 0.50 × 7200 = 3600 C. n(e⁻) = 0.0373 mol. Zn → Zn²⁺ + 2e⁻, so n(Zn) = 0.01865 mol. Mass = 0.01865 × 65 = <b>1.21 g</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10 (fuel cell).</b> What volume of hydrogen at s.t.p. is needed to supply a current of 2.0 A for 965 s in a hydrogen–oxygen fuel cell?</p>
+      <p>Q = 2.0 × 965 = 1930 C. n(e⁻) = 1930 ÷ 96,500 = 0.020 mol. Each H₂ gives 2e⁻, so n(H₂) = 0.010 mol. Volume = 0.010 × 22.4 = <b>0.224 dm³</b> (224 cm³).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 11 (corrosion and metal contact).</b> (a) A scratched galvanised roofing sheet and (b) a scratched tin can are left in damp air. Which metal corrodes in each?</p>
+      <p>(a) Zn (−0.76 V) is more reactive than Fe (−0.44 V), so <b>zinc corrodes</b> and the iron is protected. (b) Fe (−0.44 V) is more reactive than Sn (−0.14 V), so <b>the iron corrodes</b>, and faster than if there were no tin.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> The anode is always where oxidation occurs, but it is negative in a galvanic cell and positive in an electrolytic cell. E°cell = E°(cathode) − E°(anode), and the cell works if it is positive. Do not multiply E° by the number of electrons. For corrosion, remember: a more reactive metal in contact with iron protects it; a less reactive one makes it rust faster.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Build a lemon or zobo-juice cell with a zinc strip and a copper strip connected to a small LED or voltmeter, then try pairs of different metals. Learners record the voltage for each pair and compare it with E° values from the table.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Draw the Daniell cell and label the anode, cathode, salt bridge and direction of electron flow. Write the cell notation.</li>
+      <li>Calculate the standard emf of cells made of (a) Zn and Ag, (b) Fe and Cu, (c) Mg and Zn. State the anode in each.</li>
+      <li>Write the equations at each electrode as a lead–acid battery discharges, and explain why the acid density falls.</li>
+      <li>Explain, with equations, why a hydrogen–oxygen fuel cell is more environmentally friendly than a petrol engine.</li>
+      <li>State why zinc protects a scratched iron roof but tin does not.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: swapping the signs of anode and cathode between galvanic and electrolytic cells, subtracting E° values the wrong way round, multiplying E° by the number of electrons, and thinking tin protects iron once scratched.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"A cell that converts chemical energy into electrical energy is called a(n):", o:["Electrolytic cell","Galvanic (voltaic) cell","Electroplating cell","Hall cell"], a:1, e:"A galvanic cell uses a spontaneous redox reaction to produce electricity."},
+      {q:"In a galvanic cell, oxidation takes place at the:", o:["Cathode","Salt bridge","Voltmeter","Anode"], a:3, e:"Oxidation always occurs at the anode (AN OX)."},
+      {q:"The standard electrode potential of the hydrogen electrode is taken as:", o:["+0.34 V","1.00 V","0.00 V","−1.00 V"], a:2, e:"The standard hydrogen electrode is the reference, with E° = 0.00 V."},
+      {q:"The electrolyte used in a lead–acid accumulator is:", o:["Dilute tetraoxosulphate(VI) acid","Ammonium chloride paste","Potassium hydroxide","Brine"], a:0, e:"Dilute sulphuric acid (tetraoxosulphate(VI) acid) is the electrolyte."},
+      {q:"The voltaic pile, the first battery, was invented by:", o:["Luigi Galvani","Michael Faraday","Alessandro Volta","John Daniell"], a:2, e:"Alessandro Volta invented it in 1800."}
+    ],
+    post: [
+      {q:"In the Daniell cell, the negative electrode is:", o:["Copper","Zinc","Platinum","Carbon"], a:1, e:"Zinc is oxidised and is the negative anode."},
+      {q:"The function of the salt bridge in a galvanic cell is to:", o:["Supply electrons","Increase the emf","Act as the anode","Complete the circuit and maintain electrical neutrality"], a:3, e:"Ions move through the salt bridge, completing the circuit and balancing charge."},
+      {q:"Given E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V, the standard emf of the zinc–copper cell is:", o:["0.42 V","−1.10 V","1.10 V","1.42 V"], a:2, e:"E°cell = 0.34 − (−0.76) = 1.10 V."},
+      {q:"Which of these metals will NOT liberate hydrogen from dilute hydrochloric acid? (E°: Mg −2.37 V, Zn −0.76 V, Fe −0.44 V, Cu +0.34 V)", o:["Mg","Zn","Fe","Cu"], a:3, e:"Only metals with E° below 0.00 V displace hydrogen from dilute acids."},
+      {q:"As a lead–acid accumulator discharges, the electrolyte:", o:["Becomes less dense because tetraoxosulphate(VI) acid is used up","Becomes more concentrated","Becomes alkaline","Is unchanged"], a:0, e:"Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O removes acid and forms water."},
+      {q:"The depolariser in a Leclanché (dry) cell is:", o:["Zinc","Ammonium chloride","Manganese(IV) oxide","The carbon rod"], a:2, e:"MnO₂ oxidises the hydrogen that would otherwise coat the carbon rod."},
+      {q:"The only product of a hydrogen–oxygen fuel cell is:", o:["Hydrogen peroxide","Carbon(IV) oxide","Water","Ammonia"], a:2, e:"2H₂ + O₂ → 2H₂O."},
+      {q:"Which of the following protects iron by sacrificial protection?", o:["Painting","Attaching blocks of magnesium","Greasing","Plastic coating"], a:1, e:"Magnesium is more reactive than iron, so it corrodes in place of the iron."},
+      {q:"When a galvanised iron sheet is scratched, the iron still does not rust because:", o:["Zinc is less reactive than iron","Zinc forms an alloy with iron","Zinc is a poor conductor","Zinc is more reactive than iron and corrodes in preference"], a:3, e:"Zinc (−0.76 V) is oxidised before iron (−0.44 V), protecting it."},
+      {q:"Which of the following cell reactions is spontaneous? (E°: Ag +0.80 V, Cu +0.34 V, Zn −0.76 V, Mg −2.37 V)", o:["Zn + Cu²⁺ → Zn²⁺ + Cu","Cu + Zn²⁺ → Cu²⁺ + Zn","Ag + Mg²⁺ → Ag⁺ + Mg","Cu + Mg²⁺ → Cu²⁺ + Mg"], a:0, e:"E°cell = 0.34 − (−0.76) = +1.10 V. The other reactions have negative E°cell."},
+      {q:"A current of 5.0 A flows from a lead–acid battery for 2.0 hours. What mass of lead is consumed at the anode? (Pb = 207, 1 F = 96500 C)", o:["19.3 g","38.6 g","77.2 g","386 g"], a:1, e:"Q = 36000 C; n(e⁻) = 0.373 mol; n(Pb) = 0.1865 mol (2e⁻ per Pb); 0.1865 × 207 = 38.6 g."},
+      {q:"The first fuel cell was demonstrated in 1839 by:", o:["William Grove","Georges Leclanché","Gaston Planté","John Daniell"], a:0, e:"Sir William Grove, a Welsh scientist."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w10d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

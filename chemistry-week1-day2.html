@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 1, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+p{margin:0 0 12px}
+ul{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.why{font-size:15px;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn{display:none}section{display:block!important}.card{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 1, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Purification, Criteria of Purity and Kinetic Theory</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">Results</button>
+</div></nav>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer before the lesson starts. It shows what learners already know.</p>
+    <div id="pre-q"></div>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Go to lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+
+    <h3>Part A: Purification and criteria of purity</h3>
+
+    <h3>1. Why purify?</h3>
+    <p>Most substances found in nature or made in the laboratory contain impurities. Purification removes them so the substance can be used or tested accurately.</p>
+
+    <h3>2. Methods of purification</h3>
+    <div class="scroll"><table>
+      <tr><th>Method</th><th>Used for</th></tr>
+      <tr><td>Filtration</td><td>Removing insoluble solid impurities from a liquid</td></tr>
+      <tr><td>Recrystallisation</td><td>Purifying a solid that is more soluble in hot solvent than in cold</td></tr>
+      <tr><td>Simple distillation</td><td>Obtaining a pure liquid from a solution of a non-volatile solid</td></tr>
+      <tr><td>Fractional distillation</td><td>Separating miscible liquids with close boiling points</td></tr>
+      <tr><td>Sublimation</td><td>Purifying a solid that sublimes (iodine, NH₄Cl)</td></tr>
+      <tr><td>Solvent extraction</td><td>Removing a substance using a solvent in which it is more soluble</td></tr>
+      <tr><td>Chromatography</td><td>Separating and identifying small amounts of dissolved substances</td></tr>
+    </table></div>
+
+    <h3>3. Criteria of purity</h3>
+    <ul>
+      <li><b>Solid:</b> has a sharp, fixed melting point.</li>
+      <li><b>Liquid:</b> has a constant boiling point at a given pressure.</li>
+      <li><b>Chromatography:</b> a pure substance gives a single spot.</li>
+      <li>A pure substance also has a fixed density and refractive index.</li>
+    </ul>
+    <div class="tip"><b>Effect of impurities.</b> Impurities <i>lower</i> the melting point of a solid and make it melt over a range. Impurities <i>raise</i> the boiling point of a liquid. This is a favourite JAMB question.</div>
+
+    <h3>4. Common laboratory apparatus</h3>
+    <div class="scroll"><table>
+      <tr><th>Apparatus</th><th>Use</th></tr>
+      <tr><td>Burette</td><td>Delivers variable, accurate volumes of liquid in titration</td></tr>
+      <tr><td>Pipette</td><td>Measures one fixed, accurate volume</td></tr>
+      <tr><td>Volumetric flask</td><td>Makes standard solutions of known volume</td></tr>
+      <tr><td>Measuring cylinder</td><td>Measures approximate volumes</td></tr>
+      <tr><td>Conical flask</td><td>Holds the solution being titrated</td></tr>
+      <tr><td>Thistle funnel</td><td>Adds liquid to a reaction flask while preparing gases</td></tr>
+      <tr><td>Condenser</td><td>Cools vapour back to liquid in distillation</td></tr>
+      <tr><td>Desiccator</td><td>Keeps substances dry</td></tr>
+    </table></div>
+
+    <h3>Part B: Kinetic theory of matter</h3>
+
+    <h3>5. Postulates</h3>
+    <ul>
+      <li>All matter is made of tiny particles (atoms, molecules or ions).</li>
+      <li>The particles are in constant motion.</li>
+      <li>The kinetic energy of the particles increases with temperature.</li>
+      <li>There are forces of attraction between the particles.</li>
+    </ul>
+
+    <h3>6. States of matter</h3>
+    <div class="scroll"><table>
+      <tr><th>Property</th><th>Solid</th><th>Liquid</th><th>Gas</th></tr>
+      <tr><td>Arrangement</td><td>Closely packed, fixed positions</td><td>Close, but free to slide</td><td>Far apart, random</td></tr>
+      <tr><td>Movement</td><td>Vibrate about fixed positions</td><td>Move around each other</td><td>Move rapidly in all directions</td></tr>
+      <tr><td>Forces between particles</td><td>Very strong</td><td>Moderate</td><td>Negligible</td></tr>
+      <tr><td>Shape / volume</td><td>Fixed shape, fixed volume</td><td>No fixed shape, fixed volume</td><td>No fixed shape or volume</td></tr>
+      <tr><td>Compressibility</td><td>Almost none</td><td>Very low</td><td>High</td></tr>
+    </table></div>
+
+    <h3>7. Changes of state</h3>
+    <ul>
+      <li><b>Melting:</b> solid to liquid (absorbs heat).</li>
+      <li><b>Freezing:</b> liquid to solid (releases heat).</li>
+      <li><b>Boiling / evaporation:</b> liquid to gas (absorbs heat).</li>
+      <li><b>Condensation:</b> gas to liquid (releases heat).</li>
+      <li><b>Sublimation:</b> solid to gas directly (absorbs heat).</li>
+      <li><b>Deposition:</b> gas to solid directly (releases heat).</li>
+    </ul>
+    <p>On a heating curve, the temperature stays constant during a change of state. The heat supplied (latent heat) is used to overcome the forces between particles, not to raise kinetic energy.</p>
+
+    <h3>8. Evaporation vs boiling</h3>
+    <div class="scroll"><table>
+      <tr><th>Evaporation</th><th>Boiling</th></tr>
+      <tr><td>Occurs at any temperature</td><td>Occurs only at the boiling point</td></tr>
+      <tr><td>Takes place at the surface only</td><td>Takes place throughout the liquid (bubbles)</td></tr>
+      <tr><td>Slow and causes cooling</td><td>Rapid</td></tr>
+    </table></div>
+    <p>A liquid boils when its vapour pressure equals the external (atmospheric) pressure. At high altitude, atmospheric pressure is lower, so water boils below 100°C.</p>
+
+    <h3>9. Diffusion and Brownian motion</h3>
+    <ul>
+      <li><b>Diffusion:</b> movement of particles from a region of higher concentration to lower concentration until evenly spread. It is fastest in gases. Lighter gases diffuse faster (NH₃ faster than HCl).</li>
+      <li><b>Brownian motion:</b> the random, zig-zag movement of small particles (pollen, smoke) suspended in a fluid. It is caused by bombardment from fast-moving fluid molecules.</li>
+    </ul>
+
+    <div class="tip"><b>Exam tips.</b> Temperature stays constant during a change of state. Do not confuse evaporation with boiling. Impurities lower the melting point but raise the boiling point.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Sketch a heating curve for ice at −10°C to steam at 110°C. Label each flat section and say what is happening to the particles.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>List four criteria for testing the purity of a substance.</li>
+      <li>Explain why impure water boils above 100°C.</li>
+      <li>Compare the arrangement and movement of particles in solids, liquids and gases.</li>
+      <li>Give two differences between evaporation and boiling.</li>
+      <li>Explain why a drop of ink spreads in water without stirring.</li>
+    </ul>
+
+    <div class="row"><button class="btn" id="to-post">Go to post-test</button></div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer after the lesson. Correct answers and short explanations show after you submit.</p>
+    <div id="post-q"></div>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: saying temperature rises during melting, confusing evaporation with boiling, and mixing up sublimation with deposition.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var DATA = {
+    pre: [
+      {q:"A pure solid is expected to melt:", o:["Over a wide range of temperatures","At a sharp, fixed temperature","At any temperature","Only under high pressure"], a:1, e:"A pure solid has a sharp, fixed melting point."},
+      {q:"The movement of particles from a region of higher concentration to one of lower concentration is called:", o:["Diffusion","Evaporation","Sublimation","Condensation"], a:0, e:"This is the definition of diffusion."},
+      {q:"The change of a solid directly to a gas is called:", o:["Melting","Sublimation","Evaporation","Condensation"], a:1, e:"Sublimation skips the liquid state."},
+      {q:"The particles of a gas are:", o:["Closely packed","Fixed in position","Far apart and in random motion","Vibrating about fixed positions"], a:2, e:"Gas particles are far apart and move randomly."},
+      {q:"Which apparatus is used to deliver variable volumes of liquid accurately in titration?", o:["Measuring cylinder","Burette","Beaker","Conical flask"], a:1, e:"The burette delivers variable, accurate volumes."}
+    ],
+    post: [
+      {q:"The presence of impurities in a pure solid will:", o:["Raise its melting point","Lower its melting point","Have no effect on its melting point","Make its melting point sharper"], a:1, e:"Impurities lower the melting point and broaden the melting range."},
+      {q:"A liquid boils at the temperature at which its vapour pressure equals the:", o:["External (atmospheric) pressure","Density of the liquid","Latent heat of vaporisation","Specific heat capacity"], a:0, e:"Boiling occurs when vapour pressure equals external pressure."},
+      {q:"Which of the following gases will diffuse fastest under the same conditions?", o:["NH₃","CO₂","O₂","Cl₂"], a:0, e:"NH₃ has the lowest molar mass (17), so it diffuses fastest."},
+      {q:"The best method of purifying an impure solid that is more soluble in hot solvent than in cold solvent is:", o:["Sublimation","Recrystallisation","Decantation","Chromatography"], a:1, e:"Recrystallisation uses the difference in solubility between hot and cold solvent."},
+      {q:"The random zig-zag movement of pollen grains in water is known as:", o:["Diffusion","Osmosis","Brownian motion","Effusion"], a:2, e:"Brownian motion results from bombardment by moving water molecules."},
+      {q:"During the melting of a pure solid, the temperature remains constant because the heat supplied is used to:", o:["Increase the kinetic energy of the particles","Overcome the forces holding the particles together","Lower the vapour pressure","Increase the density"], a:1, e:"Latent heat breaks the attractive forces instead of raising kinetic energy."},
+      {q:"Evaporation differs from boiling in that evaporation:", o:["Occurs only at the boiling point","Takes place at the surface at any temperature","Forms bubbles throughout the liquid","Requires a pressure of 760 mmHg"], a:1, e:"Evaporation occurs at the surface at any temperature."},
+      {q:"Which of the following changes of state absorbs heat?", o:["Condensation","Freezing","Melting","Deposition"], a:2, e:"Melting is endothermic. The others release heat."},
+      {q:"A solid melts over the range 76°C to 80°C, while the pure substance melts sharply at 80°C. The solid is:", o:["Pure","Impure","An element","A compound"], a:1, e:"A melting range below the pure melting point shows impurities are present."},
+      {q:"Which of the following is NOT a criterion of purity?", o:["Sharp boiling point","Single spot on a chromatogram","Fixed density","Large volume"], a:3, e:"Volume does not indicate purity."}
+    ]
+  };
+  var KEY = "jamb-chem-w1d2";
+  var L = ["A","B","C","D"];
+  var state = {pre:{ans:[],done:false}, post:{ans:[],done:false}};
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ state = JSON.parse(s); } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  function $(id){ return document.getElementById(id); }
+
+  function show(tab){
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    var btns = document.querySelectorAll(".tabs button");
+    for(var j=0;j<btns.length;j++){ btns[j].setAttribute("aria-selected", btns[j].getAttribute("data-tab")===tab ? "true":"false"); }
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+  }
+
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    $(name+"-submit").disabled = st.done;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+list.length : "";
+  }
+
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+
+  function submit(name){
+    var st = state[name], list = DATA[name], unanswered = 0;
+    for(var i=0;i<list.length;i++){ if(typeof st.ans[i] !== "number") unanswered++; }
+    if(unanswered > 0 && !window.confirm(unanswered+" question(s) unanswered. Submit anyway?")) return;
+    st.done = true; save(); renderQuiz(name);
+  }
+
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Week 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and start over?")) return;
+    state = {pre:{ans:[],done:false}, post:{ans:[],done:false}};
+    save(); renderQuiz("pre"); renderQuiz("post"); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

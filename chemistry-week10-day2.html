@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 10, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ln1{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 3}
+.cv{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.cd{stroke:var(--warm);stroke-width:2.4;fill:none;stroke-dasharray:6 4}
+.lv{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round}
+.cup{fill:#fffaf6;stroke:var(--ink);stroke-width:2.2}
+.wtr{fill:#cfe3ff;stroke:none}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 10, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Energy Changes: Enthalpy, Hess's Law and Spontaneity</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Heat changes in reactions</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Antoine Lavoisier (French) and Pierre-Simon Laplace (French)</td><td>1780s</td><td>Measured the heat given out in reactions with an ice calorimeter: founders of thermochemistry</td></tr>
+      <tr><td>Germain Hess (Swiss-Russian)</td><td>1840</td><td>Hess's law of constant heat summation</td></tr>
+      <tr><td>James Prescott Joule (English)</td><td>1840s</td><td>Showed that heat and work are forms of energy; the joule is named after him</td></tr>
+      <tr><td>Marcellin Berthelot (French)</td><td>1860s</td><td>Developed the bomb calorimeter; introduced the terms exothermic and endothermic</td></tr>
+      <tr><td>Julius Thomsen (Danish)</td><td>1850s–1880s</td><td>Measured heats of reaction and neutralisation</td></tr>
+      <tr><td>Rudolf Clausius (German)</td><td>1865</td><td>Introduced the concept of entropy and the second law of thermodynamics</td></tr>
+      <tr><td>J. Willard Gibbs (American)</td><td>1870s</td><td>Free energy (ΔG): predicting whether a reaction is spontaneous</td></tr>
+      <tr><td>Svante Arrhenius (Swedish)</td><td>1889</td><td>Idea of activation energy</td></tr>
+    </table></div>
+
+    <h3>2. Enthalpy and enthalpy change</h3>
+    <ul>
+      <li>Energy cannot be created or destroyed (law of conservation of energy, the first law of thermodynamics). It changes from one form to another.</li>
+      <li>The <b>system</b> is the reaction mixture; the <b>surroundings</b> are everything else (the beaker, the air).</li>
+      <li><b>Enthalpy (H)</b> is the heat content of a substance at constant pressure. The <b>enthalpy change</b> is ΔH = H(products) − H(reactants), in <b>kJ/mol</b>.</li>
+      <li><b>Standard conditions</b> (ΔH°): 25°C (298 K), 1 atm (101.3 kPa), 1 mol/dm³ for solutions, and substances in their standard states.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th></th><th>Exothermic</th><th>Endothermic</th></tr>
+      <tr><td>Heat flow</td><td>Given out to the surroundings</td><td>Taken in from the surroundings</td></tr>
+      <tr><td>ΔH</td><td><b>Negative</b></td><td><b>Positive</b></td></tr>
+      <tr><td>Temperature of surroundings</td><td>Rises</td><td>Falls</td></tr>
+      <tr><td>Products compared with reactants</td><td>Lower in energy (more stable)</td><td>Higher in energy</td></tr>
+      <tr><td>Examples</td><td>Combustion, neutralisation, respiration, dissolving NaOH or conc. H₂SO₄, condensation, freezing, making bonds</td><td>Photosynthesis, thermal decomposition (CaCO₃ → CaO + CO₂), dissolving NH₄NO₃ or KNO₃, evaporation, melting, breaking bonds</td></tr>
+    </table></div>
+
+    <figure>
+      <svg viewBox="0 0 340 182" role="img" aria-label="Energy profile diagrams: in an exothermic reaction the products are lower in energy than the reactants and delta H is negative; in an endothermic reaction the products are higher and delta H is positive; activation energy is the hill and a catalyst lowers it">
+        <defs><marker id="ah111" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <text class="bd" x="92" y="12" text-anchor="middle">Exothermic</text><text class="bd" x="268" y="12" text-anchor="middle">Endothermic</text>
+        <line class="ax" x1="28" y1="150" x2="28" y2="18"/><line class="ax" x1="28" y1="150" x2="162" y2="150"/>
+        <line class="ax" x1="203" y1="150" x2="203" y2="18"/><line class="ax" x1="203" y1="150" x2="337" y2="150"/>
+        <text class="xs" transform="translate(12 96) rotate(-90)" text-anchor="middle">Energy</text><text class="xs" transform="translate(187 96) rotate(-90)" text-anchor="middle">Energy</text>
+        <path class="cv" d="M28 64 L66 64 C84 64 88 26 102 26 C118 26 118 118 134 118 L158 118"/>
+        <path class="cd" d="M66 64 C80 64 86 44 102 44 C116 44 118 118 134 118"/>
+        <line class="ln1" x1="58" y1="26" x2="102" y2="26"/><path class="ln" d="M58 64 L58 28" marker-end="url(#ah111)"/><text class="xs" x="52" y="48" text-anchor="end">Ea</text>
+        <line class="ln1" x1="66" y1="64" x2="148" y2="64"/><path class="ln" d="M148 66 L148 116" marker-end="url(#ah111)"/><text class="xb" x="144" y="94" text-anchor="end">ΔH &lt; 0</text>
+        <text class="xs" x="47" y="58" text-anchor="middle">Reactants</text><text class="xs" x="144" y="132" text-anchor="middle">Products</text>
+        <path class="cv" d="M203 118 L241 118 C259 118 263 26 277 26 C293 26 293 64 309 64 L333 64"/>
+        <path class="cd" d="M241 118 C255 118 261 44 277 44 C291 44 293 64 309 64"/>
+        <line class="ln1" x1="233" y1="26" x2="277" y2="26"/><path class="ln" d="M233 118 L233 28" marker-end="url(#ah111)"/><text class="xs" x="227" y="76" text-anchor="end">Ea</text>
+        <line class="ln1" x1="241" y1="118" x2="323" y2="118"/><path class="ln" d="M323 116 L323 66" marker-end="url(#ah111)"/><text class="xb" x="319" y="96" text-anchor="end">ΔH &gt; 0</text>
+        <text class="xs" x="222" y="132" text-anchor="middle">Reactants</text><text class="xs" x="318" y="58" text-anchor="middle">Products</text>
+        <text class="xs" x="170" y="166" text-anchor="middle">Progress of reaction</text>
+        <text class="xs" x="170" y="178" text-anchor="middle">Dashed curve: with a catalyst (lower activation energy, same ΔH)</text>
+      </svg>
+      <figcaption>Energy profiles. Ea = activation energy, the minimum energy needed to start the reaction</figcaption>
+    </figure>
+    <ul>
+      <li>A <b>catalyst</b> lowers the activation energy but does <b>not</b> change ΔH.</li>
+      <li><b>Thermochemical equations</b> show ΔH and state symbols. ΔH is proportional to the amounts: H₂(g) + ½O₂(g) → H₂O(l), ΔH = −286 kJ/mol; so 2H₂(g) + O₂(g) → 2H₂O(l), ΔH = −572 kJ. Reversing a reaction changes the sign of ΔH.</li>
+    </ul>
+
+    <h3>3. Types of enthalpy change</h3>
+    <div class="scroll"><table>
+      <tr><th>Enthalpy change</th><th>Definition</th><th>Example (kJ/mol)</th></tr>
+      <tr><td><b>Combustion</b> (ΔHc)</td><td>Heat released when 1 mol of a substance burns completely in oxygen. Always negative.</td><td>CH₄ −890; C(graphite) −394; H₂ −286; C₂H₅OH −1367; C₃H₈ −2220</td></tr>
+      <tr><td><b>Formation</b> (ΔHf)</td><td>Heat change when 1 mol of a compound forms from its elements in their standard states. ΔHf of an element is <b>zero</b>.</td><td>H₂O(l) −286; CO₂(g) −394; NH₃(g) −46; CH₄(g) −75; NaCl(s) −411</td></tr>
+      <tr><td><b>Neutralisation</b></td><td>Heat released when an acid and a base react to form 1 mol of water.</td><td>Strong acid + strong base: about <b>−57 kJ/mol</b> (H⁺ + OH⁻ → H₂O). Weak acids give a smaller value because some energy is used to ionise the acid.</td></tr>
+      <tr><td><b>Solution</b></td><td>Heat change when 1 mol of a solute dissolves in a large amount of solvent.</td><td>NaOH −44.5 (exothermic); NH₄NO₃ +25.7 (endothermic)</td></tr>
+      <tr><td><b>Atomisation</b></td><td>Heat needed to form 1 mol of gaseous atoms from the element in its standard state. Always positive.</td><td>Na(s) → Na(g) +107</td></tr>
+      <tr><td><b>Fusion and vaporisation</b></td><td>Heat to melt or boil 1 mol. Always positive.</td><td>Ice +6.0; water +40.7</td></tr>
+      <tr><td><b>Bond energy</b></td><td>Energy needed to break 1 mol of a covalent bond in the gas phase. Always positive.</td><td>See table in Part C</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 1 (classify).</b> Say whether each is exothermic or endothermic: (a) burning charcoal, (b) melting ice, (c) NH₄NO₃ dissolving in water, (d) condensation of steam.</p>
+      <p>(a) <b>Exothermic</b>. (b) <b>Endothermic</b> (heat is absorbed to break forces). (c) <b>Endothermic</b> (the solution gets cold). (d) <b>Exothermic</b> (heat is released).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 2 (thermochemical equation).</b> 2H₂(g) + O₂(g) → 2H₂O(l), ΔH = −572 kJ. How much heat is released when 4.0 g of hydrogen burns? (H = 1)</p>
+      <p>4.0 g = 2.0 mol of H₂. From the equation 2 mol of H₂ releases 572 kJ, so the heat released is <b>572 kJ</b>. (1 mol of H₂ releases 286 kJ.)</p>
+    </div>
+
+    <h3 class="part">Part B: Measuring heat: calorimetry</h3>
+    <p>A <b>calorimeter</b> measures heat changes by the temperature change of a known mass of water or solution. For reactions in solution, an insulated polystyrene cup is used; for fuels, a flame heats a container of water, or a <b>bomb calorimeter</b> is used (Berthelot).</p>
+    <figure>
+      <svg viewBox="0 0 300 214" role="img" aria-label="Polystyrene cup calorimeter with a lid, thermometer and stirrer containing water or a reacting solution">
+        <path class="cup" d="M88 84 L212 84 L196 194 L104 194 Z"/>
+        <path class="wtr" d="M91 112 L209 112 L196 193 L104 193 Z"/>
+        <rect x="82" y="74" width="136" height="10" rx="2" fill="#9aa7ad" stroke="#14292b" stroke-width="1.6"/>
+        <rect x="148" y="22" width="8" height="132" fill="#fff" stroke="#14292b" stroke-width="1.6"/>
+        <rect x="150" y="96" width="4" height="56" fill="#c62828"/><circle cx="152" cy="156" r="6" fill="#c62828" stroke="#14292b" stroke-width="1.4"/>
+        <path class="ln" d="M120 36 L120 176"/><path class="ln" d="M112 176 L128 176"/>
+        <text class="xb" x="164" y="30">Thermometer</text><path class="ln" d="M158 28 L166 28" stroke-width="1"/>
+        <text class="xb" x="226" y="80">Lid</text>
+        <text class="xb" x="60" y="48" text-anchor="end">Stirrer</text><path class="ln" d="M64 46 L116 46" stroke-width="1"/>
+        <text class="xb" x="226" y="146">Water or</text><text class="xb" x="226" y="158">solution</text>
+        <text class="xs" x="226" y="190">Insulated polystyrene cup</text>
+      </svg>
+      <figcaption>A simple (polystyrene cup) calorimeter</figcaption>
+    </figure>
+    <div class="eq">q = m × c × ΔT &nbsp;&nbsp;|&nbsp;&nbsp; ΔH = −q ÷ n</div>
+    <ul>
+      <li>q = heat gained by the water or solution (joules); m = mass (g); c = specific heat capacity (water: <b>4.18 J g⁻¹ K⁻¹</b>, often rounded to 4.2); ΔT = temperature rise (°C or K).</li>
+      <li>For dilute solutions assume the density is 1 g/cm³, so 1 cm³ has a mass of 1 g.</li>
+      <li>n = moles of the reacting substance. Heat released by the reaction raises the temperature, so ΔH is negative when ΔT is positive.</li>
+      <li>Real results are less exothermic than book values because of <b>heat losses</b>.</li>
+    </ul>
+    <div class="work">
+      <p><b>Worked example 3 (q = mcΔT).</b> How much heat is needed to raise the temperature of 200 g of water by 15°C? (c = 4.18 J g⁻¹ K⁻¹)</p>
+      <p>q = 200 × 4.18 × 15 = 12,540 J = <b>12.5 kJ</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4 (combustion of ethanol).</b> 0.46 g of ethanol (C₂H₅OH) burns and heats 200 g of water from 25.0°C to 37.0°C. Find ΔHc. (C = 12, H = 1, O = 16)</p>
+      <p>q = 200 × 4.18 × 12.0 = 10,032 J = 10.03 kJ. n(ethanol) = 0.46 ÷ 46 = 0.010 mol.</p>
+      <p>ΔHc = −10.03 ÷ 0.010 = <b>−1003 kJ/mol</b>. This is less than the book value (−1367 kJ/mol) because of heat lost to the air.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5 (neutralisation).</b> 50 cm³ of 1.0 mol/dm³ HCl is mixed with 50 cm³ of 1.0 mol/dm³ NaOH in a polystyrene cup. The temperature rises by 6.8°C. Find the enthalpy of neutralisation. (c = 4.18 J g⁻¹ K⁻¹; density 1 g/cm³)</p>
+      <p>Mass of solution = 100 g. q = 100 × 4.18 × 6.8 = 2842 J = 2.84 kJ. n(H₂O formed) = 1.0 × 0.050 = 0.050 mol.</p>
+      <p>ΔH = −2.84 ÷ 0.050 = <b>−56.8 kJ/mol</b> (close to −57 kJ/mol).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6 (enthalpy of solution).</b> 4.00 g of NaOH dissolves in 100 cm³ of water and the temperature rises by 10.7°C. Find ΔH of solution. (Na = 23, O = 16, H = 1)</p>
+      <p>q = 100 × 4.18 × 10.7 = 4473 J = 4.47 kJ. n(NaOH) = 4.00 ÷ 40 = 0.100 mol. ΔH = −4.47 ÷ 0.100 = <b>−44.7 kJ/mol</b> (exothermic).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7 (heat from a fuel).</b> How much heat is released when 8.0 g of methane burns completely? (ΔHc = −890 kJ/mol; C = 12, H = 1)</p>
+      <p>n(CH₄) = 8.0 ÷ 16 = 0.50 mol. Heat = 0.50 × 890 = <b>445 kJ</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 8 (mass of fuel).</b> What mass of propane, C₃H₈, must burn to release 555 kJ? (ΔHc = −2220 kJ/mol; C = 12, H = 1)</p>
+      <p>n = 555 ÷ 2220 = 0.25 mol. Mass = 0.25 × 44 = <b>11 g</b>.</p>
+    </div>
+
+    <h3 class="part">Part C: Hess's law and bond energies</h3>
+
+    <h3>4. Hess's law</h3>
+    <p><b>Hess's law:</b> the total enthalpy change of a reaction is the <b>same whichever route</b> is taken, provided the starting and final conditions are the same. It follows from the law of conservation of energy.</p>
+    <figure>
+      <svg viewBox="0 0 340 214" role="img" aria-label="Hess cycle for carbon dioxide: the direct route from carbon and oxygen to carbon dioxide has an enthalpy change of minus 394 kilojoules; the two-step route through carbon monoxide has minus 111 and minus 283 kilojoules">
+        <defs><marker id="ah112" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <line class="lv" x1="20" y1="40" x2="170" y2="40"/><text class="xb" x="24" y="32">C(s) + O₂(g)</text><text class="xs" x="300" y="43" text-anchor="end">H = 0</text>
+        <line class="lv" x1="116" y1="79" x2="250" y2="79"/><text class="xb" x="120" y="71">CO(g) + ½O₂(g)</text>
+        <line class="lv" x1="20" y1="178" x2="260" y2="178"/><text class="xb" x="24" y="196">CO₂(g)</text>
+        <path class="ln" d="M42 42 L42 176" marker-end="url(#ah112)"/><text class="xb" x="48" y="112">Direct route</text><text class="xb" x="48" y="125">ΔH = −394 kJ</text>
+        <path class="ln" d="M150 42 L150 77" marker-end="url(#ah112)"/><text class="xb" x="156" y="64" font-size="9">ΔH₁ = −111</text>
+        <path class="ln" d="M214 81 L214 176" marker-end="url(#ah112)"/><text class="xb" x="220" y="132">ΔH₂ = −283</text>
+        <text class="xs" x="254" y="156" text-anchor="start">−111 + (−283) = −394</text>
+      </svg>
+      <figcaption>Hess's law for carbon: the two routes give the same total ΔH</figcaption>
+    </figure>
+    <div class="guide">
+      <h3>Hess's law formulae</h3>
+      <ul>
+        <li><b>From enthalpies of formation:</b> ΔH = ΣΔHf(products) − ΣΔHf(reactants)</li>
+        <li><b>From enthalpies of combustion:</b> ΔH = ΣΔHc(reactants) − ΣΔHc(products)</li>
+        <li>Multiply each value by the coefficient in the balanced equation. ΔHf of every element in its standard state is zero.</li>
+      </ul>
+    </div>
+    <div class="work">
+      <p><b>Worked example 9 (adding equations).</b> Given C(s) + O₂(g) → CO₂(g), ΔH = −394 kJ and CO(g) + ½O₂(g) → CO₂(g), ΔH = −283 kJ, find ΔH for C(s) + ½O₂(g) → CO(g).</p>
+      <p>Subtract the second from the first: ΔH = −394 − (−283) = <b>−111 kJ</b>. (Reverse the second equation and add.)</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 10 (from formation values).</b> Find ΔH for CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l). (ΔHf: CH₄ −75, CO₂ −394, H₂O(l) −286 kJ/mol)</p>
+      <p>ΔH = [(−394) + 2(−286)] − [(−75) + 2(0)] = (−966) − (−75) = <b>−891 kJ</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 11 (formation from combustion data).</b> Find the enthalpy of formation of ethanol: 2C(s) + 3H₂(g) + ½O₂(g) → C₂H₅OH(l). (ΔHc: C −394, H₂ −286, C₂H₅OH −1367 kJ/mol)</p>
+      <p>ΔHf = [2(−394) + 3(−286)] − (−1367) = (−788 − 858) + 1367 = <b>−279 kJ/mol</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 12 (an endothermic reaction).</b> Find ΔH for CaCO₃(s) → CaO(s) + CO₂(g). (ΔHf: CaCO₃ −1207, CaO −635, CO₂ −394 kJ/mol)</p>
+      <p>ΔH = [(−635) + (−394)] − (−1207) = −1029 + 1207 = <b>+178 kJ</b>. It is endothermic, so heat must be supplied (limestone is heated in a kiln to make lime).</p>
+    </div>
+
+    <h3>5. Bond energies</h3>
+    <p>Breaking bonds <b>absorbs</b> energy (endothermic); making bonds <b>releases</b> energy (exothermic).</p>
+    <div class="eq">ΔH = Σ(energy of bonds broken) − Σ(energy of bonds formed)</div>
+    <div class="scroll"><table>
+      <tr><th>Bond</th><th>Average bond energy (kJ/mol)</th><th>Bond</th><th>Average bond energy (kJ/mol)</th></tr>
+      <tr><td>H–H</td><td>436</td><td>C–H</td><td>413</td></tr>
+      <tr><td>Cl–Cl</td><td>242</td><td>C–C</td><td>347</td></tr>
+      <tr><td>H–Cl</td><td>431</td><td>C=C</td><td>614</td></tr>
+      <tr><td>O=O</td><td>498</td><td>C≡C</td><td>839</td></tr>
+      <tr><td>O–H</td><td>463</td><td>C=O (in CO₂)</td><td>799</td></tr>
+      <tr><td>N≡N</td><td>945</td><td>Br–Br</td><td>193</td></tr>
+    </table></div>
+    <div class="work">
+      <p><b>Worked example 13.</b> Calculate ΔH for H₂(g) + Cl₂(g) → 2HCl(g). (H–H 436, Cl–Cl 242, H–Cl 431 kJ/mol)</p>
+      <p>Bonds broken: 436 + 242 = 678 kJ. Bonds formed: 2 × 431 = 862 kJ. ΔH = 678 − 862 = <b>−184 kJ</b> (exothermic).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 14.</b> Estimate ΔH for CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(g). (C–H 413, O=O 498, C=O 799, O–H 463 kJ/mol)</p>
+      <p>Bonds broken: 4(413) + 2(498) = 1652 + 996 = 2648 kJ. Bonds formed: 2(799) + 4(463) = 1598 + 1852 = 3450 kJ.</p>
+      <p>ΔH = 2648 − 3450 = <b>−802 kJ</b>.</p>
+    </div>
+
+    <h3 class="part">Part D: Entropy and spontaneity</h3>
+    <ul>
+      <li><b>Entropy (S)</b> is a measure of the <b>disorder (randomness)</b> of a system, in J K⁻¹ mol⁻¹. The more ways the particles and their energy can be arranged, the higher the entropy.</li>
+      <li>Entropy order: <b>gas &gt; liquid &gt; solid</b>. ΔS is positive for melting, boiling, dissolving, and any reaction that produces more moles of gas. It is negative when gas moles decrease (e.g. 2H₂ + O₂ → 2H₂O). Entropy rises with temperature.</li>
+      <li><b>Second law (Clausius):</b> in a spontaneous process the total entropy of the system and surroundings increases.</li>
+      <li>A <b>spontaneous</b> process occurs on its own without continuous outside help (rusting, ice melting above 0°C, burning once started). Spontaneous does <b>not</b> mean fast: diamond turning into graphite is spontaneous but extremely slow.</li>
+    </ul>
+    <div class="eq">ΔG = ΔH − TΔS &nbsp;&nbsp; (T in kelvin; convert ΔS from J to kJ)</div>
+    <p>ΔG is the <b>Gibbs free energy change</b>. If <b>ΔG is negative</b> the reaction is <b>spontaneous</b>; if ΔG is positive it is not spontaneous; if ΔG = 0 the system is at equilibrium.</p>
+    <div class="scroll"><table>
+      <tr><th>ΔH</th><th>ΔS</th><th>Spontaneous?</th><th>Example</th></tr>
+      <tr><td>Negative</td><td>Positive</td><td>Always (ΔG always negative)</td><td>Burning wood</td></tr>
+      <tr><td>Positive</td><td>Negative</td><td>Never</td><td>Making O₃ from O₂</td></tr>
+      <tr><td>Negative</td><td>Negative</td><td>Only at low temperature</td><td>N₂ + 3H₂ → 2NH₃; freezing</td></tr>
+      <tr><td>Positive</td><td>Positive</td><td>Only at high temperature</td><td>CaCO₃ → CaO + CO₂; melting</td></tr>
+    </table></div>
+    <p>For the last two rows, the changeover temperature is where ΔG = 0: <b>T = ΔH ÷ ΔS</b>.</p>
+    <div class="work">
+      <p><b>Worked example 15 (sign of ΔS).</b> Predict the sign of ΔS for (a) CaCO₃(s) → CaO(s) + CO₂(g), (b) 2H₂(g) + O₂(g) → 2H₂O(l), (c) H₂O(l) → H₂O(g).</p>
+      <p>(a) A gas forms from solids: ΔS <b>positive</b>. (b) 3 mol of gas become a liquid: ΔS <b>negative</b>. (c) Liquid to gas: ΔS <b>positive</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 16 (ΔG).</b> For N₂(g) + 3H₂(g) → 2NH₃(g), ΔH = −92 kJ and ΔS = −199 J/K. Find ΔG at 298 K and say whether the reaction is spontaneous.</p>
+      <p>ΔS = −0.199 kJ/K. ΔG = −92 − (298)(−0.199) = −92 + 59.3 = <b>−32.7 kJ</b>. Negative, so it is spontaneous at 298 K (but it becomes less favourable as T rises).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 17 (melting of ice).</b> For ice → water, ΔH = +6.0 kJ/mol and ΔS = +22 J K⁻¹ mol⁻¹. At what temperature does melting become spontaneous?</p>
+      <p>T = ΔH ÷ ΔS = 6000 ÷ 22 = <b>273 K</b> (0°C). Above 273 K, ΔG is negative and ice melts.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 18 (decomposition of limestone).</b> For CaCO₃ → CaO + CO₂, ΔH = +178 kJ and ΔS = +161 J/K. Above what temperature is the decomposition spontaneous?</p>
+      <p>T = 178,000 ÷ 161 = <b>1105 K</b> (about 830°C). This is why limestone kilns operate at very high temperatures.</p>
+    </div>
+
+    <h3 class="part">Part E: Fuels and energy sources</h3>
+    <ul>
+      <li>A <b>fuel</b> is a substance that releases useful heat energy when it burns. The <b>calorific (heating) value</b> is the heat released by burning 1 g (or 1 kg) of the fuel.</li>
+      <li>Good fuels have a high calorific value, are cheap and available, are easy to store and transport, burn cleanly (little smoke or poisonous gas) and ignite easily but safely.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th>Fuel</th><th>Type</th><th>Approximate calorific value (kJ/g)</th></tr>
+      <tr><td>Hydrogen</td><td>Gas</td><td>142 (highest)</td></tr>
+      <tr><td>Methane (natural gas, biogas)</td><td>Gas</td><td>55</td></tr>
+      <tr><td>Petrol, diesel, kerosene</td><td>Liquid</td><td>45 to 48</td></tr>
+      <tr><td>Ethanol</td><td>Liquid</td><td>30</td></tr>
+      <tr><td>Coal</td><td>Solid</td><td>25 to 33</td></tr>
+      <tr><td>Wood</td><td>Solid</td><td>about 16</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Non-renewable sources:</b> coal, crude oil, natural gas (fossil fuels), nuclear fuels. They will run out and burning fossil fuels releases CO₂, CO, SO₂ and oxides of nitrogen.</li>
+      <li><b>Renewable sources:</b> solar, hydroelectric, wind, geothermal, and biomass (wood, biogas, ethanol).</li>
+      <li><b>Biogas</b> (mostly methane) is made by anaerobic fermentation of animal and plant waste. <b>LPG</b> (propane and butane) is used for cooking.</li>
+    </ul>
+    <div class="work">
+      <p><b>Worked example 19 (calorific value).</b> Find the calorific value of ethanol in kJ/g. (ΔHc = −1367 kJ/mol; C = 12, H = 1, O = 16)</p>
+      <p>M(C₂H₅OH) = 46 g/mol. Calorific value = 1367 ÷ 46 = <b>29.7 kJ/g</b>.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> ΔH is negative for exothermic and positive for endothermic reactions. For Hess's law with ΔHf use "products minus reactants"; with ΔHc use "reactants minus products". With bond energies use "broken minus formed". In calorimetry, find q first, then divide by moles, and add the negative sign for a temperature rise. Convert ΔS from J to kJ in ΔG = ΔH − TΔS, and temperature to kelvin.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Using a polystyrene cup, thermometer and stirrer, measure the temperature change when (a) NaOH pellets and (b) NH₄NO₃ dissolve in water. Learners calculate q and ΔH of solution for each and say which is exothermic.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Draw energy profile diagrams for an exothermic and an endothermic reaction, label ΔH and the activation energy, and show the effect of a catalyst.</li>
+      <li>100 cm³ of 0.50 mol/dm³ HNO₃ is mixed with 100 cm³ of 0.50 mol/dm³ KOH. The temperature rises by 3.4°C. Calculate the enthalpy of neutralisation. (c = 4.18 J g⁻¹ K⁻¹)</li>
+      <li>Calculate ΔH for 2C(s) + H₂(g) → C₂H₂(g) using ΔHc: C −394, H₂ −286, C₂H₂ −1300 kJ/mol.</li>
+      <li>Use bond energies to calculate ΔH for H₂ + Br₂ → 2HBr. (H–H 436, Br–Br 193, H–Br 366 kJ/mol)</li>
+      <li>ΔH = +58 kJ and ΔS = +176 J/K for a reaction. Above what temperature is it spontaneous?</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: wrong sign for ΔH, reversing "products minus reactants" and "broken minus formed", forgetting to convert ΔS to kJ, and using the mass of the reacting solid instead of the mass of water in q = mcΔT.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"A reaction in which heat is given out to the surroundings is described as:", o:["Endothermic","Isothermal","Adiabatic","Exothermic"], a:3, e:"Exothermic reactions release heat and have a negative ΔH."},
+      {q:"The enthalpy change when one mole of a substance burns completely in oxygen is the enthalpy of:", o:["Formation","Combustion","Neutralisation","Solution"], a:1, e:"This is the definition of the enthalpy of combustion."},
+      {q:"Which of the following processes is endothermic?", o:["Condensation of steam","Burning of charcoal","Melting of ice","Neutralisation of an acid by an alkali"], a:2, e:"Melting absorbs heat to overcome forces between particles."},
+      {q:"Hess's law is a statement of the law of conservation of:", o:["Energy","Mass","Charge","Momentum"], a:0, e:"The total energy change cannot depend on the route taken."},
+      {q:"The SI unit of energy is the:", o:["Watt","Newton","Joule","Pascal"], a:2, e:"The joule (J) is the SI unit of energy; the kilojoule (kJ) is 1000 J."}
+    ],
+    post: [
+      {q:"A reaction has ΔH = +50 kJ/mol. It is:", o:["Exothermic, and the temperature of the surroundings rises","Endothermic, and the temperature of the surroundings falls","Exothermic, and the temperature of the surroundings falls","Endothermic, and the temperature of the surroundings rises"], a:1, e:"Positive ΔH means heat is absorbed from the surroundings, which cool."},
+      {q:"How much heat is needed to raise the temperature of 200 g of water by 10°C? (c = 4.2 J g⁻¹ K⁻¹)", o:["840 J","4200 J","8400 J","84000 J"], a:2, e:"q = mcΔT = 200 × 4.2 × 10 = 8400 J."},
+      {q:"The enthalpy of neutralisation of a strong acid by a strong base is approximately:", o:["+57 kJ/mol","−286 kJ/mol","0 kJ/mol","−57 kJ/mol"], a:3, e:"H⁺ + OH⁻ → H₂O releases about 57 kJ per mole of water."},
+      {q:"The standard enthalpy of formation of an element in its standard state is:", o:["Zero","Negative","Positive","Equal to its enthalpy of atomisation"], a:0, e:"No change occurs in forming an element from itself, so ΔHf = 0."},
+      {q:"Given ΔHc: C = −394, H₂ = −286 and C₂H₅OH = −1367 kJ/mol, the enthalpy of formation of ethanol, 2C + 3H₂ + ½O₂ → C₂H₅OH, is:", o:["+279 kJ/mol","−1646 kJ/mol","−279 kJ/mol","+1646 kJ/mol"], a:2, e:"ΔHf = [2(−394) + 3(−286)] − (−1367) = −1646 + 1367 = −279 kJ/mol."},
+      {q:"Use bond energies (H–H 436, Cl–Cl 242, H–Cl 431 kJ/mol) to find ΔH for H₂ + Cl₂ → 2HCl.", o:["−184 kJ","+184 kJ","−862 kJ","+245 kJ"], a:0, e:"Broken: 436 + 242 = 678. Formed: 2 × 431 = 862. ΔH = 678 − 862 = −184 kJ."},
+      {q:"How much heat is released when 8.0 g of methane burns completely? (ΔHc = −890 kJ/mol; C = 12, H = 1)", o:["222.5 kJ","445 kJ","890 kJ","1780 kJ"], a:1, e:"n = 8.0 ÷ 16 = 0.50 mol; 0.50 × 890 = 445 kJ."},
+      {q:"A reaction is spontaneous if its Gibbs free energy change, ΔG, is:", o:["Positive","Zero","Negative","Infinite"], a:2, e:"ΔG < 0 means the reaction can occur on its own."},
+      {q:"Which of the following changes involves an increase in entropy?", o:["H₂O(g) → H₂O(l)","N₂(g) + 3H₂(g) → 2NH₃(g)","2H₂(g) + O₂(g) → 2H₂O(l)","CaCO₃(s) → CaO(s) + CO₂(g)"], a:3, e:"A gas is produced from solids, so disorder increases."},
+      {q:"For a reaction with ΔH = +178 kJ and ΔS = +161 J/K, the reaction becomes spontaneous above approximately:", o:["298 K","560 K","1780 K","1105 K"], a:3, e:"T = ΔH ÷ ΔS = 178000 ÷ 161 = 1105 K."},
+      {q:"The law that the heat change in a reaction is independent of the route taken was stated by:", o:["Joule","Hess","Gibbs","Berthelot"], a:1, e:"Germain Hess stated it in 1840."},
+      {q:"50 cm³ of 1.0 mol/dm³ HCl is mixed with 50 cm³ of 1.0 mol/dm³ NaOH and the temperature rises by 6.9°C. The enthalpy of neutralisation is: (c = 4.18 J g⁻¹ K⁻¹, density = 1 g/cm³)", o:["−57.7 kJ/mol","−28.8 kJ/mol","−2.88 kJ/mol","−577 kJ/mol"], a:0, e:"q = 100 × 4.18 × 6.9 = 2884 J = 2.88 kJ; n(H₂O) = 0.050 mol; ΔH = −2.88 ÷ 0.050 = −57.7 kJ/mol."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w10d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 11."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

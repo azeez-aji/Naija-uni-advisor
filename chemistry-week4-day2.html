@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 4, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.shell{stroke:var(--ink);stroke-width:1.4;fill:#f5f8f7}
+.shell2{stroke:var(--ink);stroke-width:1.2;fill:none;stroke-dasharray:3 3}
+.dot{fill:var(--accent)}
+.xe{fill:var(--warm);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bond{stroke:var(--ink);stroke-width:2.2;fill:none}
+.dat{stroke:var(--warm);stroke-width:2.4;fill:none}
+.grid{stroke:var(--line);stroke-width:2;fill:none}
+.cat{fill:var(--warm);stroke:var(--ink);stroke-width:1}
+.ani{fill:#e3e9fb;stroke:var(--accent);stroke-width:2}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.el{fill:var(--ink);font-size:20px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 4, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Chemical Bonding I: Ionic, Covalent and Dative Bonds</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Why atoms bond</h3>
+
+    <h3>1. Scientists and their contributions</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Walther Kossel (German)</td><td>1916</td><td>Explained ionic bonding as transfer of electrons to give noble gas configurations</td></tr>
+      <tr><td>Gilbert N. Lewis (American)</td><td>1916</td><td>Proposed the covalent bond as a shared pair of electrons; the octet rule; electron dot diagrams</td></tr>
+      <tr><td>Irving Langmuir (American)</td><td>1919</td><td>Developed the octet theory and introduced the term "covalent bond"</td></tr>
+      <tr><td>Nevil Sidgwick (English)</td><td>1927</td><td>Explained the coordinate (dative) covalent bond</td></tr>
+      <tr><td>Linus Pauling (American)</td><td>1930s</td><td>Introduced electronegativity and explained bond polarity and the nature of the chemical bond</td></tr>
+    </table></div>
+
+    <h3>2. The reason atoms bond</h3>
+    <p>Atoms bond to reach a more stable, lower-energy arrangement. Most atoms achieve the electron configuration of the nearest noble gas:</p>
+    <ul>
+      <li><b>Octet rule:</b> atoms gain, lose or share electrons to have 8 electrons in the outer shell.</li>
+      <li><b>Duet rule:</b> hydrogen, lithium and beryllium aim for 2 electrons (like helium).</li>
+    </ul>
+    <p>The electrons in the outer shell are the <b>valence electrons</b>. In a <b>dot-and-cross diagram</b>, dots represent the electrons of one atom and crosses those of the other, so you can see where each electron came from.</p>
+
+    <h3 class="part">Part B: Ionic (electrovalent) bonding</h3>
+
+    <h3>3. Formation</h3>
+    <p>An <b>ionic bond</b> is the electrostatic attraction between oppositely charged ions formed by the <b>transfer of electrons</b> from a metal to a non-metal. It usually forms between atoms with a large electronegativity difference.</p>
+    <ul>
+      <li>The metal atom <b>loses</b> electrons and becomes a <b>cation</b>.</li>
+      <li>The non-metal atom <b>gains</b> electrons and becomes an <b>anion</b>.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 370 155" role="img" aria-label="Dot and cross diagram of sodium chloride: sodium gives one electron to chlorine, forming Na plus with 8 electrons and Cl minus with 8 electrons">
+        <circle class="shell" cx="50" cy="60" r="30"/><circle class="shell2" cx="50" cy="60" r="16"/>
+        <text class="lbl" x="50" y="64" text-anchor="middle">Na</text>
+        <text class="xe" x="80" y="65" text-anchor="middle">×</text>
+        <circle class="shell" cx="140" cy="60" r="30"/><circle class="shell2" cx="140" cy="60" r="16"/>
+        <text class="lbl" x="140" y="64" text-anchor="middle">Cl</text>
+        <circle class="dot" cx="170" cy="60" r="2.8"/><circle class="dot" cx="161.2" cy="38.8" r="2.8"/><circle class="dot" cx="140" cy="30" r="2.8"/><circle class="dot" cx="118.8" cy="38.8" r="2.8"/>
+        <circle class="dot" cx="118.8" cy="81.2" r="2.8"/><circle class="dot" cx="140" cy="90" r="2.8"/><circle class="dot" cx="161.2" cy="81.2" r="2.8"/>
+        <text class="xe" x="110" y="65" text-anchor="middle">×</text>
+        <path class="bond" d="M186 60 L212 60"/><path class="bond" d="M205 54 L213 60 L205 66"/>
+        <circle class="shell" cx="255" cy="60" r="24"/>
+        <text class="lbl" x="255" y="64" text-anchor="middle">Na⁺</text>
+        <text class="xe" x="279" y="65" text-anchor="middle">×</text><text class="xe" x="272" y="48" text-anchor="middle">×</text><text class="xe" x="255" y="41" text-anchor="middle">×</text><text class="xe" x="238" y="48" text-anchor="middle">×</text>
+        <text class="xe" x="231" y="65" text-anchor="middle">×</text><text class="xe" x="238" y="82" text-anchor="middle">×</text><text class="xe" x="255" y="89" text-anchor="middle">×</text><text class="xe" x="272" y="82" text-anchor="middle">×</text>
+        <circle class="shell" cx="325" cy="60" r="30"/>
+        <text class="lbl" x="325" y="64" text-anchor="middle">Cl⁻</text>
+        <circle class="dot" cx="355" cy="60" r="2.8"/><circle class="dot" cx="346.2" cy="38.8" r="2.8"/><circle class="dot" cx="325" cy="30" r="2.8"/><circle class="dot" cx="303.8" cy="38.8" r="2.8"/>
+        <circle class="dot" cx="303.8" cy="81.2" r="2.8"/><circle class="dot" cx="325" cy="90" r="2.8"/><circle class="dot" cx="346.2" cy="81.2" r="2.8"/>
+        <text class="xe" x="295" y="65" text-anchor="middle">×</text>
+        <text class="sm" x="50" y="112" text-anchor="middle">Na (2,8,1)</text><text class="sm" x="140" y="112" text-anchor="middle">Cl (2,8,7)</text>
+        <text class="sm" x="255" y="112" text-anchor="middle">Na⁺ (2,8)</text><text class="sm" x="325" y="112" text-anchor="middle">Cl⁻ (2,8,8)</text>
+        <text class="sm" x="185" y="145" text-anchor="middle">Dots = chlorine electrons, crosses = sodium electron (shown as × also after transfer)</text>
+      </svg>
+      <figcaption>Formation of sodium chloride: Na transfers one electron to Cl</figcaption>
+    </figure>
+    <p>Examples: Na + Cl → Na⁺Cl⁻; Mg + O → Mg²⁺O²⁻ (two electrons transferred); Ca + 2F → Ca²⁺(F⁻)₂; Al + 3Cl → Al³⁺(Cl⁻)₃.</p>
+
+    <h3>4. Structure and properties</h3>
+    <p>Ionic solids are held in a <b>giant ionic lattice</b>, a regular three-dimensional arrangement in which each ion is surrounded by ions of opposite charge.</p>
+    <figure>
+      <svg viewBox="0 0 240 215" role="img" aria-label="Square arrangement of alternating sodium and chloride ions in a lattice">
+        <g class="grid"><line x1="40" y1="35" x2="175" y2="35"/><line x1="40" y1="80" x2="175" y2="80"/><line x1="40" y1="125" x2="175" y2="125"/><line x1="40" y1="170" x2="175" y2="170"/>
+        <line x1="40" y1="35" x2="40" y2="170"/><line x1="85" y1="35" x2="85" y2="170"/><line x1="130" y1="35" x2="130" y2="170"/><line x1="175" y1="35" x2="175" y2="170"/></g>
+        <circle class="cat" cx="40" cy="35" r="10"/><circle class="ani" cx="85" cy="35" r="15"/><circle class="cat" cx="130" cy="35" r="10"/><circle class="ani" cx="175" cy="35" r="15"/>
+        <circle class="ani" cx="40" cy="80" r="15"/><circle class="cat" cx="85" cy="80" r="10"/><circle class="ani" cx="130" cy="80" r="15"/><circle class="cat" cx="175" cy="80" r="10"/>
+        <circle class="cat" cx="40" cy="125" r="10"/><circle class="ani" cx="85" cy="125" r="15"/><circle class="cat" cx="130" cy="125" r="10"/><circle class="ani" cx="175" cy="125" r="15"/>
+        <circle class="ani" cx="40" cy="170" r="15"/><circle class="cat" cx="85" cy="170" r="10"/><circle class="ani" cx="130" cy="170" r="15"/><circle class="cat" cx="175" cy="170" r="10"/>
+        <circle class="cat" cx="200" cy="198" r="7"/><text class="sm" x="210" y="202">Na⁺</text>
+        <circle class="ani" cx="95" cy="198" r="9"/><text class="sm" x="108" y="202">Cl⁻ (larger ion)</text>
+      </svg>
+      <figcaption>Part of the sodium chloride lattice (2D slice)</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Property</th><th>Explanation</th></tr>
+      <tr><td>High melting and boiling points</td><td>Strong electrostatic forces between ions need a lot of energy to overcome</td></tr>
+      <tr><td>Hard but brittle</td><td>Strong lattice; a blow shifts layers so like charges meet and repel, and the crystal shatters</td></tr>
+      <tr><td>Do not conduct as solids</td><td>Ions are fixed in the lattice</td></tr>
+      <tr><td>Conduct when molten or in aqueous solution</td><td>Ions become free to move and carry charge (they are electrolytes)</td></tr>
+      <tr><td>Soluble in water, insoluble in organic solvents</td><td>Water molecules are polar and surround the ions; organic solvents are non-polar</td></tr>
+    </table></div>
+    <p><b>Lattice strength:</b> it increases with higher ionic charge and smaller ionic radius. MgO (Mg²⁺ and O²⁻) melts at about 2852°C, far above NaCl (Na⁺ and Cl⁻) at 801°C.</p>
+
+    <div class="work">
+      <p><b>Worked example 1.</b> Show how magnesium chloride forms. (Mg 2,8,2; Cl 2,8,7)</p>
+      <p>Mg loses 2 electrons to become Mg²⁺ (2,8). Each Cl gains 1 electron to become Cl⁻ (2,8,8). Two Cl atoms are needed to accept the 2 electrons. Result: <b>Mg²⁺ and 2Cl⁻, formula MgCl₂</b>.</p>
+    </div>
+
+    <h3 class="part">Part C: Covalent bonding</h3>
+
+    <h3>5. Covalent bond</h3>
+    <p>A <b>covalent bond</b> is formed by the <b>sharing of a pair of electrons</b> between two atoms, usually non-metals, so that each reaches a stable configuration.</p>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Shared pairs</th><th>Examples</th></tr>
+      <tr><td>Single</td><td>1</td><td>H₂, Cl₂, HCl, H₂O, NH₃, CH₄</td></tr>
+      <tr><td>Double</td><td>2</td><td>O₂, CO₂, C₂H₄ (ethene)</td></tr>
+      <tr><td>Triple</td><td>3</td><td>N₂, C₂H₂ (ethyne)</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 340 135" role="img" aria-label="Single bond in hydrogen, double bond in oxygen, triple bond in nitrogen, with lone pairs shown as dots">
+        <text class="el" x="35" y="66" text-anchor="middle">H</text><text class="el" x="85" y="66" text-anchor="middle">H</text>
+        <path class="bond" d="M48 60 L72 60"/>
+        <text class="el" x="140" y="66" text-anchor="middle">O</text><text class="el" x="190" y="66" text-anchor="middle">O</text>
+        <path class="bond" d="M153 56 L177 56"/><path class="bond" d="M153 64 L177 64"/>
+        <g class="dot"><circle cx="135" cy="36" r="2"/><circle cx="143" cy="36" r="2"/><circle cx="123" cy="56" r="2"/><circle cx="123" cy="64" r="2"/>
+        <circle cx="187" cy="36" r="2"/><circle cx="195" cy="36" r="2"/><circle cx="207" cy="56" r="2"/><circle cx="207" cy="64" r="2"/></g>
+        <text class="el" x="260" y="66" text-anchor="middle">N</text><text class="el" x="312" y="66" text-anchor="middle">N</text>
+        <path class="bond" d="M273 54 L299 54"/><path class="bond" d="M273 60 L299 60"/><path class="bond" d="M273 66 L299 66"/>
+        <g class="dot"><circle cx="247" cy="56" r="2"/><circle cx="247" cy="64" r="2"/><circle cx="325" cy="56" r="2"/><circle cx="325" cy="64" r="2"/></g>
+        <text class="lbl" x="60" y="108" text-anchor="middle">H–H (single)</text>
+        <text class="lbl" x="165" y="108" text-anchor="middle">O=O (double)</text>
+        <text class="lbl" x="286" y="108" text-anchor="middle">N≡N (triple)</text>
+        <text class="sm" x="170" y="128" text-anchor="middle">Lines = shared pairs, dots = lone pairs</text>
+      </svg>
+      <figcaption>Single, double and triple covalent bonds</figcaption>
+    </figure>
+    <p>More shared pairs mean a <b>shorter and stronger</b> bond. Average bond energies: C–C 348, C=C 612 and C≡C 837 kJ/mol.</p>
+
+    <div class="work">
+      <p><b>Worked example 2.</b> Show how carbon dioxide forms. (C 2,4; O 2,6)</p>
+      <p>Carbon needs 4 more electrons and each oxygen needs 2. Carbon shares 2 electrons with each oxygen, forming <b>two double bonds: O=C=O</b>. Each atom then has 8 electrons around it.</p>
+    </div>
+
+    <h3>6. Properties of simple covalent compounds</h3>
+    <ul>
+      <li>Low melting and boiling points; many are gases or volatile liquids (the forces <i>between molecules</i> are weak).</li>
+      <li>Do not conduct electricity (no ions or free electrons).</li>
+      <li>Generally insoluble in water but soluble in organic solvents (exceptions: sugar, ethanol, HCl, NH₃).</li>
+      <li><b>Giant covalent structures</b> are exceptions: diamond, graphite and silica (SiO₂) have very high melting points because millions of strong bonds must be broken. Graphite conducts electricity, but diamond does not.</li>
+    </ul>
+
+    <h3>7. Polar covalent bonds</h3>
+    <p>In a bond between <b>different atoms</b>, the more electronegative atom attracts the shared pair more strongly. The bond becomes <b>polar</b>, with a partial negative end (δ⁻) and a partial positive end (δ⁺), e.g. H<sup>δ+</sup>–Cl<sup>δ−</sup>.</p>
+    <div class="scroll"><table>
+      <tr><th>Electronegativity difference</th><th>Type of bond</th><th>Example</th></tr>
+      <tr><td>0 (identical atoms)</td><td>Non-polar covalent</td><td>H₂, Cl₂, O₂ (H–H, Cl–Cl)</td></tr>
+      <tr><td>About 0.4 to 1.7</td><td>Polar covalent</td><td>HCl (3.0 − 2.1 = 0.9), H₂O (3.5 − 2.1 = 1.4)</td></tr>
+      <tr><td>Above about 1.7</td><td>Ionic</td><td>NaCl (3.0 − 0.9 = 2.1), KF (4.0 − 0.8 = 3.2)</td></tr>
+    </table></div>
+    <p>Electronegativity values: H 2.1, C 2.5, S 2.5, N 3.0, Cl 3.0, O 3.5, F 4.0, Na 0.9, K 0.8, Mg 1.2.</p>
+
+    <h3>8. Dative (coordinate covalent) bond</h3>
+    <p>A <b>dative bond</b> is a covalent bond in which <b>both shared electrons come from the same atom</b>. The <b>donor</b> must have a lone pair and the <b>acceptor</b> must have an empty orbital. It is shown by an arrow from donor to acceptor. Once formed, it is identical to any other covalent bond.</p>
+    <figure>
+      <svg viewBox="0 0 360 140" role="img" aria-label="Ammonia donates its lone pair to a hydrogen ion to form the ammonium ion, with a dative bond arrow from nitrogen to hydrogen">
+        <path class="bond" d="M70 70 L40 100"/><path class="bond" d="M70 70 L100 100"/><path class="bond" d="M70 70 L70 36"/>
+        <text class="el" x="70" y="76" text-anchor="middle" style="fill:#fff;stroke:#fff;stroke-width:6;paint-order:stroke">N</text>
+        <text class="el" x="70" y="76" text-anchor="middle">N</text>
+        <text class="lbl" x="34" y="116" text-anchor="middle">H</text><text class="lbl" x="106" y="116" text-anchor="middle">H</text><text class="lbl" x="70" y="30" text-anchor="middle">H</text>
+        <circle class="dot" cx="90" cy="56" r="2.6"/><circle class="dot" cx="96" cy="61" r="2.6"/>
+        <path class="dat" d="M104 62 L146 66"/><path class="dat" d="M138 60 L147 66 L137 72"/>
+        <text class="el" x="165" y="72" text-anchor="middle">H⁺</text>
+        <text class="lbl" x="116" y="126" text-anchor="middle">NH₃ + H⁺</text>
+        <text class="lbl" x="205" y="76">→</text>
+        <path class="bond" d="M270 70 L240 100"/><path class="bond" d="M270 70 L300 100"/><path class="bond" d="M270 70 L270 34"/>
+        <path class="dat" d="M282 62 L312 44"/><path class="dat" d="M303 42 L313 43 L309 52"/>
+        <text class="el" x="270" y="76" text-anchor="middle" style="fill:#fff;stroke:#fff;stroke-width:6;paint-order:stroke">N</text>
+        <text class="el" x="270" y="76" text-anchor="middle">N</text>
+        <text class="lbl" x="234" y="116" text-anchor="middle">H</text><text class="lbl" x="306" y="116" text-anchor="middle">H</text><text class="lbl" x="270" y="28" text-anchor="middle">H</text><text class="lbl" x="322" y="42">H</text>
+        <text class="el" x="345" y="76">+</text>
+        <text class="lbl" x="285" y="136" text-anchor="middle">NH₄⁺ (ammonium ion)</text>
+      </svg>
+      <figcaption>Dative bond: N donates its lone pair to H⁺ (brown arrow)</figcaption>
+    </figure>
+    <p>Other examples: H₃O⁺ (H₂O + H⁺), carbon monoxide (one dative bond), Al₂Cl₆, and complex ions such as [Cu(NH₃)₄]²⁺.</p>
+    <div class="work">
+      <p><b>Worked example 3.</b> How many covalent bonds are in NH₄⁺, and how many are dative?</p>
+      <p>Four N–H bonds in total. Three are normal covalent bonds, one is formed from the nitrogen lone pair. Answer: <b>4 covalent bonds, of which 1 is dative</b>.</p>
+    </div>
+
+    <h3>9. Exceptions to the octet rule</h3>
+    <ul>
+      <li><b>Incomplete octet:</b> BeCl₂ (4 electrons around Be) and BF₃ (6 electrons around B). These are electron-deficient and accept a lone pair, e.g. BF₃ + NH₃ → F₃B←NH₃.</li>
+      <li><b>Expanded octet:</b> PCl₅ (10) and SF₆ (12), possible because Period 3 atoms have vacant 3d orbitals.</li>
+    </ul>
+
+    <h3 class="part">Part D: Formulae and comparison</h3>
+
+    <h3>10. Writing formulae of ionic compounds</h3>
+    <div class="scroll"><table>
+      <tr><th>Charge</th><th>Positive ions</th><th>Negative ions</th></tr>
+      <tr><td>1</td><td>H⁺, Na⁺, K⁺, Ag⁺, NH₄⁺</td><td>Cl⁻, Br⁻, I⁻, F⁻, OH⁻, NO₃⁻, HCO₃⁻</td></tr>
+      <tr><td>2</td><td>Mg²⁺, Ca²⁺, Zn²⁺, Cu²⁺, Fe²⁺, Pb²⁺</td><td>O²⁻, S²⁻, SO₄²⁻, CO₃²⁻</td></tr>
+      <tr><td>3</td><td>Al³⁺, Fe³⁺</td><td>PO₄³⁻</td></tr>
+    </table></div>
+    <p><b>Crossover method:</b> the charge of one ion becomes the subscript of the other, then reduce to the simplest ratio. Use brackets around a polyatomic ion if its subscript is greater than 1.</p>
+    <div class="work">
+      <p><b>Worked example 4.</b> Write the formula of aluminium sulphate (Al³⁺ and SO₄²⁻).</p>
+      <p>Cross the charges: Al gets 2 and SO₄ gets 3, so <b>Al₂(SO₄)₃</b>. Check: 2 × (+3) = +6 and 3 × (−2) = −6.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 5.</b> Write the formula of calcium phosphate (Ca²⁺ and PO₄³⁻).</p>
+      <p>Cross the charges: <b>Ca₃(PO₄)₂</b>. Check: 3 × (+2) = +6 and 2 × (−3) = −6.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6.</b> Classify the bond in HCl, Cl₂ and KF using electronegativity (H 2.1, Cl 3.0, K 0.8, F 4.0).</p>
+      <p>HCl: 3.0 − 2.1 = 0.9, <b>polar covalent</b>. Cl₂: 0, <b>non-polar covalent</b>. KF: 4.0 − 0.8 = 3.2, <b>ionic</b>.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 7.</b> Why does MgO have a higher melting point than NaCl?</p>
+      <p>Mg²⁺ and O²⁻ have higher charges (2+ and 2−) and are smaller than Na⁺ and Cl⁻, so the electrostatic attraction in the lattice is much stronger and more energy is needed to melt it.</p>
+    </div>
+
+    <h3>11. Ionic and covalent compounds compared</h3>
+    <div class="scroll"><table>
+      <tr><th>Property</th><th>Ionic</th><th>Simple covalent</th></tr>
+      <tr><td>Particles</td><td>Ions in a lattice</td><td>Molecules</td></tr>
+      <tr><td>Formed between</td><td>Metal and non-metal</td><td>Non-metals</td></tr>
+      <tr><td>Melting and boiling points</td><td>High</td><td>Low</td></tr>
+      <tr><td>Electrical conductivity</td><td>Only when molten or dissolved</td><td>None</td></tr>
+      <tr><td>Solubility</td><td>Water</td><td>Organic solvents</td></tr>
+      <tr><td>State at room temperature</td><td>Solid</td><td>Gas, liquid or soft solid</td></tr>
+    </table></div>
+
+    <div class="tip"><b>Exam tips.</b> Metal + non-metal usually means ionic; two non-metals means covalent. A dative bond needs a lone pair donor and an empty-orbital acceptor. Remember the exceptions: HCl and NH₃ are covalent but conduct in water because they form ions, and graphite conducts as a solid.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Learners draw dot-and-cross diagrams for MgO, CaF₂, H₂O and N₂, then swap and check that each atom has a stable outer shell.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Draw dot-and-cross diagrams for Na₂O and for CH₄.</li>
+      <li>Write the formulae of: magnesium nitrate, iron(III) oxide, ammonium sulphate and zinc phosphate.</li>
+      <li>Explain why molten sodium chloride conducts electricity but solid sodium chloride does not.</li>
+      <li>Explain how the hydroxonium ion (H₃O⁺) is formed.</li>
+      <li>State the contributions of Kossel, Lewis, Sidgwick and Pauling to the theory of bonding.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: swapping the crossover charges, forgetting brackets around polyatomic ions, saying ionic solids conduct, and confusing a dative bond with an ionic bond.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The type of bond formed by the transfer of electrons from one atom to another is:", o:["Ionic","Covalent","Metallic","Dative"], a:0, e:"Electron transfer produces ions held by electrostatic attraction (ionic bond)."},
+      {q:"Atoms combine chemically mainly to:", o:["Gain more neutrons","Attain a stable noble gas electron configuration","Lose protons","Increase their atomic number"], a:1, e:"Atoms bond to reach a stable noble gas configuration."},
+      {q:"Which of the following is a covalent compound?", o:["NaCl","MgO","CH₄","KBr"], a:2, e:"Methane is formed between two non-metals by sharing electrons."},
+      {q:"How many electrons are in the outer shell of a chlorine atom (atomic number 17)?", o:["1","5","7","8"], a:2, e:"Chlorine is 2,8,7, so it has 7 valence electrons."},
+      {q:"Which of the following conducts electricity in the molten state?", o:["Sugar","Sodium chloride","Sulphur","Candle wax"], a:1, e:"Molten sodium chloride has free-moving ions."}
+    ],
+    post: [
+      {q:"Element X has the electron arrangement 2,8,1 and element Y has 2,8,7. The bond formed between X and Y is:", o:["Covalent","Ionic","Dative","Metallic"], a:1, e:"X (a metal) transfers one electron to Y (a non-metal), forming ions."},
+      {q:"The bond between nitrogen in NH₃ and the hydrogen ion in NH₄⁺ is a:", o:["Ionic bond","Dative covalent bond","Metallic bond","Hydrogen bond"], a:1, e:"Both electrons of the bond come from the lone pair on nitrogen."},
+      {q:"Which of the following is NOT a property of ionic compounds?", o:["High melting point","Conduct electricity in the solid state","Soluble in water","Brittle"], a:1, e:"Ions are fixed in the solid lattice, so solid ionic compounds do not conduct."},
+      {q:"How many electron pairs are shared between the atoms in a nitrogen molecule (N₂)?", o:["1","2","3","4"], a:2, e:"N≡N is a triple bond: 3 shared pairs."},
+      {q:"Which of the following compounds is the most ionic?", o:["HCl","CH₄","KF","H₂O"], a:2, e:"KF has the largest electronegativity difference (4.0 − 0.8 = 3.2)."},
+      {q:"The formula of the compound formed between Al³⁺ and SO₄²⁻ is:", o:["AlSO₄","Al₂SO₄","Al₂(SO₄)₃","Al₃(SO₄)₂"], a:2, e:"Crossing the charges gives Al₂(SO₄)₃."},
+      {q:"In the reaction H₂O + H⁺ → H₃O⁺, the oxygen atom of water acts as:", o:["An electron-pair acceptor","A donor of a lone pair","An oxidising agent","A catalyst"], a:1, e:"Oxygen donates a lone pair to H⁺, forming a dative bond."},
+      {q:"A molten ionic compound conducts electricity because:", o:["Electrons move freely","Its ions are free to move","Its molecules move freely","It contains delocalised protons"], a:1, e:"Melting frees the ions to carry charge."},
+      {q:"Which of the following is true of simple covalent compounds?", o:["They have high melting points","They conduct electricity when molten","They generally have low melting and boiling points","They form giant ionic lattices"], a:2, e:"The forces between simple molecules are weak, so little energy is needed to separate them."},
+      {q:"The electron-pair sharing model of the covalent bond and the octet rule were proposed by:", o:["Kossel","Lewis","Pauling","Sidgwick"], a:1, e:"G. N. Lewis proposed the shared electron pair and the octet rule in 1916."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w4d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Week 5."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

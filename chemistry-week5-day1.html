@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 5, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a; --green:#1f7a4d; --grey:#6b7b7c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:18px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:4 4}
+.l16{stroke:var(--accent);stroke-width:2.6;fill:none}
+.l17{stroke:var(--warm);stroke-width:2.6;fill:none}
+.l15{stroke:var(--green);stroke-width:2.6;fill:none}
+.l14{stroke:var(--grey);stroke-width:2.6;fill:none}
+.mion{fill:#ffe3c2;stroke:var(--warm);stroke-width:1.6}
+.edot{fill:var(--accent)}
+.atom{fill:#e3e9fb;stroke:var(--ink);stroke-width:1.4}
+.atomO{fill:#ffd9d4;stroke:var(--ink);stroke-width:1.4}
+.bnd{stroke:var(--ink);stroke-width:2.4;fill:none}
+.bnw{stroke:var(--ink);stroke-width:5;fill:none;stroke-linecap:round}
+.bnd2{stroke:var(--ink);stroke-width:2;fill:none;stroke-dasharray:4 3}
+.hb{stroke:var(--warm);stroke-width:2.4;fill:none;stroke-dasharray:5 4}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.dl{fill:var(--warm);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 5, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Chemical Bonding II: Metallic Bonding, Intermolecular Forces and Molecular Shapes</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists behind these ideas</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Paul Drude (German)</td><td>1900</td><td>Electron-sea model of metals: free electrons move among positive ions</td></tr>
+      <tr><td>Johannes van der Waals (Dutch)</td><td>1873</td><td>Proposed weak attractive forces between molecules (van der Waals forces); modified the ideal gas equation</td></tr>
+      <tr><td>Peter Debye (Dutch)</td><td>1912</td><td>Dipole moment as a measure of molecular polarity</td></tr>
+      <tr><td>Wendell Latimer and Worth Rodebush (American)</td><td>1920</td><td>Introduced the idea of the hydrogen bond (explaining the properties of water)</td></tr>
+      <tr><td>Linus Pauling (American)</td><td>1930s</td><td>Explained the nature of the hydrogen bond using electronegativity</td></tr>
+      <tr><td>Fritz London (German)</td><td>1930</td><td>Explained dispersion (London) forces through temporary dipoles</td></tr>
+      <tr><td>Ronald Gillespie (British-Canadian) and Ronald Nyholm (Australian)</td><td>1957</td><td>Developed the VSEPR theory for predicting molecular shapes (building on Sidgwick and Powell, 1940)</td></tr>
+      <tr><td>Harold Kroto, Robert Curl and Richard Smalley</td><td>1985</td><td>Discovered fullerenes (C₆₀), a new allotrope of carbon</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Metallic bonding</h3>
+
+    <h3>1. The metallic bond</h3>
+    <p>A <b>metallic bond</b> is the electrostatic attraction between the <b>positive metal ions (cations)</b> and a <b>sea of delocalised electrons</b>. The outer electrons of each metal atom are free to move through the whole structure.</p>
+    <figure>
+      <svg viewBox="0 0 270 165" role="img" aria-label="Regular arrangement of positive metal ions surrounded by a sea of delocalised electrons">
+        <g class="mion"><circle cx="40" cy="35" r="12"/><circle cx="85" cy="35" r="12"/><circle cx="130" cy="35" r="12"/><circle cx="175" cy="35" r="12"/><circle cx="220" cy="35" r="12"/>
+        <circle cx="40" cy="80" r="12"/><circle cx="85" cy="80" r="12"/><circle cx="130" cy="80" r="12"/><circle cx="175" cy="80" r="12"/><circle cx="220" cy="80" r="12"/>
+        <circle cx="40" cy="125" r="12"/><circle cx="85" cy="125" r="12"/><circle cx="130" cy="125" r="12"/><circle cx="175" cy="125" r="12"/><circle cx="220" cy="125" r="12"/></g>
+        <g class="lbl" text-anchor="middle" font-weight="700"><text x="40" y="39">+</text><text x="85" y="39">+</text><text x="130" y="39">+</text><text x="175" y="39">+</text><text x="220" y="39">+</text>
+        <text x="40" y="84">+</text><text x="85" y="84">+</text><text x="130" y="84">+</text><text x="175" y="84">+</text><text x="220" y="84">+</text>
+        <text x="40" y="129">+</text><text x="85" y="129">+</text><text x="130" y="129">+</text><text x="175" y="129">+</text><text x="220" y="129">+</text></g>
+        <g class="edot"><circle cx="62" cy="57" r="3"/><circle cx="108" cy="58" r="3"/><circle cx="152" cy="56" r="3"/><circle cx="198" cy="58" r="3"/><circle cx="62" cy="102" r="3"/><circle cx="108" cy="103" r="3"/><circle cx="152" cy="101" r="3"/><circle cx="198" cy="103" r="3"/><circle cx="62" cy="14" r="3"/><circle cx="152" cy="12" r="3"/><circle cx="108" cy="148" r="3"/><circle cx="198" cy="148" r="3"/><circle cx="18" cy="80" r="3"/><circle cx="244" cy="82" r="3"/></g>
+        <text class="sm" x="135" y="162" text-anchor="middle">Orange = metal ions (+) · Blue dots = delocalised electrons</text>
+      </svg>
+      <figcaption>Metallic bonding: a lattice of cations in a sea of electrons</figcaption>
+    </figure>
+
+    <h3>2. Properties of metals</h3>
+    <div class="scroll"><table>
+      <tr><th>Property</th><th>Explanation</th></tr>
+      <tr><td>Good conductors of electricity and heat</td><td>Delocalised electrons are free to move and carry charge and energy</td></tr>
+      <tr><td>Malleable and ductile</td><td>Layers of ions slide over each other, but the electron sea keeps them bonded</td></tr>
+      <tr><td>Lustrous (shiny)</td><td>Free electrons reflect light</td></tr>
+      <tr><td>High melting and boiling points (most)</td><td>Strong attraction between ions and electron sea</td></tr>
+      <tr><td>Dense and strong</td><td>Closely packed ions in a strong lattice</td></tr>
+    </table></div>
+    <p><b>Strength of the metallic bond</b> increases with: more delocalised electrons per atom (higher group), smaller ionic radius, and higher ionic charge. Examples: Na (1 electron) melts at 98°C, Mg (2 electrons) at 650°C and Al (3 electrons) at 660°C.</p>
+    <div class="work">
+      <p><b>Worked example 1.</b> Why does magnesium have a higher melting point than sodium?</p>
+      <p>Mg contributes <b>2 delocalised electrons</b> and forms Mg²⁺, which is smaller and more highly charged than Na⁺. The attraction between ions and the electron sea is stronger, so more energy is needed to melt it.</p>
+    </div>
+
+    <h3>3. Giant and simple structures compared</h3>
+    <div class="scroll"><table>
+      <tr><th>Type</th><th>Particles and force</th><th>Melting point</th><th>Conductivity</th><th>Example</th></tr>
+      <tr><td>Giant ionic</td><td>Ions; ionic bonds</td><td>High</td><td>Only molten or dissolved</td><td>NaCl, MgO</td></tr>
+      <tr><td>Giant metallic</td><td>Ions and free electrons; metallic bond</td><td>Generally high</td><td>Good (solid and liquid)</td><td>Cu, Fe, Na</td></tr>
+      <tr><td>Giant covalent</td><td>Atoms; strong covalent bonds throughout</td><td>Very high</td><td>None (except graphite)</td><td>Diamond, graphite, SiO₂</td></tr>
+      <tr><td>Simple molecular</td><td>Molecules; weak intermolecular forces</td><td>Low</td><td>None</td><td>H₂O, CO₂, I₂, CH₄</td></tr>
+    </table></div>
+    <div class="scroll"><table>
+      <tr><th>Carbon allotrope</th><th>Structure</th><th>Properties</th></tr>
+      <tr><td>Diamond</td><td>Each C bonded to 4 other C atoms (tetrahedral)</td><td>Hardest natural substance, very high melting point, does not conduct</td></tr>
+      <tr><td>Graphite</td><td>Layers of hexagonal rings; each C bonded to 3 others, with delocalised electrons</td><td>Soft and slippery (weak forces between layers), conducts electricity, used as lubricant and in electrodes and pencils</td></tr>
+      <tr><td>Fullerene (C₆₀)</td><td>Hollow cage of 60 carbon atoms</td><td>Discovered by Kroto, Curl and Smalley</td></tr>
+    </table></div>
+
+    <h3 class="part">Part C: Intermolecular forces</h3>
+    <p>These are the forces <b>between molecules</b>. They are much weaker than covalent bonds (which hold atoms together <i>within</i> a molecule). They determine the melting point, boiling point and solubility of molecular substances.</p>
+
+    <h3>4. Van der Waals forces</h3>
+    <ul>
+      <li><b>London dispersion forces:</b> weak attractions caused by temporary (instantaneous) dipoles. They exist in <b>all</b> molecules and atoms, and get stronger as the molecule gets larger (more electrons). That is why the boiling points of the noble gases and halogens rise down the group (Cl₂ is a gas, Br₂ a liquid, I₂ a solid).</li>
+      <li><b>Dipole–dipole forces:</b> attractions between the δ⁺ end of one polar molecule and the δ⁻ end of another (e.g. HCl, CH₃Cl).</li>
+    </ul>
+
+    <h3>5. Hydrogen bonding</h3>
+    <p>A <b>hydrogen bond</b> is a strong dipole–dipole attraction between a hydrogen atom bonded to <b>N, O or F</b> and a lone pair on an N, O or F atom of a neighbouring molecule.</p>
+    <figure>
+      <svg viewBox="0 0 330 140" role="img" aria-label="Three water molecules linked by hydrogen bonds shown as dashed lines between hydrogen and oxygen atoms">
+        <path class="bnd" d="M50 90 L22 66"/><path class="bnd" d="M50 90 L78 66"/>
+        <path class="bnd" d="M160 90 L132 66"/><path class="bnd" d="M160 90 L188 66"/>
+        <path class="bnd" d="M270 90 L242 66"/><path class="bnd" d="M270 90 L298 66"/>
+        <circle class="atomO" cx="50" cy="90" r="13"/><circle class="atomO" cx="160" cy="90" r="13"/><circle class="atomO" cx="270" cy="90" r="13"/>
+        <circle class="atom" cx="22" cy="66" r="8"/><circle class="atom" cx="78" cy="66" r="8"/><circle class="atom" cx="132" cy="66" r="8"/><circle class="atom" cx="188" cy="66" r="8"/><circle class="atom" cx="242" cy="66" r="8"/><circle class="atom" cx="298" cy="66" r="8"/>
+        <path class="hb" d="M86 68 L148 86"/><path class="hb" d="M196 68 L258 86"/>
+        <text class="lbl" x="50" y="94" text-anchor="middle">O</text><text class="lbl" x="160" y="94" text-anchor="middle">O</text><text class="lbl" x="270" y="94" text-anchor="middle">O</text>
+        <text class="sm" x="22" y="69" text-anchor="middle">H</text><text class="sm" x="78" y="69" text-anchor="middle">H</text><text class="sm" x="132" y="69" text-anchor="middle">H</text><text class="sm" x="188" y="69" text-anchor="middle">H</text><text class="sm" x="242" y="69" text-anchor="middle">H</text><text class="sm" x="298" y="69" text-anchor="middle">H</text>
+        <text class="dl" x="50" y="116" text-anchor="middle">δ−</text><text class="dl" x="78" y="50" text-anchor="middle">δ+</text>
+        <text class="dl" x="160" y="116" text-anchor="middle">δ−</text><text class="dl" x="188" y="50" text-anchor="middle">δ+</text>
+        <text class="sm" x="118" y="108" text-anchor="middle">hydrogen bond</text>
+        <text class="sm" x="228" y="108" text-anchor="middle">hydrogen bond</text>
+        <text class="sm" x="165" y="134" text-anchor="middle">Dashed lines = hydrogen bonds between water molecules</text>
+      </svg>
+      <figcaption>Hydrogen bonding in water</figcaption>
+    </figure>
+    <p><b>Order of strength:</b> covalent bond (about 400 kJ/mol) ≫ hydrogen bond (10–40) &gt; dipole–dipole &gt; London forces (under 10).</p>
+
+    <h3>6. Boiling points of hydrides</h3>
+    <p>For each group, boiling point normally rises down the group as molecules get larger. But NH₃, H₂O and HF are anomalously high because of hydrogen bonding.</p>
+    <figure>
+      <svg viewBox="0 0 300 225" role="img" aria-label="Graph of boiling points of group 14, 15, 16 and 17 hydrides against period; water, hydrogen fluoride and ammonia are far above the trend">
+        <line class="ax" x1="40" y1="190" x2="285" y2="190"/><line class="ax" x1="40" y1="190" x2="40" y2="22"/>
+        <line class="gd" x1="40" y1="94" x2="285" y2="94"/>
+        <text class="sm" x="36" y="44" text-anchor="end">100</text><text class="sm" x="36" y="97" text-anchor="end">0</text><text class="sm" x="36" y="150" text-anchor="end">−100</text><text class="sm" x="36" y="193" text-anchor="end">−180</text>
+        <polyline class="l16" points="60,40.7 120,126 180,115.9 240,95.1"/>
+        <polyline class="l17" points="60,83.3 120,139.3 180,129.7 240,112.7"/>
+        <polyline class="l15" points="60,111.6 120,140.9 180,127.1 240,103.1"/>
+        <polyline class="l14" points="60,180.4 120,153.7 180,140.9 240,121.7"/>
+        <text class="lbl" x="68" y="38">H₂O</text><text class="lbl" x="68" y="82">HF</text><text class="lbl" x="68" y="124">NH₃</text><text class="lbl" x="68" y="178">CH₄</text>
+        <text class="sm" x="60" y="205" text-anchor="middle">2</text><text class="sm" x="120" y="205" text-anchor="middle">3</text><text class="sm" x="180" y="205" text-anchor="middle">4</text><text class="sm" x="240" y="205" text-anchor="middle">5</text>
+        <text class="lbl" x="285" y="220" text-anchor="end">Period of the central element</text>
+        <text class="lbl" x="42" y="14">Boiling point (°C)</text>
+        <line class="l16" x1="150" y1="30" x2="170" y2="30"/><text class="sm" x="174" y="33">Group 16 (H₂O, H₂S...)</text>
+        <line class="l17" x1="150" y1="43" x2="170" y2="43"/><text class="sm" x="174" y="46">Group 17 (HF, HCl...)</text>
+        <line class="l15" x1="150" y1="56" x2="170" y2="56"/><text class="sm" x="174" y="59">Group 15 (NH₃, PH₃...)</text>
+        <line class="l14" x1="150" y1="69" x2="170" y2="69"/><text class="sm" x="174" y="72">Group 14 (CH₄, SiH₄...)</text>
+      </svg>
+      <figcaption>Hydrogen bonding makes the first member of Groups 15, 16 and 17 unusually high</figcaption>
+    </figure>
+
+    <h3>7. Effects of hydrogen bonding in water</h3>
+    <ul>
+      <li><b>High boiling point</b> (100°C), very high for such a small molecule.</li>
+      <li><b>Ice is less dense than water:</b> in ice, hydrogen bonds hold the molecules in an open hexagonal lattice with gaps, so ice floats and lakes freeze from the top.</li>
+      <li>High surface tension and high specific heat capacity.</li>
+      <li>Excellent solvent for ionic and polar substances (alcohols, sugars).</li>
+      <li>Hydrogen bonding also occurs in alcohols and carboxylic acids, which explains why ethanol is miscible with water.</li>
+    </ul>
+
+    <div class="work">
+      <p><b>Worked example 2.</b> Why is the boiling point of HF (20°C) much higher than that of HCl (−85°C)?</p>
+      <p>HF molecules form <b>hydrogen bonds</b> (H attached to F). HCl cannot because Cl is larger and less electronegative, so only weaker dipole–dipole forces exist.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 3.</b> Which of NH₃, CH₄, H₂O and PH₃ can form hydrogen bonds?</p>
+      <p>Hydrogen must be bonded to N, O or F: <b>NH₃ and H₂O</b>. CH₄ and PH₃ cannot.</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 4.</b> Arrange CH₄, NH₃ and H₂O in order of increasing boiling point.</p>
+      <p><b>CH₄ (−162°C) &lt; NH₃ (−33°C) &lt; H₂O (100°C)</b>. CH₄ has only London forces; NH₃ and H₂O have hydrogen bonds, and water's are more extensive (two H and two lone pairs per molecule).</p>
+    </div>
+
+    <h3 class="part">Part D: Shapes of molecules</h3>
+
+    <h3>8. VSEPR theory</h3>
+    <p>Valence Shell Electron Pair Repulsion (Gillespie and Nyholm): electron pairs around a central atom repel each other and arrange themselves as <b>far apart as possible</b>. The molecular shape depends on the number of <b>bonding pairs (bp)</b> and <b>lone pairs (lp)</b>.</p>
+    <p>Repulsion order: <b>lone pair–lone pair &gt; lone pair–bond pair &gt; bond pair–bond pair</b>. Lone pairs therefore squeeze bond angles smaller.</p>
+    <div class="scroll"><table>
+      <tr><th>Bonding pairs</th><th>Lone pairs</th><th>Shape</th><th>Bond angle</th><th>Examples</th></tr>
+      <tr><td>2</td><td>0</td><td>Linear</td><td>180°</td><td>BeCl₂, CO₂, HCl</td></tr>
+      <tr><td>3</td><td>0</td><td>Trigonal planar</td><td>120°</td><td>BF₃, AlCl₃</td></tr>
+      <tr><td>2</td><td>1</td><td>Bent (V-shaped)</td><td>About 119°</td><td>SO₂</td></tr>
+      <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109.5°</td><td>CH₄, NH₄⁺, CCl₄</td></tr>
+      <tr><td>3</td><td>1</td><td>Trigonal pyramidal</td><td>107°</td><td>NH₃, H₃O⁺</td></tr>
+      <tr><td>2</td><td>2</td><td>Bent (V-shaped)</td><td>104.5°</td><td>H₂O</td></tr>
+      <tr><td>5</td><td>0</td><td>Trigonal bipyramidal</td><td>90° and 120°</td><td>PCl₅</td></tr>
+      <tr><td>6</td><td>0</td><td>Octahedral</td><td>90°</td><td>SF₆</td></tr>
+    </table></div>
+    <figure>
+      <svg viewBox="0 0 340 160" role="img" aria-label="Shapes of CO2 linear, BF3 trigonal planar, CH4 tetrahedral, NH3 trigonal pyramidal and H2O bent">
+        <path class="bnd" d="M14 60 L54 60"/><circle class="atomO" cx="12" cy="60" r="7"/><circle class="atom" cx="34" cy="60" r="8"/><circle class="atomO" cx="56" cy="60" r="7"/>
+        <path class="bnd" d="M102 62 L102 34"/><path class="bnd" d="M102 62 L78 78"/><path class="bnd" d="M102 62 L126 78"/>
+        <circle class="atom" cx="102" cy="62" r="8"/><circle class="atomO" cx="102" cy="32" r="7"/><circle class="atomO" cx="77" cy="79" r="7"/><circle class="atomO" cx="127" cy="79" r="7"/>
+        <path class="bnd" d="M170 60 L170 30"/><path class="bnd" d="M170 60 L148 78"/><path class="bnw" d="M170 60 L196 72"/><path class="bnd2" d="M170 60 L186 42"/>
+        <circle class="atom" cx="170" cy="60" r="8"/><circle class="atomO" cx="170" cy="28" r="6"/><circle class="atomO" cx="147" cy="79" r="6"/><circle class="atomO" cx="198" cy="73" r="6"/><circle class="atomO" cx="188" cy="40" r="6"/>
+        <path class="bnd" d="M238 60 L216 82"/><path class="bnd" d="M238 60 L240 88"/><path class="bnd" d="M238 60 L262 82"/>
+        <circle class="atom" cx="238" cy="60" r="8"/><circle class="atomO" cx="215" cy="83" r="6"/><circle class="atomO" cx="240" cy="90" r="6"/><circle class="atomO" cx="263" cy="83" r="6"/>
+        <g class="edot"><circle cx="233" cy="38" r="2.4"/><circle cx="241" cy="38" r="2.4"/></g>
+        <path class="bnd" d="M306 58 L284 80"/><path class="bnd" d="M306 58 L328 80"/>
+        <circle class="atom" cx="306" cy="58" r="8"/><circle class="atomO" cx="283" cy="82" r="6"/><circle class="atomO" cx="329" cy="82" r="6"/>
+        <g class="edot"><circle cx="297" cy="38" r="2.4"/><circle cx="304" cy="35" r="2.4"/><circle cx="312" cy="35" r="2.4"/><circle cx="319" cy="38" r="2.4"/></g>
+        <text class="lbl" x="34" y="112" text-anchor="middle">CO₂</text><text class="sm" x="34" y="126" text-anchor="middle">linear</text><text class="sm" x="34" y="138" text-anchor="middle">180°</text>
+        <text class="lbl" x="102" y="112" text-anchor="middle">BF₃</text><text class="sm" x="102" y="126" text-anchor="middle">trigonal planar</text><text class="sm" x="102" y="138" text-anchor="middle">120°</text>
+        <text class="lbl" x="170" y="112" text-anchor="middle">CH₄</text><text class="sm" x="170" y="126" text-anchor="middle">tetrahedral</text><text class="sm" x="170" y="138" text-anchor="middle">109.5°</text>
+        <text class="lbl" x="238" y="112" text-anchor="middle">NH₃</text><text class="sm" x="238" y="126" text-anchor="middle">pyramidal</text><text class="sm" x="238" y="138" text-anchor="middle">107°</text>
+        <text class="lbl" x="306" y="112" text-anchor="middle">H₂O</text><text class="sm" x="306" y="126" text-anchor="middle">bent</text><text class="sm" x="306" y="138" text-anchor="middle">104.5°</text>
+        <text class="sm" x="170" y="155" text-anchor="middle">Blue dots = lone pairs · thick line = bond towards viewer · dashed = bond away</text>
+      </svg>
+      <figcaption>Shapes of common molecules</figcaption>
+    </figure>
+
+    <div class="work">
+      <p><b>Worked example 5.</b> Predict the shape and bond angle of ammonia, NH₃.</p>
+      <p>N has 5 valence electrons: 3 form bonds with H, leaving <b>1 lone pair</b>. 4 electron pairs give a tetrahedral arrangement, but the shape of the atoms is <b>trigonal pyramidal</b>. The lone pair squeezes the angle to about <b>107°</b> (less than 109.5°).</p>
+    </div>
+    <div class="work">
+      <p><b>Worked example 6.</b> Why is the H–O–H angle in water (104.5°) smaller than the H–N–H angle in ammonia (107°)?</p>
+      <p>Oxygen has <b>two</b> lone pairs, nitrogen has one. Two lone pairs repel the bond pairs more strongly, so the angle is smaller.</p>
+    </div>
+
+    <h3>9. Polarity of molecules</h3>
+    <p>A molecule is <b>polar</b> if it has polar bonds that do <b>not</b> cancel because of its shape. A symmetrical molecule is non-polar even when its bonds are polar.</p>
+    <div class="scroll"><table>
+      <tr><th>Polar molecules</th><th>Non-polar molecules</th></tr>
+      <tr><td>H₂O (bent), NH₃ (pyramidal), HCl, CHCl₃, SO₂</td><td>CO₂ (linear), CH₄ and CCl₄ (tetrahedral), BF₃ (planar), H₂, Cl₂</td></tr>
+    </table></div>
+    <p><b>"Like dissolves like":</b> polar solvents (water) dissolve polar and ionic substances; non-polar solvents (hexane, tetrachloromethane) dissolve non-polar substances such as fats, iodine and grease.</p>
+    <div class="work">
+      <p><b>Worked example 7.</b> CO₂ has two polar C=O bonds, but the molecule is non-polar. Explain.</p>
+      <p>CO₂ is <b>linear</b> and symmetrical, so the two bond dipoles are equal and opposite and <b>cancel</b>. H₂O is bent, so its dipoles do not cancel and it is polar.</p>
+    </div>
+
+    <div class="tip"><b>Exam tips.</b> Intermolecular forces (between molecules) are broken when a molecular substance melts or boils, not the covalent bonds. Hydrogen bonds need H attached to N, O or F. For shapes, count lone pairs first: they change the shape and reduce the angle.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Give each learner a molecule (H₂S, PCl₃, CCl₄, SO₂, HF). They state the number of bond pairs and lone pairs, the shape, and whether it is polar.</p>
+
+    <h3>Homework</h3>
+    <ul>
+      <li>Explain why metals are malleable but ionic solids are brittle.</li>
+      <li>Explain why the boiling points of the halogens increase from F₂ to I₂.</li>
+      <li>Draw hydrogen bonding between two ammonia molecules.</li>
+      <li>State the shape and bond angle of BF₃, H₃O⁺ and PCl₅.</li>
+      <li>Explain why graphite conducts electricity but diamond does not.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+<section id="post">
+  <div class="card">
+    <span class="tag">10 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 6/10 on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: saying covalent bonds break when water boils, forgetting lone pairs when predicting shapes, calling CO₂ polar, and thinking hydrogen bonds exist with any hydrogen atom.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The force of attraction between positive metal ions and the sea of delocalised electrons is called:", o:["Ionic bond","Covalent bond","Metallic bond","Hydrogen bond"], a:2, e:"This is the definition of a metallic bond."},
+      {q:"The unusually high boiling point of water is due to:", o:["Ionic bonding","Hydrogen bonding","Metallic bonding","Its low molar mass"], a:1, e:"Hydrogen bonds between water molecules need extra energy to break."},
+      {q:"The shape of the methane molecule is:", o:["Linear","Tetrahedral","Planar","Pyramidal"], a:1, e:"CH₄ has four bond pairs and no lone pair: tetrahedral."},
+      {q:"Which of the following is a characteristic property of metals?", o:["Brittleness","Poor electrical conductivity","Good electrical conductivity in the solid state","Low density only"], a:2, e:"Delocalised electrons allow metals to conduct as solids."},
+      {q:"The bond angle in a water molecule is approximately:", o:["180°","120°","109.5°","104.5°"], a:3, e:"Two lone pairs reduce the angle to 104.5°."}
+    ],
+    post: [
+      {q:"Metals are malleable and ductile because:", o:["They have strong ionic bonds","Layers of cations can slide over each other while the electron sea holds them together","They contain weak covalent bonds","They consist of free molecules"], a:1, e:"The delocalised electrons keep the ions bonded as layers slide."},
+      {q:"Magnesium has a higher melting point than sodium because magnesium has:", o:["Larger atoms","More delocalised electrons per atom and a more highly charged, smaller ion","Fewer delocalised electrons","A lower atomic number"], a:1, e:"Mg²⁺ with 2 delocalised electrons gives a stronger metallic bond than Na⁺ with 1."},
+      {q:"Hydrogen bonding is present in all of the following EXCEPT:", o:["H₂O","NH₃","HF","CH₄"], a:3, e:"Carbon is not N, O or F, so CH₄ cannot form hydrogen bonds."},
+      {q:"Which of the following hydrides has the highest boiling point?", o:["CH₄","H₂S","H₂O","HCl"], a:2, e:"Water has extensive hydrogen bonding."},
+      {q:"The shape of the ammonia molecule is:", o:["Linear","Trigonal planar","Trigonal pyramidal","Tetrahedral"], a:2, e:"Three bond pairs and one lone pair give a trigonal pyramidal shape."},
+      {q:"The bond angle in methane is:", o:["90°","104.5°","107°","109.5°"], a:3, e:"Four bond pairs, no lone pairs: 109.5°."},
+      {q:"Which of the following molecules is non-polar even though it has polar bonds?", o:["H₂O","NH₃","CO₂","HCl"], a:2, e:"CO₂ is linear, so the two C=O dipoles cancel."},
+      {q:"The boiling points of the noble gases increase down the group because of an increase in:", o:["Hydrogen bonding","Van der Waals (London) forces","Ionic bonding","Metallic bonding"], a:1, e:"Larger atoms have more electrons and stronger London dispersion forces."},
+      {q:"Ice floats on water because:", o:["Ice has a higher mass","Hydrogen bonding holds the molecules in an open lattice, making ice less dense than water","Ice conducts heat better","Water molecules in ice are smaller"], a:1, e:"The open hexagonal structure takes up more volume."},
+      {q:"The VSEPR theory of molecular shapes was developed by:", o:["Gillespie and Nyholm","Lewis and Langmuir","Pauling and Kossel","Bohr and Sommerfeld"], a:0, e:"Gillespie and Nyholm developed VSEPR in 1957."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w5d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), m;
+      if(s < 6){ m = "Post-test "+s+"/10: below 6. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(s < 8){ m = "Post-test "+s+"/10: fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/10: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

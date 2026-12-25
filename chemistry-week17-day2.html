@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 17, Day 2</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #14292b;margin-right:5px;vertical-align:-1px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 17, Day 2 · Princeko Edubiz Enterprise</p>
+  <h1>Alkanoic Acids, Alkanoates, Fats and Soaps</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Carl Scheele (Swedish)</td><td>1780s</td><td>Isolated glycerol from olive oil, and tartaric, lactic and citric acids</td></tr>
+      <tr><td>Michel Chevreul (French)</td><td>1813–1823</td><td>Showed that fats are esters of glycerol and fatty acids; named stearic and oleic acids</td></tr>
+      <tr><td>Hermann Kolbe (German)</td><td>1845</td><td>Made ethanoic acid from inorganic substances (carbon, chlorine, sulphur)</td></tr>
+      <tr><td>Marcellin Berthelot (French)</td><td>1854</td><td>Made fats by heating glycerol with fatty acids</td></tr>
+      <tr><td>Emil Fischer (German) and Arthur Speier</td><td>1895</td><td>Acid-catalysed esterification (Fischer esterification)</td></tr>
+      <tr><td>Wilhelm Normann (German)</td><td>1901</td><td>Patented the hydrogenation of liquid oils with a nickel catalyst (hardened fats)</td></tr>
+      <tr><td>German chemists (BASF)</td><td>1916–1917</td><td>Made the first synthetic (soapless) detergents</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Alkanoic acids (carboxylic acids)</h3>
+    <p>Alkanoic acids contain the <b>carboxyl group, –COOH</b> (a carbonyl and a hydroxyl on the same carbon). General formula <b>CₙH₂ₙ₊₁COOH</b>. Names end in <b>-oic acid</b>, and the carboxyl carbon is carbon 1.</p>
+    <div class="scroll"><table>
+      <tr><th>Name (common name)</th><th>Formula</th><th>Boiling point (°C)</th><th>Occurrence</th></tr>
+      <tr><td>Methanoic acid (formic)</td><td>HCOOH</td><td>101</td><td>Ant and nettle stings</td></tr>
+      <tr><td>Ethanoic acid (acetic)</td><td>CH₃COOH</td><td>118</td><td>Vinegar (5–8%)</td></tr>
+      <tr><td>Propanoic acid</td><td>CH₃CH₂COOH</td><td>141</td><td>Preservative in bread</td></tr>
+      <tr><td>Butanoic acid (butyric)</td><td>CH₃(CH₂)₂COOH</td><td>164</td><td>Rancid butter, sweat</td></tr>
+      <tr><td>Hexadecanoic (palmitic); octadecanoic (stearic)</td><td>C₁₅H₃₁COOH; C₁₇H₃₅COOH</td><td>solids</td><td>Fats and oils</td></tr>
+    </table></div>
+    <p>Other organic acids: <b>ethanedioic (oxalic) acid</b>, HOOC–COOH (rhubarb, used to standardise KMnO₄); <b>citric acid</b> (citrus fruits); <b>lactic acid</b> (sour milk); <b>tartaric acid</b> (grapes); <b>ascorbic acid</b> (vitamin C).</p>
+    <figure>
+      <svg viewBox="0 0 340 120" role="img" aria-label="Two ethanoic acid molecules joined as a dimer by two hydrogen bonds between the C=O of one and the O-H of the other">
+        <g stroke="#14292b" stroke-width="2.4" fill="none"><line x1="60" y1="60" x2="90" y2="60"/><line x1="90" y1="60" x2="126" y2="36"/><line x1="94" y1="66" x2="130" y2="42"/><line x1="90" y1="60" x2="126" y2="84"/><line x1="280" y1="60" x2="250" y2="60"/><line x1="250" y1="60" x2="214" y2="84"/><line x1="246" y1="54" x2="210" y2="78"/><line x1="250" y1="60" x2="214" y2="36"/></g>
+        <g stroke="#b4532a" stroke-width="2" stroke-dasharray="4 3" fill="none"><line x1="140" y1="36" x2="203" y2="36"/><line x1="140" y1="84" x2="203" y2="84"/></g>
+        <g class="xb" text-anchor="middle"><text x="50" y="64">CH₃</text><text x="90" y="55">C</text><text x="132" y="34">O</text><text x="132" y="92">O</text><text x="170" y="100" style="fill:#b4532a">H</text><text x="170" y="30" style="fill:#b4532a">H</text><text x="208" y="34">O</text><text x="208" y="92">O</text><text x="250" y="55">C</text><text x="292" y="64">CH₃</text></g>
+        <text class="xs" x="170" y="62" text-anchor="middle">two hydrogen bonds</text><text class="xs" x="170" y="114" text-anchor="middle">Dimer: this gives carboxylic acids high boiling points</text>
+      </svg>
+      <figcaption>Hydrogen-bonded dimer of ethanoic acid</figcaption>
+    </figure>
+    <h3>Physical properties</h3>
+    <ul>
+      <li>Strong <b>hydrogen bonding</b> (they even form pairs, dimers) gives them higher boiling points than alcohols of similar mass. The first four are <b>miscible with water</b>; solubility falls with chain length; higher acids are waxy solids, insoluble in water. They have sharp, unpleasant smells (butanoic acid smells of rancid butter).</li>
+      <li><b>Glacial ethanoic acid</b> is the pure acid, which freezes at 17°C to an icy solid.</li>
+    </ul>
+    <h3>Preparation</h3>
+    <ul>
+      <li><b>Oxidation of primary alcohols or aldehydes</b> by acidified K₂Cr₂O₇ or KMnO₄ under reflux: CH₃CH₂OH + 2[O] → CH₃COOH + H₂O.</li>
+      <li><b>Fermentation (vinegar):</b> ethanol (from wine, palm wine or cider) is oxidised in air by <i>Acetobacter</i> bacteria: C₂H₅OH + O₂ → CH₃COOH + H₂O.</li>
+      <li><b>Hydrolysis of esters</b> and of nitriles; industrially by reacting methanol with carbon(II) oxide (rhodium or iridium catalyst).</li>
+    </ul>
+    <h3>Reactions of ethanoic acid</h3>
+    <div class="scroll"><table>
+      <tr><th>Reaction</th><th>Equation</th></tr>
+      <tr><td>Weak acid in water</td><td>CH₃COOH ⇌ CH₃COO⁻ + H⁺ (only about 1% ionised in 0.1 M, Ka = 1.8 × 10⁻⁵)</td></tr>
+      <tr><td>With a reactive metal</td><td>Mg + 2CH₃COOH → (CH₃COO)₂Mg + H₂</td></tr>
+      <tr><td>With a base or alkali</td><td>CH₃COOH + NaOH → CH₃COONa + H₂O</td></tr>
+      <tr><td>With a carbonate or hydrogencarbonate</td><td>CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂ (<b>effervescence: test for a carboxylic acid</b>)</td></tr>
+      <tr><td>With an alcohol (esterification)</td><td>CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (conc. H₂SO₄, heat)</td></tr>
+      <tr><td>With PCl₅</td><td>CH₃COOH + PCl₅ → CH₃COCl + POCl₃ + HCl (ethanoyl chloride)</td></tr>
+      <tr><td>Decarboxylation of its sodium salt</td><td>CH₃COONa + NaOH → CH₄ + Na₂CO₃ (heated with soda lime)</td></tr>
+      <tr><td>Reduction</td><td>CH₃COOH → CH₃CH₂OH (with LiAlH₄)</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Methanoic acid is special:</b> it also has an aldehyde-like H, so it is a <b>reducing agent</b> (it gives a silver mirror with Tollens' reagent and decolourises acidified KMnO₄), and conc. H₂SO₄ dehydrates it to carbon(II) oxide: HCOOH → CO + H₂O.</li>
+      <li><b>Uses:</b> vinegar and food preservation (E260); making ethanoic anhydride, cellulose acetate (fibres, films), <b>aspirin</b>, vinyl ethanoate for paints; solvents. Methanoic acid: coagulating rubber latex, tanning leather, descaling.</li>
+    </ul>
+
+    <h3 class="part">Part C: Alkanoates (esters)</h3>
+    <p>Esters have the group <b>–COO–</b> and the general formula <b>RCOOR'</b>. They are named <b>alkyl alkanoate</b>: the alkyl group comes from the alcohol and the alkanoate from the acid. CH₃COOC₂H₅ is <b>ethyl ethanoate</b>; HCOOCH₃ is methyl methanoate.</p>
+    <ul>
+      <li><b>Preparation (esterification):</b> acid + alcohol ⇌ ester + water, with conc. H₂SO₄ as catalyst and a dehydrating agent, heated under reflux. The reaction is <b>reversible</b>, so the yield is raised by using excess alcohol or removing water. With Kc = 4 (Week 11) the maximum yield from 1 : 1 amounts is 67%.</li>
+      <li><b>Properties:</b> colourless, volatile liquids with <b>sweet, fruity smells</b>; slightly soluble in water (there is no hydrogen bonding between ester molecules, so their boiling points are lower than those of the acids); excellent solvents.</li>
+      <li><b>Hydrolysis:</b> with dilute acid or water it is the reverse of esterification. With <b>sodium hydroxide solution (saponification)</b> it goes to completion: CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH.</li>
+      <li><b>Isomers:</b> an ester is a functional group isomer of the carboxylic acid with the same carbon number. C₂H₄O₂ is ethanoic acid or methyl methanoate. C₃H₆O₂ is propanoic acid, methyl ethanoate or ethyl methanoate.</li>
+      <li><b>Natural esters and flavours:</b> pentyl ethanoate (banana), octyl ethanoate (orange), ethyl butanoate (pineapple), methyl 2-hydroxybenzoate (oil of wintergreen).</li>
+      <li><b>Uses:</b> artificial flavours and perfumes, solvents (ethyl ethanoate in nail-varnish remover and paints), plasticisers, polyesters (Terylene from a dicarboxylic acid and a diol), and fats and oils.</li>
+    </ul>
+
+    <h3 class="part">Part D: Fats and oils</h3>
+    <p><b>Fats and oils</b> are <b>triglycerides</b>: triesters of <b>propane-1,2,3-triol (glycerol)</b> with three long-chain <b>fatty acids</b>.</p>
+    <div class="scroll"><table>
+      <tr><th>Fatty acid</th><th>Formula</th><th>Type</th></tr>
+      <tr><td>Palmitic (hexadecanoic)</td><td>C₁₅H₃₁COOH</td><td>Saturated</td></tr>
+      <tr><td>Stearic (octadecanoic)</td><td>C₁₇H₃₅COOH</td><td>Saturated</td></tr>
+      <tr><td>Oleic</td><td>C₁₇H₃₃COOH</td><td>Unsaturated (one C=C)</td></tr>
+      <tr><td>Linoleic; linolenic</td><td>C₁₇H₃₁COOH; C₁₇H₂₉COOH</td><td>Unsaturated (two; three C=C)</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Fats</b> (butter, lard, tallow) are <b>solid</b> at room temperature because they are mostly saturated; <b>oils</b> (groundnut, soya, olive, cottonseed) are <b>liquid</b> because they contain more unsaturated acids, whose cis double bonds prevent close packing. Palm oil is semi-solid (rich in palmitic acid); palm kernel oil is rich in saturated lauric acid.</li>
+      <li><b>Test for unsaturation:</b> bromine water is decolourised by oils (and iodine solution is used to find the iodine value).</li>
+      <li><b>Hydrolysis and saponification:</b> fat + 3NaOH → glycerol + 3 sodium fatty-acid salts (soap): (C₁₇H₃₅COO)₃C₃H₅ + 3NaOH → 3C₁₇H₃₅COONa + C₃H₅(OH)₃.</li>
+      <li><b>Hydrogenation (hardening):</b> oils + H₂ with a nickel catalyst give solid, saturated fats: this makes margarine.</li>
+      <li><b>Rancidity:</b> fats go rancid when they are hydrolysed by moisture or enzymes to free fatty acids (e.g. butanoic acid), and when oxygen attacks the C=C bonds. Prevent it by storing cool, dry and airtight, and by adding antioxidants.</li>
+      <li><b>Biodiesel:</b> oil + methanol (NaOH catalyst) → methyl esters + glycerol.</li>
+      <li><b>Uses:</b> food and cooking, making soap, candles, paints and varnish, margarine, cosmetics, biodiesel, lubricants, and (with glycerol) explosives.</li>
+    </ul>
+
+    <h3 class="part">Part E: Soaps and detergents</h3>
+    <figure>
+      <svg viewBox="0 0 340 190" role="img" aria-label="A soap molecule has a water-loving carboxylate head and a long water-hating hydrocarbon tail; in water the tails point into a grease droplet and the heads face the water, forming a micelle">
+        <text class="bd" x="86" y="16" text-anchor="middle">A soap ion</text><text class="bd" x="250" y="16" text-anchor="middle">Micelle around grease</text>
+        <circle cx="34" cy="62" r="11" fill="#cfe3ff" stroke="#14292b" stroke-width="1.6"/><text class="xs" x="34" y="65" text-anchor="middle">COO⁻</text>
+        <path d="M45 62 l10 -9 l10 9 l10 -9 l10 9 l10 -9 l10 9 l10 -9 l10 9 l10 -9 l10 9" stroke="#14292b" stroke-width="2.4" fill="none"/>
+        <text class="xb" x="34" y="92" text-anchor="middle">Head</text><text class="xs" x="34" y="103" text-anchor="middle">hydrophilic</text><text class="xs" x="34" y="114" text-anchor="middle">(water-loving)</text>
+        <text class="xb" x="108" y="92" text-anchor="middle">Tail</text><text class="xs" x="108" y="103" text-anchor="middle">hydrophobic</text><text class="xs" x="108" y="114" text-anchor="middle">(grease-loving,</text><text class="xs" x="108" y="125" text-anchor="middle">long hydrocarbon chain)</text>
+        <text class="xs" x="86" y="150" text-anchor="middle">e.g. sodium stearate</text><text class="xs" x="86" y="162" text-anchor="middle">CH₃(CH₂)₁₆COO⁻ Na⁺</text>
+        <circle cx="250" cy="96" r="28" fill="#ffe9a8" stroke="#b4532a" stroke-width="1.6"/><text class="xb" x="250" y="99" text-anchor="middle">grease</text>
+        <g stroke="#14292b" stroke-width="2"><line x1="278" y1="96" x2="300" y2="96"/><line x1="268" y1="116" x2="284" y2="132"/><line x1="250" y1="124" x2="250" y2="146"/><line x1="232" y1="116" x2="216" y2="132"/><line x1="222" y1="96" x2="200" y2="96"/><line x1="232" y1="76" x2="216" y2="60"/><line x1="250" y1="68" x2="250" y2="46"/><line x1="268" y1="76" x2="284" y2="60"/></g>
+        <g fill="#cfe3ff" stroke="#14292b" stroke-width="1.4"><circle cx="308" cy="96" r="7"/><circle cx="290" cy="138" r="7"/><circle cx="250" cy="154" r="7"/><circle cx="210" cy="138" r="7"/><circle cx="192" cy="96" r="7"/><circle cx="210" cy="54" r="7"/><circle cx="250" cy="38" r="7"/><circle cx="290" cy="54" r="7"/></g>
+        <text class="xs" x="250" y="178" text-anchor="middle">Heads point into the water; the micelle carries grease away</text>
+        <text class="xs" x="250" y="188" text-anchor="middle">(negatively charged heads repel each other, so the droplets stay apart)</text>
+      </svg>
+      <figcaption>Structure and cleaning action of a soap</figcaption>
+    </figure>
+    <ul>
+      <li><b>Soap</b> is the sodium (hard soap) or potassium (soft soap) salt of a long-chain fatty acid.</li>
+      <li><b>Manufacture:</b> boil fat or oil (palm kernel oil, tallow, coconut oil) with sodium hydroxide solution (saponification). Add <b>common salt</b> to "salt out" the soap, which floats as curds because it is less soluble in brine. The lower layer (glycerol and brine) is run off, and the glycerol is recovered. The soap is washed, mixed with perfume, colour and filler, then pressed and moulded. <b>Black soap</b> is made locally from palm oil and the potash (KOH) obtained from plantain-peel or cocoa-pod ash.</li>
+      <li><b>Cleaning action:</b> the hydrophobic tails dissolve in the grease and the hydrophilic heads stay in the water, so the grease is broken into tiny droplets (an <b>emulsion</b> of micelles) that are washed away. Soap also lowers the surface tension of water, so it wets fabric and foams.</li>
+      <li><b>Problem with hard water:</b> 2C₁₇H₃₅COO⁻ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca↓ (scum). Soap is wasted and no lather forms until the Ca²⁺ and Mg²⁺ are used up.</li>
+    </ul>
+    <div class="scroll"><table>
+      <tr><th></th><th>Soap</th><th>Soapless detergent</th></tr>
+      <tr><td>Made from</td><td>Fats and oils (natural)</td><td>Petroleum products (sodium alkylbenzenesulphonates) or fatty alcohols (sodium alkyl sulphates)</td></tr>
+      <tr><td>Head group</td><td>–COO⁻ Na⁺</td><td>–SO₃⁻ Na⁺ or –OSO₃⁻ Na⁺</td></tr>
+      <tr><td>In hard water</td><td>Forms scum with Ca²⁺ and Mg²⁺</td><td>Calcium and magnesium salts are <b>soluble</b>: no scum</td></tr>
+      <tr><td>In acidic water</td><td>Forms insoluble fatty acids</td><td>Still works (salt of a strong acid)</td></tr>
+      <tr><td>Biodegradability</td><td>Biodegradable</td><td>Linear-chain types are biodegradable; old branched-chain types were not and caused foaming in rivers and eutrophication</td></tr>
+    </table></div>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> Name HCOOH, CH₃CH₂CH₂COOH and (CH₃)₂CHCOOH, and find the acid CₙH₂ₙ₊₁COOH with Mr = 74. (C = 12, H = 1, O = 16)</p><p><b>Methanoic acid</b>; <b>butanoic acid</b>; <b>2-methylpropanoic acid</b>. Mr = 14n + 46 = 74, so n = 2: <b>C₂H₅COOH</b> (propanoic acid).</p></div>
+    <div class="work"><p><b>Worked example 2 (titration of vinegar).</b> 10.0 cm³ of vinegar is diluted to 100.0 cm³. 25.0 cm³ of the dilution needs 21.0 cm³ of 0.100 mol/dm³ NaOH. Find the concentration (mol/dm³ and g/100 cm³) of ethanoic acid in the vinegar. (CH₃COOH = 60)</p><p>n(NaOH) = 0.100 × 0.0210 = 0.00210 mol = n(acid in 25 cm³). In 100 cm³: 0.00840 mol, which was in 10.0 cm³ of vinegar. C = 0.00840 ÷ 0.0100 = <b>0.84 mol/dm³</b>. Mass in 100 cm³ = 0.084 mol × 60 = <b>5.04 g</b> (5.0% w/v).</p></div>
+    <div class="work"><p><b>Worked example 3.</b> What volume of CO₂ at s.t.p. forms when 6.0 g of ethanoic acid reacts with excess sodium hydrogencarbonate?</p><p>n(acid) = 0.10 mol = n(CO₂). V = <b>2.24 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> What volume of hydrogen and what mass of magnesium ethanoate form when 2.4 g of magnesium reacts with excess ethanoic acid? (Mg = 24, (CH₃COO)₂Mg = 142)</p><p>n(Mg) = 0.10 mol. H₂ = 0.10 mol = <b>2.24 dm³</b>. Salt = 0.10 × 142 = <b>14.2 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> 0.20 mol of ethanoic acid and 0.20 mol of ethanol are mixed with a catalyst; Kc = 4.0. Find the mass of ester at equilibrium. (ethyl ethanoate = 88)</p><p>x² ÷ (0.20 − x)² = 4.0, so x ÷ (0.20 − x) = 2 and x = 0.133 mol. Mass = 0.133 × 88 = <b>11.7 g</b> (67% yield).</p></div>
+    <div class="work"><p><b>Worked example 6.</b> 8.8 g of ethyl ethanoate is hydrolysed completely with excess NaOH. Find the masses of sodium ethanoate and ethanol formed. (Na = 23, C = 12, H = 1, O = 16)</p><p>n(ester) = 0.10 mol. Sodium ethanoate = 0.10 × 82 = <b>8.2 g</b>; ethanol = 0.10 × 46 = <b>4.6 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> An ester of formula C₄H₈O₂ hydrolyses to ethanoic acid and an alcohol. Name the ester and the alcohol.</p><p>Ethanoic acid gives C₂ for the acid part, so the alcohol part has C₂: the alcohol is <b>ethanol</b> and the ester is <b>ethyl ethanoate</b>, CH₃COOC₂H₅.</p></div>
+    <div class="work"><p><b>Worked example 8 (soap manufacture).</b> 89 g of tristearin (M = 890) is saponified with excess NaOH. Find the masses of soap (sodium stearate, M = 306) and glycerol (M = 92) formed, and the mass of NaOH needed. (NaOH = 40)</p><p>n(fat) = 0.10 mol. Soap: 3 × 0.10 = 0.30 mol × 306 = <b>91.8 g</b>. Glycerol: 0.10 mol × 92 = <b>9.2 g</b>. NaOH = 0.30 × 40 = <b>12 g</b>. (Check: 89 + 12 = 101 = 91.8 + 9.2.)</p></div>
+    <div class="work"><p><b>Worked example 9 (saponification value).</b> The saponification value is the mass of KOH in mg needed to saponify 1 g of fat. Find it for tristearin (M = 890). (KOH = 56)</p><p>1 mol of fat needs 3 mol of KOH = 168 g. Per gram of fat: 168 ÷ 890 = 0.189 g = <b>189 mg/g</b>.</p></div>
+    <div class="work"><p><b>Worked example 10 (hardening).</b> What volume of hydrogen at s.t.p. is needed to convert 88.4 g of triolein (M = 884) into tristearin?</p><p>Each triolein has 3 C=C bonds. n(triolein) = 0.10 mol, so n(H₂) = 0.30 mol. V = 0.30 × 22.4 = <b>6.72 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 11 (hard water).</b> What mass of calcium stearate precipitates when 0.010 mol of Ca²⁺ is removed from hard water by excess soap? (Ca = 40, C₁₇H₃₅COO = 283)</p><p>M[(C₁₇H₃₅COO)₂Ca] = 2 × 283 + 40 = 606. Mass = 0.010 × 606 = <b>6.06 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 12.</b> Show that ethanoic acid and glucose have the same empirical formula, and find the percentage of carbon in ethanoic acid.</p><p>CH₃COOH = C₂H₄O₂ → <b>CH₂O</b>; glucose C₆H₁₂O₆ → <b>CH₂O</b>. % C in ethanoic acid = 24 ÷ 60 × 100 = <b>40%</b>.</p></div>
+    <div class="work"><p><b>Worked example 13.</b> Find the pH of 0.10 mol/dm³ ethanoic acid (Ka = 1.8 × 10⁻⁵). (log 1.34 = 0.13)</p><p>[H⁺] = √(Ka × C) = √(1.8 × 10⁻⁶) = 1.34 × 10⁻³. pH = 3 − 0.13 = <b>2.87</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Effervescence with NaHCO₃ identifies a carboxylic acid. Esterification is reversible and acid-catalysed; saponification (with NaOH) is irreversible. Soap = sodium salt of a fatty acid; saponification gives soap and glycerol; salt precipitates the soap. Hard water gives scum with soap but not with soapless detergents. Unsaturated oils decolourise bromine water and are hardened with H₂/Ni.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Learners make soap: heat 10 g of palm kernel oil with 20 cm³ of 5 mol/dm³ NaOH solution, stir, add saturated sodium chloride solution, and filter off the soap curds (teacher supervised, with gloves and goggles). They then compare lathers in distilled water and hard water for soap and a detergent.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Write the names and formulae of the first four alkanoic acids and give two uses of ethanoic acid.</li>
+      <li>Describe how an ester is prepared and written, using ethyl ethanoate, and give two uses of esters.</li>
+      <li>Write the equation for the saponification of tristearin and explain the role of sodium chloride.</li>
+      <li>Explain the cleaning action of soap and why it forms scum in hard water.</li>
+      <li>State three differences between soaps and soapless detergents.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: naming the ester the wrong way round, calling esterification irreversible, forgetting why salt is added in soap making, and mixing up soap with soapless detergents in hard water.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The functional group of the alkanoic acids is:", o:["–OH","–COOH","–CHO","C=C"], a:1, e:"The carboxyl group, –COOH."},
+      {q:"Vinegar contains:", o:["Methanoic acid","Citric acid","Ethanoic acid","Lactic acid"], a:2, e:"Vinegar is a 5–8% solution of ethanoic acid."},
+      {q:"Soap is manufactured by:", o:["Hydrogenation of oils","Cracking of petroleum","Fermentation","Saponification of fats or oils"], a:3, e:"Fats are boiled with sodium hydroxide."},
+      {q:"The reaction of an alcohol with an acid to form an ester is called:", o:["Esterification","Hydrolysis","Saponification","Neutralisation"], a:0, e:"Alcohol + acid ⇌ ester + water."},
+      {q:"Fats and oils are esters of fatty acids with:", o:["Ethanol","Glycerol","Methanol","Glucose"], a:1, e:"They are triesters of propane-1,2,3-triol."}
+    ],
+    post: [
+      {q:"The IUPAC name of CH₃CH₂COOH is:", o:["Ethanoic acid","Propanoic acid","Butanoic acid","Propanal"], a:1, e:"Three carbons including the carboxyl carbon."},
+      {q:"Which of the following reacts with ethanoic acid to produce carbon(IV) oxide?", o:["Sodium chloride","Ethanol","Sodium hydrogencarbonate","Methane"], a:2, e:"Carboxylic acids liberate CO₂ from carbonates."},
+      {q:"The ester formed from ethanol and ethanoic acid is:", o:["Methyl ethanoate","Ethyl methanoate","Propyl ethanoate","Ethyl ethanoate"], a:3, e:"The alkyl group comes from the alcohol."},
+      {q:"The alkaline hydrolysis of an ester with sodium hydroxide solution is called:", o:["Saponification","Esterification","Hydration","Neutralisation"], a:0, e:"It gives the sodium salt of the acid and the alcohol."},
+      {q:"When palm kernel oil is boiled with sodium hydroxide, the other product besides soap is:", o:["Ethanol","Glycerol","Methanol","Water only"], a:1, e:"Glycerol (propane-1,2,3-triol) forms."},
+      {q:"Soap does not lather well in hard water because:", o:["It is acidic","It is oxidised","It forms insoluble calcium and magnesium salts (scum)","It is insoluble in water"], a:2, e:"Ca²⁺ and Mg²⁺ precipitate the soap anions."},
+      {q:"Soapless detergents work better than soap in hard water because their calcium salts are:", o:["Insoluble","Acidic","Volatile","Soluble"], a:3, e:"No scum forms."},
+      {q:"The hardening of vegetable oils to make margarine involves:", o:["Oxidation","Hydrolysis","Cracking","Hydrogenation with a nickel catalyst"], a:3, e:"C=C bonds in the oil are saturated."},
+      {q:"Which of the following is a saturated fatty acid?", o:["Stearic acid","Oleic acid","Linoleic acid","Linolenic acid"], a:0, e:"Stearic acid, C₁₇H₃₅COOH, has no C=C bonds."},
+      {q:"Rancidity of fats and oils is caused by:", o:["Hydrolysis and oxidation","Hydrogenation","Saponification","Neutralisation"], a:0, e:"Moisture and oxygen break down the fat to smelly products."},
+      {q:"What mass of ethanoic acid is present in 1.0 dm³ of a 0.50 mol/dm³ solution? (C = 12, H = 1, O = 16)", o:["15 g","30 g","60 g","120 g"], a:1, e:"0.50 × 60 = 30 g."},
+      {q:"Fats were shown to be esters of glycerol and fatty acids by:", o:["Hermann Kolbe","Emil Fischer","Michel Chevreul","Carl Scheele"], a:2, e:"Chevreul's work (1813–1823)."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w17d2";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Week 18."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

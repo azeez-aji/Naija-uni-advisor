@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 15, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.ax{stroke:var(--ink);stroke-width:1.6;fill:none}
+.gd{stroke:var(--line);stroke-width:1;fill:none}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.c1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+.c2{stroke:var(--warm);stroke-width:3;fill:none;stroke-linecap:round}
+.tg{stroke:#14292b;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.pt{fill:var(--warm)}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #14292b;margin-right:5px;vertical-align:-1px}
+@media print{header,.tabs,.row,.btn,.gate,.status{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 15, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Qualitative Analysis: Tests for Ions and Gases</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Lesson steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="pre" aria-selected="true">1. Pre-test</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<section id="pre" class="active">
+  <div class="card">
+    <span class="tag">5 questions · compulsory</span>
+    <h2>Pre-lesson test</h2>
+    <p class="note">Answer every question and submit. The lesson unlocks only after you submit this test.</p>
+    <div id="pre-q"></div>
+    <p class="note" id="pre-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="pre-submit">Submit pre-test</button>
+      <button class="btn ghost" id="pre-next" hidden>Start the lesson</button>
+    </div>
+    <div class="score" id="pre-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Robert Boyle (Irish)</td><td>1660s</td><td>Introduced chemical tests: plant indicators, silver nitrate for chlorides, flame and precipitation tests</td></tr>
+      <tr><td>Torbern Bergman (Swedish)</td><td>1770s</td><td>Developed systematic qualitative analysis (wet tests and the blowpipe)</td></tr>
+      <tr><td>Carl Fresenius (German)</td><td>1841</td><td>Wrote the standard textbook of systematic qualitative analysis</td></tr>
+      <tr><td>Robert Bunsen and Gustav Kirchhoff (German)</td><td>1859–1861</td><td>Flame spectra for identifying elements; discovered rubidium and caesium</td></tr>
+      <tr><td>Karl Friedrich Mohr (German)</td><td>1856</td><td>Titration of chloride with silver nitrate using chromate as indicator</td></tr>
+      <tr><td>Fritz Pregl (Austrian)</td><td>1910s</td><td>Microanalysis of tiny samples (Nobel Prize 1923)</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Approach to an unknown salt</h3>
+    <p><b>Qualitative analysis</b> identifies the ions or gases present in a substance (what is there), as opposed to quantitative analysis (how much). Work in this order:</p>
+    <ol>
+      <li><b>Appearance:</b> colour of the solid and of its solution. Blue or blue-green suggests Cu²⁺; pale green Fe²⁺; yellow or brown Fe³⁺; white or colourless suggests Na⁺, K⁺, Ca²⁺, Mg²⁺, Al³⁺, Zn²⁺, Pb²⁺, NH₄⁺.</li>
+      <li><b>Solubility in water:</b> all Na⁺, K⁺, NH₄⁺ salts and all nitrates dissolve; most carbonates, phosphates and sulphides do not (Week 8).</li>
+      <li><b>Heating the solid:</b> note any gas, colour change or sublimate (e.g. CuCO₃ green → black CuO; ZnO yellow when hot, white cold; PbO yellow-brown; hydrated salts give water).</li>
+      <li><b>Flame test</b> for the cation.</li>
+      <li><b>Dilute acid</b> to test for carbonate, sulphite and sulphide.</li>
+      <li>Tests with <b>NaOH(aq)</b> and <b>NH₃(aq)</b> for the cation, and tests for the anion.</li>
+    </ol>
+
+    <h3 class="part">Part C: Tests for cations</h3>
+    <h3>1. Flame tests</h3>
+    <p>Dip a clean nichrome or platinum wire into conc. HCl, then into the solid, and hold it in a non-luminous Bunsen flame.</p>
+    <div class="scroll"><table>
+      <tr><th>Cation</th><th>Flame colour</th></tr>
+      <tr><td>Li⁺</td><td>Crimson red</td></tr><tr><td>Na⁺</td><td>Golden yellow</td></tr><tr><td>K⁺</td><td>Lilac</td></tr><tr><td>Ca²⁺</td><td>Brick red</td></tr><tr><td>Sr²⁺</td><td>Crimson</td></tr><tr><td>Ba²⁺</td><td>Apple green</td></tr><tr><td>Cu²⁺</td><td>Blue-green</td></tr><tr><td>Mg²⁺, Al³⁺, Zn²⁺, Fe, Pb²⁺</td><td>No characteristic colour (so use the NaOH and NH₃ tests)</td></tr>
+    </table></div>
+
+    <h3>2. Sodium hydroxide and ammonia solutions</h3>
+    <p>Add the alkali <b>drop by drop</b>, then in <b>excess</b>.</p>
+    <div class="scroll"><table>
+      <tr><th>Cation</th><th>NaOH(aq), a little</th><th>NaOH(aq), excess</th><th>NH₃(aq), a little then excess</th></tr>
+      <tr><td>Ca²⁺</td><td><span class="dot" style="background:#fff"></span>White precipitate (sparingly)</td><td>Insoluble</td><td>No precipitate (or very slight)</td></tr>
+      <tr><td>Mg²⁺</td><td><span class="dot" style="background:#fff"></span>White precipitate</td><td>Insoluble</td><td>White precipitate, insoluble in excess</td></tr>
+      <tr><td>Al³⁺</td><td><span class="dot" style="background:#fff"></span>White precipitate</td><td><b>Dissolves</b> (colourless solution)</td><td>White precipitate, <b>insoluble</b> in excess</td></tr>
+      <tr><td>Zn²⁺</td><td><span class="dot" style="background:#fff"></span>White precipitate</td><td><b>Dissolves</b> (colourless)</td><td>White precipitate, <b>dissolves</b> in excess</td></tr>
+      <tr><td>Pb²⁺</td><td><span class="dot" style="background:#fff"></span>White precipitate</td><td><b>Dissolves</b> (colourless)</td><td>White precipitate, <b>insoluble</b> in excess</td></tr>
+      <tr><td>Fe²⁺</td><td><span class="dot" style="background:#6b8e4e"></span>Dirty-green precipitate (turns brown in air)</td><td>Insoluble</td><td>Dirty-green precipitate, insoluble</td></tr>
+      <tr><td>Fe³⁺</td><td><span class="dot" style="background:#a0522d"></span>Reddish-brown precipitate</td><td>Insoluble</td><td>Reddish-brown precipitate, insoluble</td></tr>
+      <tr><td>Cu²⁺</td><td><span class="dot" style="background:#8cc4ff"></span>Pale blue precipitate</td><td>Insoluble</td><td>Pale blue precipitate that <b>dissolves</b> in excess to give a <b>deep blue solution</b>, [Cu(NH₃)₄]²⁺</td></tr>
+      <tr><td>Ag⁺</td><td><span class="dot" style="background:#8d6e63"></span>Brown precipitate (Ag₂O)</td><td>Insoluble</td><td>Brown precipitate, dissolves in excess</td></tr>
+      <tr><td>NH₄⁺</td><td>No precipitate; on <b>warming</b> NH₃ is released (turns damp red litmus blue)</td><td>–</td><td>–</td></tr>
+      <tr><td>Na⁺, K⁺</td><td>No precipitate</td><td>–</td><td>No precipitate (use the flame test)</td></tr>
+    </table></div>
+    <p><b>Why the precipitates dissolve:</b> amphoteric hydroxides (Al(OH)₃, Zn(OH)₂, Pb(OH)₂) react with excess alkali to form soluble complexes, e.g. Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻. Zinc and copper hydroxides also dissolve in excess ammonia because they form ammine complexes.</p>
+    <figure>
+      <svg viewBox="0 0 340 236" role="img" aria-label="Flow chart for cations: add sodium hydroxide; a white precipitate that dissolves in excess indicates Al, Zn or Pb, and one that does not dissolve indicates Mg or Ca; a coloured precipitate indicates Fe2+ (green), Fe3+ (brown) or Cu2+ (blue); no precipitate indicates ammonium, sodium or potassium">
+        <defs><marker id="ah171" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="86" y="6" width="168" height="30" rx="6"/><text class="xb" x="170" y="19" text-anchor="middle">Add NaOH(aq) drop by drop</text><text class="xs" x="170" y="30" text-anchor="middle">then in excess</text>
+        <path d="M130 38 L56 66" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah171)"/><path d="M170 38 L170 66" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah171)"/><path d="M210 38 L284 66" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah171)"/>
+        <rect class="bxw" x="6" y="68" width="100" height="30" rx="6"/><text class="xb" x="56" y="81" text-anchor="middle">White precipitate</text><text class="xs" x="56" y="92" text-anchor="middle">(test with excess)</text>
+        <rect class="bxw" x="120" y="68" width="100" height="30" rx="6"/><text class="xb" x="170" y="81" text-anchor="middle">Coloured</text><text class="xb" x="170" y="92" text-anchor="middle">precipitate</text>
+        <rect class="bxw" x="234" y="68" width="100" height="30" rx="6"/><text class="xb" x="284" y="81" text-anchor="middle">No precipitate</text>
+        <path d="M30 100 L30 126" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah171)"/><path d="M84 100 L84 126" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah171)"/>
+        <rect class="bxg" x="6" y="128" width="48" height="96" rx="6"/><text class="xb" x="30" y="142" text-anchor="middle">Dissolves</text><text class="xs" x="30" y="156" text-anchor="middle">Al³⁺</text><text class="xs" x="30" y="168" text-anchor="middle">Zn²⁺</text><text class="xs" x="30" y="180" text-anchor="middle">Pb²⁺</text><text class="xs" x="30" y="196" text-anchor="middle">Then NH₃(aq):</text><text class="xs" x="30" y="206" text-anchor="middle">Zn²⁺ dissolves;</text><text class="xs" x="30" y="216" text-anchor="middle">Al³⁺, Pb²⁺ do not</text>
+        <rect class="bxg" x="58" y="128" width="48" height="96" rx="6"/><text class="xb" x="82" y="142" text-anchor="middle">Insoluble</text><text class="xs" x="82" y="156" text-anchor="middle">Mg²⁺</text><text class="xs" x="82" y="168" text-anchor="middle">Ca²⁺</text><text class="xs" x="82" y="184" text-anchor="middle">NH₃(aq): Mg²⁺</text><text class="xs" x="82" y="194" text-anchor="middle">gives a precipitate;</text><text class="xs" x="82" y="204" text-anchor="middle">Ca²⁺ little or none;</text><text class="xs" x="82" y="216" text-anchor="middle">flame: Ca brick red</text>
+        <path d="M170 100 L170 126" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah171)"/>
+        <rect class="bxg" x="120" y="128" width="100" height="96" rx="6"/><text class="xb" x="170" y="144" text-anchor="middle">Green: Fe²⁺</text><text class="xb" x="170" y="164" text-anchor="middle">Red-brown: Fe³⁺</text><text class="xb" x="170" y="184" text-anchor="middle">Pale blue: Cu²⁺</text><text class="xs" x="170" y="202" text-anchor="middle">Cu²⁺: dissolves in</text><text class="xs" x="170" y="212" text-anchor="middle">excess NH₃(aq)</text>
+        <path d="M284 100 L284 126" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah171)"/>
+        <rect class="bxg" x="234" y="128" width="100" height="96" rx="6"/><text class="xb" x="284" y="144" text-anchor="middle">Warm the mixture</text><text class="xs" x="284" y="160" text-anchor="middle">NH₃ given off: NH₄⁺</text><text class="xs" x="284" y="178" text-anchor="middle">Nothing: Na⁺ or K⁺</text><text class="xs" x="284" y="194" text-anchor="middle">(use the flame test:</text><text class="xs" x="284" y="204" text-anchor="middle">yellow Na, lilac K)</text>
+      </svg>
+      <figcaption>Identifying a cation with sodium hydroxide solution</figcaption>
+    </figure>
+    <h3>3. Confirmatory tests</h3>
+    <ul>
+      <li><b>Fe²⁺:</b> potassium hexacyanoferrate(III) gives a dark blue precipitate. <b>Fe³⁺:</b> potassium thiocyanate gives a blood-red colour; potassium hexacyanoferrate(II) gives Prussian blue.</li>
+      <li><b>Pb²⁺:</b> KI gives a yellow precipitate of PbI₂; dilute HCl gives a white precipitate of PbCl₂ (dissolves on heating).</li>
+      <li><b>Ba²⁺ and Ca²⁺:</b> dilute H₂SO₄ gives a white precipitate of BaSO₄ (insoluble) and a slight one of CaSO₄.</li>
+      <li><b>Ag⁺:</b> dilute HCl gives a white precipitate of AgCl.</li>
+      <li><b>Metal sulphides with H₂S:</b> Pb²⁺ and Cu²⁺ give black precipitates, Zn²⁺ white, Cd²⁺ yellow.</li>
+    </ul>
+
+    <h3 class="part">Part D: Tests for anions</h3>
+    <div class="scroll"><table>
+      <tr><th>Anion</th><th>Test</th><th>Result</th></tr>
+      <tr><td>Carbonate, CO₃²⁻ (and hydrogencarbonate)</td><td>Add dilute HCl</td><td>Effervescence; CO₂ turns lime water milky</td></tr>
+      <tr><td>Sulphate, SO₄²⁻</td><td>Add dilute HCl (or HNO₃), then BaCl₂(aq)</td><td>White precipitate, BaSO₄, insoluble in acid</td></tr>
+      <tr><td>Sulphite, SO₃²⁻</td><td>Add dilute HCl and warm</td><td>SO₂ (choking smell; turns acidified K₂Cr₂O₇ paper orange to green). BaCl₂ gives a white precipitate that dissolves in the acid</td></tr>
+      <tr><td>Sulphide, S²⁻</td><td>Add dilute HCl</td><td>H₂S (rotten-egg smell; turns lead(II) ethanoate paper black)</td></tr>
+      <tr><td>Chloride, Cl⁻</td><td>Add dilute HNO₃, then AgNO₃(aq)</td><td>White precipitate; dissolves in dilute NH₃(aq)</td></tr>
+      <tr><td>Bromide, Br⁻</td><td>Same</td><td>Cream precipitate; dissolves in conc. NH₃(aq) only</td></tr>
+      <tr><td>Iodide, I⁻</td><td>Same</td><td>Yellow precipitate; insoluble in NH₃(aq)</td></tr>
+      <tr><td>Nitrate, NO₃⁻</td><td>Brown ring test: add fresh FeSO₄(aq), then pour conc. H₂SO₄ down the side. Or warm with NaOH(aq) and aluminium foil</td><td>Brown ring at the junction. NH₃ released (turns damp red litmus blue)</td></tr>
+      <tr><td>Phosphate, PO₄³⁻</td><td>Add AgNO₃(aq); or warm with ammonium molybdate and conc. HNO₃</td><td>Yellow precipitate (Ag₃PO₄ dissolves in HNO₃); yellow precipitate with molybdate</td></tr>
+      <tr><td>Ethanoate, CH₃COO⁻</td><td>Warm with conc. H₂SO₄</td><td>Smell of vinegar</td></tr>
+      <tr><td>Hydroxide, OH⁻</td><td>Litmus; metal ions</td><td>Turns red litmus blue; precipitates with metal ions</td></tr>
+    </table></div>
+    <p><b>Why add acid first?</b> Dilute acid removes carbonate, sulphite, hydroxide and phosphate ions, which would also give precipitates with Ba²⁺ or Ag⁺ and so cause a false result.</p>
+
+    <h3 class="part">Part E: Tests for gases</h3>
+    <div class="scroll"><table>
+      <tr><th>Gas</th><th>Test and result</th></tr>
+      <tr><td>Hydrogen, H₂</td><td>Lighted splint: burns with a <b>pop</b></td></tr>
+      <tr><td>Oxygen, O₂</td><td><b>Relights a glowing splint</b></td></tr>
+      <tr><td>Carbon(IV) oxide, CO₂</td><td>Turns <b>lime water milky</b></td></tr>
+      <tr><td>Carbon(II) oxide, CO</td><td>Burns with a blue flame to give CO₂ (lime water turns milky); no effect on litmus</td></tr>
+      <tr><td>Ammonia, NH₃</td><td>Turns <b>damp red litmus blue</b>; dense white fumes with conc. HCl</td></tr>
+      <tr><td>Hydrogen chloride, HCl</td><td>Dense white fumes with ammonia; turns damp blue litmus red; white precipitate with AgNO₃</td></tr>
+      <tr><td>Chlorine, Cl₂</td><td>Turns damp blue litmus <b>red, then bleaches it</b>; turns starch–iodide paper blue-black; greenish-yellow</td></tr>
+      <tr><td>Sulphur(IV) oxide, SO₂</td><td>Choking smell; turns acidified K₂Cr₂O₇ <b>orange to green</b>; decolourises acidified KMnO₄ (purple to colourless)</td></tr>
+      <tr><td>Hydrogen sulphide, H₂S</td><td>Rotten-egg smell; turns <b>lead(II) ethanoate paper black</b></td></tr>
+      <tr><td>Nitrogen(IV) oxide, NO₂</td><td>Brown gas; turns damp blue litmus red</td></tr>
+      <tr><td>Water (liquid or vapour)</td><td>Anhydrous CuSO₄ turns <b>white to blue</b>; blue cobalt(II) chloride paper turns <b>pink</b>; boils at 100°C</td></tr>
+    </table></div>
+    <p>Nitrogen has no positive test: it puts out a burning splint and does not change lime water.</p>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> A blue crystalline solid A dissolves in water to give a blue solution. NaOH gives a pale blue precipitate that does not dissolve in excess; NH₃(aq) gives the same precipitate, which dissolves in excess to give a deep blue solution. Dilute HCl then BaCl₂ gives a white precipitate. Identify A.</p><p>Cation: <b>Cu²⁺</b> (pale blue precipitate; deep blue ammine complex). Anion: <b>SO₄²⁻</b> (BaSO₄). A is <b>copper(II) tetraoxosulphate(VI), CuSO₄·5H₂O</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> A white solid B dissolves in water. NaOH gives a white precipitate that dissolves in excess; NH₃(aq) gives a white precipitate that does not dissolve in excess. HNO₃ then AgNO₃ gives a white precipitate that dissolves in dilute ammonia. Identify B.</p><p>Cation: white precipitate soluble in excess NaOH, insoluble in NH₃: <b>Al³⁺ or Pb²⁺</b>. Anion: <b>Cl⁻</b>. PbCl₂ is insoluble in cold water, but B dissolved, so B is <b>aluminium chloride, AlCl₃</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> A green solid C, when heated, gives a gas that turns lime water milky and leaves a black residue. Identify C.</p><p>The gas is CO₂ (a carbonate); the black residue is CuO. C is <b>copper(II) carbonate</b>: CuCO₃ → CuO + CO₂.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> How would you distinguish solutions of Zn²⁺ and Al³⁺?</p><p>Both give a white precipitate with NaOH that dissolves in excess. Add NH₃(aq) in excess: the Zn²⁺ precipitate <b>dissolves</b> (to give [Zn(NH₃)₄]²⁺) but the Al³⁺ precipitate <b>does not</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> How would you distinguish Fe²⁺ from Fe³⁺ in solution?</p><p>NaOH gives a dirty-green precipitate (Fe²⁺, turning brown in air) or a reddish-brown precipitate (Fe³⁺). KSCN gives a blood-red colour only with Fe³⁺.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> What mass of BaSO₄ forms when excess BaCl₂ is added to 25.0 cm³ of 0.10 mol/dm³ Na₂SO₄? (Ba = 137, S = 32, O = 16)</p><p>n(SO₄²⁻) = 0.10 × 0.0250 = 0.0025 mol = n(BaSO₄). M = 233. Mass = 0.0025 × 233 = <b>0.583 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 7 (Mohr's method).</b> 25.0 cm³ of a chloride solution needs 20.0 cm³ of 0.100 mol/dm³ AgNO₃. Find the concentration of chloride ions and the mass of Cl⁻ per dm³. (Cl = 35.5)</p><p>n(Ag⁺) = 0.100 × 0.0200 = 0.00200 mol = n(Cl⁻). C = 0.00200 ÷ 0.0250 = <b>0.0800 mol/dm³</b>. Mass = 0.0800 × 35.5 = <b>2.84 g/dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> A 1.50 g sample gives 2.33 g of BaSO₄ when treated with excess BaCl₂. Find the percentage of sulphate (SO₄²⁻) in the sample. (Ba = 137, S = 32, O = 16)</p><p>n(BaSO₄) = 2.33 ÷ 233 = 0.0100 mol = n(SO₄²⁻). Mass = 0.0100 × 96 = 0.96 g. % = 0.96 ÷ 1.50 × 100 = <b>64%</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> What mass of AgBr precipitates when excess AgNO₃ is added to 10.0 cm³ of 0.50 mol/dm³ NaBr? (Ag = 108, Br = 80)</p><p>n(NaBr) = 0.50 × 0.0100 = 0.0050 mol = n(AgBr). Mass = 0.0050 × 188 = <b>0.94 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> What mass of ammonia is released when 5.35 g of ammonium chloride is warmed with excess NaOH? (N = 14, H = 1, Cl = 35.5)</p><p>NH₄Cl + NaOH → NaCl + H₂O + NH₃. n(NH₄Cl) = 5.35 ÷ 53.5 = 0.100 mol. Mass of NH₃ = 0.100 × 17 = <b>1.7 g</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Add NaOH and NH₃(aq) slowly and then in excess; the behaviour in excess separates Al³⁺, Zn²⁺ and Pb²⁺. Always acidify before adding BaCl₂ or AgNO₃. Fe²⁺ gives a green precipitate and Fe³⁺ a brown one; Cu²⁺ gives a blue precipitate and a deep blue ammonia solution. Name the gas by its test: pop (H₂), glowing splint (O₂), lime water (CO₂), damp red litmus (NH₃), acidified dichromate (SO₂).</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Give each group three unlabelled solutions (for example CuSO₄, ZnSO₄ and FeSO₄). Using NaOH(aq), NH₃(aq) and BaCl₂, learners plan and perform tests, record the observations in a table and identify each solution.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Make a table showing the behaviour of Ca²⁺, Mg²⁺, Al³⁺, Zn²⁺, Pb²⁺, Fe²⁺, Fe³⁺ and Cu²⁺ with NaOH(aq) and NH₃(aq).</li>
+      <li>Describe tests to distinguish: (a) a sulphate from a sulphite, (b) a chloride from an iodide, (c) a carbonate from a hydrogencarbonate.</li>
+      <li>Describe the test for each of H₂, O₂, CO₂, NH₃, Cl₂, SO₂ and H₂S.</li>
+      <li>A white solid gives a lilac flame, and its solution gives a white precipitate with BaCl₂ that does not dissolve in dilute HCl. Identify the solid.</li>
+      <li>Explain why dilute nitric acid is added before silver nitrate in the test for chloride.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-pre">–</b><span>Pre-test</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-gain">–</b><span>Gain</span></div>
+    </div>
+    <p id="r-msg">Complete both tests to see the evaluation.</p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: not adding the alkali in excess, mixing up Al³⁺ and Zn²⁺ with ammonia, forgetting to acidify before BaCl₂ or AgNO₃, and confusing Fe²⁺ with Fe³⁺ colours.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var DATA = {
+    pre: [
+      {q:"The gas that relights a glowing splint is:", o:["Hydrogen","Oxygen","Carbon(IV) oxide","Nitrogen"], a:1, e:"Oxygen supports combustion."},
+      {q:"The flame colour of calcium salts is:", o:["Lilac","Golden yellow","Apple green","Brick red"], a:3, e:"Calcium gives a brick-red flame."},
+      {q:"A white precipitate with BaCl₂ solution that is insoluble in dilute acid indicates the presence of:", o:["Carbonate ions","Chloride ions","Sulphate ions","Nitrate ions"], a:2, e:"BaSO₄ is insoluble in acid."},
+      {q:"Ammonia gas turns damp red litmus paper:", o:["Blue","Red","White","Green"], a:0, e:"Ammonia is alkaline."},
+      {q:"Copper(II) ions give which precipitate with sodium hydroxide solution?", o:["White","Pale blue","Green","Brown"], a:1, e:"Cu(OH)₂ is pale blue."}
+    ],
+    post: [
+      {q:"A white precipitate that dissolves in excess NaOH(aq) but not in excess NH₃(aq) is formed by:", o:["Zn²⁺","Mg²⁺","Ca²⁺","Al³⁺"], a:3, e:"Al(OH)₃ is amphoteric and does not form an ammine complex."},
+      {q:"Which cation gives a white precipitate with NaOH(aq) and with NH₃(aq), both of which dissolve in excess?", o:["Al³⁺","Zn²⁺","Mg²⁺","Pb²⁺"], a:1, e:"Zinc hydroxide dissolves in excess alkali and in excess ammonia."},
+      {q:"A dirty-green precipitate with NaOH(aq) that turns brown on standing in air indicates:", o:["Fe³⁺","Cu²⁺","Fe²⁺","Zn²⁺"], a:2, e:"Fe(OH)₂ is oxidised to Fe(OH)₃ in air."},
+      {q:"A pale blue precipitate that dissolves in excess ammonia solution to give a deep blue solution indicates:", o:["Cu²⁺","Fe³⁺","Pb²⁺","Ca²⁺"], a:0, e:"[Cu(NH₃)₄]²⁺ is deep blue."},
+      {q:"Carbon(IV) oxide is identified by:", o:["Relighting a glowing splint","A pop with a flame","Lime water turning milky","Bleaching damp litmus"], a:2, e:"CO₂ gives a white precipitate of CaCO₃."},
+      {q:"Sulphur(IV) oxide turns acidified potassium dichromate(VI) paper:", o:["Green to orange","Orange to green","Blue to red","Colourless to pink"], a:1, e:"Cr(VI) is reduced to green Cr³⁺."},
+      {q:"The brown ring test is used to detect:", o:["Sulphate ions","Carbonate ions","Chloride ions","Nitrate ions"], a:3, e:"Nitrates give a brown ring with FeSO₄ and conc. H₂SO₄."},
+      {q:"A white precipitate with silver nitrate that dissolves in dilute ammonia indicates:", o:["Bromide ions","Chloride ions","Iodide ions","Sulphate ions"], a:1, e:"AgCl dissolves in dilute NH₃(aq)."},
+      {q:"Heating a metal trioxonitrate(V) such as copper(II) nitrate gives brown fumes of:", o:["NO","N₂O","NO₂","N₂"], a:2, e:"2Cu(NO₃)₂ → 2CuO + 4NO₂ + O₂."},
+      {q:"Which of the following ions gives a lilac flame?", o:["Na⁺","Ca²⁺","Cu²⁺","K⁺"], a:3, e:"Potassium compounds give a lilac flame."},
+      {q:"What mass of BaSO₄ precipitates when excess BaCl₂ is added to 25.0 cm³ of 0.10 mol/dm³ Na₂SO₄? (Ba = 137, S = 32, O = 16)", o:["0.583 g","0.233 g","1.17 g","2.33 g"], a:0, e:"n = 0.0025 mol; mass = 0.0025 × 233 = 0.583 g."},
+      {q:"Rubidium and caesium were discovered using flame spectra by:", o:["Bunsen and Kirchhoff","Mohr","Fresenius","Pregl"], a:0, e:"Robert Bunsen and Gustav Kirchhoff, 1860–1861."}
+    ]
+  };
+
+  var KEY = "jamb-chem-w15d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {pre:{ans:[],done:false}, post:{ans:[],done:false}, lesson:{secs:0,ended:false,done:false}}; }
+  var state = fresh();
+  var current = "pre";
+
+  function load(){
+    try{
+      var s = localStorage.getItem(KEY);
+      if(s){ var p = JSON.parse(s); if(p && p.pre && p.post && p.lesson){ state = p; } }
+    }catch(e){}
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  function unlocked(tab){
+    if(tab==="pre") return true;
+    if(tab==="lesson") return state.pre.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: submit the pre-test first. It is compulsory before the lesson.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+  }
+  function gate(msg){
+    var g = $("gate");
+    if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; }
+  }
+
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate("");
+    current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs();
+    window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+
+  /* ---------- Quizzes ---------- */
+  function answered(name){
+    var n = 0, st = state[name];
+    for(var i=0;i<DATA[name].length;i++){ if(typeof st.ans[i]==="number") n++; }
+    return n;
+  }
+  function renderQuiz(name){
+    var box = $(name+"-q"), st = state[name], list = DATA[name];
+    box.innerHTML = "";
+    list.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); }
+          else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){
+          if(st.done) return;
+          st.ans[qi] = oi; save(); renderQuiz(name);
+        });
+        d.appendChild(b);
+      });
+      if(st.done && item.e){
+        var w = document.createElement("p"); w.className = "why";
+        w.textContent = "Answer: "+L[item.a]+". "+item.e;
+        d.appendChild(w);
+      }
+      box.appendChild(d);
+    });
+    var a = answered(name), total = list.length;
+    $(name+"-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $(name+"-submit").disabled = st.done || a < total;
+    $(name+"-next").hidden = !st.done;
+    $(name+"-score").textContent = st.done ? "Score: "+score(name)+" / "+total : "";
+  }
+  function score(name){
+    var n = 0;
+    DATA[name].forEach(function(item,i){ if(state[name].ans[i]===item.a) n++; });
+    return n;
+  }
+  function submit(name){
+    if(answered(name) < DATA[name].length) return;
+    state[name].done = true; save(); renderQuiz(name); updateTabs();
+  }
+  function pct(name){ return Math.round(score(name)/DATA[name].length*100); }
+
+  /* ---------- Lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    var html;
+    if(l.done){
+      html = "<b>Lesson completed.</b> The post-test is now unlocked.";
+    } else {
+      html = "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    }
+    $("lesson-status").innerHTML = html;
+    $("lesson-done").disabled = l.done || !ready;
+    $("lesson-done").hidden = l.done;
+    $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" :
+      (ready ? "You may now confirm that you have completed the lesson." :
+       "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1;
+      if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- Results ---------- */
+  function renderResults(){
+    var preDone = state.pre.done, postDone = state.post.done;
+    $("r-pre").textContent = preDone ? pct("pre")+"%" : "–";
+    $("r-post").textContent = postDone ? pct("post")+"%" : "–";
+    if(preDone && postDone){
+      var g = pct("post") - pct("pre");
+      $("r-gain").textContent = (g>0?"+":"")+g+"%";
+      var s = score("post"), t = DATA.post.length, pc = pct("post"), m;
+      if(pc < 60){ m = "Post-test "+s+"/"+t+" ("+pc+"%): below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+s+"/"+t+" ("+pc+"%): fair. Revise the missed items with the class before moving on."; }
+      else { m = "Post-test "+s+"/"+t+" ("+pc+"%): strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else {
+      $("r-gain").textContent = "–";
+      $("r-msg").textContent = "Complete both tests to see the evaluation.";
+    }
+  }
+
+  function reset(){
+    if(!window.confirm("Clear all answers and progress and start over?")) return;
+    state = fresh(); save();
+    renderQuiz("pre"); renderQuiz("post"); updateTabs(); show("pre");
+  }
+
+  load();
+  renderQuiz("pre"); renderQuiz("post");
+  updateTabs();
+
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
+  });
+  $("pre-submit").addEventListener("click", function(){ submit("pre"); });
+  $("post-submit").addEventListener("click", function(){ submit("post"); });
+  $("pre-next").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", reset);
+})();
+</script>
+</body>
+</html>

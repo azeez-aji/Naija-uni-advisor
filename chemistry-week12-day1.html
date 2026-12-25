@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAMB Chemistry · Week 12, Day 1</title>
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --ink:#14292b; --muted:#53686a;
+  --line:#cfdad6; --accent:#2447b8; --accent-ink:#ffffff; --soft:#e3e9fb;
+  --good:#1f7a4d; --good-bg:#def3e8; --bad:#b3261e; --bad-bg:#fbe3e1; --warm:#b4532a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+h1,h2,h3,button,.tabs,.meta,table,.tag,.eq,figcaption,.gate,.status,.wk{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:22px 18px 18px}
+header .meta{font-size:14px;opacity:.8;margin:0 0 6px}
+header h1{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.wrap{max-width:760px;margin:0 auto}
+.tabs{display:flex;gap:6px;padding:10px 12px;background:var(--panel);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.tabs button.locked{background:#eef1f0;color:#7a8b8c;border-style:dashed;cursor:not-allowed}
+.tabs button.run{background:#fff4e5;border-color:#f0c27a;color:#6b4200;font-weight:700}
+.tabs button.run[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gate{background:#fff4e5;border:1px solid #f0c27a;color:#6b4200;border-radius:8px;padding:10px 14px;margin:12px 14px 0;font-size:15px}
+main{padding:18px 14px 60px}
+section{display:none}
+section.active{display:block}
+.sub{display:none}
+.sub.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{margin:22px 0 6px;font-size:18px}
+h3.part{margin-top:30px;padding-top:14px;border-top:3px solid var(--ink);font-size:20px}
+p{margin:0 0 12px}
+ul,ol{padding-left:22px;margin:0 0 12px}
+li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.scroll{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr:nth-child(even) td{background:#f5f8f7}
+.tip{border-left:4px solid var(--accent);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.eq{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:17px;text-align:center}
+.work{border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;background:#fffaf6}
+.work b{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.work p{margin-bottom:6px}
+.guide{border:2px solid var(--accent);border-radius:10px;padding:12px 16px;margin:12px 0;background:#f4f7ff}
+.guide h3{margin-top:0}
+figure{margin:12px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+.bx{fill:#e3e9fb;stroke:var(--accent);stroke-width:1.6}
+.bxw{fill:#fffaf6;stroke:var(--warm);stroke-width:1.6}
+.ln{stroke:var(--ink);stroke-width:2;fill:none}
+.ar1{stroke:#1f7a4d;stroke-width:3;fill:none}
+.ar2{stroke:#b3261e;stroke-width:3;fill:none}
+.lbl{fill:var(--ink);font-size:12px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.sm{fill:var(--ink);font-size:10px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xs{fill:var(--ink);font-size:9px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.xb{fill:var(--ink);font-size:9.5px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.bd{fill:var(--accent);font-size:13px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-weight:700}
+.status{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.status b{color:var(--accent)}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-of-type{border-top:0}
+.q p{font-weight:700;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 12px;margin-bottom:6px;border-radius:8px;font-size:16px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--soft);font-weight:700}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.q p.why{font-size:15px;font-weight:400;color:var(--muted);margin:6px 0 0}
+.q p.qt{font-size:18px}
+.opt:focus-visible,.tabs button:focus-visible,.btn:focus-visible,.nav button:focus-visible,summary:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#fff;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm2{padding:8px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.score{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:20px;font-weight:700;margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat{background:#f5f8f7;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.stat span{font-size:13px;color:var(--muted);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.note{color:var(--muted);font-size:15px}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:700;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 0;font-size:14px;cursor:pointer}
+.nav button.done{background:var(--soft);border-color:var(--accent)}
+.nav button.flag{border-color:var(--warm);box-shadow:inset 0 -3px 0 var(--warm)}
+.nav button.cur{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wk{margin:10px 0;font-size:15px}
+.wk .t{display:flex;justify-content:space-between;gap:8px}
+.wk .b{height:12px;background:#e6ecea;border-radius:6px;overflow:hidden;margin-top:4px}
+.wk .b i{display:block;height:100%;background:var(--accent)}
+.wk .b i.low{background:var(--bad)}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin-bottom:6px}
+.rev .ok{color:var(--good);font-weight:700}
+.rev .no{color:var(--bad);font-weight:700}
+.rev .why{color:var(--muted);font-size:15px}
+.tbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:15px;margin-bottom:6px}
+.tbar b.t{color:var(--accent);font-size:18px}
+.tbar b.low{color:var(--bad)}
+.pay{border:2px solid var(--accent);border-radius:10px;background:#f4f7ff;padding:14px 16px;margin:12px 0}
+.pay dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.pay dt{color:var(--muted);font-size:14px}
+.pay dd{margin:0;font-weight:700;word-break:break-word}
+.pay .acct{font-size:22px;letter-spacing:.04em}
+a.btn{text-decoration:none;display:inline-block;text-align:center}
+.btn.wa{background:#128c4a}
+label.fl{display:block;font-weight:700;margin:12px 0 4px;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;font-size:15px}
+input.tx{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:17px;font-family:inherit}
+input.tx:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.msg{margin:10px 0 0;padding:10px 14px;border-radius:8px;font-size:15px;display:none;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+.msg.err{display:block;background:var(--bad-bg);color:var(--bad);border:1px solid #e6aaa5}
+.msg.ok{display:block;background:var(--good-bg);color:var(--good);border:1px solid #9fd3b8}
+.lockbox{border:1px dashed var(--muted);border-radius:10px;padding:14px;text-align:center;color:var(--muted);margin:14px 0;background:#f5f8f7}
+.gl{fill:#f5f8f7;stroke:var(--ink);stroke-width:2}
+.liq{fill:#cfe3ff;stroke:none}.wat{fill:#b9d7ff;stroke:none}.sol{fill:#8a8f94}
+.bxg{fill:#e6f4ea;stroke:var(--good);stroke-width:1.6}
+.arw{stroke:var(--warm);stroke-width:2.2;fill:none}
+@media print{header,.tabs,.row,.btn,.gate,.status,details{display:none}section{display:block!important}.card,figure,.work{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="meta">JAMB/UTME Chemistry · Week 12, Day 1 · Princeko Edubiz Enterprise</p>
+  <h1>Test 3, Hydrogen and Nitrogen</h1>
+</div></header>
+
+<nav class="tabs" role="tablist" aria-label="Steps"><div class="wrap" style="display:flex;gap:6px;width:100%">
+  <button role="tab" data-tab="t2" aria-selected="true" id="tab-t2">1. Test 3</button>
+  <button role="tab" data-tab="lesson" aria-selected="false">2. Lesson</button>
+  <button role="tab" data-tab="post" aria-selected="false">3. Post-test</button>
+  <button role="tab" data-tab="results" aria-selected="false">4. Results</button>
+</div></nav>
+<div class="wrap"><p class="gate" id="gate" role="alert" hidden></p></div>
+
+<main class="wrap">
+
+<!-- ================= TEST 2 ================= -->
+<section id="t2" class="active">
+
+  <div class="sub on" id="t2-lock">
+    <div class="card">
+      <span class="tag">Test 3 locked</span>
+      <h2>Unlock Test 3</h2>
+      <p>Test 3 has <b>80 UTME-standard questions</b> on Weeks 1 to 11. It is <b>compulsory</b> before today's lesson, and the questions are locked until your payment is confirmed.</p>
+      <h3>Step 1: Pay ₦500</h3>
+      <div class="pay">
+        <dl>
+          <dt>Bank</dt><dd>PalmPay</dd>
+          <dt>Account number</dt><dd class="acct" id="acct">8030618883</dd>
+          <dt>Account name</dt><dd>AZEEZ Kabiru Olalekan</dd>
+          <dt>Amount</dt><dd>₦500</dd>
+        </dl>
+        <div class="row"><button class="btn ghost sm2" id="copyacct" type="button">Copy account number</button></div>
+      </div>
+      <h3>Step 2: Send your receipt on WhatsApp</h3>
+      <p>Send a screenshot of your payment receipt, together with your full name, to <b>07085102249</b> on WhatsApp. You will receive your access code after your payment is confirmed.</p>
+      <label class="fl" for="nm">Your full name</label>
+      <input class="tx" type="text" id="nm" autocomplete="name" placeholder="e.g. Ayo Adebayo">
+      <div class="row"><a class="btn wa" id="walink" href="#" target="_blank" rel="noopener">Open WhatsApp and send receipt</a></div>
+      <h3>Step 3: Enter your access code</h3>
+      <label class="fl" for="cd">Access code</label>
+      <input class="tx" type="text" id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter the code you received">
+      <div class="row"><button class="btn" id="unlock" type="button">Unlock Test 3</button></div>
+      <div class="msg" id="lockmsg" role="alert"></div>
+      <div class="lockbox" aria-hidden="true">🔒 The 80 questions are encrypted until you enter a valid access code.</div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-intro">
+    <div class="card">
+      <span class="tag">Compulsory · 80 questions</span>
+      <h2 id="t2-hello">Test 3: Weeks 1 to 11</h2>
+      <p>You must attempt and submit this test before you can open today's lesson on hydrogen and nitrogen.</p>
+      <ul>
+        <li><b>80 UTME-standard questions</b>, options A to D: 32 on Weeks 1 to 8 (revision) and 48 on Weeks 9 to 11 (new since Test 2).</li>
+        <li><b>60 minutes.</b> The clock starts when you press Start and keeps running if you close the page. The test is submitted automatically when time ends.</li>
+        <li>You can move between questions, change answers and flag questions to review.</li>
+        <li>After submission you will see your score, a breakdown by week, and every answer with an explanation. Then the lesson unlocks.</li>
+      </ul>
+      <div class="row"><button class="btn" id="t2-start" type="button">Start Test 3</button></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-exam">
+    <div class="card q">
+      <div class="tbar"><span id="t2-barq">Question 1 of 80</span><span id="t2-bara">Answered: 0</span><b class="t" id="t2-timer">60:00</b></div>
+      <span class="tag" id="t2-wk">Week 1</span>
+      <p class="qt" id="t2-text" style="margin-top:10px"></p>
+      <div id="t2-opts"></div>
+      <div class="row">
+        <button class="btn ghost" id="t2-prev" type="button">Previous</button>
+        <button class="btn ghost" id="t2-flag" type="button">Flag for review</button>
+        <button class="btn" id="t2-next" type="button">Next</button>
+      </div>
+    </div>
+    <details class="card">
+      <summary>All questions (tap a number)</summary>
+      <div class="nav" id="t2-nav"></div>
+      <p class="note" style="margin-top:10px">Blue = answered · orange line = flagged</p>
+    </details>
+    <div class="row"><button class="btn" id="t2-submit" type="button" style="width:100%">Submit Test 3</button></div>
+  </div>
+
+  <div class="sub" id="t2-result">
+    <div class="card">
+      <span class="tag">Test 3 completed</span>
+      <h2>Your Test 3 result</h2>
+      <div class="stats">
+        <div class="stat"><b id="t2r-s">–</b><span>Score (out of 80)</span></div>
+        <div class="stat"><b id="t2r-p">–</b><span>Percentage</span></div>
+        <div class="stat"><b id="t2r-u">–</b><span>UTME scale (out of 100)</span></div>
+      </div>
+      <p id="t2r-msg"></p>
+      <h3>Performance by week</h3>
+      <div id="t2-weeks"></div>
+      <div class="tip" id="t2-revise"></div>
+      <div class="row"><button class="btn" id="t2-continue" type="button">Continue to today's lesson</button><a class="btn wa" id="t2-share" href="#" target="_blank" rel="noopener">Send my result on WhatsApp</a></div>
+    </div>
+    <div class="card">
+      <h2>Review answers</h2>
+      <div class="row" style="margin-top:0"><button class="btn ghost sm2" id="t2-onlywrong" type="button">Show only wrong or unanswered</button></div>
+      <div id="t2-review"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LESSON ================= -->
+<section id="lesson">
+  <div class="card">
+    <span class="tag">About 80 minutes</span>
+    <h2>Lesson notes: Hydrogen, Nitrogen and Their Compounds</h2>
+    <div class="status" id="lesson-status" aria-live="off"></div>
+
+    <h3 class="part">Part A: Scientists</h3>
+    <div class="scroll"><table>
+      <tr><th>Scientist</th><th>Year</th><th>Contribution</th></tr>
+      <tr><td>Henry Cavendish (English)</td><td>1766</td><td>Discovered hydrogen ("inflammable air") and showed that it burns to form water</td></tr>
+      <tr><td>Antoine Lavoisier (French)</td><td>1783</td><td>Named hydrogen ("water-former")</td></tr>
+      <tr><td>Daniel Rutherford (Scottish)</td><td>1772</td><td>Discovered nitrogen</td></tr>
+      <tr><td>Joseph Priestley (English)</td><td>1774</td><td>First prepared ammonia gas ("alkaline air")</td></tr>
+      <tr><td>Claude Berthollet (French)</td><td>1785</td><td>Showed that ammonia consists of nitrogen and hydrogen</td></tr>
+      <tr><td>Justus von Liebig (German)</td><td>1840</td><td>Showed that plants need mineral nutrients: founder of the fertiliser industry</td></tr>
+      <tr><td>Hellriegel and Wilfarth (German); Martinus Beijerinck (Dutch)</td><td>1886–1888</td><td>Showed that legumes fix nitrogen through root-nodule bacteria (Rhizobium)</td></tr>
+      <tr><td>Wilhelm Ostwald (German)</td><td>1902</td><td>Ostwald process: nitric acid from ammonia</td></tr>
+      <tr><td>Fritz Haber and Carl Bosch (German)</td><td>1909, 1913</td><td>Synthesis of ammonia from nitrogen and hydrogen on an industrial scale</td></tr>
+    </table></div>
+
+    <h3 class="part">Part B: Hydrogen</h3>
+    <h3>1. Preparation</h3>
+    <figure>
+      <svg viewBox="0 0 320 200" role="img" aria-label="Laboratory preparation of hydrogen: dilute acid added through a thistle funnel to zinc in a flask, hydrogen collected over water in a gas jar">
+        <rect x="165" y="140" width="140" height="48" rx="4" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/><rect class="wat" x="166" y="152" width="138" height="35"/>
+        <polygon class="gl" points="78,92 92,92 92,114 126,170 44,170 78,114"/><polygon class="liq" points="57,150 113,150 126,170 44,170"/>
+        <circle class="sol" cx="70" cy="165" r="3"/><circle class="sol" cx="82" cy="166" r="3"/><circle class="sol" cx="94" cy="165" r="3"/>
+        <rect x="74" y="84" width="22" height="9" rx="2" fill="#14292b"/>
+        <path class="ln" d="M85 84 L85 54" stroke="#14292b" stroke-width="2" fill="none"/><polygon points="66,28 104,28 92,54 78,54" fill="#f5f8f7" stroke="#14292b" stroke-width="2"/>
+        <path d="M85 54 L85 160" stroke="#14292b" stroke-width="2" fill="none"/>
+        <path d="M96 88 L186 88 L186 170 L240 170 L240 128" stroke="#14292b" stroke-width="2" fill="none"/>
+        <rect class="gl" x="215" y="70" width="52" height="96" fill="#ffffff"/><rect class="wat" x="216" y="128" width="50" height="37"/>
+        <text class="lbl" x="1" y="40">Dilute HCl</text><text class="sm" x="1" y="53">(thistle funnel)</text>
+        <text class="sm" x="2" y="186">Zinc granules</text>
+        <text class="lbl" x="241" y="104" text-anchor="middle">Hydrogen</text>
+        <text class="sm" x="236" y="198" text-anchor="middle">Collected over water</text>
+      </svg>
+      <figcaption>Laboratory preparation of hydrogen</figcaption>
+    </figure>
+    <div class="scroll"><table>
+      <tr><th>Method</th><th>Equation and notes</th></tr>
+      <tr><td><b>Laboratory:</b> a metal and a dilute acid</td><td>Zn + 2HCl → ZnCl₂ + H₂; Zn + H₂SO₄ → ZnSO₄ + H₂. Use dilute HCl or dilute H₂SO₄. Do not use conc. HNO₃ (it oxidises, giving NO₂). Collected over water or by upward delivery (hydrogen is lighter than air). A few drops of CuSO₄ speed up the reaction.</td></tr>
+      <tr><td>Reactive metals with water or steam</td><td>2Na + 2H₂O → 2NaOH + H₂; Mg + H₂O(g) → MgO + H₂</td></tr>
+      <tr><td>Electrolysis of acidified water or brine</td><td>2H₂O → 2H₂ + O₂ (H₂ at the cathode)</td></tr>
+      <tr><td><b>Industrial:</b> steam reforming of methane</td><td>CH₄ + H₂O → CO + 3H₂ (nickel catalyst, about 800°C)</td></tr>
+      <tr><td>Water gas and the shift reaction</td><td>C + H₂O → CO + H₂ (water gas); CO + H₂O → CO₂ + H₂ (iron(III) oxide catalyst)</td></tr>
+    </table></div>
+    <h3>2. Properties, test and uses</h3>
+    <ul>
+      <li><b>Physical:</b> colourless, odourless, tasteless, the <b>lightest</b> gas (density about 0.09 g/dm³), very slightly soluble in water, neutral.</li>
+      <li><b>Test:</b> a lighted splint makes the gas burn with a <b>pop</b>. It burns with a pale-blue flame: 2H₂ + O₂ → 2H₂O. A mixture with air is explosive.</li>
+      <li><b>Reducing agent:</b> CuO + H₂ → Cu + H₂O (black to brown-red); PbO + H₂ → Pb + H₂O. It reduces hot oxides of metals below zinc in the series.</li>
+      <li><b>Other reactions:</b> H₂ + Cl₂ → 2HCl (light); N₂ + 3H₂ ⇌ 2NH₃ (Haber); hydrogenation of unsaturated compounds with nickel; with reactive metals it forms hydrides (2Na + H₂ → 2NaH).</li>
+      <li><b>Uses:</b> making ammonia and hydrochloric acid; hydrogenation of oils to margarine; rocket and fuel-cell fuel; reducing metal oxides; weather balloons; liquid hydrogen as a coolant.</li>
+    </ul>
+
+    <h3 class="part">Part C: Nitrogen</h3>
+    <ul>
+      <li><b>Occurrence:</b> 78% of air by volume; in proteins, DNA, nitrates and ammonium compounds.</li>
+      <li><b>Laboratory preparation:</b> (a) from air: remove O₂ with heated copper, burning phosphorus or alkaline pyrogallol, and remove CO₂ with alkali (the gas still contains about 1% argon: "atmospheric nitrogen"). (b) <b>Pure nitrogen:</b> warm ammonium nitrite: NH₄NO₂ → N₂ + 2H₂O, or warm NaNO₂ + NH₄Cl: NaNO₂ + NH₄Cl → NaCl + N₂ + 2H₂O. (c) 2NH₃ + 3CuO → 3Cu + N₂ + 3H₂O.</li>
+      <li><b>Industrial:</b> fractional distillation of liquid air (boiling point −196°C).</li>
+      <li><b>Properties:</b> colourless, odourless, slightly soluble, neutral; it does not burn or support combustion. It is unreactive because of the strong N≡N triple bond (945 kJ/mol). It reacts only at high temperature: with hot magnesium (3Mg + N₂ → Mg₃N₂), with hydrogen (Haber), and with oxygen in lightning or car engines (N₂ + O₂ → 2NO).</li>
+      <li><b>Uses:</b> making ammonia and fertilisers; inert atmosphere for food packaging and welding; liquid nitrogen as a coolant; filling light bulbs.</li>
+    </ul>
+    <h3>The nitrogen cycle</h3>
+    <figure>
+      <svg viewBox="0 0 340 212" role="img" aria-label="The nitrogen cycle: atmospheric nitrogen is fixed to ammonium compounds by bacteria and to nitrates by lightning; nitrification turns ammonium into nitrates; plants absorb nitrates; animals eat plants; decay returns ammonium; denitrification returns nitrogen to the air">
+        <defs><marker id="ah121" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b4532a"/></marker></defs>
+        <rect class="bx" x="118" y="8" width="104" height="32" rx="6"/><text class="xb" x="170" y="22" text-anchor="middle">Atmospheric</text><text class="xb" x="170" y="34" text-anchor="middle">nitrogen, N₂</text>
+        <rect class="bxw" x="232" y="80" width="104" height="32" rx="6"/><text class="xb" x="284" y="94" text-anchor="middle">Nitrates in soil</text><text class="xb" x="284" y="106" text-anchor="middle">(NO₃⁻)</text>
+        <rect class="bxg" x="232" y="146" width="104" height="32" rx="6"/><text class="xb" x="284" y="160" text-anchor="middle">Plant</text><text class="xb" x="284" y="172" text-anchor="middle">proteins</text>
+        <rect class="bxg" x="116" y="146" width="104" height="32" rx="6"/><text class="xb" x="168" y="160" text-anchor="middle">Animal</text><text class="xb" x="168" y="172" text-anchor="middle">proteins</text>
+        <rect class="bxw" x="4" y="80" width="104" height="32" rx="6"/><text class="xb" x="56" y="94" text-anchor="middle">Ammonium</text><text class="xb" x="56" y="106" text-anchor="middle">compounds (NH₄⁺)</text>
+        <path class="arw" d="M138 42 L74 78" marker-end="url(#ah121)"/><text class="xs" x="86" y="56" text-anchor="end">fixation by</text><text class="xs" x="86" y="66" text-anchor="end">bacteria</text>
+        <path class="arw" d="M202 42 L262 78" marker-end="url(#ah121)"/><text class="xs" x="238" y="56">lightning,</text><text class="xs" x="238" y="66">Haber process</text>
+        <path class="arw" d="M110 96 L230 96" marker-end="url(#ah121)"/><text class="xs" x="170" y="90" text-anchor="middle">nitrification</text>
+        <path class="arw" d="M320 80 L320 24 L224 24" marker-end="url(#ah121)"/><text class="xs" x="322" y="52" text-anchor="start">denitrif-</text><text class="xs" x="322" y="62" text-anchor="start">ication</text>
+        <path class="arw" d="M284 114 L284 144" marker-end="url(#ah121)"/><text class="xs" x="290" y="132">absorbed</text>
+        <path class="arw" d="M230 162 L222 162" marker-end="url(#ah121)"/>
+        <path class="arw" d="M130 144 L70 114" marker-end="url(#ah121)"/><text class="xs" x="46" y="136" text-anchor="middle">excretion, death</text><text class="xs" x="46" y="146" text-anchor="middle">and decay</text>
+        <path class="arw" d="M284 180 L284 200 L56 200 L56 114" marker-end="url(#ah121)"/><text class="xs" x="170" y="196" text-anchor="middle">death and decay of plants</text>
+      </svg>
+      <figcaption>The nitrogen cycle</figcaption>
+    </figure>
+    <ul>
+      <li><b>Fixation:</b> N₂ → compounds. By lightning (N₂ + O₂ → 2NO, which becomes nitrates in rain), by <b>Rhizobium</b> in the root nodules of legumes (beans, groundnut, cowpea) and free-living <b>Azotobacter</b>, and industrially by the Haber process.</li>
+      <li><b>Nitrification:</b> ammonium → nitrite → nitrate by <b>Nitrosomonas</b> and <b>Nitrobacter</b>.</li>
+      <li><b>Assimilation:</b> plants absorb nitrates and make proteins; animals eat plants.</li>
+      <li><b>Ammonification (decay):</b> decomposers turn dead matter and urine into ammonia and ammonium compounds.</li>
+      <li><b>Denitrification:</b> bacteria in waterlogged soil change nitrates back to N₂.</li>
+    </ul>
+
+    <h3 class="part">Part D: Ammonia</h3>
+    <figure>
+      <svg viewBox="0 0 340 214" role="img" aria-label="Laboratory preparation of ammonia: ammonium chloride and calcium hydroxide heated in a tube, gas dried in a tower of quicklime and collected in an inverted gas jar by upward delivery">
+        <g transform="rotate(8 70 112)"><rect class="gl" x="20" y="100" width="100" height="26" rx="10"/><rect x="24" y="108" width="52" height="16" fill="#e8dcc8"/><rect x="118" y="104" width="10" height="18" fill="#14292b"/></g>
+        <polygon points="52,150 60,134 68,150" fill="#ff9800"/><rect x="50" y="150" width="20" height="26" fill="#6b7b7c"/>
+        <path d="M132 118 L148 124 L148 148 L165 148" stroke="#14292b" stroke-width="2" fill="none"/>
+        <rect class="gl" x="165" y="60" width="34" height="96"/><g class="sol"><circle cx="175" cy="80" r="3"/><circle cx="188" cy="90" r="3"/><circle cx="176" cy="104" r="3"/><circle cx="189" cy="118" r="3"/><circle cx="177" cy="132" r="3"/></g>
+        <path d="M199 70 L212 70 L212 198 L250 198 L250 72" stroke="#14292b" stroke-width="2" fill="none"/>
+        <rect class="gl" x="225" y="66" width="50" height="128" fill="#ffffff"/>
+        <text class="xb" x="4" y="94">NH₄Cl + Ca(OH)₂</text><text class="xs" x="4" y="104">(heated)</text>
+        <text class="xb" x="182" y="52" text-anchor="middle">Drying tower</text><text class="xs" x="182" y="170" text-anchor="middle">quicklime, CaO</text>
+        <text class="xb" x="300" y="120" text-anchor="middle">Ammonia</text><text class="xs" x="300" y="132" text-anchor="middle">gas jar, mouth down</text><text class="xs" x="300" y="143" text-anchor="middle">(upward delivery)</text>
+      </svg>
+      <figcaption>Laboratory preparation of ammonia</figcaption>
+    </figure>
+    <ul>
+      <li><b>Laboratory preparation:</b> heat an ammonium salt with an alkali: <b>2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2H₂O + 2NH₃</b>. Dry the gas with <b>quicklime (CaO)</b>. Concentrated H₂SO₄ and anhydrous CaCl₂ cannot be used because they react with ammonia. Collect by <b>upward delivery</b> (it is lighter than air); never over water (it is very soluble).</li>
+      <li><b>Industrial:</b> the Haber process (N₂ + 3H₂ ⇌ 2NH₃, iron catalyst, about 450°C, 200 atm; see Week 11).</li>
+      <li><b>Tests:</b> pungent smell; turns damp <b>red litmus blue</b>; forms <b>dense white fumes of NH₄Cl</b> with HCl; gives a brown colour with Nessler's reagent.</li>
+      <li><b>Properties:</b> colourless, pungent, lighter than air (M = 17), <b>very soluble</b> in water (fountain experiment): NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ (a weak base).</li>
+      <li><b>Reactions:</b> with acids, NH₃ + HCl → NH₄Cl; burns in oxygen with a yellow flame: 4NH₃ + 3O₂ → 2N₂ + 6H₂O; with Pt catalyst: 4NH₃ + 5O₂ → 4NO + 6H₂O; reducing agent: 2NH₃ + 3CuO → 3Cu + N₂ + 3H₂O; with chlorine: 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂; with metal ions: Cu²⁺ gives a blue precipitate that dissolves in excess to give a deep blue solution, [Cu(NH₃)₄]²⁺; Fe³⁺ gives a brown precipitate; Zn²⁺ and Pb²⁺ give white precipitates (Zn(OH)₂ dissolves in excess).</li>
+      <li><b>Uses:</b> fertilisers, nitric acid, explosives, nylon, refrigerant, cleaning solutions.</li>
+      <li><b>Test for an ammonium salt:</b> warm with NaOH solution; ammonia is released (turns damp red litmus blue).</li>
+    </ul>
+
+    <h3 class="part">Part E: Oxides of nitrogen and nitric acid</h3>
+    <div class="scroll"><table>
+      <tr><th>Oxide</th><th>Name</th><th>Properties and preparation</th></tr>
+      <tr><td>N₂O</td><td>Nitrogen(I) oxide (laughing gas)</td><td>Colourless, neutral, supports combustion, anaesthetic. NH₄NO₃ → N₂O + 2H₂O</td></tr>
+      <tr><td>NO</td><td>Nitrogen(II) oxide</td><td>Colourless, neutral, turns brown in air: 2NO + O₂ → 2NO₂. 3Cu + 8HNO₃ (dilute) → 3Cu(NO₃)₂ + 2NO + 4H₂O</td></tr>
+      <tr><td>NO₂</td><td>Nitrogen(IV) oxide</td><td><b>Brown</b>, acidic, poisonous; 2NO₂ ⇌ N₂O₄. Cu + 4HNO₃ (conc.) → Cu(NO₃)₂ + 2NO₂ + 2H₂O. 4NO₂ + 2H₂O + O₂ → 4HNO₃ (acid rain)</td></tr>
+    </table></div>
+    <h3>Nitric acid (trioxonitrate(V) acid)</h3>
+    <figure>
+      <svg viewBox="0 0 340 118" role="img" aria-label="Ostwald process: ammonia and air pass over a hot platinum-rhodium gauze to give nitrogen(II) oxide, which is cooled and oxidised to nitrogen(IV) oxide and absorbed in water to give nitric acid">
+        <defs><marker id="ah122" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#14292b"/></marker></defs>
+        <rect class="bx" x="4" y="14" width="76" height="52" rx="6"/><text class="xb" x="42" y="32" text-anchor="middle">NH₃ + air</text><text class="xs" x="42" y="46" text-anchor="middle">(1 : 10 mixture)</text>
+        <rect class="bxw" x="92" y="14" width="76" height="52" rx="6"/><text class="xb" x="130" y="30" text-anchor="middle">Pt–Rh gauze</text><text class="xs" x="130" y="42" text-anchor="middle">about 900°C</text><text class="xs" x="130" y="54" text-anchor="middle">4NH₃ + 5O₂ → 4NO + 6H₂O</text>
+        <rect class="bxw" x="180" y="14" width="76" height="52" rx="6"/><text class="xb" x="218" y="30" text-anchor="middle">Cool, add air</text><text class="xs" x="218" y="46" text-anchor="middle">2NO + O₂ → 2NO₂</text>
+        <rect class="bxg" x="268" y="14" width="68" height="52" rx="6"/><text class="xb" x="302" y="30" text-anchor="middle">Absorb in water</text><text class="xs" x="302" y="42" text-anchor="middle">4NO₂ + 2H₂O + O₂</text><text class="xs" x="302" y="54" text-anchor="middle">→ 4HNO₃</text>
+        <path d="M82 40 L90 40" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah122)"/><path d="M170 40 L178 40" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah122)"/><path d="M258 40 L266 40" stroke="#14292b" stroke-width="2" fill="none" marker-end="url(#ah122)"/>
+        <text class="xs" x="170" y="96" text-anchor="middle">Ostwald process: the Pt–Rh catalyst stays red-hot because the reaction is exothermic</text>
+      </svg>
+      <figcaption>The Ostwald process for nitric acid</figcaption>
+    </figure>
+    <ul>
+      <li><b>Laboratory:</b> heat sodium or potassium nitrate with conc. H₂SO₄ in all-glass apparatus and condense the vapour: NaNO₃ + H₂SO₄ → NaHSO₄ + HNO₃.</li>
+      <li><b>Properties:</b> colourless liquid that turns yellow in light (4HNO₃ → 4NO₂ + 2H₂O + O₂); a strong acid and a strong <b>oxidising agent</b>. Conc. HNO₃: Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O; C + 4HNO₃ → CO₂ + 4NO₂ + 2H₂O; S + 6HNO₃ → H₂SO₄ + 6NO₂ + 2H₂O. Iron and aluminium are <b>passivated</b> by conc. acid. <b>Aqua regia</b> (3 conc. HCl : 1 conc. HNO₃) dissolves gold and platinum. It stains proteins yellow.</li>
+      <li><b>Test for nitrates:</b> the <b>brown ring test</b>: add fresh FeSO₄ solution, then pour conc. H₂SO₄ carefully down the side of the tube; a brown ring forms at the junction. Also: warm with NaOH and aluminium powder; ammonia is released.</li>
+      <li><b>Uses:</b> fertilisers (NH₄NO₃), explosives (TNT, nitroglycerine), dyes, plastics, nitrating agent, rocket fuel oxidiser.</li>
+    </ul>
+
+    <h3 class="part">Part F: Nitrogenous fertilisers</h3>
+    <ul>
+      <li>Plants need <b>N, P and K</b> (NPK) as well as trace elements. Nitrogen builds proteins and chlorophyll.</li>
+      <li><b>Ammonium nitrate:</b> NH₃ + HNO₃ → NH₄NO₃. <b>Ammonium sulphate:</b> 2NH₃ + H₂SO₄ → (NH₄)₂SO₄. <b>Urea:</b> CO₂ + 2NH₃ → CO(NH₂)₂ + H₂O (high pressure and temperature). Nigerian urea plants (e.g. at Eleme, Onne and Lekki) use natural gas to make the ammonia and the CO₂.</li>
+      <li><b>Phosphate fertiliser:</b> superphosphate, Ca(H₂PO₄)₂ (John Lawes, 1842). <b>Potassium:</b> KCl.</li>
+      <li><b>Problems:</b> run-off of nitrates and phosphates causes <b>eutrophication</b> (algal bloom, oxygen depletion, fish death); nitrates in drinking water can cause "blue-baby syndrome"; ammonium fertilisers acidify the soil. Lime is added to correct soil acidity.</li>
+    </ul>
+
+    <h3 class="part">Worked examples</h3>
+    <div class="work"><p><b>Worked example 1.</b> What mass of zinc gives 560 cm³ of hydrogen at s.t.p. with excess dilute acid? (Zn = 65)</p><p>n(H₂) = 0.560 ÷ 22.4 = 0.025 mol = n(Zn). Mass = 0.025 × 65 = <b>1.63 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 2.</b> What volume of hydrogen at s.t.p. forms when 2.4 g of magnesium reacts with excess dilute acid? (Mg = 24)</p><p>n(Mg) = 0.10 mol, so n(H₂) = 0.10 mol. V = 0.10 × 22.4 = <b>2.24 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 3.</b> Hydrogen reduces 8.0 g of copper(II) oxide. Find the mass of copper formed and the volume of hydrogen needed at s.t.p. (Cu = 64, O = 16)</p><p>CuO + H₂ → Cu + H₂O. n(CuO) = 8.0 ÷ 80 = 0.10 mol. Copper = 0.10 × 64 = <b>6.4 g</b>. Hydrogen = 0.10 × 22.4 = <b>2.24 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 4.</b> What volume of hydrogen is obtained from 10 dm³ of methane and excess steam (same temperature and pressure)?</p><p>CH₄ + H₂O → CO + 3H₂ gives 3 volumes of H₂ per volume of CH₄: <b>30 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 5.</b> What mass of ammonium nitrite gives 1.12 dm³ of nitrogen at s.t.p.? (N = 14, H = 1, O = 16)</p><p>NH₄NO₂ → N₂ + 2H₂O. n(N₂) = 0.050 mol, so n(NH₄NO₂) = 0.050 mol. M = 64, so mass = <b>3.2 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 6.</b> What volume of ammonia at s.t.p. is produced by heating 10.7 g of ammonium chloride with excess calcium hydroxide? (N = 14, H = 1, Cl = 35.5)</p><p>2NH₄Cl → 2NH₃ (1 : 1). n(NH₄Cl) = 10.7 ÷ 53.5 = 0.20 mol. V = 0.20 × 22.4 = <b>4.48 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 7.</b> What mass of ammonium chloride forms when 1.7 g of ammonia reacts with excess hydrogen chloride?</p><p>NH₃ + HCl → NH₄Cl. n(NH₃) = 1.7 ÷ 17 = 0.10 mol. Mass = 0.10 × 53.5 = <b>5.35 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 8.</b> What volume of ammonia can be made from 30 dm³ of hydrogen and excess nitrogen (same conditions, complete reaction)?</p><p>N₂ + 3H₂ → 2NH₃: 3 volumes of H₂ give 2 volumes of NH₃, so 30 dm³ gives <b>20 dm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 9.</b> What is the maximum mass of nitric acid from 17 g of ammonia by the Ostwald process? (HNO₃ = 63)</p><p>Overall NH₃ → HNO₃ (1 : 1). n(NH₃) = 1.0 mol. Mass = 1.0 × 63 = <b>63 g</b>.</p></div>
+    <div class="work"><p><b>Worked example 10.</b> Compare the percentage of nitrogen in NH₄NO₃, (NH₄)₂SO₄ and urea, and find the mass of nitrogen in a 50 kg bag of (NH₄)₂SO₄. (N = 14, H = 1, O = 16, S = 32, C = 12)</p><p>NH₄NO₃: 28 ÷ 80 = <b>35.0%</b>. (NH₄)₂SO₄: 28 ÷ 132 = <b>21.2%</b>. Urea, CO(NH₂)₂: 28 ÷ 60 = <b>46.7%</b> (highest). Nitrogen in 50 kg of (NH₄)₂SO₄ = 50 × 0.212 = <b>10.6 kg</b>.</p></div>
+    <div class="work"><p><b>Worked example 11.</b> 20 cm³ of nitrogen(II) oxide is mixed with excess oxygen. Find the volume of NO₂ formed and of oxygen used.</p><p>2NO + O₂ → 2NO₂. NO₂ = <b>20 cm³</b>; O₂ used = <b>10 cm³</b>.</p></div>
+    <div class="work"><p><b>Worked example 12.</b> Compare the volumes of gas at s.t.p. from 3.2 g of copper with (a) conc. and (b) dilute nitric acid. (Cu = 64)</p><p>n(Cu) = 0.050 mol. (a) Cu → 2NO₂: n = 0.10 mol, <b>2.24 dm³ of NO₂</b>. (b) 3Cu → 2NO: n = 0.0333 mol, <b>0.747 dm³ of NO</b>.</p></div>
+
+    <div class="tip"><b>Exam tips.</b> Dry ammonia with quicklime only, and collect it by upward delivery, never over water. Conc. HNO₃ gives NO₂ (brown) and dilute HNO₃ gives NO (which turns brown in air). Use the Pt–Rh catalyst for the Ostwald process and iron for the Haber process. Rhizobium fixes nitrogen; Nitrosomonas and Nitrobacter nitrify; denitrifying bacteria return N₂ to the air.</div>
+
+    <h3>In-class activity (10 min)</h3>
+    <p>Learners hold a damp red litmus paper and a glass rod dipped in conc. HCl near a bottle of household ammonia and record the colour change and the white fumes. They then write the equations.</p>
+    <h3>Homework</h3>
+    <ul>
+      <li>Write equations for the laboratory preparation of hydrogen, nitrogen and ammonia, and state how each is collected and tested.</li>
+      <li>Describe the nitrogen cycle, naming four processes and the organisms involved.</li>
+      <li>Explain, with equations, how nitric acid is made from ammonia.</li>
+      <li>Calculate the percentage of nitrogen in NH₄NO₃ and in (NH₄)₂SO₄.</li>
+      <li>State two harmful effects of excess nitrogenous fertiliser.</li>
+    </ul>
+
+    <div id="lesson-end" aria-hidden="true"></div>
+    <p class="note" id="lesson-hint">Scroll to the end and stay on this lesson for the required reading time to unlock the button below.</p>
+    <div class="row">
+      <button class="btn" id="lesson-done" disabled>I have completed this lesson</button>
+      <button class="btn ghost" id="to-post" hidden>Go to post-test</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= POST-TEST ================= -->
+<section id="post">
+  <div class="card">
+    <span class="tag">12 questions</span>
+    <h2>Post-lesson test: hydrogen and nitrogen</h2>
+    <p class="note">Answer every question and submit. Correct answers and short workings show after you submit.</p>
+    <div id="post-q"></div>
+    <p class="note" id="post-count" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn" id="post-submit">Submit post-test</button>
+      <button class="btn ghost" id="post-next" hidden>See results</button>
+    </div>
+    <div class="score" id="post-score" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results">
+  <div class="card">
+    <h2>Evaluation</h2>
+    <div class="stats">
+      <div class="stat"><b id="r-t2">–</b><span>Test 3</span></div>
+      <div class="stat"><b id="r-post">–</b><span>Post-test</span></div>
+      <div class="stat"><b id="r-weak">–</b><span>Weeks below 60% in Test 3</span></div>
+    </div>
+    <p id="r-msg"></p>
+    <div class="tip"><b>Teacher guide.</b> Below 60% on the post-test: reteach in the first 10 minutes of the next session. Common mistakes to watch: using conc. H₂SO₄ or CaCl₂ to dry ammonia, collecting ammonia over water, forgetting the Ostwald catalyst, and mixing up nitrification and denitrification.</div>
+    <div class="row"><button class="btn ghost" id="reset">Start over</button></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var TEST_MINUTES = 60;
+  /* Minimum time (in seconds) a learner must spend on the lesson before the
+     completion button unlocks. Change this number to suit your class. */
+  var MIN_SECONDS = 120;
+
+  var SALT = "CVUJ5D8zIjf6DEThzFgyJA==", IV = "lVmst7hEPk1CEex1", DATA = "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";
+  var WA = "2347085102249";
+  var T2 = null;
+
+  var POST = [
+    {q:"The gas evolved when zinc reacts with dilute hydrochloric acid is:", o:["Oxygen","Chlorine","Carbon(IV) oxide","Hydrogen"], a:3, e:"Zn + 2HCl → ZnCl₂ + H₂."},
+    {q:"Hydrogen is identified by:", o:["Relighting a glowing splint","Bringing a burning splint to it: it burns with a pop","Turning lime water milky","Turning damp red litmus blue"], a:1, e:"Hydrogen burns explosively (pop) with a lighted splint."},
+    {q:"Which acid is NOT suitable for preparing hydrogen from zinc in the laboratory?", o:["Dilute hydrochloric acid","Dilute tetraoxosulphate(VI) acid","Concentrated trioxonitrate(V) acid","Dilute ethanoic acid"], a:2, e:"Conc. HNO₃ is an oxidising acid and gives oxides of nitrogen, not hydrogen."},
+    {q:"In the industrial preparation of hydrogen from methane and steam, the catalyst is:", o:["Iron","Nickel","Vanadium(V) oxide","Platinum"], a:1, e:"CH₄ + H₂O → CO + 3H₂ over nickel at about 800°C."},
+    {q:"Nitrogen can be prepared in the laboratory by gently heating:", o:["Ammonium nitrite","Ammonium chloride only","Sodium nitrate","Ammonium sulphate"], a:0, e:"NH₄NO₂ → N₂ + 2H₂O."},
+    {q:"Ammonia is collected by upward delivery (downward displacement of air) because it is:", o:["Heavier than air and insoluble","Heavier than air and very soluble","Lighter than air and insoluble","Lighter than air and very soluble in water"], a:3, e:"Its molar mass (17) is less than that of air (about 29) and it dissolves readily in water."},
+    {q:"Which of the following is a suitable drying agent for ammonia?", o:["Concentrated tetraoxosulphate(VI) acid","Anhydrous calcium chloride","Quicklime (calcium oxide)","Phosphorus(V) oxide"], a:2, e:"The others react with ammonia; CaO is basic and does not."},
+    {q:"The catalyst used in the oxidation of ammonia in the Ostwald process is:", o:["Iron","Platinum–rhodium","Nickel","Vanadium(V) oxide"], a:1, e:"4NH₃ + 5O₂ → 4NO + 6H₂O over Pt–Rh gauze at about 900°C."},
+    {q:"Which of the following oxides of nitrogen is a brown gas?", o:["N₂O","NO","NO₂","N₂"], a:2, e:"Nitrogen(IV) oxide, NO₂, is brown and acidic."},
+    {q:"The brown ring test is used to detect:", o:["Nitrate ions","Ammonium ions","Chloride ions","Sulphate ions"], a:0, e:"Iron(II) sulphate and conc. H₂SO₄ give a brown ring with nitrates."},
+    {q:"The percentage by mass of nitrogen in urea, CO(NH₂)₂, is: (C = 12, O = 16, N = 14, H = 1)", o:["46.7%","23.3%","35.0%","60.0%"], a:0, e:"28 ÷ 60 × 100 = 46.7%."},
+    {q:"Leguminous plants can use atmospheric nitrogen because of:", o:["Nitrifying bacteria","Denitrifying bacteria","Decomposers","Rhizobium bacteria in their root nodules"], a:3, e:"Rhizobium fixes nitrogen into ammonium compounds in the nodules."}
+  ];
+
+  var WEEKS = {
+    1:"Week 1: matter, separation, kinetic theory",
+    2:"Week 2: gas laws",
+    3:"Week 3: atomic structure, radioactivity",
+    4:"Week 4: periodic table, ionic and covalent bonds",
+    5:"Week 5: metallic bonding, intermolecular forces, shapes",
+    6:"Week 6: stoichiometry, mole, titration basics",
+    7:"Week 7: air, water, solubility, colloids",
+    8:"Week 8: acids, bases, pH, salts, titration",
+    9:"Week 9: redox reactions and electrolysis",
+    10:"Week 10: cells, corrosion, energy changes",
+    11:"Week 11: rates of reaction and equilibrium"
+  };
+
+  var KEY = "jamb-chem-w12d1";
+  var L = ["A","B","C","D"];
+  function fresh(){ return {t2:{ans:[],flags:[],start:null,done:false,name:"",code:""}, lesson:{secs:0,ended:false,done:false}, post:{ans:[],done:false}}; }
+  var state = fresh();
+  var current = "t2", cur = 0, tick = null, onlyWrong = false;
+
+  function load(){ try{ var s = localStorage.getItem(KEY); if(s){ var p = JSON.parse(s); if(p && p.t2 && p.lesson && p.post){ state = p; } } }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- tabs and gating ---------- */
+  function unlocked(tab){
+    if(tab==="t2") return true;
+    if(tab==="lesson") return state.t2.done;
+    if(tab==="post") return state.lesson.done;
+    if(tab==="results") return state.post.done;
+    return false;
+  }
+  function lockMessage(tab){
+    if(tab==="lesson") return "Locked: Test 3 is compulsory. Attempt and submit it first.";
+    if(tab==="post") return "Locked: complete the lesson first. Read to the end, spend the required time, then press the completion button.";
+    if(tab==="results") return "Locked: submit the post-test to see your results.";
+    return "";
+  }
+  function updateTabs(){
+    var btns = document.querySelectorAll(".tabs button");
+    for(var i=0;i<btns.length;i++){
+      var t = btns[i].getAttribute("data-tab"), ok = unlocked(t);
+      btns[i].classList.toggle("locked", !ok);
+      btns[i].setAttribute("aria-disabled", ok ? "false" : "true");
+      btns[i].setAttribute("aria-selected", t===current ? "true" : "false");
+    }
+    var running = state.t2.start && !state.t2.done;
+    $("tab-t2").classList.toggle("run", !!running && current!=="t2");
+  }
+  function gate(msg){ var g = $("gate"); if(msg){ g.textContent = msg; g.hidden = false; } else { g.hidden = true; } }
+  function show(tab){
+    if(!unlocked(tab)){ gate(lockMessage(tab)); return; }
+    gate(""); current = tab;
+    var secs = document.querySelectorAll("main section");
+    for(var i=0;i<secs.length;i++){ secs[i].classList.toggle("active", secs[i].id===tab); }
+    updateTabs(); window.scrollTo(0,0);
+    if(tab==="results"){ renderResults(); }
+    if(tab==="lesson"){ updateLesson(); }
+  }
+  function sub(id){
+    var s = document.querySelectorAll("#t2 .sub");
+    for(var i=0;i<s.length;i++){ s[i].classList.toggle("on", s[i].id===id); }
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- Test 3 ---------- */
+  function t2Answered(){ var n=0; for(var i=0;i<T2.length;i++){ if(typeof state.t2.ans[i]==="number") n++; } return n; }
+  function remaining(){ return Math.max(0, state.t2.start + TEST_MINUTES*60000 - Date.now()); }
+  function fmtT(ms){ var s = Math.ceil(ms/1000), m = Math.floor(s/60), x = s%60; return (m<10?"0":"")+m+":"+(x<10?"0":"")+x; }
+
+  function t2Start(){ state.t2.start = Date.now(); save(); t2Resume(); }
+  function t2Resume(){ cur = 0; sub("t2-exam"); drawQ(); drawNav(); runTimer(); updateTabs(); }
+  function runTimer(){
+    clearInterval(tick);
+    function upd(){
+      var r = remaining(), tt = fmtT(r);
+      $("t2-timer").textContent = tt; $("t2-timer").classList.toggle("low", r <= 300000);
+      $("tab-t2").textContent = (state.t2.start && !state.t2.done) ? "1. Test 3 · "+tt : "1. Test 3";
+      if(r <= 0){ clearInterval(tick); t2Finish(true); }
+    }
+    upd(); tick = setInterval(upd, 1000);
+  }
+  function drawQ(){
+    var q = T2[cur];
+    $("t2-wk").textContent = "Week " + q.t;
+    $("t2-text").textContent = (cur+1) + ". " + q.q;
+    var box = $("t2-opts"); box.innerHTML = "";
+    q.o.forEach(function(t,i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt" + (state.t2.ans[cur]===i ? " sel" : "");
+      b.textContent = L[i] + ". " + t;
+      b.addEventListener("click", function(){ state.t2.ans[cur] = i; save(); drawQ(); drawNav(); });
+      box.appendChild(b);
+    });
+    $("t2-barq").textContent = "Question " + (cur+1) + " of " + T2.length;
+    $("t2-bara").textContent = "Answered: " + t2Answered();
+    $("t2-prev").disabled = (cur===0); $("t2-next").disabled = (cur===T2.length-1);
+    $("t2-flag").textContent = state.t2.flags[cur] ? "Remove flag" : "Flag for review";
+  }
+  function drawNav(){
+    var n = $("t2-nav"); n.innerHTML = "";
+    for(var i=0;i<T2.length;i++){
+      (function(i){
+        var b = document.createElement("button"); b.type = "button"; b.textContent = i+1;
+        var c = [];
+        if(typeof state.t2.ans[i]==="number") c.push("done");
+        if(state.t2.flags[i]) c.push("flag");
+        if(i===cur) c.push("cur");
+        b.className = c.join(" ");
+        b.addEventListener("click", function(){ cur = i; drawQ(); drawNav(); window.scrollTo(0,0); });
+        n.appendChild(b);
+      })(i);
+    }
+  }
+  function t2Finish(auto){
+    if(!auto){
+      var un = T2.length - t2Answered();
+      var m = un>0 ? "You have "+un+" unanswered question(s). Submit Test 3 now?" : "Submit Test 3 now? You cannot change answers after this.";
+      if(!window.confirm(m)) return;
+    }
+    clearInterval(tick);
+    state.t2.done = true; save();
+    $("tab-t2").textContent = "1. Test 3";
+    t2ShowResult(); updateTabs();
+  }
+  function t2Score(){
+    var sc = 0, w = {}, k;
+    for(k=1;k<=11;k++){ w[k] = {n:0,c:0}; }
+    T2.forEach(function(q,i){ w[q.t].n++; if(state.t2.ans[i]===q.a){ sc++; w[q.t].c++; } });
+    return {sc:sc, w:w};
+  }
+  function t2ShowResult(){
+    var r = t2Score(), total = T2.length, p = Math.round(r.sc/total*100);
+    $("t2r-s").textContent = r.sc + "/" + total; $("t2r-p").textContent = p + "%"; $("t2r-u").textContent = p;
+    $("t2r-msg").textContent = p>=80 ? "Excellent. Keep this standard up." :
+      p>=65 ? "Very good. Fix the weak weeks below and you will be in a strong position." :
+      p>=50 ? "Good, but there is room to grow. Revise the weak weeks below." :
+      p>=40 ? "Fair. Re-read the lessons for the weeks marked in red." :
+              "Needs urgent attention. Go through each lesson again and attempt its post-test.";
+    var box = $("t2-weeks"); box.innerHTML = ""; var weak = [];
+    for(var j=1;j<=11;j++){
+      var pc = Math.round(r.w[j].c/r.w[j].n*100);
+      var d = document.createElement("div"); d.className = "wk";
+      var t = document.createElement("div"); t.className = "t";
+      var a = document.createElement("span"); a.textContent = WEEKS[j];
+      var b = document.createElement("b"); b.textContent = r.w[j].c + "/" + r.w[j].n + " (" + pc + "%)";
+      t.appendChild(a); t.appendChild(b);
+      var bar = document.createElement("div"); bar.className = "b";
+      var i2 = document.createElement("i"); i2.style.width = pc + "%"; if(pc<60){ i2.className = "low"; }
+      bar.appendChild(i2); d.appendChild(t); d.appendChild(bar); box.appendChild(d);
+      if(pc<60){ weak.push("Week " + j); }
+    }
+    $("t2-revise").textContent = weak.length ? "Revise: " + weak.join(", ") + ". Re-read these lessons and retake their post-tests." : "No week is below 60%. Well done.";
+    var lines = []; for(var q=1;q<=11;q++){ lines.push("Week " + q + ": " + r.w[q].c + "/" + r.w[q].n); }
+    var msg = "JAMB Chemistry Test 3 (Weeks 1–11)\nName: " + (state.t2.name || "") + "\nScore: " + r.sc + "/" + total + " (" + p + "%)\n" + lines.join("\n");
+    $("t2-share").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    drawReview(); sub("t2-result");
+  }
+  function drawReview(){
+    var box = $("t2-review"); box.innerHTML = "";
+    T2.forEach(function(q,i){
+      var mine = state.t2.ans[i], right = (mine===q.a);
+      if(onlyWrong && right) return;
+      var d = document.createElement("div"); d.className = "rev";
+      var p1 = document.createElement("p"); p1.innerHTML = "<b></b>"; p1.firstChild.textContent = (i+1)+". [Week "+q.t+"] "+q.q;
+      var p2 = document.createElement("p");
+      var s1 = document.createElement("span"); s1.className = right ? "ok" : "no"; s1.textContent = right ? "Correct" : "Wrong";
+      p2.appendChild(s1); p2.appendChild(document.createTextNode(" · Your answer: " + ((typeof mine==="number") ? L[mine]+". "+q.o[mine] : "Not answered")));
+      d.appendChild(p1); d.appendChild(p2);
+      if(!right){ var p3 = document.createElement("p"); p3.textContent = "Correct answer: " + L[q.a] + ". " + q.o[q.a]; d.appendChild(p3); }
+      var p4 = document.createElement("p"); p4.className = "why"; p4.textContent = q.e; d.appendChild(p4);
+      box.appendChild(d);
+    });
+    if(!box.children.length){ box.textContent = "Nothing to show here: all answers are correct."; }
+    $("t2-onlywrong").textContent = onlyWrong ? "Show all questions" : "Show only wrong or unanswered";
+  }
+
+  /* ---------- post-test ---------- */
+  function pAnswered(){ var n=0; for(var i=0;i<POST.length;i++){ if(typeof state.post.ans[i]==="number") n++; } return n; }
+  function pScore(){ var n=0; POST.forEach(function(q,i){ if(state.post.ans[i]===q.a) n++; }); return n; }
+  function renderPost(){
+    var box = $("post-q"), st = state.post; box.innerHTML = "";
+    POST.forEach(function(item, qi){
+      var d = document.createElement("div"); d.className = "q";
+      var p = document.createElement("p"); p.textContent = (qi+1)+". "+item.q; d.appendChild(p);
+      item.o.forEach(function(text, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = L[oi]+". "+text;
+        if(st.done){
+          b.disabled = true;
+          if(oi===item.a){ b.classList.add("right"); } else if(st.ans[qi]===oi){ b.classList.add("wrong"); }
+        } else if(st.ans[qi]===oi){ b.classList.add("sel"); }
+        b.addEventListener("click", function(){ if(st.done) return; st.ans[qi] = oi; save(); renderPost(); });
+        d.appendChild(b);
+      });
+      if(st.done){ var w = document.createElement("p"); w.className = "why"; w.textContent = "Answer: "+L[item.a]+". "+item.e; d.appendChild(w); }
+      box.appendChild(d);
+    });
+    var a = pAnswered(), total = POST.length;
+    $("post-count").textContent = st.done ? "" : a+" of "+total+" answered. All questions must be answered to submit.";
+    $("post-submit").disabled = st.done || a < total;
+    $("post-next").hidden = !st.done;
+    $("post-score").textContent = st.done ? "Score: "+pScore()+" / "+total : "";
+  }
+
+  /* ---------- lesson gating ---------- */
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return m+":"+(r<10?"0":"")+r; }
+  function checkEnd(){
+    if(current!=="lesson" || state.lesson.ended) return;
+    var r = $("lesson-end").getBoundingClientRect();
+    if(r.top < window.innerHeight){ state.lesson.ended = true; save(); updateLesson(); }
+  }
+  function updateLesson(){
+    var l = state.lesson, timeOk = l.secs >= MIN_SECONDS, ready = l.ended && timeOk;
+    $("lesson-status").innerHTML = l.done ? "<b>Lesson completed.</b> The post-test is now unlocked." :
+      "Reading time: <b>"+fmt(Math.min(l.secs, MIN_SECONDS))+"</b> of "+fmt(MIN_SECONDS)+" · End of lesson reached: <b>"+(l.ended?"yes":"not yet")+"</b>";
+    $("lesson-done").disabled = l.done || !ready; $("lesson-done").hidden = l.done; $("to-post").hidden = !l.done;
+    $("lesson-hint").textContent = l.done ? "" : (ready ? "You may now confirm that you have completed the lesson." : "Scroll to the end and stay on this lesson for the required reading time to unlock the button below.");
+  }
+  setInterval(function(){
+    if(current==="lesson" && !state.lesson.done && !document.hidden){
+      state.lesson.secs += 1; if(state.lesson.secs % 5 === 0){ save(); }
+      checkEnd(); updateLesson();
+    }
+  }, 1000);
+  window.addEventListener("scroll", checkEnd, {passive:true});
+
+  /* ---------- results ---------- */
+  function renderResults(){
+    if(!T2){ return; }
+    var r = t2Score(), p = Math.round(r.sc/T2.length*100), weak = 0;
+    for(var k=1;k<=11;k++){ if(Math.round(r.w[k].c/r.w[k].n*100) < 60){ weak++; } }
+    $("r-t2").textContent = r.sc + "/" + T2.length + " (" + p + "%)";
+    $("r-weak").textContent = weak + " of 11";
+    if(state.post.done){
+      var s = pScore(), t = POST.length, pc = Math.round(s/t*100), m;
+      $("r-post").textContent = s + "/" + t + " (" + pc + "%)";
+      if(pc < 60){ m = "Post-test "+pc+"%: below 60%. Reteach this topic in the first 10 minutes of the next session."; }
+      else if(pc < 80){ m = "Post-test "+pc+"%: fair. Revise the missed items before moving on."; }
+      else { m = "Post-test "+pc+"%: strong. The learner is ready for Day 2."; }
+      $("r-msg").textContent = m;
+    } else { $("r-post").textContent = "–"; $("r-msg").textContent = "Complete the post-test to finish."; }
+  }
+  function resetAll(){
+    if(!window.confirm("Clear Test 3, the lesson progress and all answers on this device?")) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  }
+
+  /* ---------- payment lock ---------- */
+  function b64(x){ var bin = atob(x), a = new Uint8Array(bin.length); for(var i=0;i<bin.length;i++){ a[i] = bin.charCodeAt(i); } return a; }
+  async function decryptData(code){
+    var enc = new TextEncoder();
+    var base = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(SALT), iterations:200000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(IV)}, key, b64(DATA));
+    return JSON.parse(new TextDecoder().decode(buf));
+  }
+  function lockMsg(text, cls){ var m = $("lockmsg"); m.textContent = text; m.className = "msg " + cls; }
+  function waLink(){
+    var n = $("nm").value.trim() || "(my name)";
+    var t = "Hello, I have paid ₦500 for JAMB Chemistry Test 3 (Weeks 1–11). My name is " + n + ". My receipt is attached. Please send my access code.";
+    $("walink").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+  }
+  async function tryUnlock(code, silent){
+    if(!window.crypto || !crypto.subtle){
+      if(!silent){ lockMsg("This page needs Google Chrome opened directly from your phone or computer files. Please open the file in Chrome and try again.", "err"); }
+      return false;
+    }
+    try{ T2 = await decryptData(code); return true; }
+    catch(e){ if(!silent){ lockMsg("That access code is not correct. Check the code you received on WhatsApp and try again.", "err"); } return false; }
+  }
+  function enterT2(){
+    $("t2-hello").textContent = state.t2.name ? "Test 3: Weeks 1 to 11 (" + state.t2.name + ")" : "Test 3: Weeks 1 to 11";
+    if(state.t2.done){ t2ShowResult(); }
+    else if(state.t2.start){ t2Resume(); }
+    else { sub("t2-intro"); }
+    updateTabs();
+  }
+  async function doUnlock(){
+    var name = $("nm").value.trim();
+    var code = $("cd").value.replace(/\s+/g,"").toUpperCase();
+    if(name.length < 3){ lockMsg("Please type your full name first.", "err"); return; }
+    if(!code){ lockMsg("Please enter your access code.", "err"); return; }
+    $("unlock").disabled = true; lockMsg("Checking code…", "ok");
+    var ok = await tryUnlock(code, false);
+    $("unlock").disabled = false;
+    if(!ok) return;
+    state.t2.name = name; state.t2.code = code; save();
+    lockMsg("", ""); enterT2();
+  }
+
+  /* ---------- wiring ---------- */
+  load();
+  renderPost(); updateTabs();
+  document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); }); });
+  $("t2-start").addEventListener("click", t2Start);
+  $("t2-prev").addEventListener("click", function(){ if(cur>0){ cur--; drawQ(); drawNav(); window.scrollTo(0,0); } });
+  $("t2-next").addEventListener("click", function(){ if(cur<T2.length-1){ cur++; drawQ(); drawNav(); window.scrollTo(0,0); } });
+  $("t2-flag").addEventListener("click", function(){ state.t2.flags[cur] = !state.t2.flags[cur]; save(); drawQ(); drawNav(); });
+  $("t2-submit").addEventListener("click", function(){ t2Finish(false); });
+  $("t2-onlywrong").addEventListener("click", function(){ onlyWrong = !onlyWrong; drawReview(); });
+  $("t2-continue").addEventListener("click", function(){ show("lesson"); });
+  $("lesson-done").addEventListener("click", function(){
+    if(state.lesson.ended && state.lesson.secs >= MIN_SECONDS){ state.lesson.done = true; save(); updateTabs(); updateLesson(); show("post"); }
+  });
+  $("to-post").addEventListener("click", function(){ show("post"); });
+  $("post-submit").addEventListener("click", function(){ if(pAnswered() < POST.length) return; state.post.done = true; save(); renderPost(); updateTabs(); });
+  $("post-next").addEventListener("click", function(){ show("results"); });
+  $("reset").addEventListener("click", resetAll);
+
+  $("nm").value = state.t2.name || "";
+  waLink();
+  $("nm").addEventListener("input", waLink);
+  $("copyacct").addEventListener("click", function(){
+    var t = $("acct").textContent, b = $("copyacct");
+    function ok(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy account number"; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok, function(){ b.textContent = "Select and copy the number"; }); }
+    else { b.textContent = "Select and copy the number"; }
+  });
+  $("unlock").addEventListener("click", doUnlock);
+  $("cd").addEventListener("keydown", function(e){ if(e.key==="Enter"){ doUnlock(); } });
+
+  if(state.t2.code){
+    tryUnlock(state.t2.code, true).then(function(ok){
+      if(ok){ enterT2(); } else { state.t2.code = ""; save(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
