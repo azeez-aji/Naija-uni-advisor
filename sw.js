@@ -17,7 +17,13 @@ const PRECACHE_URLS = [
   "/icons/icon-512.png",
   "/cbt-exam.html",
   "/practice.html",
-  "/questions.js"
+  "/questions.js",
+  "/chemistry-lessons.html",
+  "/chemistry-lessons-data.js",
+  "/chemistry-week1-day1.html",
+  "/chemistry-week1-day2.html",
+  "/chemistry-week2-day1.html",
+  "/chemistry-week2-day2.html"
 ];
 
 self.addEventListener("install", (event) => {
