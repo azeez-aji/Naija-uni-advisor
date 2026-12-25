@@ -1,13 +1,33 @@
 # Runs the question-bank checks on every pull request and on pushes to main.
-# NOTE: this file must sit at the REPOSITORY ROOT (.github/workflows/). If the app files live inside a
-# sub-folder of the repo, uncomment working-directory below and put that folder's name there.
+# This file MUST sit at the repository root: .github/workflows/validate-questions.yml
+#
+# It runs `node tools/validate-questions.js`. That means the validator must exist
+# at tools/validate-questions.js (relative to the repo root) — which is where it
+# lives after the 2027 update. The script itself resolves questions.js by looking
+# one level up (../questions.js) and then in its own folder, so it works from
+# tools/ or from the root.
+#
+# If the site files ever move into a sub-folder, uncomment working-directory below
+# and put that folder's name there.
 name: Validate question bank
+
 on:
   pull_request:
-    paths: ["questions.js", "tools/**", "**/questions.js", "**/tools/**"]
+    paths:
+      - "questions.js"
+      - "tools/**"
+      - "**/questions.js"
+      - "**/tools/**"
   push:
     branches: [main]
-    paths: ["questions.js", "tools/**", "**/questions.js", "**/tools/**"]
+    paths:
+      - "questions.js"
+      - "tools/**"
+      - "**/questions.js"
+      - "**/tools/**"
+  # Lets you re-run from the Actions tab without making a dummy commit.
+  workflow_dispatch:
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -16,8 +36,20 @@ jobs:
     #     working-directory: naijauni-advisor
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Confirm files are in the expected places
+        run: |
+          echo "Repo layout:"
+          ls -la
+          echo
+          echo "tools/:"
+          ls -la tools/ || true
+          test -f questions.js                || (echo "::error::questions.js is missing from the repo root" && exit 1)
+          test -f tools/validate-questions.js || (echo "::error::tools/validate-questions.js is missing" && exit 1)
+
       - name: Validate questions
         run: node tools/validate-questions.js
