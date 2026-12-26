@@ -140,12 +140,6 @@ function createSearchableSelect({ items, getLabel, getSubLabel, getSearchText, p
 
 /* =========================================================
    Assessment engine (rule-based, runs entirely client-side)
-
-   Computes an AGGREGATE score the way most Nigerian institutions
-   actually rank candidates — JAMB + (where applicable) Post-UTME +
-   O'Level grade quality — rather than JAMB score alone. See the
-   methodology note at the top of data.js for how the weights are
-   sourced and what's estimated vs. specifically verified.
    ========================================================= */
 function computeAssessment() {
   const course = getCourse(state.courseId);
@@ -167,7 +161,6 @@ function computeAssessment() {
   const instMin = getInstitutionMinimum(inst);
   const belowLegalMinimum = score < instMin;
 
-  // ---- Aggregate score ----
   const jambPct = (score / 400) * 100;
   const olevelPct = computeOlevelStrength(state.olevel, course);
   const baseWeights = weightsFor(inst);
@@ -175,8 +168,6 @@ function computeAssessment() {
 
   let w = baseWeights;
   if (inst.hasPostUTME && !postUtmeIncluded) {
-    // No Post-UTME score yet — redistribute its weight proportionally
-    // across JAMB and O'Level rather than pretending it's zero.
     const remaining = baseWeights.jamb + baseWeights.olevel;
     w = remaining > 0
       ? { jamb: baseWeights.jamb / remaining, postUtme: 0, olevel: baseWeights.olevel / remaining }
@@ -250,11 +241,6 @@ function computeAssessment() {
   };
 }
 
-// What Post-UTME score (out of 100) would the candidate need at THIS
-// institution to reach "moderate" (the pass line) and "strong"? Solves
-// the institution's own aggregate formula backwards using JAMB + O'Level
-// as fixed inputs. This is what the student should aim for, not a field
-// for a score they likely don't have yet.
 function computePostUtmeTarget({ inst, baseWeights, jambPct, olevelPct, threshold }) {
   if (!inst.hasPostUTME || baseWeights.postUtme <= 0) return null;
 
@@ -276,8 +262,6 @@ function buildAlternatives({ course, inst, score, olevelPct, subjectCombinationM
   const alts = [];
   const jambPct = (score / 400) * 100;
 
-  // Compare on a common, fair basis: JAMB + O'Level only (no institution's
-  // Post-UTME score transfers to a different institution's own screening).
   function noPostUtmeAggregate(candidateInst) {
     const cw = weightsFor(candidateInst);
     const remaining = cw.jamb + cw.olevel;
@@ -398,45 +382,130 @@ function renderProgress(step) {
   ]);
 }
 
+/* ---------- redesigned landing ---------- */
 function renderLanding() {
   const container = el("div", { class: "screen landing" });
 
+  /* Hero */
   const hero = el("section", { class: "hero" }, [
-    el("p", { class: "eyebrow" }, "NAIJAUNI ADVISOR"),
-    el("h1", {}, ["Find out if your score ", el("em", {}, "clears the bar"), " — before JAMB does."]),
-    el("p", { class: "hero-sub" }, "Enter your JAMB score, O'Level results, and target course. Get an honest, instant read on your admission chances, real alternatives, and a next-step plan — no false hope, no guesswork."),
-    renderCutoffBar(0, 200, "demo"),
+    el("div", { class: "hero-copy" }, [
+      el("p", { class: "eyebrow" }, "NAIJAUNI ADVISOR · PRINCEKO EDUBIZ"),
+      el("h1", {}, ["Find out if your score ", el("em", {}, "clears the bar"), " — before JAMB does."]),
+      el("p", { class: "hero-sub" }, "Enter your JAMB score, O'Level results, and target course. Get an honest, instant read on your admission chances, real alternatives, and a next-step plan — no false hope, no guesswork."),
+      renderHeroPreview()
+    ]),
     el("div", { class: "hero-actions" }, [
       el("button", { class: "btn btn-primary btn-lg", onclick: startWizard }, "Check my chances →"),
+      el("a", { class: "btn btn-chemistry btn-lg", href: "chemistry-lessons.html" }, "⚗️ Chemistry weekly topics"),
       el("a", { class: "btn btn-ghost btn-lg", href: "practice.html" }, "Practise by subject"),
       el("a", { class: "btn btn-ghost btn-lg", href: "cbt-exam.html" }, "Full mock exam")
     ])
   ]);
 
+  /* 4-card tools grid */
+  const tools = el("section", { class: "landing-tools" }, [
+    toolCard({
+      badge: "Advisor",
+      title: "Admission chances checker",
+      desc: "400+ institutions, aggregate calculator, Post-UTME target, real alternatives, and career outlook.",
+      href: null,
+      cta: "Check my chances →",
+      onclick: startWizard,
+      cls: ""
+    }),
+    toolCard({
+      badge: "22 weeks · 42 lessons",
+      title: "Chemistry weekly topics",
+      desc: "Topic-by-topic chemistry lessons with pre-test, clear notes, post-test, and progress tracking. Built for JAMB UTME.",
+      href: "chemistry-lessons.html",
+      cta: "Open Chemistry lessons →",
+      cls: "tool-card-chem"
+    }),
+    toolCard({
+      badge: "Topic practice",
+      title: "Practise by subject",
+      desc: "Pick one subject, drill a topic, see worked explanations, and retry the questions you miss.",
+      href: "practice.html",
+      cta: "Practise by subject →",
+      cls: ""
+    }),
+    toolCard({
+      badge: "180 questions · 2 hours",
+      title: "Full CBT mock exam",
+      desc: "Four subjects, 180 UTME-style questions, real CBT timer, question navigator, and full answer review.",
+      href: "cbt-exam.html",
+      cta: "Start mock exam →",
+      cls: ""
+    })
+  ]);
+
+  /* Trust strip */
   const trust = el("section", { class: "trust-strip" }, [
     trustItem("150", "2026/27 national JAMB minimum for universities"),
-    trustItem("30+", "courses with real subject-combination checks"),
+    trustItem("42", "Chemistry lessons across 22 weeks"),
+    trustItem("468+", "practice questions with worked explanations"),
     trustItem("Offline-ready", "your instant verdict works with no data")
   ]);
 
+  /* How it works */
   const how = el("section", { class: "how" }, [
-    el("h2", {}, "How this actually works"),
+    el("h2", {}, "How this works"),
     el("div", { class: "how-grid" }, [
-      howCard("01", "Tell us your numbers", "JAMB score, O'Level grades, target course and institution — five short steps."),
-      howCard("02", "Get an instant verdict", "A rule-based engine checks your subject combination and score against the institution's real cut-off pattern — right in your browser."),
-      howCard("03", "Go deeper if you want", "Optionally ask the AI deep-dive for a current, researched read on department-specific quirks and this year's admission climate.")
+      howCard("01", "Check your admission chances", "Tell us your JAMB score, O'Level grades, target course, and institution in five short steps."),
+      howCard("02", "Study the exact subjects you need", "Use the Chemistry weekly topics and subject practice centre to fix weak areas with worked explanations."),
+      howCard("03", "Test yourself under real CBT conditions", "Take the full 180-question mock exam, see your weakest topics, and repeat until it clicks.")
     ])
   ]);
 
   const disclaimer = el("p", { class: "landing-disclaimer" },
     "Built on JAMB's published 2026/2027 national minimums and publicly reported institutional cut-offs. Departmental figures vary and change yearly — always confirm on the institution's official portal before making decisions.");
 
-  container.append(hero, trust, how, disclaimer);
+  container.append(hero, tools, trust, how, disclaimer);
   return container;
 }
 
+function renderHeroPreview() {
+  return el("div", { class: "hero-preview" }, [
+    el("div", { class: "preview-top" }, [
+      el("span", { class: "preview-label mono" }, "SAMPLE READ-OUT"),
+      el("span", { class: "preview-badge" }, "Estimated aggregate 64%")
+    ]),
+    el("div", { class: "preview-bar" }, [
+      el("div", { class: "preview-fill", style: "width:64%" }),
+      el("div", { class: "preview-mark", style: "left:58%" }, [
+        el("span", { class: "preview-mark-tag mono" }, "realistic bar 58%")
+      ])
+    ]),
+    el("p", { class: "preview-caption" }, "Above the realistic line — with a clear list of what to verify and what to do next.")
+  ]);
+}
+
+function toolCard({ badge, title, desc, href, cta, onclick, cls }) {
+  const attrs = { class: "tool-card" + (cls ? " " + cls : "") };
+  let node;
+  if (href) {
+    node = el("a", { ...attrs, href }, [
+      el("span", { class: "tool-badge mono" }, badge),
+      el("h3", {}, title),
+      el("p", {}, desc),
+      el("span", { class: "tool-cta" }, cta)
+    ]);
+  } else {
+    node = el("button", { ...attrs, type: "button", onclick }, [
+      el("span", { class: "tool-badge mono" }, badge),
+      el("h3", {}, title),
+      el("p", {}, desc),
+      el("span", { class: "tool-cta" }, cta)
+    ]);
+  }
+  return node;
+}
+
 function trustItem(num, label) {
-  return el("div", { class: "trust-item" }, [el("div", { class: "trust-num mono" }, num), el("div", { class: "trust-label" }, label)]);
+  return el("div", { class: "trust-item" }, [
+    el("div", { class: "trust-num mono" }, num),
+    el("div", { class: "trust-label" }, label)
+  ]);
 }
 function howCard(num, title, body) {
   return el("div", { class: "how-card" }, [
@@ -503,7 +572,6 @@ function renderAggregateBreakdown(r) {
     el("span", { class: "mono" }, `${r.aggregatePct}%`)
   ]));
 
-  // Post-UTME target guidance — what to aim for, not what they've scored
   if (r.postUtmeTarget && !r.postUtmeIncluded) {
     const t = r.postUtmeTarget;
     wrap.appendChild(el("div", { class: "putme-target" }, [
@@ -523,7 +591,6 @@ function renderAggregateBreakdown(r) {
     ]));
   }
 
-  // Optional: plug in a real Post-UTME score once available
   if (r.inst.hasPostUTME) {
     const inputRow = el("div", { class: "putme-input-row" });
     const input = el("input", {
@@ -938,7 +1005,6 @@ function renderDeepDiveSection(r) {
 }
 
 function simpleMarkdownToHtml(md) {
-  // Tiny, safe renderer: input is escaped first, then headings, bullet/numbered lists, **bold** and *italic*.
   const escaped = String(md).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const inline = t => t
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
